@@ -1,0 +1,7 @@
+build_resources/*
+/build_tools/bannertool
+/build_tools/makerom
+/build_tools/armcc/
+/build_tools/standard-win_32-pentium-rel/
+/disassembly/baserom/
+./.*
