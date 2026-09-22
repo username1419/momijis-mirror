@@ -35,6 +35,8 @@ Options:
 """
 
 import argparse
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -42,9 +44,12 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent.parent  # the pkmn_us workspace root
 
-TOOL_3DSTOOL = SCRIPT_DIR / "3dstool"
+# Prefer the tools installed on PATH (the Docker build image builds its own
+# glibc-compatible makerom/3dstool/n3dsdisasm into /opt/devkitpro/tools/bin);
+# fall back to the host's build_tools/ copies.
+TOOL_3DSTOOL = Path(shutil.which("3dstool") or str(SCRIPT_DIR / "3dstool"))
 EXTRACT_CRO = SCRIPT_DIR / "extract_cro.py"
-N3DSDISASM = SCRIPT_DIR / "n3dsdisasm" / "build" / "n3dsdisasm"
+N3DSDISASM = Path(shutil.which("n3dsdisasm") or str(SCRIPT_DIR / "n3dsdisasm" / "build" / "n3dsdisasm"))
 
 DEFAULT_LOAD_ADDR = 0x100000
 

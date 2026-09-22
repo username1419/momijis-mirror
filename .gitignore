@@ -1,7 +1,14 @@
 build_resources/*
-/build_tools/bannertool
+/build/
 /build_tools/makerom
 /build_tools/armcc/
 /build_tools/standard-win_32-pentium-rel/
+/build_tools/license.dat
+/build_tools/toolchain/
+/.venv/
 /disassembly/baserom/
-./.*
+/disassembly/asm/
+/src/stubs/
+/data/momijis.ld
+/data/keep_symbols.txt
+.cmake

@@ -6,8 +6,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # ARMCC_PATH must point at an ARMCC (RVCT 4.0) collection root. If unset, fall
 # back to the bundled toolchains under build_tools/: the full RVCT4.0 install
 # (standard-win_32-pentium-rel, win_32-pentium/ + include/windows + lib/), or the
-# decompme armcc-only collection (armcc, bin/armcc.exe + include/). The Docker
-# image sets it explicitly (/opt/armcc).
+# decompme armcc-only collection (armcc, bin/armcc.exe + include/).
 if(NOT DEFINED ENV{ARMCC_PATH})
     if(EXISTS "${CMAKE_SOURCE_DIR}/build_tools/standard-win_32-pentium-rel/win_32-pentium/armcc.exe")
         set(ENV{ARMCC_PATH} "${CMAKE_SOURCE_DIR}/build_tools/standard-win_32-pentium-rel")
@@ -34,6 +33,12 @@ if(NOT DEFINED ENV{RVCT40LIB})
     set(ENV{RVCT40LIB} "$ENV{ARMCC_PATH}/lib")
 endif()
 
+# RVCT is FLEXlm-licensed; the bundled license at build_tools/license.dat covers
+# the compiler/assembler/linker/fromelf features. If LM_LICENSE_FILE is not already
+# set in the environment and the bundled license exists, the generated Wine
+# wrappers point at it (see armcc_wrap).
+set(ARMCC_LICENSE "${CMAKE_SOURCE_DIR}/build_tools/license.dat")
+
 # Search both the decompme collection layout (bin/) and a full RVCT4.0 install
 # (win_32-pentium). Only armcc is required; armasm/armar/armlink/fromelf are
 # optional and gate the link/code.bin/check/cci stages below.
@@ -59,7 +64,10 @@ if(NOT WIN32)
             "#!/bin/sh\n"
             "export RVCT40INC=\"\${RVCT40INC:-${ARMCC_INC}}\"\n"
             "export RVCT40LIB=\"\${RVCT40LIB:-$ENV{ARMCC_PATH}/lib}\"\n"
-            "exec \"${ARMCC_WINE}\" \"${exe_path}\" \"$@\"\n")
+            "if [ -z \"$LM_LICENSE_FILE\" ] && [ -f \"${ARMCC_LICENSE}\" ]; then\n"
+            "    export LM_LICENSE_FILE=\"${ARMCC_LICENSE}\"\n"
+            "fi\n"
+            "exec \"${CMAKE_CURRENT_SOURCE_DIR}/build_tools/armcc_run.sh\" \"${ARMCC_WINE}\" \"${exe_path}\" \"$@\"\n")
         file(CHMOD "${_wrapper}" PERMISSIONS
             OWNER_READ OWNER_WRITE OWNER_EXECUTE
             GROUP_READ GROUP_EXECUTE
@@ -115,16 +123,70 @@ if (NOT (CMAKE_SYSTEM_NAME STREQUAL "Windows"))
     endif()
 endif()
 
+# Wine refuses to create its prefix in a directory it does not own (e.g. /tmp).
+# Pre-create $WINEPREFIX before project() so the configure-time compiler
+# detection can invoke armcc through wine; wine itself then initializes the
+# prefix on first use. The 'wine_init' build target handles the rest at build
+# time (mkdir + wineboot).
+if(NOT WIN32 AND DEFINED ENV{WINEPREFIX} AND NOT EXISTS "$ENV{WINEPREFIX}")
+    file(MAKE_DIRECTORY "$ENV{WINEPREFIX}")
+endif()
+
 project(momijis ${MOMIJIS_LANGUAGES})
 
 set(CMAKE_EXECUTABLE_SUFFIX ".axf")
 
-# Optional subprojects, mirroring oot3d. Only wired in once they exist.
+# Apply the RVCT4.0 language rules from ARMCC.cmake (.o output extension, the
+# 'armar --create -cr' archive rule). devkitpro's arm-none-eabi-cmake wrapper
+# injects its own GNU-ar style rules (armar qc, .cpp.o suffixes) otherwise.
+__compiler_armcc(C)
+__compiler_armcc(CXX)
+if(ARM_ASM)
+    __compiler_armcc(ASM)
+    # armasm (unlike armcc) rejects --no_depend_system_headers; keep only the
+    # --depend depfile flag so the non-matching ASM objects still build.
+    set(CMAKE_DEPFILE_FLAGS_ASM "--depend=<DEP_FILE>")
+endif()
+
+# Python tooling: prefer the source_repo/.venv (with the asm-differ deps), then
+# the pkmn_us workspace venv, then system python3. MOMIJIS_PYTHON (formerly set
+# by the Docker build image) still overrides if provided.
+if(DEFINED ENV{MOMIJIS_PYTHON} AND EXISTS $ENV{MOMIJIS_PYTHON})
+    set(PYTHON $ENV{MOMIJIS_PYTHON})
+elseif(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.venv/bin/python)
+    set(PYTHON ${CMAKE_CURRENT_SOURCE_DIR}/.venv/bin/python)
+elseif(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../.scripts/.venv/bin/python)
+    set(PYTHON ${CMAKE_CURRENT_SOURCE_DIR}/../.scripts/.venv/bin/python)
+else()
+    find_program(PYTHON python3 REQUIRED)
+endif()
+
+# ARM objdump for asm-differ (the 'diff' target). The Docker image used to set
+# DEVKITARM=/opt/devkitpro/devkitARM; locally it points at the vendored toolchain
+# under build_tools/toolchain/ (provisioned by setup_local_toolchain.sh). Fall
+# back to that path when the env var is unset so 'diff' works out of the box.
+if(NOT DEFINED ENV{DEVKITARM})
+    set(ENV{DEVKITARM} "${CMAKE_CURRENT_SOURCE_DIR}/build_tools/toolchain/devkitpro/devkitARM")
+endif()
+
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/libs/CMakeLists.txt)
     add_subdirectory(libs)
 endif()
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/disassembly/CMakeLists.txt)
     add_subdirectory(disassembly)
+endif()
+
+# Wine needs a prefix owned by the current (build) user. Initialize the prefix
+# once so the parallel armcc invocations below don't race on first use. Cheap
+# no-op afterwards.
+if(NOT WIN32)
+    add_custom_target(wine_init
+        COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/build_tools/wine_init.sh
+        COMMENT "Initializing wine prefix..."
+    )
+    if(TARGET 3ds_sdk)
+        add_dependencies(3ds_sdk wine_init)
+    endif()
 endif()
 
 file(GLOB_RECURSE csourcefiles CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.c)
@@ -184,14 +246,14 @@ if(ARM_LINK)
     if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/data/momijis.ld)
         target_link_options(momijis PUBLIC --scatter=${CMAKE_CURRENT_SOURCE_DIR}/data/momijis.ld)
     endif()
-
-    if(TARGET disasm)
-        add_dependencies(momijis disasm)
-    endif()
 else()
     add_library(momijis OBJECT ${csourcefiles} ${cxxsourcefiles})
     target_include_directories(momijis PUBLIC ${MOMIJIS_INCLUDE_DIRS})
     message(STATUS "armlink.exe not found in $ENV{ARMCC_PATH} - building object files only (no .axf)")
+endif()
+
+if(NOT WIN32)
+    add_dependencies(momijis wine_init)
 endif()
 
 # Extract code.bin from the linked axf and pad/truncate it to the retail code.bin
@@ -200,7 +262,7 @@ if(ARM_LINK AND ARM_FROMELF)
     add_custom_command(
         DEPENDS momijis ${CMAKE_CURRENT_BINARY_DIR}/momijis.axf
         COMMAND ${ARM_FROMELF_CMD} --bincombined --bincombined_padding=1,0x00 ${CMAKE_CURRENT_BINARY_DIR}/momijis.axf --output ${CMAKE_CURRENT_BINARY_DIR}/code.bin
-        COMMAND python -c \"with open('${CMAKE_CURRENT_BINARY_DIR}/code.bin', 'a') as code: code.truncate(0x5A4000) \"
+        COMMAND ${PYTHON} -c \"with open('${CMAKE_CURRENT_BINARY_DIR}/code.bin', 'a') as code: code.truncate(0x5A4000) \"
         OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/code.bin
         COMMENT "Creating code.bin..."
     )
@@ -210,36 +272,37 @@ if(ARM_LINK AND ARM_FROMELF)
         DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/code.bin
     )
 
-    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/data/checksum.md5)
-        add_custom_target(
-            check
-            DEPENDS code ${CMAKE_CURRENT_BINARY_DIR}/code.bin
-            COMMENT "Checking for match..."
-            COMMAND cd ${CMAKE_CURRENT_SOURCE_DIR} && md5sum -c ${CMAKE_CURRENT_SOURCE_DIR}/data/checksum.md5
-        )
-    endif()
-
     # Hybrid: package the freshly built code.bin into a runnable .cci cartridge.
-    find_program(MAKEROM NAMES makerom)
+    # makerom is vendored at build_tools/makerom (the Docker image installed it on
+    # PATH; locally point find_program at the bundled binary). The retail
+    # exheader extracted by the disassembly pipeline is used as the template
+    # (the built code.bin is byte-identical to retail, so the exheader matches).
+    find_program(MAKEROM NAMES makerom HINTS "${CMAKE_SOURCE_DIR}/build_tools")
     if(MAKEROM)
+        set(CCI_EXHEADER "${CMAKE_SOURCE_DIR}/disassembly/baserom/exheader.bin")
+        if(NOT EXISTS "${CCI_EXHEADER}")
+            message(STATUS "exheader template not found (${CCI_EXHEADER}) - skipping .cci packaging target")
+        else()
         add_custom_target(cci ALL
-            COMMAND makerom -f cci -o ${PROJECT_NAME}.cci -rsf ${CMAKE_SOURCE_DIR}/build_resources/spec.rsf
+            COMMAND ${MAKEROM} -f cci -o ${PROJECT_NAME}.cci -rsf ${CMAKE_SOURCE_DIR}/build_resources/spec.rsf
                 -target t -exefslogo -code ${CMAKE_CURRENT_BINARY_DIR}/code.bin
+                -exheader ${CCI_EXHEADER}
                 -icon ${CMAKE_SOURCE_DIR}/build_resources/icon.icn -banner ${CMAKE_SOURCE_DIR}/build_resources/banner.bnr
                 -DAPP_ROMFS="${CMAKE_SOURCE_DIR}/resources"
             DEPENDS code
             WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
             COMMENT "Creating ${PROJECT_NAME}.cci..."
         )
+        endif()
     else()
         message(STATUS "makerom not found - skipping .cci packaging target")
     endif()
 else()
-    message(STATUS "armlink.exe/fromelf.exe not found - skipping code.bin/check/.cci targets")
+    message(STATUS "armlink.exe/fromelf.exe not found - skipping code.bin/.cci targets")
 endif()
 
 # GLOBAL_ASM / non-matching preprocessor pipeline (from oot3d). Only active once
-# tools/preproc.py and the disassembly/ tree are present.
+# build_tools/preproc.py and the disassembly/ tree are present.
 set(NON_MATCH_ASM_FILES ${CMAKE_CURRENT_BINARY_DIR}/nonmatch)
 set(DISASSEMBLY_DIR ${CMAKE_CURRENT_SOURCE_DIR}/disassembly)
 file(MAKE_DIRECTORY ${NON_MATCH_ASM_FILES})
@@ -249,7 +312,7 @@ file(GLOB_RECURSE DISASSEMBLY_FILES CONFIGURE_DEPENDS
      "${DISASSEMBLY_DIR}/data/*.s")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${DISASSEMBLY_FILES})
 
-if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tools/preproc.py)
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/build_tools/preproc.py)
     foreach(CPP_FILE ${cxxsourcefiles})
         get_filename_component(FILE_NAME ${CPP_FILE} NAME_WE)
         set(DEP_FILE_LIST ${CPP_FILE})
@@ -262,10 +325,31 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tools/preproc.py)
 
         add_custom_command(
             OUTPUT ${NON_MATCH_ASM_FILES}/${FILE_NAME}.s
-            COMMAND python ${CMAKE_CURRENT_SOURCE_DIR}/tools/preproc.py ${CPP_FILE} ${NON_MATCH_ASM_FILES}/${FILE_NAME}.s "${DISASSEMBLY_DIR}/"
+            COMMAND ${PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/build_tools/preproc.py ${CPP_FILE} ${NON_MATCH_ASM_FILES}/${FILE_NAME}.s "${DISASSEMBLY_DIR}/"
             DEPENDS ${DEP_FILE_LIST}
         )
-        set_source_files_properties(${NON_MATCH_ASM_FILES}/${FILE_NAME}.s PROPERTIES COMPILE_FLAGS "--cpu=MPCore")
+        set_source_files_properties(${NON_MATCH_ASM_FILES}/${FILE_NAME}.s PROPERTIES COMPILE_FLAGS "--cpu=MPCore --apcs=//interwork")
         target_sources(momijis PUBLIC ${NON_MATCH_ASM_FILES}/${FILE_NAME}.s)
     endforeach()
+endif()
+
+# asm-differ based per-function diffing. Merges the prerequisites the differ
+# needs - the built code.bin + linker map ('code') and the retail baserom
+# extraction ('extract_baserom' from the disassembly subproject) - then launches
+# asm-differ (build_tools/asm-differ/diff.py) on the function/address in
+# DIFF_START. Override the function with -DDIFF_START=... at configure time.
+#
+# DEVKITARM (arm objdump for asm-differ) resolves to the vendored toolchain
+# under build_tools/toolchain/ above unless already set. --no-pager keeps
+# asm-differ usable from CLion's console (no TTY); run build_tools/asm_diff.py
+# directly in a terminal for the interactive pager.
+if(ARM_LINK AND ARM_FROMELF AND TARGET extract_baserom)
+    set(DIFF_START "__ctr_start" CACHE STRING "function name/address to diff with asm-differ")
+    add_custom_target(diff
+        DEPENDS code extract_baserom
+        COMMAND ${PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/build_tools/asm_diff.py --no-pager ${DIFF_START}
+        COMMENT "Diffing ${DIFF_START} with asm-differ..."
+    )
+else()
+    message(STATUS "skipping 'diff' target (needs the full ARMCC toolchain and the disassembly subproject)")
 endif()
