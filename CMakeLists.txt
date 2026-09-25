@@ -350,6 +350,18 @@ if(ARM_LINK AND ARM_FROMELF AND TARGET extract_baserom)
         COMMAND ${PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/build_tools/asm_diff.py --no-pager ${DIFF_START}
         COMMENT "Diffing ${DIFF_START} with asm-differ..."
     )
+
+    # Byte-for-byte match check: the built code.bin vs the retail baserom one.
+    set(RETAIL_CODE_BIN ${CMAKE_CURRENT_SOURCE_DIR}/disassembly/baserom/exefs/code.bin)
+    add_custom_target(check
+        DEPENDS code extract_baserom
+        COMMAND ${CMAKE_COMMAND} -E compare_files ${CMAKE_CURRENT_BINARY_DIR}/code.bin ${RETAIL_CODE_BIN}
+        COMMENT "Checking built code.bin against retail..."
+    )
+    add_custom_command(
+        TARGET check POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E echo "built code.bin matches retail"
+    )
 else()
-    message(STATUS "skipping 'diff' target (needs the full ARMCC toolchain and the disassembly subproject)")
+    message(STATUS "skipping 'diff' and 'check' targets (needs the full ARMCC toolchain and the disassembly subproject)")
 endif()
