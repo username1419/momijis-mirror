@@ -8,12 +8,20 @@ are therefore byte-identical to retail by construction, and the only symbols
 that cross objects are the crt0 bootstrap names that src/crt0.cpp references.
 
 Inputs:
-  <funcs.csv>     addr,name,thumb,size  (Ghidra function dump, sorted by addr)
-  <code.bin>      retail executable
+<funcs.csv>     addr,name,thumb,size  (Ghidra function dump, sorted by addr)
+    <code.bin>      retail executable
 Outputs (under <repo>):
   disassembly/asm/non_matchings/<name>.s
   src/stubs/stubs_*.cpp
   data/momijis.ld
+  data/keep_symbols.txt
+
+Functions already ported to C/C++ are listed in data/decompiled_functions.txt
+(as "<stub-name> <image-symbol>" for standalone functions, or
+"<host-stub> <offset> <image-symbol>" for an offset label ported out of a host
+AREA, one per line, # comments allowed); they get no stub .s / GLOBAL_ASM ref,
+and the scatter/keep entries pin the compiled section under <image-symbol>
+instead. Use build_tools/replace_stub.py to move a function onto this list.
 
 Usage:
     gen_stubs.py <funcs.csv> <code.bin> <repo_root>
@@ -39,7 +47,7 @@ BOOTSTRAP = {
     0x00104608: 'nninitSetup',
     0x00104500: 'nnMain',
 }
-EXCLUDE = {'__ctr_start'}
+EXCLUDE = {'__ctr_start', 'strncat'}
 
 # extra exported labels: (host function addr, offset-in-span, symbol)
 EXTRA_LABELS = [
@@ -70,6 +78,32 @@ thumb_of = {}
 for addr, _name, thumb in funcs:
     name_of[addr] = BOOTSTRAP.get(addr, f'func_{addr:08x}')
     thumb_of[addr] = thumb
+addr_of = {v: k for k, v in name_of.items()}
+
+# funcs already ported to C/C++: data/decompiled_functions.txt
+#   "<stub> <symbol>"          standalone function -> compiled section
+#   "<host> <offset> <symbol>" offset label ported out of a host AREA (e.g.
+#                              nn::svc::ExitProcess at 0x40 inside func_001044b8);
+#                              the host AREA shrinks at <offset> and <symbol> gets
+#                              its own scatter region at host_addr + <offset>
+DECOMPILED = {}
+PORTED_LABELS = []  # (host_addr, offset, symbol)
+dec_path = os.path.join(data_dir, 'decompiled_functions.txt')
+if os.path.exists(dec_path):
+    with open(dec_path) as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith('#'):
+                parts = line.split()
+                if len(parts) == 3:
+                    host_addr = addr_of.get(parts[0])
+                    if host_addr is not None:
+                        PORTED_LABELS.append((host_addr, int(parts[1], 0), parts[2]))
+                    else:
+                        print(f'warning: unknown host stub {parts[0]} in {dec_path}',
+                              file=sys.stderr)
+                elif len(parts) >= 2:
+                    DECOMPILED[parts[0]] = parts[1]
 
 # Spans: exec regions must sit on 4-byte boundaries (armasm AREAs are >=4
 # aligned). Every 4-aligned function starts a new AREA; non-4-aligned (Thumb)
@@ -77,9 +111,19 @@ for addr, _name, thumb in funcs:
 # offset, since their bytes are already covered by the preceding span.
 entries = []          # (addr, name, end) of the AREAs actually emitted
 folded = []           # (host_addr, offset, name) labels inside their host AREA
+decompiled_entries = []  # (addr, name, symbol) ported to C/C++; no stub emitted
 for i, (addr, name, thumb) in enumerate(funcs):
     nm = name_of[addr]
     if nm == '__ctr_start':
+        continue
+    if nm in DECOMPILED:
+        # Ported: no stub AREA. The preceding stub's span still ends here
+        # (end == funcs[i+1][0]), so the compiled section slots in cleanly.
+        if addr & 3:
+            print(f'warning: {nm} is not 4-aligned; cannot pin a compiled '
+                  'section - keeping it stubbed', file=sys.stderr)
+        else:
+            decompiled_entries.append((addr, nm, DECOMPILED[nm]))
         continue
     end = funcs[i + 1][0] if i + 1 < len(funcs) else BASE + len(CODE)
     if addr & 3:
@@ -88,10 +132,15 @@ for i, (addr, name, thumb) in enumerate(funcs):
     else:
         entries.append((addr, nm, end))
 
-# bootstrap symbols + folded labels + explicit extra labels all need EXPORTs
+# bootstrap symbols + folded labels + explicit extra labels all need EXPORTs;
+# drop the ones already ported to their own compiled sections. Matching is by
+# (host, offset) position: the record's symbol is the *compiled* name, which
+# for folded func_XXXXXXXX labels differs from the stub label's export name.
 EXTRA_LABELS = list(folded) + [
     (0x001044b8, 0x001044f8 - 0x001044b8, '_ZN2nn3svc11ExitProcessEv'),
 ]
+PORTED_LABEL_POS = {(h, o) for (h, o, _s) in PORTED_LABELS}
+EXTRA_LABELS = [e for e in EXTRA_LABELS if (e[0], e[1]) not in PORTED_LABEL_POS]
 
 entries.sort()
 
@@ -117,6 +166,9 @@ def emit_dci_thumb(f, start, end):
 
 for addr, name, end in entries:
     path = os.path.join(asm_dir, name + '.s')
+    # ported offset labels inside this AREA terminate the stub's span there
+    stops = [addr + o for (h, o, _s) in PORTED_LABELS if h == addr]
+    stop = min(stops) if stops else end
     with open(path, 'w') as f:
         f.write(f'\tAREA |i.{name}|, CODE, READONLY\n')
         thumb = thumb_of.get(addr)
@@ -131,7 +183,7 @@ for addr, name, end in entries:
                 pos = addr + off
             f.write(f'\tEXPORT {sym}\n')
             f.write(f'{sym}\n')
-        (emit_dci_thumb if thumb else emit_dcb)(f, pos, end)
+        (emit_dci_thumb if thumb else emit_dcb)(f, pos, stop)
         f.write('\tEND\n')
 
 # 2. stub .cpp files, ~400 functions each
@@ -145,19 +197,40 @@ for i in range(n_stubs):
         for nm in chunk:
             f.write(f'GLOBAL_ASM("asm/non_matchings/{nm}.s")\n')
 
-# 3. scatter file + keep list (--remove must not strip the AREAs)
+# 3. scatter file + keep list (--remove must not strip the AREAs). Regions are
+#    merged and sorted by address: stub AREAs plus the compiled sections of
+#    ported functions.
+regions = [(addr, name, f'i.{name}') for addr, name, _ in entries]
+regions += [(addr, sym, f':gdef:{sym}') for addr, _name, sym in decompiled_entries]
+regions += [(h + o, s, f':gdef:{s}') for (h, o, s) in PORTED_LABELS]
+regions.sort()
+
 with open(os.path.join(data_dir, 'momijis.ld'), 'w') as f:
     f.write('text 0x00100000\n{\n')
     f.write('\t__ctr_start 0x00100000\n\t{\n\t\t* (:gdef:__ctr_start)\n\t}\n')
-    for addr, name, _ in entries:
-        f.write(f'\t{name} 0x{addr:08x}\n\t{{\n\t\t* (i.{name})\n\t}}\n')
+    for addr, label, selector in regions:
+        f.write(f'\t{label} 0x{addr:08x}\n\t{{\n\t\t* ({selector})\n\t}}\n')
     f.write('}\n')
 
 with open(os.path.join(data_dir, 'keep_symbols.txt'), 'w') as f:
     f.write('--keep=__ctr_start\n')
     for _addr, name, _ in entries:
         f.write(f'--keep={name}\n')
+    for _addr, _name, sym in decompiled_entries:
+        f.write(f'--keep={sym}\n')
+    for _h, _o, sym in PORTED_LABELS:
+        f.write(f'--keep={sym}\n')
+
+# stale .s for ported functions (replace_stub deletes them; clean up here too)
+for _addr, name, _sym in decompiled_entries:
+    stale = os.path.join(asm_dir, name + '.s')
+    if os.path.exists(stale):
+        os.remove(stale)
 
 print(f"wrote {len(entries)} function asm files to {asm_dir}")
 print(f"wrote {n_stubs} stub sources to {stub_dir}")
-print(f"wrote {data_dir}/momijis.ld and {data_dir}/keep_symbols.txt ({len(entries) + 1} entries)")
+print(f"wrote {data_dir}/momijis.ld and {data_dir}/keep_symbols.txt "
+      f"({len(entries) + 1 + len(decompiled_entries)} entries)")
+if decompiled_entries:
+    print('excluded ported function(s) from stubs: ' +
+          ', '.join(n for _a, n, _s in decompiled_entries))

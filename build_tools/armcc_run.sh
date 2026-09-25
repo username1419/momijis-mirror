@@ -35,4 +35,28 @@ case " $* " in
         ;;
 esac
 
-exec "$WINE" "$EXE" "$@"
+"$WINE" "$EXE" "$@"
+rc=$?
+
+# armasm is a Windows tool (run through wine) and writes its dependency file
+# (--depend=<path>) with Windows-style backslash paths. ninja stores those in
+# .ninja_deps; since the literal backslash paths don't exist on this host, every
+# ASM object looks perpetually out-of-date and the whole build (and the axf, and
+# code.bin) gets relinked on every invocation. Normalize the depfile paths to
+# forward slashes so ninja's dirty checks are correct.
+case "$EXE" in
+    *armasm*)
+        for arg in "$@"; do
+            case "$arg" in
+                --depend=*)
+                    dep="${arg#--depend=}"
+                    if [ -f "$dep" ]; then
+                        sed -i 's|\\|/|g' "$dep"
+                    fi
+                    ;;
+            esac
+        done
+        ;;
+esac
+
+exit $rc

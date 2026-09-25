@@ -1,0 +1,3 @@
+func_001044b8 0x40 _ZN2nn3svc11ExitProcessEv
+func_00363348 _ZN4gfl24proc7ManagerC1EPNS_4heap11CtrHeapBaseE
+func_00362f0c _ZN4gfl24proc7Manager14GetBaseProcessEv

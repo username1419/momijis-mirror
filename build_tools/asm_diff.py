@@ -3,8 +3,8 @@
 
 Runs asm-differ from the source_repo root so its diff_settings.py is picked up
 (baseimg = disassembly/baserom/exefs/code.bin, myimg = build/release/code.bin,
-mapfile = build/release/momijis.map), using the source_repo/.venv interpreter
-(needs colorama, python-Levenshtein, watchdog).
+mapfile = build/release/momijis.axf.map), using the source_repo/.venv
+interpreter (needs colorama, python-Levenshtein, watchdog).
 
 The vendored asm-differ requires the positional args
     start my_start size my_size
@@ -39,7 +39,7 @@ if not ASM_DIFFER.is_file():
 # diff_settings.py). Fail with a clear hint rather than a confusing asm-differ error.
 BASEIMG = SOURCE_REPO / "disassembly" / "baserom" / "exefs" / "code.bin"
 MYIMG = SOURCE_REPO / "build" / "release" / "code.bin"
-MAPFILE = SOURCE_REPO / "build" / "release" / "momijis.map"
+MAPFILE = SOURCE_REPO / "build" / "release" / "momijis.axf.map"
 for label, p in (("base image", BASEIMG), ("built code.bin", MYIMG), ("linker map", MAPFILE)):
     if not p.is_file():
         sys.exit(f"error: asm-differ {label} not found: {p}")
