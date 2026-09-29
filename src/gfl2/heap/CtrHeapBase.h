@@ -6,12 +6,15 @@ namespace gfl2 {
 namespace heap {
 
 struct CtrHeapBase {
-  UNK_TYPE vtable;
-  UNK_TYPE field2_0x4;
-  UNK_TYPE field3_0x8;
-  CtrHeapBase* previousHeap;
-  nn::os::CriticalSection* criticalSection; // what is this used for?
-  CtrHeapBase* nextHeap;
+    UNK_TYPE vtable;
+    UNK_TYPE field2_0x4;
+    UNK_TYPE field3_0x8;
+    CtrHeapBase* nextHeap;
+    nn::os::CriticalSection* criticalSection; // what is this used for?
+    CtrHeapBase* previousHeap;
+
+public:
+    CtrHeapBase* GetNextHeap();
 };
 
 }
