@@ -1,0 +1,2 @@
+Diagnostics:
+  Suppress: pointer-to-int-cast

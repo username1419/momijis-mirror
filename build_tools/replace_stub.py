@@ -22,21 +22,26 @@ emits __asm functions into .emb_text, so the section name is not always
 i.<symbol>).
 
 <symbol> is the image symbol armcc produces for the new definition: the plain
-name for C, the mangled name for C++ (--split_sections names normal functions'
-AREAs i.<symbol>; __asm functions share one .emb_text per source file). It can
-be given explicitly, or evaluated automatically from a function + namespace:
+name for C, the mangled name for C++, or a declaration whose symbol is
+evaluated automatically (see itanium_mangle.py). It can be given explicitly or
+auto-mangled from a qualified name / full signature:
 
-  replace_stub.py <func> nn::svc::ExitProcess          # auto-mangled
-  replace_stub.py <func> --fn ExitProcess --ns nn::svc  # auto-mangled
-  replace_stub.py <func> _ZN2nn3svc11ExitProcessEv      # verbatim (_Z...)
-  replace_stub.py <func> strncat                        # verbatim (C name)
+  replace_stub.py <func> "Result nn::svc::ArbitrateAddress(nn::Handle, u32, nn::os::ArbitrationType, s32, s64)"
+  replace_stub.py <func> nn::svc::ExitProcess            # auto-mangled (no args)
+  replace_stub.py <func> --fn ExitProcess --ns nn::svc   # auto-mangled (no args)
+  replace_stub.py <func> _ZN2nn3svc11ExitProcessEv       # verbatim (_Z...)
+  replace_stub.py <func> strncat                         # verbatim (C name)
 
-The auto-mangler emits Itanium/ARMCC nested-name mangling for a NO-ARGUMENT
-function (nn::svc::ExitProcess -> _ZN2nn3svc11ExitProcessEv); if the function
-takes arguments, pass the exact mangled symbol (from
-`arm-none-eabi-objdump -t <your>.o`) explicitly. Check with objdump. A folded
-Thumb function (no standalone scatter region) and __ctr_start are refused in
-the standalone case; use the offset-label form for labels inside another AREA.
+The signature form parses the C++ declaration (return type, qualified name,
+parameter list) and emits the byte-exact armcc symbol, including Itanium
+substitutions (nn::Handle reused as S1_/S2_, etc.), constructor C1/D1 encodings
+and (void)/empty lists. Supported types are the game-SDK builtins/typedefs,
+qualified and global class names, cv-qualifiers, pointers and references;
+templates/arrays/function types are refused with a hint to pass the exact
+`arm-none-eabi-objdump -t <your>.o` symbol instead. Check with objdump. A
+folded Thumb function (no standalone scatter region) and __ctr_start are
+refused in the standalone case; use the offset-label form for labels inside
+another AREA.
 
 Usage:
     replace_stub.py <func> [<symbol|qualified-name>] [--fn <function>] [--ns <namespace>] [--repo <source_repo>]
@@ -47,6 +52,8 @@ import os
 import re
 import subprocess
 import sys
+
+from itanium_mangle import MangleError, mangle_signature
 
 # retail symbol -> address (stub AREA host lookup for bootstrap-named stubs)
 BOOTSTRAP = {
@@ -147,10 +154,18 @@ def mangle_fn(qualified):
 def resolve_symbol(pos_sym, ns, fn):
     """Resolve the image symbol from positional/--fn/--ns inputs.
 
-    A positional containing '::' is auto-mangled; '_Z...' and plain C names are
-    used verbatim; --fn/--ns are auto-mangled. Returns (symbol, auto_mangled).
+    A positional that is a full declaration (contains '(') is parsed and
+    mangled from the signature (return type, name, parameter types); a
+    positional containing '::' without parens is auto-mangled as a
+    no-argument function; '_Z...' and plain C names are used verbatim;
+    --fn/--ns are auto-mangled. Returns (symbol, auto_mangled).
     """
     if pos_sym:
+        if '(' in pos_sym:
+            try:
+                return mangle_signature(pos_sym), True
+            except MangleError as e:
+                sys.exit(f'error: cannot auto-mangle {pos_sym!r}: {e}')
         if '::' in pos_sym:
             return mangle_fn(pos_sym), True
         return pos_sym, False
@@ -317,8 +332,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('func', help='stub function name, func_XXXXXXXX, or 0xADDR')
     ap.add_argument('symbol', nargs='?',
-                    help='image symbol (mangled/_Z or C name) or qualified name '
-                         '(nn::svc::ExitProcess) to auto-mangle')
+                    help='image symbol (mangled/_Z or C name), qualified name '
+                         '(nn::svc::ExitProcess), or a full declaration '
+                         '("Result nn::svc::ArbitrateAddress(nn::Handle, u32, '
+                         'nn::os::ArbitrationType, s32, s64)") to auto-mangle')
     ap.add_argument('--fn', help='function name; auto-mangle the image symbol')
     ap.add_argument('--ns', default='', help='namespace for --fn (dotted: nn::svc)')
     ap.add_argument('--repo', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
