@@ -23,5 +23,14 @@ loop
     DCD var_0066eccc
     DCD 0x00000000
 }
+
+char* GFLassert(char* param_1, unsigned int param_2, int param_3, char* param_4)
+{
+    (void)param_2;
+    (void)param_3;
+    (void)param_4;
+    return (char*)param_1;
+}
+
     } // namespace debug
 }

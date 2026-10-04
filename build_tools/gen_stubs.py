@@ -35,7 +35,8 @@ funcs_csv, code_bin_path, repo = sys.argv[1], sys.argv[2], sys.argv[3]
 CODE = open(code_bin_path, 'rb').read()
 BASE = 0x100000
 
-# retail symbol -> address it must be exported at (resolves crt0.cpp externs)
+# retail symbol -> address it must be exported at (resolves crt0.cpp externs
+# and the ARM runtime routines the compiled C++ emits calls to)
 BOOTSTRAP = {
     0x00100000: '__ctr_start',            # excluded below; provided by src/crt0.cpp
     0x00100024: 'nninitRegion',
@@ -46,6 +47,10 @@ BOOTSTRAP = {
     0x00104580: 'nninitCallStaticInitializers',
     0x00104608: 'nninitSetup',
     0x00104500: 'nnMain',
+    0x00108a70: '__aeabi_memclr',
+    0x002fed44: '__aeabi_memcpy',
+    0x00117888: '__aeabi_uidivmod',
+    0x002ffa0c: '__aeabi_idivmod',
 }
 EXCLUDE = {'__ctr_start', 'strncat'}
 
@@ -138,6 +143,17 @@ for i, (addr, name, thumb) in enumerate(funcs):
 # for folded func_XXXXXXXX labels differs from the stub label's export name.
 EXTRA_LABELS = list(folded) + [
     (0x001044b8, 0x001044f8 - 0x001044b8, '_ZN2nn3svc11ExitProcessEv'),
+    # nn::os::ReleaseLightLock (ported) references CriticalSectionArbiterHandle.
+    # Its bytes live in the retail data tail (0x69ca5c), which is emitted raw by
+    # the last stub AREA func_006281d4 (0x6281d4..0x6a4000) - export a label at
+    # the offset instead of linking a .data object (which would collide with the
+    # stub's bytes and has no scatter region to live in).
+    (0x006281d4, 0x0069ca5c - 0x006281d4, 'CriticalSectionArbiterHandle'),
+    # gfl2::debug::GFLassertStop (ported) references var_0066eccc (the handler
+    # pointer it polls), not var_0066ec00. Same data-tail treatment as
+    # CriticalSectionArbiterHandle above (0x66eccc is inside the
+    # 0x6281d4..0x6a4000 tail emitted raw by func_006281d4).
+    (0x006281d4, 0x0066eccc - 0x006281d4, 'var_0066eccc'),
 ]
 PORTED_LABEL_POS = {(h, o) for (h, o, _s) in PORTED_LABELS}
 EXTRA_LABELS = [e for e in EXTRA_LABELS if (e[0], e[1]) not in PORTED_LABEL_POS]
@@ -205,11 +221,19 @@ regions += [(addr, sym, f':gdef:{sym}') for addr, _name, sym in decompiled_entri
 regions += [(h + o, s, f':gdef:{s}') for (h, o, s) in PORTED_LABELS]
 regions.sort()
 
+# ported regions whose object has a referenced `.constdata` section (a data
+# word such as var_001074e0 used by the function) that has no other home.
+# armlink places it in the region right after the compiled function.
+CONSTDATA_REGIONS = {'_ZN4gfl25debug13GFLassertStopEPKcjS2_'}
+
 with open(os.path.join(data_dir, 'momijis.ld'), 'w') as f:
     f.write('text 0x00100000\n{\n')
     f.write('\t__ctr_start 0x00100000\n\t{\n\t\t* (:gdef:__ctr_start)\n\t}\n')
     for addr, label, selector in regions:
-        f.write(f'\t{label} 0x{addr:08x}\n\t{{\n\t\t* ({selector})\n\t}}\n')
+        f.write(f'\t{label} 0x{addr:08x}\n\t{{\n\t\t* ({selector})\n')
+        if label in CONSTDATA_REGIONS:
+            f.write('\t\t* (.constdata)\n')
+        f.write('\t}\n')
     f.write('}\n')
 
 with open(os.path.join(data_dir, 'keep_symbols.txt'), 'w') as f:

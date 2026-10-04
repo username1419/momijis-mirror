@@ -2,6 +2,7 @@
 #define MOMIJIS_GFLHEAPBASE_H
 #include <nn/os/os.h>
 #include <non_matchings.h>
+#include <gfl2/debug/Debug.h>
 
 namespace gfl2
 {
@@ -11,6 +12,7 @@ namespace gfl2
 
         class GflHeapBase
         {
+        protected:
             // void* vtable @ 0x00649168
             UNK_TYPE field2_0x4;
             unsigned int refCount;
@@ -28,7 +30,7 @@ namespace gfl2
             {
                 return 1;
             }
-            virtual void vfunc_7() = 0; // __cxa_pure_virtual
+            virtual s32 GetHeapAlignment() = 0; // __cxa_pure_virtual
             virtual UNK_TYPE vfunc_8()
             {
                 return this->field2_0x4;
@@ -91,13 +93,26 @@ namespace gfl2
             }
             virtual void vfunc_22() = 0; // __cxa_pure_virtual
             virtual void vfunc_23() = 0; // __cxa_pure_virtual
-            virtual void vfunc_24() = 0; // __cxa_pure_virtual
+            virtual void* AllocateMemory(u32 size, s32 alignment) = 0; // __cxa_pure_virtual
             virtual void vfunc_25() = 0; // __cxa_pure_virtual
             virtual void SetNextHeap(CtrHeapBase* nextHeap)
             {
                 this->nextHeap = nextHeap;
             }
             virtual void vfunc_27();
+            __forceinline int CalcAllocateAdjustSize(const int align) const
+            {
+                int adjustSize = 0x20;
+                if (adjustSize < (align < 0 ? -align : align))
+                {
+                    adjustSize = (align < 0 ? -align : align);
+                }
+                else
+                {
+                    GFL_ASSERT((0x20 % align) == 0);
+                }
+                return adjustSize;
+            }
         };
     }
 }
