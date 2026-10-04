@@ -1,4 +1,4 @@
-#include "Manager.h"
+#include "../../../include/gfl2/proc/Manager.h"
 
 namespace gfl2
 {
@@ -20,7 +20,6 @@ namespace gfl2
             {
                 return this->field7_0x10 ? *reinterpret_cast<int*>(reinterpret_cast<char*>(this->field7_0x10) + 0xc) : 0;
             }
-
         }
 
     }

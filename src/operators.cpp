@@ -1,7 +1,7 @@
-#include <gfl2/debug/Debug.h>
 #include <cstring.h>
+#include <gfl2/debug/Debug.h>
 
-#include "gfl2/heap/CtrHeapBase.h"
+#include <gfl2/heap/CtrHeapBase.h>
 
 void* AllocateHeapMemoryInternal(gfl2::heap::CtrHeapBase* heap, u32 size, int alignment, bool isClearMemory);
 

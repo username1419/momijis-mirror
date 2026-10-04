@@ -3,7 +3,7 @@
 #include <gfl2/heap/CtrExpHeap.h>
 #include <nn/fnd/fnd.h>
 
-#include "../../../src/gfl2/heap/CtrHeapBase.h"
+#include <gfl2/heap/CtrHeapBase.h>
 
 namespace gfl2
 {

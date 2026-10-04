@@ -1,4 +1,4 @@
-#include "../../../include/gfl2/heap/GflHeapBase.h"
+#include <gfl2/heap/GflHeapBase.h>
 
 namespace gfl2
 {
