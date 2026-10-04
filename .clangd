@@ -1,2 +1,4 @@
 Diagnostics:
   Suppress: pointer-to-int-cast
+CompileFlags:
+  Add: [--target=arm-none-eabi, -mcpu=cortex-a9]
