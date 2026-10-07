@@ -1,5 +1,7 @@
 #pragma once
 
+#include <gfl2/heap/Manager.h>
+#include <Main/CommonApplication.h>
 #include <nn/Handle.h>
 #include "non_matchings.hpp"
 
@@ -23662,7 +23664,7 @@ extern UNK_TYPE var_0066eca8;
 extern UNK_TYPE var_0066ecac;
 extern UNK_TYPE var_0066ecb0;
 extern UNK_TYPE var_0066ecb4;
-extern UNK_TYPE var_0066ecb8;
+extern Main::CommonApplication* var_0066ecb8;
 extern UNK_TYPE var_0066ecbc;
 extern UNK_TYPE var_0066ecc0;
 extern UNK_TYPE var_0066ecc4;
@@ -23699,7 +23701,7 @@ extern UNK_TYPE var_0066ed3c;
 extern UNK_TYPE var_0066ed40;
 extern UNK_TYPE var_0066ed44;
 extern UNK_TYPE var_0066ed48;
-extern UNK_TYPE var_0066ed4c;
+extern gfl2::heap::Manager var_0066ed4c;
 extern UNK_TYPE var_0066ed50;
 extern UNK_TYPE var_0066ed54;
 extern UNK_TYPE var_0066ed58;

@@ -1,5 +1,6 @@
 #include <cstring.h>
 #include <gfl2/debug/Debug.h>
+#include <operators.h>
 
 #include <gfl2/heap/CtrHeapBase.h>
 

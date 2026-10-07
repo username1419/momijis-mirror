@@ -1,6 +1,7 @@
 #pragma once
 #include "static_variables.h"
 #include <nn/Handle.h>
+#include <gfl2/heap/Manager.h>
 
 // Static variables exported from the retail code.bin
 // range 0x657b1c..0x6a4000.
@@ -23661,7 +23662,7 @@ UNK_TYPE var_0066eca8 = 0;
 UNK_TYPE var_0066ecac = 0;
 UNK_TYPE var_0066ecb0 = 0;
 UNK_TYPE var_0066ecb4 = 0;
-UNK_TYPE var_0066ecb8 = 0;
+Main::CommonApplication* var_0066ecb8 = 0;
 UNK_TYPE var_0066ecbc = 0;
 UNK_TYPE var_0066ecc0 = 0;
 UNK_TYPE var_0066ecc4 = 0;
@@ -23697,7 +23698,6 @@ UNK_TYPE var_0066ed3c = 0;
 UNK_TYPE var_0066ed40 = 0;
 UNK_TYPE var_0066ed44 = 0;
 UNK_TYPE var_0066ed48 = 0;
-UNK_TYPE var_0066ed4c = 0;
 UNK_TYPE var_0066ed50 = 0;
 UNK_TYPE var_0066ed54 = 0;
 UNK_TYPE var_0066ed58 = 0;
