@@ -1,0 +1,10 @@
+// Savedata::SaveData slot +0x10: sector size 0x200.
+//
+// Retail span 0x004c5504 (8 bytes).
+#include <nn/types.h>
+#include <Savedata/SaveData.h>
+
+int Savedata::SaveData::vfunc_4()
+{
+    return 0x200;
+}

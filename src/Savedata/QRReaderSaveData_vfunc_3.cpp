@@ -1,0 +1,10 @@
+// Returns the payload size (0x1c8).
+//
+// Retail span 0x00453858 (8 bytes).
+#include <nn/types.h>
+#include <Savedata/QRReaderSaveData.h>
+
+int Savedata::QRReaderSaveData::vfunc_3()
+{
+    return 0x1c8;
+}

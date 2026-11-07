@@ -1,0 +1,9 @@
+// App::Event::PokeTradeEvent vtable slot 2: returns true.
+//
+// Retail span 0x002dba24..0x002dba2c (8 bytes).
+#include <App/Event/PokeTradeEvent.h>
+
+bool App::Event::PokeTradeEvent::vfunc_2()
+{
+    return true;
+}

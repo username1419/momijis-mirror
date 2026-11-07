@@ -1,0 +1,8 @@
+// NetAppLib::JoinFestaUI::JoinFestaSurveyLowerView slot +0x60: empty.
+//
+// Retail span 0x00462bf8 (4 bytes).
+#include <NetAppLib/JoinFestaUI/JoinFestaSurveyLowerView.h>
+
+void NetAppLib::JoinFestaUI::JoinFestaSurveyLowerView::vfunc_24()
+{
+}

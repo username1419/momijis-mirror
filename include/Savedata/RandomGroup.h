@@ -1,0 +1,25 @@
+#ifndef MOMIJIS_SAVEDATA_RANDOMGROUP_H
+#define MOMIJIS_SAVEDATA_RANDOMGROUP_H
+
+// Savedata::RandomGroup (vtable 0x0064d070), a Savedata::SaveDataInterface.
+// the 20-byte random-group payload at +0x4.
+//   +0x00 ~RandomGroup                   0x0044e138  complete destructor, empty
+//   +0x04 ~RandomGroup                   0x0044e134  deleting destructor
+//   +0x08 vfunc_2                        0x0044e09c  returns this + 4
+//   +0x0c vfunc_3                        0x0044dfd0  returns 0x14
+//   +0x10 vfunc_4                        0x0044e04c  resets the payload
+//   +0x14 vfunc_5                        0x0044e0a4  copies 20 bytes in
+namespace Savedata
+{
+    class RandomGroup
+    {
+    public:
+        virtual ~RandomGroup();                  // +0x00 complete, +0x04 deleting
+        virtual void* vfunc_2();        // +0x08 payload pointer
+        virtual int   vfunc_3();        // +0x0c payload size
+        virtual void  vfunc_4();        // +0x10 reset to defaults
+        virtual void  vfunc_5(const void* pSrc);  // +0x14 copy payload in
+    };
+}
+
+#endif // MOMIJIS_SAVEDATA_RANDOMGROUP_H

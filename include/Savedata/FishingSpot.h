@@ -1,0 +1,23 @@
+#ifndef MOMIJIS_SAVEDATA_FISHINGSPOT_H
+#define MOMIJIS_SAVEDATA_FISHINGSPOT_H
+
+// Savedata::FishingSpot (vtable 0x0064d054), a Savedata::SaveDataInterface.
+// 0x100 bytes of fishing-spot records at +0x4.
+//   +0x00 ~FishingSpot                   0x0044dfcc  complete destructor, empty
+//   +0x04 ~FishingSpot                   0x0044dfc8  deleting destructor
+//   +0x08 vfunc_2                        0x0044df6c  returns this + 4
+//   +0x0c vfunc_3                        0x0044df1c  returns 0x100
+//   +0x10 vfunc_4                        0x0044df48  clears the payload
+namespace Savedata
+{
+    class FishingSpot
+    {
+    public:
+        virtual ~FishingSpot();                  // +0x00 complete, +0x04 deleting
+        virtual void* vfunc_2();        // +0x08 payload pointer
+        virtual int   vfunc_3();        // +0x0c payload size
+        virtual void  vfunc_4();        // +0x10 reset to defaults
+    };
+}
+
+#endif // MOMIJIS_SAVEDATA_FISHINGSPOT_H

@@ -1,0 +1,10 @@
+// gflnet2::p2p::proc::P2pDisconnectionWifi secondary vtable slot 8: same flag
+// through the NexMatchmakeListener subobject.
+//
+// Retail span 0x004ce764..0x004ce76f (12 bytes).
+#include <gflnet2/p2p/proc/P2pDisconnectionWifi.h>
+
+void gflnet2::p2p::proc::P2pDisconnectionWifi::vfunc2_8()
+{
+    *(u8*)((u8*)this + 0xc) = 1;
+}

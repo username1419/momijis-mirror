@@ -1,0 +1,10 @@
+// Savedata::RandomGroup slot +0x0c (vfunc_3): returns the payload size 0x14
+//
+// Retail span 0x0044dfd0 (8 bytes).
+#include <nn/types.h>
+#include <Savedata/RandomGroup.h>
+
+int Savedata::RandomGroup::vfunc_3()
+{
+    return 0x14;
+}

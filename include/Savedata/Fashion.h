@@ -1,0 +1,28 @@
+#ifndef MOMIJIS_SAVEDATA_FASHION_H
+#define MOMIJIS_SAVEDATA_FASHION_H
+
+// Savedata::Fashion (typeinfo 0x00627c44, vtable 0x0064d39c), the clothing / accessory ownership table
+// a Savedata::SaveDataInterface implementation.
+// The payload is the 0x1a08 bytes at +0x4.
+//
+//   +0x00 ~Fashion     0x004593c8  Complete destructor: empty (`bx lr`).
+//   +0x04 ~Fashion     0x004593c4  Deleting destructor: tail call to `operator delete` only.
+//   +0x08 vfunc_2      0x00459368  Returns the payload pointer (this + 8).
+//   +0x0c vfunc_3      0x00458c3c  Returns the payload size (0x1a08).
+//   +0x10 vfunc_4      0x00459338  Clears the 0x1a08-byte fashion payload.
+//   +0x14 vfunc_5      0x00459388  Copies 0x1a08 payload bytes in from the caller.
+
+namespace Savedata
+{
+    class Fashion
+    {
+    public:
+        virtual ~Fashion();  // +0x00 complete, +0x04 deleting
+        virtual void* vfunc_2();  // +0x08
+        virtual int vfunc_3();  // +0x0c
+        virtual void vfunc_4(void* pHeap);  // +0x10
+        virtual void vfunc_5(void* pSrc);  // +0x14
+    };
+}
+
+#endif // MOMIJIS_SAVEDATA_FASHION_H

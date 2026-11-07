@@ -1,0 +1,25 @@
+#ifndef MOMIJIS_SAVEDATA_CONFIGSAVE_H
+#define MOMIJIS_SAVEDATA_CONFIGSAVE_H
+
+// Savedata::ConfigSave (vtable 0x0064d014), a Savedata::SaveDataInterface.
+// the 4-byte config word at +0x4 (language in bits 4..7, region flags above).
+//   +0x00 ~ConfigSave                    0x0044bc40  complete destructor, empty
+//   +0x04 ~ConfigSave                    0x0044bc3c  deleting destructor
+//   +0x08 vfunc_2                        0x0044bb98  returns this + 4
+//   +0x0c vfunc_3                        0x0044ba60  returns 4
+//   +0x10 vfunc_4                        0x0044bb14  clears the word, writes language/region
+//   +0x14 vfunc_5                        0x0044bba0  copies the word in
+namespace Savedata
+{
+    class ConfigSave
+    {
+    public:
+        virtual ~ConfigSave();                  // +0x00 complete, +0x04 deleting
+        virtual void* vfunc_2();        // +0x08 payload pointer
+        virtual int   vfunc_3();        // +0x0c payload size
+        virtual void  vfunc_4();        // +0x10 reset to defaults
+        virtual void  vfunc_5(const void* pSrc);  // +0x14 copy payload in
+    };
+}
+
+#endif // MOMIJIS_SAVEDATA_CONFIGSAVE_H

@@ -1,0 +1,29 @@
+#ifndef MOMIJIS_APP_EVENT_BATTLEROYALRESULTEVENT_H
+#define MOMIJIS_APP_EVENT_BATTLEROYALRESULTEVENT_H
+
+// App::Event::BattleRoyalResultEvent (typeinfo 0x00624bf8,
+// vtable 0x00645ea8, secondary vtable 0x00645ed4 at +0x18).
+//
+// An online event: its base is the NetEvent event base (the class that
+// implements slots 6/7 as 0x00434680 "return 0" and 0x00434688), which in
+// turn ends in GameSys::GameEvent.  Slots 6, 7 and the whole secondary
+// vtable are inherited from that base and are not ported here.
+namespace App
+{
+    namespace Event
+    {
+        class BattleRoyalResultEvent
+        {
+        public:
+            virtual ~BattleRoyalResultEvent();// +0x0 complete, +0x4 deleting
+            virtual bool vfunc_2();                        // +0x8
+            virtual void vfunc_3(void* pGameManager);      // +0xc
+            virtual bool vfunc_4(void* pArg);              // +0x10
+            virtual void vfunc_5();                        // +0x14
+            virtual bool vfunc_6();                        // +0x18 inherited
+            virtual void vfunc_7();                        // +0x1c inherited
+        };
+    }
+}
+
+#endif // MOMIJIS_APP_EVENT_BATTLEROYALRESULTEVENT_H

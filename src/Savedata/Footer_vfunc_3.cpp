@@ -1,0 +1,9 @@
+// Returns the payload size (0x150).
+//
+// Retail span 0x004579ec (8 bytes).
+#include <Savedata/Footer.h>
+
+int Savedata::Footer::vfunc_3()
+{
+    return 336;
+}

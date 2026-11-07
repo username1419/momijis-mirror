@@ -1,0 +1,9 @@
+// NetEvent::QRReader::QRReaderEvent slot +0x8: reports that the event is active.
+//
+// Retail span 0x0043d348 (8 bytes).
+#include <NetEvent/QRReader/QRReaderEvent.h>
+
+bool NetEvent::QRReader::QRReaderEvent::vfunc_2()
+{
+    return true;
+}

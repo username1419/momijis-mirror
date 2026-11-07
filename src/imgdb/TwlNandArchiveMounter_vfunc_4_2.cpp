@@ -1,0 +1,10 @@
+// imgdb::TwlNandArchiveMounter is-mounted, base view: sign-extends the
+// mounted flag at +0x4 (object+8).
+//
+// Retail span 0x004cf6a0..0x004cf6a8 (8 bytes).
+#include <imgdb/TwlNandArchiveMounter.h>
+
+s32 imgdb::TwlNandArchiveMounter::vfunc_4_2()
+{
+    return *(s8*)((u8*)this + 4);
+}
