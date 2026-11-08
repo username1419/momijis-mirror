@@ -7,8 +7,8 @@
 
 void NetLib::Delivery::DeliveryIRSystem::vfunc_4()
 {
-    u8 state = *(u8*)((u8*)this + 0x26);
+    u8 state = m_state26;
 
-    if (state < 11)
-        *(u8*)((u8*)this + 0x26) = 11;
+    if (state < kStateAbort)
+        m_state26 = kStateAbort;
 }

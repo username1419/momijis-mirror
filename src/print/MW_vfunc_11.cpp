@@ -5,6 +5,6 @@
 
 void print::MessageWindow::vfunc_11()
 {
-    *(u32*)((u8*)this + 0xc0) = 0;
-    *(u8*)((u8*)this + 0xb8) = 0;
+    m_unkC0 = 0;
+    m_bVisibleB8 = 0;
 }

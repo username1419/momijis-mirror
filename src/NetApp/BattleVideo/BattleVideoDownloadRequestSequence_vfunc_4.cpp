@@ -1,11 +1,10 @@
 // NetApp::BattleVideo::BattleVideoDownloadRequestSequence vfunc_4
 //
-// primary vtable slot 0x10: clears the request pointer at +0x1c.
+// primary vtable slot 0x10: drops the pending request listener at +0x1c.
 
 #include <NetApp/BattleVideo/BattleVideoDownloadRequestSequence.h>
 
-void NetApp::BattleVideo::BattleVideoDownloadRequestSequence::vfunc_4(int nValue)
+void NetApp::BattleVideo::BattleVideoDownloadRequestSequence::vfunc_4(int)
 {
-    (void)nValue;
-    *(u32*)((u8*)this + 0x1c) = 0;
+    pListener = 0;
 }

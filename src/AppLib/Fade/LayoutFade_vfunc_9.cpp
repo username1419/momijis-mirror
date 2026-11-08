@@ -5,5 +5,5 @@
 
 s32 AppLib::Fade::LayoutFade::vfunc_9()
 {
-    return *(s8*)((u8*)this + 0x68);
+    return m_flag68;
 }

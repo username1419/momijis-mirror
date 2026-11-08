@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_NETAPPLIB_JOINFESTA_JOINFESTAATTRACTIONMANAGER_H
 #define MOMIJIS_NETAPPLIB_JOINFESTA_JOINFESTAATTRACTIONMANAGER_H
 
+#include <nn/types.h>
+
 // NetAppLib::JoinFesta::JoinFestaAttractionManager (vtable 0x0064e5b8).
 // Festival Plaza attraction state (the current attraction at +0x10, the
 // per-attraction buffer at +0x38).
@@ -28,6 +30,10 @@ namespace NetAppLib
             virtual ~JoinFestaAttractionManager();  // +0x14/+0x18
             virtual void vfunc_7();   // +0x1c
             virtual void vfunc_8();   // +0x20
+
+            u8 m_unk04[0x4];          // 0x04
+            u8 bAttractionState;      // 0x08  vfunc_1/vfunc_3 (close): 2
+            u8 bCloseFlag;            // 0x09  vfunc_1/vfunc_3 (close): 1
         };
     }
 }

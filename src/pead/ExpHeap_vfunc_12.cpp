@@ -5,7 +5,6 @@
 
 u32 pead::ExpHeap::vfunc_12()
 {
-    unsigned long long nTotal = (unsigned long long)*(u32*)((u8*)this + 0x18)
-        + (unsigned long long)*(u32*)((u8*)this + 0x1c);
+    u64 nTotal = (u64)m_sizeLeft18 + (u64)m_freeSize1c;
     return (u32)nTotal;
 }

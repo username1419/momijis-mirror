@@ -2,7 +2,7 @@
 
 #include <Field/MoveModel/FieldMoveCodeTrainerPath.h>
 
-int Field::MoveModel::FieldMoveCodeTrainerPath::vfunc_10()
+s32 Field::MoveModel::FieldMoveCodeTrainerPath::vfunc_10()
 {
-    return 8;
+    return kMoveCodeId;
 }

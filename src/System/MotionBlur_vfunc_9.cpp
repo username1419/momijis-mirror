@@ -5,5 +5,5 @@
 
 void* System::MotionBlur::vfunc_9()
 {
-    return (u8*)this + 0x44;
+    return FirstAnimationPackList();
 }

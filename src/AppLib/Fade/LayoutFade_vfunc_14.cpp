@@ -5,5 +5,5 @@
 
 u8 AppLib::Fade::LayoutFade::vfunc_14()
 {
-    return *(u8*)((u8*)this + 0x80);
+    return m_flag80;
 }

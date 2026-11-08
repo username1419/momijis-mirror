@@ -3,7 +3,7 @@
 // Retail span 0x0044e230 (8 bytes).
 #include <Savedata/GameSyncSave.h>
 
-int Savedata::GameSyncSave::vfunc_3()
+s32 Savedata::GameSyncSave::vfunc_3()
 {
-    return 512;
+    return kPayloadSize;
 }

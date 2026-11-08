@@ -44,6 +44,10 @@ namespace NetLib
             virtual void vfunc_14(u32 a, u32 b);        // +0x38
             virtual void vfunc_15(u32 a);               // +0x3c
             virtual void vfunc_16();                    // +0x40
+
+        private:
+            u8 m_unk04[0x14];                           // 0x04
+            void* m_pDownload18;                        // 0x18, BOSS download object
         };
     }
 }

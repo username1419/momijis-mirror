@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/PlayTime.h>
 
-int Savedata::PlayTime::vfunc_3()
+s32 Savedata::PlayTime::vfunc_3()
 {
-    return 8;
+    return kPayloadSize;
 }

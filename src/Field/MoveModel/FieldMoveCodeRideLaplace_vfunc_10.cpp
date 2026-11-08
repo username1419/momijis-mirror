@@ -2,7 +2,7 @@
 
 #include <Field/MoveModel/FieldMoveCodeRideLaplace.h>
 
-int Field::MoveModel::FieldMoveCodeRideLaplace::vfunc_10()
+s32 Field::MoveModel::FieldMoveCodeRideLaplace::vfunc_10()
 {
-    return 0xf;
+    return kMoveCodeId;
 }

@@ -93,21 +93,29 @@ namespace Field
             virtual void vfunc_36(u32 kind);
 
         private:
+            u8    m_unk04[0x1c];        // 0x04  instance-node base subobject (secondary vptr at 0x08)
             void* m_pAllocator;         // 0x20  System::nijiAllocator
             u32   m_owner24;            // 0x24
             u8    m_moveParam[0x24];    // 0x28  copied from the setup parameter
+            u8    m_unk4c[4];           // 0x4c
             u8    m_position[12];       // 0x50  Vector3
             u8    m_rotation[16];       // 0x5c  Quaternion
             u32   m_moveKind;           // 0x6c
+            u8    m_unk70[0x4c];        // 0x70
             u32   m_createdBC;          // 0xbc
+            u8    m_unkC0[0x10];        // 0xc0
             u32   m_modelType;          // 0xd0  0/1/2
+            u8    m_unkD4[0x24];        // 0xd4
             void* m_pModel;             // 0xf8  poke_3d::model::BaseModel*
             u32   m_unkFC;              // 0xfc
+            u8    m_unk100[0x68];       // 0x100
             void* m_pMoveCode;          // 0x168
             u8    m_moveCodeWork[0x74]; // 0x16c
+            u8    m_unk1E0[0x234];      // 0x1e0
             u8    m_flags414[4];        // 0x414
             u8    m_transform418[0x1c]; // 0x418  position ctor copy
             u8    m_transform434[0x24]; // 0x434  position copy
+            u8    m_unk458[0x40];       // 0x458
             void* m_pAction498;         // 0x498
         };
     }

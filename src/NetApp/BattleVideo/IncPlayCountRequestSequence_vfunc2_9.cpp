@@ -8,5 +8,6 @@
 
 void NetApp::BattleVideo::IncPlayCountRequestSequence::vfunc2_9()
 {
+    // `this` is the second base subobject (+0x18); dwState is at +0x14.
     *(s32*)((u8*)this - 4) = 2;
 }

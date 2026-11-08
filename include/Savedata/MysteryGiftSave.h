@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_MYSTERY_GIFT_SAVE_H
 #define MOMIJIS_SAVEDATA_MYSTERY_GIFT_SAVE_H
 
+#include <nn/types.h>
+
 // Savedata::MysteryGiftSave (typeinfo 0x00627b8c, vtable 0x0064d1dc), the wonder-card / mystery-gift block
 // a Savedata::SaveDataInterface implementation.
 // The payload is the 0x3f50 bytes at +0x4.
@@ -16,10 +18,14 @@ namespace Savedata
     class MysteryGiftSave
     {
     public:
+        enum { kPayloadSize = 0x3f50 };
+
         virtual ~MysteryGiftSave();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
         virtual int vfunc_3();  // +0x0c
         virtual void vfunc_4(void* pHeap);  // +0x10
+
+        u8 m_payload04[kPayloadSize];  // +0x04
     };
 }
 

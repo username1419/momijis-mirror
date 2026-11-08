@@ -1,5 +1,6 @@
 // gflnet2::p2p::proc::P2pDisconnectionWifi secondary vtable (offset-to-top
-// -0x2c) slot 3: flag the disconnection-complete event.
+// -0x2c) slot 3: flag the disconnection-complete event (this is +0x2c, so its
+// +0xc is the primary object's m_done38).
 //
 // Retail span 0x004ce770..0x004ce77b (12 bytes).
 #include <gflnet2/p2p/proc/P2pDisconnectionWifi.h>

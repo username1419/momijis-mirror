@@ -4,5 +4,5 @@
 
 u32 pead::Thread::vfunc_11()
 {
-    return *(u32*)((u8*)this + 0x80);
+    return dwPriority80;
 }

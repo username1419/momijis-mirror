@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_FIELDMENU_H
 #define MOMIJIS_SAVEDATA_FIELDMENU_H
 
+#include <nn/types.h>
+
 // Savedata::FieldMenu (typeinfo 0x00627b30, vtable 0x0064d4b8), the field menu
 // configuration: 0x4c-byte payload at +0x4 (six entry ids at +0xc, six at
 // +0x12, a 32-bit bitmask at +0x30) and the cursor/selection state at +0x18.
@@ -15,11 +17,15 @@ namespace Savedata
     class FieldMenu
     {
     public:
+        enum { kPayloadSize = 0x4c };
+
         virtual ~FieldMenu();    // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2(); // +0x08
-        virtual int vfunc_3();   // +0x0c
+        virtual s32 vfunc_3();   // +0x0c
         virtual void vfunc_4();  // +0x10
         virtual void vfunc_5(void* pSrc);  // +0x14
+
+        u8 m_payload04[kPayloadSize];  // +0x04
     };
 }
 

@@ -6,5 +6,5 @@
 
 void* Savedata::FieldMenu::vfunc_2()
 {
-    return (u8*)this + 4;
+    return m_payload04;
 }

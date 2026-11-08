@@ -4,7 +4,7 @@
 // Retail span 0x002f7778..0x002f7780 (8 bytes).
 #include <app/tool/TwoButtonsView.h>
 
-bool app::tool::TwoButtonsView::ResourceLoaderBase::vfunc_2(u32 fileId, u32 dst)
+bool app::tool::TwoButtonsView::ResourceLoaderBase::vfunc_2(u32, u32)
 {
     return false;
 }

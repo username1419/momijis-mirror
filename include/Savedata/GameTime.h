@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_GAME_TIME_H
 #define MOMIJIS_SAVEDATA_GAME_TIME_H
 
+#include <nn/types.h>
+
 // Savedata::GameTime (typeinfo 0x00627c5c, vtable 0x0064d3f0), the last / total play clock
 // a Savedata::SaveDataInterface implementation.
 // The payload is the 0x58 bytes at +0x8.
@@ -18,11 +20,16 @@ namespace Savedata
     class GameTime
     {
     public:
+        enum { kPayloadSize = 0x58 };
+
         virtual ~GameTime();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
-        virtual int vfunc_3();  // +0x0c
+        virtual s32 vfunc_3();  // +0x0c
         virtual void vfunc_4();  // +0x10 pad, falls through into the initialiser body
         virtual void vfunc_5(void* pSrc);  // +0x14
+
+        u32 m_unk04;                   // +0x04
+        u8 m_payload08[kPayloadSize];  // +0x08
     };
 }
 

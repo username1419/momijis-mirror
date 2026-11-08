@@ -16,13 +16,15 @@ namespace Field
     class EventWork
     {
     public:
+        enum { kWorkSize = 0xe00 };   // vfunc_3
+
         virtual ~EventWork();
         virtual void* vfunc_2();      // +0x8
-        virtual u32 vfunc_3();        // +0xc
+        virtual u32 vfunc_3();        // +0xc returns kWorkSize
         virtual void Initialize();    // +0x10
 
     private:
-        u8 m_work[0xe00];             // 0x04
+        u8 m_work[kWorkSize];         // 0x04
     };
 }
 

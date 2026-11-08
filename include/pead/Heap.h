@@ -25,9 +25,12 @@ namespace pead
         virtual void vfunc_20();      // 0x50 no-op
         virtual void vfunc_21();      // 0x54 no-op
 
-    private:
-        u8 m_unk4[0x4c];              // 0x4
-        u8 m_criticalSection50[0x2c]; // 0x50, pead::CriticalSection
+    protected:
+        u8 m_unk08[0x10];             // 0x08, base pead::IDisposer covers 0x0..0x8
+        u32 m_sizeLeft18;             // 0x18, heap size left (vfunc_11)
+        u32 m_freeSize1c;             // 0x1c, heap free size (vfunc_13)
+        u8 m_unk20[0x30];             // 0x20
+        u8 m_criticalSection50[0x1c]; // 0x50, pead::CriticalSection (flags at +0x6c)
     };
 }
 

@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_APP_EVENT_BATTLEROYALRESULTEVENT_H
 #define MOMIJIS_APP_EVENT_BATTLEROYALRESULTEVENT_H
 
+#include <nn/types.h>
+
 // App::Event::BattleRoyalResultEvent (typeinfo 0x00624bf8,
 // vtable 0x00645ea8, secondary vtable 0x00645ed4 at +0x18).
 //
@@ -22,6 +24,10 @@ namespace App
             virtual void vfunc_5();                        // +0x14
             virtual bool vfunc_6();                        // +0x18 inherited
             virtual void vfunc_7();                        // +0x1c inherited
+
+        private:
+            u8 m_unk04[0x1c];   // 0x04 (NetEvent base, secondary vtable at +0x18)
+            u32 m_state20;      // 0x20
         };
     }
 }

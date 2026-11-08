@@ -12,53 +12,30 @@ namespace gfl2
 
         HeapManagerNode* Manager::GetHeapManagerNode(HeapId heapId)
         {
-            Manager* mgr = &var_0066ed4c;
-            if (heapId >= 0 && heapId < mgr->heapCount_Positive)
+            // The one static Manager instance (its name is generated).
+            Manager* pManager = &var_0066ed4c;
+            if (heapId >= 0 && heapId < pManager->heapCount_Positive)
             {
-                return &mgr->heapArray_Positive[heapId];
+                return &pManager->heapArray_Positive[heapId];
             }
 
             if (heapId <= -10)
             {
-                s32 heapCount_Negative = mgr->heapCount_Negative;
-                s32 idx = (heapId + 10 < 0) ? -10 - heapId : heapId + 10;
-                if (idx >= heapCount_Negative)
+                // heapId <= -10 indexes the negative array by its distance
+                // below -10. Retail computes that distance twice (r1 for the
+                // bound, r3 for the access); one local shrinks the function.
+                s32 heapCount_Negative = pManager->heapCount_Negative;
+                s32 idxBound = (heapId + 10 < 0) ? -10 - heapId : heapId + 10;
+                if (idxBound >= heapCount_Negative)
                 {
                     return NULL;
                 }
 
-                s32 idy = (heapId + 10 < 0) ? -10 - heapId : heapId + 10;
-                return &mgr->heapArray_Negative[idy];
+                s32 idx = (heapId + 10 < 0) ? -10 - heapId : heapId + 10;
+                return &pManager->heapArray_Negative[idx];
             }
 
             return NULL;
-        }
-
-        // r1 and r0 are swapped at instructions 20-48 TODO
-        CtrHeapBase* Manager::GetHeapByHeapId(HeapId heapId)
-        {
-            HeapManagerNode* node = GetHeapManagerNode(heapId);
-            if (node == NULL || (node->flags & 1) == 0)
-            {
-                debug::GFLassertStop(NULL, 0, NULL);
-                return NULL;
-            }
-
-            if (heapId > -10)
-            {
-                node = &var_0066ed4c.heapArray_Positive[heapId];
-            }
-            else
-            {
-                s32 idx = heapId + 10;
-                if (idx < 0)
-                {
-                    idx = -10 - heapId;
-                }
-                node = &var_0066ed4c.heapArray_Negative[idx];
-            }
-
-            return node->heap;
         }
     }
 }

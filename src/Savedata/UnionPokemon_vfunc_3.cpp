@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/UnionPokemon.h>
 
-int Savedata::UnionPokemon::vfunc_3()
+s32 Savedata::UnionPokemon::vfunc_3()
 {
-    return 0x30c;
+    return kPayloadSize;
 }

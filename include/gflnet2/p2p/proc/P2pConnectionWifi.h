@@ -43,6 +43,11 @@ namespace gflnet2
                 virtual void vfunc_14(); // 0x004125f0
                 virtual void vfunc2_4(); // secondary vtable slot 4: 0x004ce74c
                 virtual void vfunc2_9(); // secondary vtable slot 9: 0x004ce758
+
+            private:
+                u8 m_unk04[0x197];       // 0x04
+                u8 m_bJoinRequest19b;    // 0x19b, set by vfunc_11 / vfunc2_4
+                u8 m_bStationFound19c;   // 0x19c, set by vfunc_13 / vfunc2_9
             };
         }
     }

@@ -25,7 +25,7 @@ namespace Field
         public:
             virtual ~FieldFacialAnimeMouth();      // +0x0 complete, +0x4 deleting
             virtual s32 vfunc_10();                // +0x28 get talk state
-            u8 m_talking118;                      // 0x118
+            s8 m_talking118;                       // 0x118 0 = not talking
             u8 m_unk119[3];                       // 0x119
             u32 m_unk11c;                         // 0x11c
             u32 m_unk120;                         // 0x120

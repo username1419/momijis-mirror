@@ -4,11 +4,11 @@
 
 struct PaneSlot0Vtbl
 {
-    void (*pfnSlot0)(void* pSelf, void* pArg);
+    void (*pfnSlot0)(u32 pSelf, void* pArg);
 };
 
 void nw::lyt::Pane::vfunc_17(u32 a, u32*)
 {
     PaneSlot0Vtbl* pVtbl = *(PaneSlot0Vtbl**)a;
-    pVtbl->pfnSlot0((void*)a, this);
+    pVtbl->pfnSlot0(a, this);
 }

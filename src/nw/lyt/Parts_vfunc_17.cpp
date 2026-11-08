@@ -2,8 +2,14 @@
 // of the object passed in r1.
 #include <nw/lyt/Parts.h>
 
-void nw::lyt::Parts::vfunc_17(u32 a, u32* pArg)
+struct PartsVtblSlot5
 {
-    void** pVtbl = *(void***)a;
-    ((void (*)(void*, void*))pVtbl[5])((void*)a, this);
+    void* pPad[5];
+    void (*pfnSlot5)(u32 pSelf, void* pArg);
+};
+
+void nw::lyt::Parts::vfunc_17(u32 a, u32*)
+{
+    PartsVtblSlot5* pVtbl = *(PartsVtblSlot5**)a;
+    pVtbl->pfnSlot5(a, this);
 }

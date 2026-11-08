@@ -2,7 +2,7 @@
 
 #include <Field/MoveModel/FieldMoveCodeRideRoba2.h>
 
-int Field::MoveModel::FieldMoveCodeRideRoba2::vfunc_10()
+s32 Field::MoveModel::FieldMoveCodeRideRoba2::vfunc_10()
 {
-    return 0xc;
+    return kMoveCodeId;
 }

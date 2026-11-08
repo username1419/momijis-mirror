@@ -30,7 +30,7 @@ namespace NetApp
         public:
             virtual ~BattleVideoSyncRequestSequence();
             virtual int vfunc_2();                          // +0x08
-            virtual int vfunc_3();                          // +0x0c
+            virtual s32 vfunc_3();                          // +0x0c
             virtual void vfunc_4();                         // +0x10
             virtual void vfunc_5(void* pList);              // +0x14
             virtual void vfunc_6();                         // +0x18

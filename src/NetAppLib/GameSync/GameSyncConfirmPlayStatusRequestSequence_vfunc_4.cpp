@@ -9,5 +9,5 @@
 
 void NetAppLib::GameSync::GameSyncConfirmPlayStatusRequestSequence::vfunc_4()
 {
-    *(u32*)((u8*)this + 0x20) = 0;
+    pCallback = 0;
 }

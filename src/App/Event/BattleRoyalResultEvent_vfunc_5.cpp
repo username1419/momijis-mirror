@@ -6,5 +6,5 @@
 
 void App::Event::BattleRoyalResultEvent::vfunc_5()
 {
-    *(u32*)((u8*)this + 0x20) = 0;
+    m_state20 = 0;
 }

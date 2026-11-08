@@ -2,5 +2,5 @@
 #include <nw/lyt/Pane.h>
 u32 nw::lyt::Pane::vfunc_7()
 {
-    return 0xff;
+    return 0xff;  // base Pane value, name not recovered
 }

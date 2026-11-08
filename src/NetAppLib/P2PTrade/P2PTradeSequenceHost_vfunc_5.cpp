@@ -7,5 +7,5 @@
 
 void NetAppLib::P2PTrade::P2PTradeSequenceHost::vfunc_5()
 {
-    *(u8*)((u8*)this + 0x12e2) = 1;
+    m_flag12e2 = 1;
 }

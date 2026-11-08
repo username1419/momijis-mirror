@@ -45,7 +45,9 @@ namespace pead
         virtual u8 vfunc_23();       // +0x5c flag byte at +0x70
 
     private:
-        u8 m_unk50[0x94];           // 0x50
+        u8 m_unk6c[0x4];            // 0x6c, heap attribute bits
+        u8 m_bFlag70;               // 0x70, set by vfunc_22, read by vfunc_23
+        u8 m_unk71[0xa3];           // 0x71
     };
 }
 

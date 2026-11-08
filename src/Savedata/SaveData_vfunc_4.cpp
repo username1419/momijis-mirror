@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/SaveData.h>
 
-int Savedata::SaveData::vfunc_4()
+s32 Savedata::SaveData::vfunc_4()
 {
-    return 0x200;
+    return kSectorSize;
 }

@@ -46,6 +46,14 @@ namespace AppLib
             virtual s32 vfunc_13();                                  // +0x34
             virtual u8 vfunc_14();                                   // +0x38
             virtual void vfunc_15(void* pQuad0, void* pQuad1);       // +0x3c
+
+        private:
+            u8 m_unk04[0x64];   // 0x04 (layout handle, G2DUtil, state, ids, colours)
+            s8 m_flag68;        // 0x68
+            u8 m_unk69[7];      // 0x69
+            s8 m_flag70;        // 0x70
+            u8 m_unk71[0xf];    // 0x71
+            u8 m_flag80;        // 0x80
         };
     }
 }

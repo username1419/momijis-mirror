@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_UNIONPOKEMON_H
 #define MOMIJIS_SAVEDATA_UNIONPOKEMON_H
 
+#include <nn/types.h>
+
 // Savedata::UnionPokemon (vtable 0x0064d0c8), a Savedata::SaveDataInterface.
 // the 0x30c-byte union-Pokemon payload at +0x4.
 //   +0x00 ~UnionPokemon                  0x0044e8f8  complete destructor, empty
@@ -14,11 +16,15 @@ namespace Savedata
     class UnionPokemon
     {
     public:
+        enum { kPayloadSize = 0x30c };
+
         virtual ~UnionPokemon();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
-        virtual int   vfunc_3();        // +0x0c payload size
+        virtual s32   vfunc_3();        // +0x0c payload size
         virtual void  vfunc_4();        // +0x10 reset to defaults
         virtual void  vfunc_5(const void* pSrc);  // +0x14 copy payload in
+
+        u8 m_payload04[kPayloadSize];  // +0x04
     };
 }
 

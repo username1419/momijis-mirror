@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/RandomGroup.h>
 
-int Savedata::RandomGroup::vfunc_3()
+s32 Savedata::RandomGroup::vfunc_3()
 {
-    return 0x14;
+    return kPayloadSize;
 }

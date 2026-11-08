@@ -3,7 +3,7 @@
 // Retail span 0x00453214 (8 bytes).
 #include <Savedata/FinderStudioSave.h>
 
-int Savedata::FinderStudioSave::vfunc_3()
+s32 Savedata::FinderStudioSave::vfunc_3()
 {
-    return 1024;
+    return kPayloadSize;
 }

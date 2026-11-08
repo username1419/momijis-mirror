@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/QRReaderSaveData.h>
 
-int Savedata::QRReaderSaveData::vfunc_3()
+s32 Savedata::QRReaderSaveData::vfunc_3()
 {
-    return 0x1c8;
+    return kPayloadSize;
 }

@@ -5,5 +5,5 @@
 
 void NetApp::BattleVideo::SendPlayCompleteRequestSequence::vfunc_5()
 {
-    *(u32*)((u8*)this + 0x14) = 2;
+    dwState = 2;
 }

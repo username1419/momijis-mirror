@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_RECORD_H
 #define MOMIJIS_SAVEDATA_RECORD_H
 
+#include <nn/types.h>
+
 // Savedata::Record (typeinfo 0x00627c38, vtable 0x0064d380), the play records
 // a Savedata::SaveDataInterface implementation.
 // The payload is the 0x358 bytes at +0x4.
@@ -16,10 +18,14 @@ namespace Savedata
     class Record
     {
     public:
+        enum { kPayloadSize = 0x358 };
+
         virtual ~Record();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
-        virtual int vfunc_3();  // +0x0c
+        virtual s32 vfunc_3();  // +0x0c
         virtual void vfunc_4(void* pHeap);  // +0x10
+
+        u8 m_payload04[kPayloadSize];  // +0x04
     };
 }
 

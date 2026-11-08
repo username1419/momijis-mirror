@@ -45,9 +45,10 @@ namespace AppLib
 
         private:
             void* m_pBlock04;       // 0x4
+            u8 m_unk08[4];          // 0x8
             u8 m_state0c;           // 0xc
             u8 m_unk0d[0xf];        // 0xd
-            u8 m_flag1c;            // 0x1c
+            s8 m_flag1c;            // 0x1c
         };
     }
 }

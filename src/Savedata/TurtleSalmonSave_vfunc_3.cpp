@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/TurtleSalmonSave.h>
 
-int Savedata::TurtleSalmonSave::vfunc_3()
+s32 Savedata::TurtleSalmonSave::vfunc_3()
 {
-    return 0x200;
+    return kPayloadSize;
 }

@@ -3,7 +3,7 @@
 // Retail span 0x0045afa8 (8 bytes).
 #include <Savedata/FieldMenu.h>
 
-int Savedata::FieldMenu::vfunc_3()
+s32 Savedata::FieldMenu::vfunc_3()
 {
-    return 0x4c;
+    return kPayloadSize;
 }

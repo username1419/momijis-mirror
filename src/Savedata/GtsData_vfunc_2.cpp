@@ -6,5 +6,5 @@
 
 void* Savedata::GtsData::vfunc_2()
 {
-    return (u8*)this + 8;
+    return m_payload08;
 }

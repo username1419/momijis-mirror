@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/Record.h>
 
-int Savedata::Record::vfunc_3()
+s32 Savedata::Record::vfunc_3()
 {
-    return 0x358;
+    return kPayloadSize;
 }

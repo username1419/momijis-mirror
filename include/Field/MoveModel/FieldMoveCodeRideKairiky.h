@@ -20,10 +20,11 @@ namespace Field
         class FieldMoveCodeRideKairiky
         {
         public:
+            enum { kMoveCodeId = 0xe };
             virtual ~FieldMoveCodeRideKairiky();    // +0x0 complete, +0x4 deleting
             virtual void vfunc_2(void* pWork);      // +0x8
             virtual void vfunc_9();                 // +0x24 empty
-            virtual int vfunc_10();                 // +0x28 returns the move code id 0xe
+            virtual s32 vfunc_10();                 // +0x28 returns kMoveCodeId
         };
     }
 }

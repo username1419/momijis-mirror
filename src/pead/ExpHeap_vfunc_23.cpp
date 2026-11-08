@@ -4,5 +4,5 @@
 
 u8 pead::ExpHeap::vfunc_23()
 {
-    return *(u8*)((u8*)this + 0x70);
+    return m_bFlag70;
 }

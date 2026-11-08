@@ -39,6 +39,12 @@ namespace System
         virtual void* vfunc_6();                   // +0x18
         virtual void vfunc_8();                    // +0x20
         virtual void* vfunc_9();                   // +0x24
+
+        // The two embedded AnimationPackLists: slot 0x18 answers the one at
+        // +0xec, slot 0x24 the one at +0x44.  Inline so the class layout stays
+        // that of the real SceneRenderPath base.
+        void* FirstAnimationPackList() { return (u8*)this + 0x44; }
+        void* SecondAnimationPackList() { return (u8*)this + 0xec; }
     };
 }
 

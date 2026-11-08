@@ -1,5 +1,5 @@
 #pragma once
-#include </home/dm/projects/rev_eng/pkmn_us/source_repo/include/gfl2/heap/GflHeapBase.h>
+#include <gfl2/heap/GflHeapBase.h>
 
 namespace nn
 {

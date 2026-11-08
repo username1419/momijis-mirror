@@ -24,10 +24,15 @@ namespace NetApp
         public:
             virtual ~BattleVideoDeleteRequestSequence();  // +0x0 complete, +0x4 deleting
             virtual void vfunc_2(void* pArg1, void* pArg2);  // +0x8
-            virtual int vfunc_3();                          // +0xc
-            virtual void vfunc_4(int nValue);               // +0x10
+            virtual s32 vfunc_3();                          // +0xc
+            virtual void vfunc_4(int);                      // +0x10
             virtual void vfunc_5(void* pArg1);              // +0x14
             virtual void vfunc_6(void* pArg1);              // +0x18
+
+            u8 m_unk04[0x10];       // 0x04
+            u32 dwState;            // 0x14
+            void* pBaseVptr;        // 0x18  second base subobject
+            void* pListener;        // 0x1c  cleared by vfunc_4
 
             // Shared no-op stubs of the family's base sub-object vtables
             // (0x00412434..0x00412464).

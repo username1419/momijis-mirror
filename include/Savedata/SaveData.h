@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_SAVEDATA_H
 #define MOMIJIS_SAVEDATA_SAVEDATA_H
 
+#include <nn/types.h>
+
 // Savedata::SaveData (typeinfo 0x00627b0c, vtable 0x0064d450), the top-level
 // save container: 0x28-byte header at +0x4 followed by 0x27 sector interfaces
 // (this + slot*4 + 0x4) and the season/berry/... sub-saves chained through the
@@ -21,10 +23,12 @@ namespace Savedata
     class SaveData
     {
     public:
+        enum { kHeaderSize = 0x28, kSectorSize = 0x200 };
+
         virtual ~SaveData();     // +0x00 complete, +0x04 deleting
-        virtual int vfunc_2();   // +0x08
+        virtual s32 vfunc_2();   // +0x08
         virtual void* vfunc_3(int index);  // +0x0c
-        virtual int vfunc_4();   // +0x10
+        virtual s32 vfunc_4();   // +0x10
         virtual void vfunc_5(void* pArg);  // +0x14
         virtual int vfunc_6();   // +0x18
         virtual void vfunc_7(void* pArg, int n);  // +0x1c

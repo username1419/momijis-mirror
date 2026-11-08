@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_APP_EVENT_SUPERTRAININGEVENT_H
 #define MOMIJIS_APP_EVENT_SUPERTRAININGEVENT_H
 
+#include <nn/types.h>
+
 // App::Event::SuperTrainingEvent (typeinfo 0x00624be4, vtable 0x00645e84).
 //
 // Base class is GameSys::GameEvent (vtable 0x0064bbd4, 7 slots).  This
@@ -19,6 +21,10 @@ namespace App
             virtual void vfunc_3(void* pGameManager);    // +0xc
             virtual bool vfunc_4(void* pArg);            // +0x10
             virtual void vfunc_5();                      // +0x14
+
+        private:
+            u8 m_unk04[0x14];   // 0x04 (GameEvent base)
+            u32 m_state18;      // 0x18
         };
     }
 }

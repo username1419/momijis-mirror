@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_MY_ITEM_H
 #define MOMIJIS_SAVEDATA_MY_ITEM_H
 
+#include <nn/types.h>
+
 // Savedata::MyItem (typeinfo 0x00627c2c, vtable 0x0064d36c), the item pouch counts
 // a Savedata::SaveDataInterface implementation.
 // The payload is the 0xe28 bytes at +0x4.
@@ -17,11 +19,15 @@ namespace Savedata
     class MyItem
     {
     public:
+        enum { kPayloadSize = 0xe28 };
+
         virtual ~MyItem();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
         virtual int vfunc_3();  // +0x0c
         virtual void vfunc_4(void* pHeap);  // +0x10
         virtual void vfunc_5(void* pSrc);  // +0x14
+
+        u8 m_payload04[kPayloadSize];  // +0x04
     };
 }
 

@@ -6,8 +6,8 @@
 
 void* Field::MoveModel::FieldMoveModel::vfunc_8()
 {
-    void* pModel = *(void**)((u8*)this + 0xf8);
+    void* pModel = m_pModel;
     if (pModel == 0)
-        return (u8*)this + 0x434;
+        return m_transform434;
     return *(u8**)((u8*)pModel + 4) + 0x20;
 }

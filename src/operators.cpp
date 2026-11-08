@@ -3,61 +3,16 @@
 #include <operators.h>
 
 #include <gfl2/heap/CtrHeapBase.h>
+#include <gfl2/heap/Manager.h>
 
-void* AllocateHeapMemoryInternal(gfl2::heap::CtrHeapBase* heap, u32 size, int alignment, bool isClearMemory);
+void* AllocateHeapMemoryInternal(gfl2::heap::CtrHeapBase* heap, u32 size, s32 alignment, bool isClearMemory);
 
 __declspec(noinline) void* AllocateHeapMemory(gfl2::heap::CtrHeapBase* heap, u32 size)
 {
     return AllocateHeapMemoryInternal(heap, size, heap->GetHeapAlignment(), true);
 }
 
-// this function is commented out because i couldn't find a byte match for it
-// for now the only differences are that the registers r7-r9 are swapped around for each other
-/*
-__declspec(noinline) void* AllocateHeapMemoryInternal(gfl2::heap::CtrHeapBase* heap, u32 size, int alignment, bool isClearMemory)
-{
-    void* buf;
-    void* retBuf;
-
-    int adjustSize = 0x20;
-    if (adjustSize < (alignment < 0 ? -alignment : alignment))
-    {
-        adjustSize = (alignment < 0 ? -alignment : alignment);
-    }
-    else
-    {
-        GFL_ASSERT((0x20 % alignment) == 0);
-    }
-
-    buf = heap->AllocateMemory(size + adjustSize, alignment);
-    if (buf != NULL)
-    {
-        if (isClearMemory)
-        {
-            __aeabi_memclr(buf, size + adjustSize);
-        }
-
-        retBuf = static_cast<u8*>(buf) + adjustSize;
-        u8* header = static_cast<u8*>(retBuf) - 0x20;
-        *reinterpret_cast<UNK_TYPE*>(header) = heap->vfunc_8();
-        *reinterpret_cast<u16*>(header + 4) = static_cast<u16>(adjustSize);
-        heap->vfunc_27(header + 6);
-
-        if (adjustSize > 0x20)
-        {
-            __aeabi_memcpy(buf, header, 0x20);
-        }
-        heap->IncrementReferenceCount();
-        return retBuf;
-    }
-
-    heap->vfunc_3();
-    GFL_ASSERT(0);
-    GFL_ASSERT_STOP(0);
-    return NULL;
-}
-*/
-__asm void* AllocateHeapMemoryInternal(gfl2::heap::CtrHeapBase* heap, u32 size, int alignment, bool isClearMemory)
+__asm void* AllocateHeapMemoryInternal(gfl2::heap::CtrHeapBase* heap, u32 size, s32 alignment, bool isClearMemory)
 {
     IMPORT __aeabi_idivmod
     IMPORT __aeabi_memclr
@@ -157,5 +112,5 @@ void* operator new(u32 size, gfl2::heap::CtrHeapBase* heap) {
     return addr;
 }
 
-void* operator new(u32 size, gfl2::heap::CtrHeapBase* heap, s32 param_3) {
+void* operator new(u32 size, gfl2::heap::CtrHeapBase* heap, s32) {
 }

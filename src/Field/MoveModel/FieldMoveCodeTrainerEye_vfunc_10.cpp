@@ -2,7 +2,7 @@
 
 #include <Field/MoveModel/FieldMoveCodeTrainerEye.h>
 
-int Field::MoveModel::FieldMoveCodeTrainerEye::vfunc_10()
+s32 Field::MoveModel::FieldMoveCodeTrainerEye::vfunc_10()
 {
-    return 4;
+    return kMoveCodeId;
 }

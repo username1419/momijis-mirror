@@ -29,6 +29,9 @@ public:
     virtual s32 vfunc_2();                    // 0x08, returns 0
     virtual s32 vfunc_3();                    // 0x0c, returns 0x7c
 
+    // Smallest buffer vfunc_5 accepts.
+    enum { kMinFileSize = 0x7c };
+
     u8 archiveBase[0x1f0];                    // SoundArchive / FsSoundArchiveBase
     u8 bReady;                                // 0x190 (checked by vfunc_4/5)
 };

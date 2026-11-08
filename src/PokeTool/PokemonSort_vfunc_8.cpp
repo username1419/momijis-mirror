@@ -3,7 +3,14 @@
 // Retail span 0x0043f71c (16 bytes).
 #include <PokeTool/PokemonSort.h>
 
+struct PokemonSortVtbl
+{
+    void* pfnPad[11];
+    void (*pfnSortMode)(PokeTool::PokemonSort* pSelf, s32 mode);
+};
+
 void PokeTool::PokemonSort::vfunc_8()
 {
-    ((void (*)(PokeTool::PokemonSort*, int))(*(void***)this)[11])(this, 6);
+    PokemonSortVtbl* pVtbl = *(PokemonSortVtbl**)this;
+    pVtbl->pfnSortMode(this, 6);
 }

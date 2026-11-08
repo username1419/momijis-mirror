@@ -4,5 +4,5 @@
 
 u32 Field::EventWork::vfunc_3()
 {
-    return 0xe00;
+    return kWorkSize;
 }

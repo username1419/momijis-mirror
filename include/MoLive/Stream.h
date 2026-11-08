@@ -25,8 +25,8 @@ namespace MoLive
     public:
         virtual ~Stream();                          // +0x00 complete, +0x04 deleting
         virtual int vfunc_2(void* pBuf);            // +0x08
-        virtual int vfunc_3(void* pBuf, u32 size);  // +0x0c
-        virtual int vfunc_4();                      // +0x10
+        virtual s32 vfunc_3(void* pBuf, u32 size);  // +0x0c
+        virtual s32 vfunc_4();                      // +0x10
         virtual int vfunc_5(void* pOther);          // +0x14
         virtual void vfunc_6(void* pOther);         // +0x18
 

@@ -3,7 +3,7 @@
 // Retail span 0x0045ae88 (8 bytes).
 #include <Savedata/BerrySpot.h>
 
-int Savedata::BerrySpot::vfunc_3()
+s32 Savedata::BerrySpot::vfunc_3()
 {
-    return 0x100;
+    return kPayloadSize;
 }

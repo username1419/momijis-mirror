@@ -3,7 +3,7 @@
 // Retail span 0x0044ad60 (12 bytes).
 #include <Savedata/BoxPokemon.h>
 
-int Savedata::BoxPokemon::vfunc_3()
+s32 Savedata::BoxPokemon::vfunc_3()
 {
-    return 0x36600;
+    return kPayloadSize;
 }

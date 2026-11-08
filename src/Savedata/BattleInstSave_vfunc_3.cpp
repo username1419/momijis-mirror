@@ -3,7 +3,7 @@
 // Retail span 0x00450734 (8 bytes).
 #include <Savedata/BattleInstSave.h>
 
-int Savedata::BattleInstSave::vfunc_3()
+s32 Savedata::BattleInstSave::vfunc_3()
 {
-    return 508;
+    return kPayloadSize;
 }

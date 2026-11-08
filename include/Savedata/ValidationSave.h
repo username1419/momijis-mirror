@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_VALIDATIONSAVE_H
 #define MOMIJIS_SAVEDATA_VALIDATIONSAVE_H
 
+#include <nn/types.h>
+
 // Savedata::ValidationSave (vtable 0x0064d1bc), a Savedata::SaveDataInterface.
 // the 0x728-byte validation payload at +0x4.
 //   +0x00 ~ValidationSave                0x004510d0  complete destructor, empty
@@ -14,11 +16,15 @@ namespace Savedata
     class ValidationSave
     {
     public:
+        enum { kPayloadSize = 0x728 };
+
         virtual ~ValidationSave();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
         virtual int   vfunc_3();        // +0x0c payload size
         virtual void  vfunc_4();        // +0x10 reset to defaults
         virtual void  vfunc_5(const void* pSrc);  // +0x14 copy payload in
+
+        u8 m_payload04[kPayloadSize];  // +0x04
     };
 }
 

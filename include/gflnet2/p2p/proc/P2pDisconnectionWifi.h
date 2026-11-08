@@ -32,6 +32,10 @@ namespace gflnet2
                 virtual void vfunc_9();  // 0x00417db8
                 virtual void vfunc2_3();  // secondary vtable, offset-to-top -0x2c, slot 3: 0x004ce770
                 virtual void vfunc2_8();  // secondary vtable, slot 8: 0x004ce764
+
+            private:
+                u8 m_unk04[0x34];         // 0x04
+                u8 m_done38;              // 0x38, disconnection-complete flag
             };
         }
     }

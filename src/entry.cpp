@@ -6,7 +6,9 @@
 #include <GameSys/GameManager.h>
 #include <Main/CommonApplication.h>
 
-// ReSharper disable once CppUseInternalLinkage
+// Held on the debug button at boot, this key arms the fs debug pacing.
+enum { kDebugPacingKeyMask = 0x10 };
+
 extern "C" void nnMain()
 {
     Main::CommonApplication* application = Main::CommonApplication::GetSetCurrentApplication();
@@ -17,7 +19,7 @@ extern "C" void nnMain()
     gfl2::ui::Button* debugButton = deviceManager->GetButton(0);
     deviceManager->vfunc_2();
     deviceManager->vfunc_2();
-    bool buttonHold = debugButton->IsHold(0x10, ::INPUT_STATE_ID_CURRENT);
+    bool buttonHold = debugButton->IsHold(kDebugPacingKeyMask, ::INPUT_STATE_ID_CURRENT);
     if (buttonHold)
     {
         nn::dbg::detail::SetupDebugPacing();

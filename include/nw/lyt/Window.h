@@ -28,6 +28,11 @@ public:
     virtual int vfunc_12(int a, int b, int c);     // 0x30
     virtual void vfunc_17(u32 a, u32* pArg);       // 0x44
     virtual void vfunc_18(u32 a, u32* pArg);       // 0x48
+
+private:
+    u8 m_unk24[0x90];        // 0x24..0xb3 (rest of Pane: name at +0x80, flags at +0x44)
+    u8 m_content0b4[0x19];   // 0xb4
+    u8 m_length0cd;          // 0xcd
 };
 
 #endif // MOMIJIS_NW_LYT_WINDOW_H

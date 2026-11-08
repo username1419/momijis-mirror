@@ -6,7 +6,7 @@
 // NetApp::BattleVideo::BattleVideoUploadRequestSequence
 // (typeinfo 0x00626edc, primary vtable 0x0064b20c, secondary vtable 0x0064b248,
 //  third vtable 0x0064b288). Three polymorphic sub-objects:
-//   +0x00 primary, +0x18 second (vtable 0x0064b248), +0x30 third (0x0064b288).
+//   +0x00 primary, +0x18 second (vtable 0x0064b248), +0x1c third (0x0064b288).
 // Slots of the primary vtable:
 //   +0x00 ~BattleVideoUploadRequestSequence (complete) 0x003dddc8
 //   +0x04 ~BattleVideoUploadRequestSequence (deleting) 0x003ddd64
@@ -44,11 +44,17 @@ namespace NetApp
             virtual void vfunc2_0(void* pA, void* pB);        // +0x0  (0x004cd058)
             virtual void vfunc2_11(void* pList, void* pC, void* pD);  // +0x2c (0x004cd16c)
             virtual void vfunc2_12(void* pA, int nErrorCode);  // +0x30 (0x004cd010)
-            // third vtable (sub-object at +0x30)
+            // third vtable (sub-object at +0x1c)
             virtual void vfunc3_0();                         // +0x0  (0x004cd950)
             virtual void vfunc3_1(int nErrorCode);           // +0x4  (0x004cd908)
             virtual void vfunc3_2(void* pA, int nErrorCode);  // +0x8  (0x004cd8c0)
             virtual void vfunc3_3();                         // +0xc  (0x004cd984)
+
+            u8 m_unk04[0x10];       // 0x04
+            u32 dwState;            // 0x14
+            void* pBaseVptr;        // 0x18  second base subobject
+            void* pBaseVptr2;       // 0x1c  third base subobject
+            void* pClient;          // 0x20  cleared by vfunc_4, forwarded by vfunc_8
         };
     }
 }

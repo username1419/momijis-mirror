@@ -4,7 +4,7 @@
 
 #include <NetApp/BattleVideo/BattleVideoDownloadRequestSequence.h>
 
-int NetApp::BattleVideo::BattleVideoDownloadRequestSequence::vfunc_3()
+s32 NetApp::BattleVideo::BattleVideoDownloadRequestSequence::vfunc_3()
 {
     return 1;
 }

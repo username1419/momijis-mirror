@@ -5,7 +5,7 @@
 
 #include <NetApp/BattleVideo/BattleVideoDeleteRequestSequence.h>
 
-int NetApp::BattleVideo::BattleVideoDeleteRequestSequence::vfunc_3()
+s32 NetApp::BattleVideo::BattleVideoDeleteRequestSequence::vfunc_3()
 {
     return 1;
 }

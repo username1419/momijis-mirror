@@ -4,5 +4,5 @@
 
 u32 pead::Thread::vfunc_13()
 {
-    return *(u32*)((u8*)this + 0x50);
+    return dwStackSize50;
 }

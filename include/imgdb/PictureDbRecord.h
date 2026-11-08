@@ -15,6 +15,13 @@
 // +0x08 record index.
 namespace imgdb
 {
+    // Header of the database object PictureDbRecord points at.
+    struct PictureDatabase
+    {
+        u8 m_unk00[0x18];       // 0x0
+        u32 m_tableSize18;      // 0x18, record table size
+    };
+
     class PictureDbRecord  // : imgdb::ImageDbRecord
     {
     public:
@@ -24,8 +31,8 @@ namespace imgdb
         virtual u32 vfunc_3();      // +0xc
 
     private:
-        void* m_pDatabase04;        // 0x4
-        u32 m_index08;              // 0x8
+        PictureDatabase* m_pDatabase04;  // 0x4
+        u32 m_index08;                   // 0x8
     };
 }
 

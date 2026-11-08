@@ -5,7 +5,7 @@
 // Retail span 0x004bedf4 (8 bytes).
 #include <MoLive/Stream.h>
 
-int MoLive::Stream::vfunc_4()
+s32 MoLive::Stream::vfunc_4()
 {
     return 1;
 }

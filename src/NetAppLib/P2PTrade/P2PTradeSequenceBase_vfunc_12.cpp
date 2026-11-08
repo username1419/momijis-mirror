@@ -7,5 +7,5 @@
 
 void NetAppLib::P2PTrade::P2PTradeSequenceBase::vfunc_12()
 {
-    *(unsigned char*)((unsigned char*)this + 0x12ef) = 1;
+    m_flag12ef = 1;
 }

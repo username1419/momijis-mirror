@@ -2,7 +2,7 @@
 
 #include <Field/MoveModel/FieldMoveCodeRideKentaros.h>
 
-int Field::MoveModel::FieldMoveCodeRideKentaros::vfunc_10()
+s32 Field::MoveModel::FieldMoveCodeRideKentaros::vfunc_10()
 {
-    return 5;
+    return kMoveCodeId;
 }

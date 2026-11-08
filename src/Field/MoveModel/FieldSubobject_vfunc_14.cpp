@@ -5,9 +5,7 @@
 
 void* Field::MoveModel::FieldSubobject::vfunc_14()
 {
-    void* pModel = *(void**)((u8*)this + 0xa0);  // m_pModel
+    void* pModel = m_pModel;
     void* pNode = pModel != 0 ? *(void**)((u8*)pModel + 4) : 0;
-    if (pNode == 0)
-        return 0;
-    return pNode;
+    return pNode != 0 ? pNode : 0;  // retail normalises the node to 0
 }

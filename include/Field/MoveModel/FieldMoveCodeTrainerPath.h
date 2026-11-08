@@ -21,10 +21,11 @@ namespace Field
         class FieldMoveCodeTrainerPath
         {
         public:
+            enum { kMoveCodeId = 8 };
             virtual ~FieldMoveCodeTrainerPath();    // +0x0 complete, +0x4 deleting
             virtual void vfunc_2(void* pWork);      // +0x8
             virtual void vfunc_7(void* pWork);      // +0x1c
-            virtual int vfunc_10();                 // +0x28 returns the move code id 8
+            virtual s32 vfunc_10();                 // +0x28 returns kMoveCodeId
         };
     }
 }

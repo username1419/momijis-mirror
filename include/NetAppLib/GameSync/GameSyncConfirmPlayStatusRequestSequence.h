@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_NETAPPLIB_GAMESYNC_GAMESYNCCONFIRMPLAYSTATUSREQUESTSEQUENCE_H
 #define MOMIJIS_NETAPPLIB_GAMESYNC_GAMESYNCCONFIRMPLAYSTATUSREQUESTSEQUENCE_H
 
+#include <nn/types.h>
+
 // NetAppLib::GameSync::GameSyncConfirmPlayStatusRequestSequence
 // (vtable 0x0064e364; interface vtable 0x0064e394 where the class sits at +0x18).
 // A NetAppLib request sequence that asks PGL to confirm the play status; the
@@ -34,6 +36,9 @@ namespace NetAppLib
             virtual void vfunc_6(unsigned int, unsigned int);      // +0x18
             virtual void vfunc_7(unsigned int);                    // +0x1c
             virtual void vfunc_8(unsigned int);                    // +0x20
+
+            u8 m_unk04[0x1c];       // 0x04
+            void* pCallback;        // 0x20  completion object, dropped by vfunc_4
         };
     }
 }

@@ -41,5 +41,11 @@ namespace print
         virtual bool vfunc_10(u32* pX, u32* pY);  // +0x28
         virtual void vfunc_11();           // +0x2c
         virtual s32 vfunc_12(const u16* pTag);    // +0x30
+
+    private:
+        u8 m_unk04[0xb4];           // 0x04
+        u8 m_bVisibleB8;            // 0xb8, cleared by vfunc_11
+        u8 m_unkB9[0x7];            // 0xb9
+        u32 m_unkC0;                // 0xc0, cleared by vfunc_11
     };
 }

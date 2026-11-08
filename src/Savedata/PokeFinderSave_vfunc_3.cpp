@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/PokeFinderSave.h>
 
-int Savedata::PokeFinderSave::vfunc_3()
+s32 Savedata::PokeFinderSave::vfunc_3()
 {
-    return 0xb60;
+    return kPayloadSize;
 }

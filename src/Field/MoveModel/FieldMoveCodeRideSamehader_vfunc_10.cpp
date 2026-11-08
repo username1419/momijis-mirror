@@ -2,7 +2,7 @@
 
 #include <Field/MoveModel/FieldMoveCodeRideSamehader.h>
 
-int Field::MoveModel::FieldMoveCodeRideSamehader::vfunc_10()
+s32 Field::MoveModel::FieldMoveCodeRideSamehader::vfunc_10()
 {
-    return 6;
+    return kMoveCodeId;
 }

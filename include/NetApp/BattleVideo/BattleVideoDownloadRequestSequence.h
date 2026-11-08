@@ -25,8 +25,8 @@ namespace NetApp
         public:
             virtual ~BattleVideoDownloadRequestSequence();  // +0x0 complete, +0x4 deleting
             virtual void vfunc_2();                        // +0x8
-            virtual int vfunc_3();                         // +0xc
-            virtual void vfunc_4(int nValue);               // +0x10
+            virtual s32 vfunc_3();                         // +0xc
+            virtual void vfunc_4(int);                     // +0x10
             virtual void vfunc_5();                        // +0x14
             virtual void vfunc_6(void* pA, void* pB);       // +0x18
             virtual void vfunc_7(void* pA, int nErrorCode);  // +0x1c
@@ -34,6 +34,11 @@ namespace NetApp
             virtual void vfunc2_3();                       // +0xc  (0x003ddec4)
             virtual void vfunc2_5(void* pA, void* pB);      // +0x14 (0x003de048)
             virtual void vfunc2_12(void* pA, int nErrorCode);  // +0x30 (0x004cd228)
+
+            u8 m_unk04[0x10];       // 0x04
+            u32 dwState;            // 0x14
+            void* pBaseVptr;        // 0x18  second base subobject
+            void* pListener;        // 0x1c  cleared by vfunc_4
         };
     }
 }

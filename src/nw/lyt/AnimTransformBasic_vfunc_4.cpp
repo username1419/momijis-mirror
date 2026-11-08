@@ -4,5 +4,5 @@
 
 void nw::lyt::AnimTransformBasic::vfunc_4(bool flag)
 {
-    *(u8*)((u8*)this + 0x14) = flag;  // m_bFlag14
+    m_flag14 = flag;
 }

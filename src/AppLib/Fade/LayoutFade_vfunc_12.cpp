@@ -5,5 +5,5 @@
 
 void AppLib::Fade::LayoutFade::vfunc_12()
 {
-    *(u8*)((u8*)this + 0x70) = 1;
+    m_flag70 = 1;
 }

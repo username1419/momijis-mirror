@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/Situation.h>
 
-int Savedata::Situation::vfunc_3()
+s32 Savedata::Situation::vfunc_3()
 {
-    return 0x7c;
+    return kPayloadSize;
 }

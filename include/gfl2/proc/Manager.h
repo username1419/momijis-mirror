@@ -1,24 +1,46 @@
-#include "../../../include/gfl2/heap/CtrHeapBase.h"
+#ifndef MOMIJIS_GFL2_PROC_MANAGER_H
+#define MOMIJIS_GFL2_PROC_MANAGER_H
 
-namespace gfl2 {
+#include <nn/types.h>
+#include <gfl2/heap/CtrHeapBase.h>
 
-namespace proc {
+namespace gfl2
+{
 
-class Manager {
-    UNK_TYPE vtable;
-    heap::CtrHeapBase * ctrHeapBase; // TODO: rename
-    UNK_SIZE1 field2_0x8;
-    UNK_SIZE1 field3_0x9;
-    UNK_SIZE1 field4_0xA;
-    UNK_SIZE1 field5_0xB;
-    UNK_TYPE field6_0xC; // BaseProcess*
-    void* field7_0x10;
+namespace proc
+{
 
-public:
-    explicit Manager(heap::CtrHeapBase* heapBase);
-    UNK_TYPE GetBaseProcess();
+class BaseProcess;
+
+// The state block reached through Manager::pState (see Manager_vfunc_0): the
+// step state plus the process it drives.
+struct ProcState
+{
+    u8 state;                   // 0x00
+    u8 m_unk01[3];              // 0x01
+    u8 m_unk04[8];              // 0x04
+    BaseProcess* pProcess;      // 0x0c
 };
 
-}
+class Manager
+{
+public:
+    explicit Manager(heap::CtrHeapBase* pHeapBase);  // 0x00363348
+    BaseProcess* GetBaseProcess();                   // 0x00362f0c
 
-}
+private:
+    u32 m_vptr;                    // 0x00 0x00649328
+    heap::CtrHeapBase* pHeapBase;  // 0x04
+    u8 m_unk08;                    // 0x08
+    u8 m_unk09;                    // 0x09
+    u8 m_unk0A;                    // 0x0a
+    u8 m_unk0B;                    // 0x0b
+    u32 m_unk0C;                   // 0x0c
+    ProcState* pState;             // 0x10
+};
+
+} // namespace proc
+
+} // namespace gfl2
+
+#endif // MOMIJIS_GFL2_PROC_MANAGER_H

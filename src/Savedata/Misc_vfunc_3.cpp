@@ -3,7 +3,7 @@
 // Retail span 0x0045740c (8 bytes).
 #include <Savedata/Misc.h>
 
-int Savedata::Misc::vfunc_3()
+s32 Savedata::Misc::vfunc_3()
 {
-    return 508;
+    return kPayloadSize;
 }

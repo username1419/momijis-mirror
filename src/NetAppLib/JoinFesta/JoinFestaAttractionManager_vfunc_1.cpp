@@ -7,6 +7,6 @@
 
 void NetAppLib::JoinFesta::JoinFestaAttractionManager::vfunc_1()
 {
-    *(unsigned char*)((unsigned char*)this + 0x8) = 2;
-    *(unsigned char*)((unsigned char*)this + 0x9) = 1;
+    bAttractionState = 2;
+    bCloseFlag = 1;
 }

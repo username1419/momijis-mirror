@@ -4,5 +4,5 @@
 
 u32 pead::ExpHeap::vfunc_13()
 {
-    return *(u32*)((u8*)this + 0x1c);
+    return m_freeSize1c;
 }

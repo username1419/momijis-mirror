@@ -30,17 +30,19 @@ namespace NetApp
         public:
             virtual ~IncPlayCountRequestSequence();
             virtual int vfunc_2();                          // +0x08
-            virtual int vfunc_3();                          // +0x0c
+            virtual s32 vfunc_3();                          // +0x0c
             virtual void vfunc_4();                         // +0x10
             virtual void vfunc_5();                         // +0x14
             virtual void vfunc_6(void* pResponse, u32 result);  // +0x18
             virtual void vfunc2_9();                        // +0x24 (second base)
 
+            u8 m_unk04[0x10];       // 0x04  base-class state, not modelled
             u32 dwState;            // 0x14
             void* pBaseVptr;        // 0x18  second base subobject
             void* pListener;        // 0x1c
             u32 dwParam20;          // 0x20  copied into the request
             u32 dwParam24;          // 0x24
+            u8 m_unk28[0x8];        // 0x28
             u32 dwFrameCounter;     // 0x30  request starts after 30 frames
         };
     }

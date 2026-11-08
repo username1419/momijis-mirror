@@ -7,5 +7,5 @@
 
 s32 Field::MoveModel::FieldFacialAnimeMouth::vfunc_10()
 {
-    return *(s8*)((u8*)this + 0x118);
+    return m_talking118;
 }

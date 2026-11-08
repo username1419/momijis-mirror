@@ -3,7 +3,7 @@
 // Retail span 0x003d9c8c (24 bytes).
 #include <MoLive/Stream.h>
 
-int MoLive::Stream::vfunc_3(void* pBuf, u32 size)
+s32 MoLive::Stream::vfunc_3(void* pBuf, u32 size)
 {
     if (size == 0)
         return -1;

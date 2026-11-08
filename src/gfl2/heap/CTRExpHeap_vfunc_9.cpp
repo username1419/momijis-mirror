@@ -1,10 +1,9 @@
-// gfl2::heap::CTRExpHeap vtable slot 9: forwards to slot 4 of the inner
-// nn::fnd heap.
+// gfl2::heap::CTRExpHeap vtable slot 9: forwards to slot 4 (GetSize) of the
+// inner nn::fnd heap and returns its result.
 #include <gfl2/heap/CtrExpHeap.h>
 
 s32 gfl2::heap::CTRExpHeap::vfunc_9()
 {
-    typedef s32 (*Slot)(nn::fnd::ExpHeapBase*);
-    nn::fnd::ExpHeapBase* inner = startHeapInner;
-    ((Slot)((void**)*(void**)inner)[4])(inner);
+    nn::fnd::ExpHeapBaseVtbl* pInnerVtbl = *reinterpret_cast<nn::fnd::ExpHeapBaseVtbl**>(startHeapInner);
+    return pInnerVtbl->pGetSize(startHeapInner);
 }

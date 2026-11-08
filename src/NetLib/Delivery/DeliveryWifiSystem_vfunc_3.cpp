@@ -6,5 +6,5 @@
 
 void NetLib::Delivery::DeliveryWifiSystem::vfunc_3()
 {
-    *(u32*)((u8*)this + 0x18) = 0;
+    m_pDownload18 = 0;
 }

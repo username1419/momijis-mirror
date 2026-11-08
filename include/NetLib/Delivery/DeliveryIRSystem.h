@@ -27,10 +27,20 @@ namespace NetLib
         class DeliveryIRSystem : public DeliverySystem
         {
         public:
+            enum
+            {
+                kStateAbort = 11,     // vfunc_4 forces the state to this
+                kStateFinished = 13,  // vfunc_5 reports this
+            };
+
             virtual ~DeliveryIRSystem();      // +0x00 complete, +0x04 deleting
             virtual void vfunc_2(void* pArg);  // +0x08
             virtual void vfunc_4();            // +0x10
             virtual bool vfunc_5();            // +0x14
+
+        private:
+            u8 m_unk04[0x22];                 // 0x04
+            u8 m_state26;                     // 0x26, state machine step
         };
     }
 }

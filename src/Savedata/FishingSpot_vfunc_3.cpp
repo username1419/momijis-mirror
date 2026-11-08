@@ -3,7 +3,7 @@
 // Retail span 0x0044df1c (8 bytes).
 #include <Savedata/FishingSpot.h>
 
-int Savedata::FishingSpot::vfunc_3()
+s32 Savedata::FishingSpot::vfunc_3()
 {
-    return 256;
+    return kPayloadSize;
 }

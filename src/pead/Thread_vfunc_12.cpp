@@ -4,5 +4,5 @@
 
 u8 pead::Thread::vfunc_12()
 {
-    return *(u8*)((u8*)this + 0x68);
+    return bFlag68;
 }

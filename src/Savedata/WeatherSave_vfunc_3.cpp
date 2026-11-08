@@ -4,7 +4,7 @@
 #include <nn/types.h>
 #include <Savedata/WeatherSave.h>
 
-int Savedata::WeatherSave::vfunc_3()
+s32 Savedata::WeatherSave::vfunc_3()
 {
-    return 0x120;
+    return kPayloadSize;
 }

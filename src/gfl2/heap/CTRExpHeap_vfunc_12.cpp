@@ -1,10 +1,9 @@
-// gfl2::heap::CTRExpHeap vtable slot 12: forwards to slot 3 of the inner
-// nn::fnd heap.
+// gfl2::heap::CTRExpHeap vtable slot 12: forwards to slot 3 (GetStartAddress)
+// of the inner nn::fnd heap and returns its result.
 #include <gfl2/heap/CtrExpHeap.h>
 
 s32 gfl2::heap::CTRExpHeap::vfunc_12()
 {
-    typedef s32 (*Slot)(nn::fnd::ExpHeapBase*);
-    nn::fnd::ExpHeapBase* inner = startHeapInner;
-    ((Slot)((void**)*(void**)inner)[3])(inner);
+    nn::fnd::ExpHeapBaseVtbl* pInnerVtbl = *reinterpret_cast<nn::fnd::ExpHeapBaseVtbl**>(startHeapInner);
+    return reinterpret_cast<s32>(pInnerVtbl->pGetStartAddress(startHeapInner));
 }

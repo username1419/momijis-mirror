@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_SITUATION_H
 #define MOMIJIS_SAVEDATA_SITUATION_H
 
+#include <nn/types.h>
+
 // Savedata::Situation (typeinfo 0x00627b3c, vtable 0x0064d4cc), the game
 // situation block: 0x7c-byte payload at +0x4 holding three 0x24-byte
 // sub-records (at +0x4, +0x28, +0x4c) and the last entry ids at +0x78.
@@ -15,11 +17,15 @@ namespace Savedata
     class Situation
     {
     public:
+        enum { kPayloadSize = 0x7c };
+
         virtual ~Situation();    // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2(); // +0x08
-        virtual int vfunc_3();   // +0x0c
+        virtual s32 vfunc_3();   // +0x0c
         virtual void vfunc_4();  // +0x10
         virtual void vfunc_5(void* pSrc);  // +0x14
+
+        u8 m_payload04[kPayloadSize];  // +0x04
     };
 }
 

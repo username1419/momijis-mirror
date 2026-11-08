@@ -6,5 +6,5 @@
 
 void NetApp::BattleVideo::BattleVideoUploadRequestSequence::vfunc_11()
 {
-    *(u32*)((u8*)this + 0x14) = 5;
+    dwState = 5;
 }

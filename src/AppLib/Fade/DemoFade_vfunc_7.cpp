@@ -5,5 +5,5 @@
 
 bool AppLib::Fade::DemoFade::vfunc_7()
 {
-    return *(u8*)((u8*)this + 0xc) == 0;
+    return m_state0c == 0;
 }

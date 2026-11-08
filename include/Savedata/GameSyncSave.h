@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_GAMESYNCSAVE_H
 #define MOMIJIS_SAVEDATA_GAMESYNCSAVE_H
 
+#include <nn/types.h>
+
 // Savedata::GameSyncSave (vtable 0x0064d0ac), a Savedata::SaveDataInterface.
 // the 0x200-byte Game Sync payload at +0x4.
 //   +0x00 ~GameSyncSave                  0x0044e5f4  complete destructor, empty
@@ -13,10 +15,14 @@ namespace Savedata
     class GameSyncSave
     {
     public:
+        enum { kPayloadSize = 0x200 };
+
         virtual ~GameSyncSave();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
-        virtual int   vfunc_3();        // +0x0c payload size
+        virtual s32   vfunc_3();        // +0x0c payload size
         virtual void  vfunc_4();        // +0x10 reset to defaults
+
+        u8 m_payload04[kPayloadSize];  // +0x04
     };
 }
 

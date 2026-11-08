@@ -2,7 +2,14 @@
 // passed in the first argument (r1).
 #include <nw/lyt/Layout.h>
 
-void nw::lyt::Layout::vfunc_5(u32 a, int* pArg)
+struct PaneVtblSlot44
 {
-    (*(void (**)(u32))(*(u32*)a + 0x44))(a);
+    void* pPad[17];
+    void (*pfnSlot44)(u32 pSelf);
+};
+
+void nw::lyt::Layout::vfunc_5(u32 a, int*)
+{
+    PaneVtblSlot44* pVtbl = *(PaneVtblSlot44**)a;
+    pVtbl->pfnSlot44(a);
 }

@@ -4,5 +4,5 @@
 
 s32 nw::snd::RomSoundArchive::vfunc_3()
 {
-    return 0x7c;
+    return kMinFileSize;
 }

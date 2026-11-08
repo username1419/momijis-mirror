@@ -6,5 +6,5 @@
 
 void App::Event::SuperTrainingEvent::vfunc_5()
 {
-    *(u32*)((u8*)this + 0x18) = 0;
+    m_state18 = 0;
 }

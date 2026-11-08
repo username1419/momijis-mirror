@@ -50,12 +50,13 @@ namespace Field
             virtual u32 vfunc_16();
 
         private:
+            u32   m_unk04;              // 0x04
             u8    m_unk08[0x74];        // 0x08
             void* m_pAllocator;         // 0x7c  System::nijiAllocator
             u32   m_owner80;            // 0x80
             u32   m_modelId84;          // 0x84
             u32   m_created88;          // 0x88
-            u8    m_unk8c[0x10];        // 0x8c
+            u8    m_unk8c[4];           // 0x8c
             u32   m_frame90;            // 0x90
             u8    m_unk94[4];           // 0x94
             u32   m_created98;          // 0x98

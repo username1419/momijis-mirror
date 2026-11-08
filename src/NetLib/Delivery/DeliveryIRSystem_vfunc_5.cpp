@@ -7,5 +7,5 @@
 
 bool NetLib::Delivery::DeliveryIRSystem::vfunc_5()
 {
-    return *(u8*)((u8*)this + 0x26) == 13;
+    return m_state26 == kStateFinished;
 }

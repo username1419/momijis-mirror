@@ -5,6 +5,7 @@
 
 void* Field::MoveModel::FieldMoveModel::vfunc_10()
 {
-    u32 model = *(u32*)((u8*)this + 0xf8);
-    return (void*)((model != 0 && *(u32*)(model + 4) != 0) ? *(u32*)(model + 4) : 0);
+    void* pModel = m_pModel;
+    void* pNode = pModel != 0 ? *(void**)((u8*)pModel + 4) : 0;
+    return pNode != 0 ? pNode : 0;  // retail normalises the node to 0
 }

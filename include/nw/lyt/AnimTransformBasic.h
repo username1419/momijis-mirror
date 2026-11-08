@@ -36,6 +36,13 @@ public:
     virtual void vfunc_17(void* pArg);              // 0x44
     virtual void vfunc_18(void* pArg, void* pArg2, void* pArg3); // 0x48
     virtual void vfunc_19(void* pArg, void* pArg2, void* pArg3); // 0x4c
+
+private:
+    u8 m_unk04[0x10];   // 0x04
+    u8 m_flag14;        // 0x14
+    u8 m_unk15[0x0b];   // 0x15 (+0x18/+0x1c: the two blocks the dtor frees)
+    u16 m_count20;      // 0x20
+    u16 m_unk22;        // 0x22
 };
 
 #endif // MOMIJIS_NW_LYT_ANIMTRANSFORMBASIC_H

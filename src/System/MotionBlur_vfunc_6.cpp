@@ -6,5 +6,5 @@
 
 void* System::MotionBlur::vfunc_6()
 {
-    return (u8*)this + 0xec;
+    return SecondAnimationPackList();
 }

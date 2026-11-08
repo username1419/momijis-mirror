@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_NETAPPLIB_P2PTRADE_P2PTRADESEQUENCEBASE_H
 #define MOMIJIS_NETAPPLIB_P2PTRADE_P2PTRADESEQUENCEBASE_H
 
+#include <nn/types.h>
+
 // NetAppLib::P2PTrade::P2PTradeSequenceBase (vtable 0x0064e3e4, second base
 // vtable 0x0064e43c at +0x58). Common trade state for the host and guest
 // sequences: the packet engine at +0x194, the pokemon slot at +0x12dc..
@@ -29,6 +31,17 @@ namespace NetAppLib
             virtual void vfunc_14();      // +0x38
             virtual void vfunc_18();      // +0x48
             virtual void vfunc_19();      // +0x4c
+
+            // Only the per-step flags the ported sequences touch are named; the
+            // rest of the +0x12dc..0x1301 trade-state block stays a blob.
+            u8 m_unk04[0x12de];     // 0x04
+            u8 m_flag12e2;          // 0x12e2  Guest/Host vfunc_5
+            u8 m_unk12e3;           // 0x12e3
+            u8 m_flag12e4;          // 0x12e4  Guest/Host vfunc_7
+            u8 m_unk12e5[0x2];      // 0x12e5
+            u8 m_flag12e7;          // 0x12e7  Guest/Host vfunc_9
+            u8 m_unk12e8[0x7];      // 0x12e8
+            u8 m_flag12ef;          // 0x12ef  vfunc_12 "data ready"
         };
     }
 }

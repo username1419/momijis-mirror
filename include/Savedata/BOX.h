@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_SAVEDATA_B_O_X_H
 #define MOMIJIS_SAVEDATA_B_O_X_H
 
+#include <nn/types.h>
+
 // Savedata::BOX (typeinfo 0x00627c08, vtable 0x0064d314), the 32 box names and wallpaper table
 // a Savedata::SaveDataInterface implementation.
 // The payload is the 0x5e6 bytes at +0x4.
@@ -18,11 +20,15 @@ namespace Savedata
     class BOX
     {
     public:
+        enum { kPayloadSize = 0x5e6 };
+
         virtual ~BOX();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
         virtual int vfunc_3();  // +0x0c
         virtual void vfunc_4();  // +0x10 pad, falls through into the initialiser body
         virtual void vfunc_5(void* pSrc);  // +0x14
+
+        u8 m_payload04[kPayloadSize];  // +0x04
     };
 }
 

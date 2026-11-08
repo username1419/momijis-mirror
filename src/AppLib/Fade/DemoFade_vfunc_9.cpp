@@ -5,5 +5,5 @@
 
 s32 AppLib::Fade::DemoFade::vfunc_9()
 {
-    return *(s8*)((u8*)this + 0x1c);
+    return m_flag1c;
 }

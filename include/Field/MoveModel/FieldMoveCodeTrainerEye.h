@@ -21,10 +21,11 @@ namespace Field
         class FieldMoveCodeTrainerEye
         {
         public:
+            enum { kMoveCodeId = 4 };
             virtual ~FieldMoveCodeTrainerEye();     // +0x0 complete, +0x4 deleting
             virtual void vfunc_2(void* pWork);      // +0x8
             virtual void vfunc_7(void* pWork);      // +0x1c
-            virtual int vfunc_10();                 // +0x28 returns the move code id 4
+            virtual s32 vfunc_10();                 // +0x28 returns kMoveCodeId
         };
     }
 }

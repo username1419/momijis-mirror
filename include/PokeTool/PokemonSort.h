@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_POKETOOL_POKEMONSORT_H
 #define MOMIJIS_POKETOOL_POKEMONSORT_H
 
+#include <nn/types.h>
+
 // PokeTool::PokemonSort (typeinfo 0x00627a70, vtable 0x0064ce84). Root class
 // of the box/list sorting machinery: 16 sort predicates live at +0x101c, the
 // resulting index list at +0x18 (count at +0x1018). PersonalSort derives from
