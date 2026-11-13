@@ -44,7 +44,12 @@ refused in the standalone case; use the offset-label form for labels inside
 another AREA.
 
 Usage:
-    replace_stub.py <func> [<symbol|qualified-name>] [--fn <function>] [--ns <namespace>] [--repo <source_repo>]
+    replace_stub.py <func> [<symbol|qualified-name>] [--fn <function>] [--ns <namespace>] [--repo <source_repo>] [--semantic]
+
+--semantic records the port in data/semantic_functions.txt instead: the
+functional lane, for source that compiles but does not reproduce retail bytes.
+Only standalone stub functions qualify (the compiled section must still fit the
+retail span; build_tools/check_functional.py enforces that).
 """
 import argparse
 import glob
@@ -212,8 +217,11 @@ def warn_if_symbol_missing(repo, sym):
                         return
     if scanned:
         print(f'warning: no object in build/release defines {sym} - the '
-              'auto-mangled name is wrong if the function has arguments '
-              '(pass the exact armcc symbol explicitly instead)', file=sys.stderr)
+              'auto-mangled name is wrong if the class is namespaced or the '
+              'function has arguments (e.g. CriticalSection vs '
+              'nn::os::CriticalSection mangle differently); pass the fully '
+              'qualified name or the exact armcc symbol explicitly instead',
+              file=sys.stderr)
 
 
 def add_ld_region(ld_path, label, addr, selector):
@@ -249,7 +257,7 @@ def add_keep(keep_path, sym):
         f.write('\n'.join(keep) + '\n')
 
 
-def standalone_port(asm_file, func, sym, dec_path, ld_path, keep_path):
+def standalone_port(asm_file, func, sym, dec_path, ld_path, keep_path, kind='exact'):
     ld = open(ld_path).read()
     m = re.search(rf'\t{re.escape(func)} (0x[0-9a-fA-F]{{8}})\n\t\{{[^}}]*\n\t\}}', ld)
     if not m:
@@ -283,10 +291,14 @@ def standalone_port(asm_file, func, sym, dec_path, ld_path, keep_path):
     with open(dec_path, 'a') as f:
         f.write(f'{func} {sym}\n')
 
-    print(f'replaced stub {func} with compiled {sym} @ {addr}')
+    print(f'replaced stub {func} with compiled {sym} @ {addr} [{kind}]')
     print(f'  - removed {removed} GLOBAL_ASM ref(s), deleted {asm_file}')
     print(f'  - recorded in {dec_path}; add the C/C++ definition to src/, then '
           'build + check with: cmake --build build/release --target check')
+    if kind == 'semantic':
+        print('  - functional lane: the compiled section must fit the retail '
+              '(next function - address) span; check functional build with '
+              'cmake --build build/release --target check-functional')
 
 
 def offset_label_port(asm_file, host, offset, sym, target, ld_path, keep_path, dec_path):
@@ -340,6 +352,9 @@ def main():
     ap.add_argument('--ns', default='', help='namespace for --fn (dotted: nn::svc)')
     ap.add_argument('--repo', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     help='source_repo root (default: repo of this script)')
+    ap.add_argument('--semantic', action='store_true',
+                    help='record the port in data/semantic_functions.txt '
+                         '(functional lane: compiles, bytes need not match)')
     args = ap.parse_args()
 
     func = args.func
@@ -358,11 +373,15 @@ def main():
     ld_path = os.path.join(args.repo, 'data', 'momijis.ld')
     keep_path = os.path.join(args.repo, 'data', 'keep_symbols.txt')
     dec_path = os.path.join(args.repo, 'data', 'decompiled_functions.txt')
+    sem_path = os.path.join(args.repo, 'data', 'semantic_functions.txt')
+    record_path = sem_path if args.semantic else dec_path
 
     dec = {}
     ported_labels = set()
-    if os.path.exists(dec_path):
-        for line in open(dec_path):
+    for p in (dec_path, sem_path):
+        if not os.path.exists(p):
+            continue
+        for line in open(p):
             line = line.strip()
             if not line or line.startswith('#'):
                 continue
@@ -386,9 +405,15 @@ def main():
                 asm_file = named_file
     if os.path.isfile(asm_file):
         if func in dec:
-            sys.exit(f'error: {func} already recorded in {dec_path} as {dec[func]}')
-        standalone_port(asm_file, func, sym, dec_path, ld_path, keep_path)
+            sys.exit(f'error: {func} already recorded as {dec[func]} in '
+                     'data/decompiled_functions.txt or data/semantic_functions.txt')
+        standalone_port(asm_file, func, sym, record_path, ld_path, keep_path,
+                        'semantic' if args.semantic else 'exact')
         return
+
+    if args.semantic:
+        sys.exit('error: --semantic only supports standalone stub functions, '
+                 'not offset labels inside a host AREA')
 
     target = parse_addr(func)
     if target is None:

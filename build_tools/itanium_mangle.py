@@ -422,6 +422,12 @@ def mangle_signature(sig):
         name_enc = unqual_enc
     else:
         name_enc = 'N' + m._write_prefix(comps[:-1], subs) + unqual_enc + 'E'
+        # armcc registers the complete nested-name (the function name itself)
+        # in the substitution table before the parameters, so the first param
+        # that repeats a prefix type gets a shifted S-index (e.g. the second
+        # `const char*` in gfl2::debug::GFLassertStop(PKc, j, PKc) is S2_, not
+        # S1_).
+        subs.add(name_enc)
 
     body = ''.join(m._emit_type(a, subs) for a in args)
     if ellipsis:

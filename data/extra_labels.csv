@@ -1,0 +1,168 @@
+# Extra symbols exported from raw retail bytes by build_tools/gen_stubs.py.
+#
+# <address> is the absolute address of the label in the retail image; the stub
+# AREA that owns it and the offset inside it are derived. An address inside .bss
+# (the `@bss` line of data_declarations.txt) is exported from the generated
+# __bss AREA. An address that no raw AREA covers is skipped with a warning: a
+# ported function's compiled section already defines that name.
+#
+# Use this for anything ported code references that no compiled definition
+# provides: ctr service handles, raw data-tail globals, retail vtables/typeinfo
+# groups, and the mangled names of functions that are still raw stubs. Never
+# define these as C++ objects in src/data/: they have no scatter region and would
+# collide with the raw stub bytes. See notes/stub_pipeline.md.
+#
+# Blank lines, the header row and lines starting with # are ignored.
+
+address,symbol
+
+# --- ctr service handles and srv state ---------------------------------------
+# ctr::ptm::InitializeUserServiceHandle (ported @ 0x104f0c) references the ptm
+# user-service handle (next to CriticalSectionArbiterHandle) and the retail
+# services[] name table.
+0x005e40c4,_ZN3ctr3ptm8servicesE
+# nn::os::ReleaseLightLock (ported) references CriticalSectionArbiterHandle. It
+# lives in the retail data tail, which the last stub AREA func_006281d4
+# (0x6281d4..0x6a4000) emits raw.
+0x0069ca5c,CriticalSectionArbiterHandle
+0x0069ca60,UserServiceHandle
+# ctr::frdu::HasLoggedIn (ported @ 0x288ad8) loads the FRD:U service handle
+# through the pointer literal in its own pool.
+0x0069ca14,FRD_U_SERVICEHANDLE
+# ctr::cfgu::SecureInfoGetRegion (ported @ 0x0017527c) loads the CFG:U handle.
+0x0069c784,CFG_U_SERVICEHANDLE
+# apt:u's app mutex (counterpart of libctru's aptLockHandle), stored by
+# ctr::aptu::SetLockHandle and waited on by AcquireGlobalMutex.
+0x0069f060,aptLockHandle
+# ctr::aptu::* (APT:U IPC emitters, ported) load the APT:U service handle.
+0x0069f064,APT_U_SERVICEHANDLE
+# ctr::camu::* (cam:u IPC emitters, ported) load the CAM:U service handle.
+0x0069f074,CAM_U_SERVICEHANDLE
+# nn::srv::Initialize (ported @ 0x10694c) opens the srv: session here.
+0x0069fc5c,srvSessionHandle
+
+# --- ARM runtime / library names the compiled C++ emits calls to -------------
+# operator delete(void*) @ 0x301810 is a 4-byte veneer branching to the real
+# allocator teardown. Ported deleting destructors reference _ZdlPv; without this
+# label armlink extracts cpplib's delete.o (and armlib's h1_free.o /
+# rt_heap_descriptor.o), which have no Execution region.
+0x00301810,_ZdlPv
+# nn::nex::String::String(wchar_t const*) @ 0x2384c0 is still a raw stub; ported
+# nex code constructs return-value Strings inline, so it calls the retail bytes.
+0x002384c0,_ZN2nn3nex6StringC2EPKw
+# nn::svc::WaitSynchronization1 is still a raw stub called by ported ctr code.
+0x0010f09c,_ZN2nn3svc20WaitSynchronization1ENS_6HandleEx
+# nn::err::CTR::ThrowFatalErrAll (ported @ 0x105b38) jumps to the shared err:f
+# send body at 0x107a60 -> its C++ declaration's mangled name (detail::Send).
+0x00107a60,_ZN2nn3err3CTR6detail4SendEPNS1_12FatalErrInfoE
+# nn::srv::GetServiceHandle (ported @ 0x106a70) validates the service name and
+# tail-branches to the IPC emitter at 0x107b7c, which has no function row of its
+# own (it lives in the '?unknownConnectToPortAndSend...' AREA at 0x107a18).
+0x00107b7c,srvGetServiceHandle
+# nndbgPanic (ported @ 0x10820c) breaks by jumping past nn::svc::Break's argument
+# setup straight into the svc at 0x108a48.
+0x00108a48,svcBreakTail
+
+# --- rodata tables (inside the func_005b9944 span) --------------------------
+0x005d4120,g_messageArcIds
+0x005e5a2c,s_rtFormatRemap1
+0x005e5a5b,s_rtFormatRemap2
+0x005e5a8c,s_rtPixelSize1
+0x005e5aa0,s_rtPixelSize2
+0x005e5b80,g_gfxFormatInfo
+# print::SystemFont::InitializeBattleFont (ported) reads entry 0 of the lyt
+# font-name table.
+0x005e7b8c,s_pLytFontNames
+0x006075f4,defaultSessionHandle
+
+# --- raw data tail globals (0x6281d4..0x6a4000, emitted by func_006281d4) ----
+0x0066eccc,var_0066eccc
+0x0066ecb8,var_0066ecb8
+0x0066ed30,g_pCTRGL
+0x0066ed30,g_pCtrGlDevice
+0x0066ed38,g_pUserAllocator
+0x0066ed3c,g_pInstanceAllocator
+0x0066ed40,var_0066ed40
+0x0066ed44,g_pNewParameterAllocator
+0x0066ed4c,var_0066ed4c
+0x0066f008,var_0066f008
+0x0066f020,var_0066f020
+0x0066f028,var_0066f028
+0x0066fa10,var_0066fa10
+0x0066fae4,g_pSoundContext
+0x0066fae8,g_soundChannelsDirty
+0x0066fbfc,var_0066fbfc
+0x0066fc0c,var_0066fc0c
+0x00670148,var_00670148
+0x00670184,_ZN6System15g_nijiFreeListsE
+0x00690390,g_pNngxStateList
+0x00690394,g_pNngxAllocator
+0x00690398,g_pNngxDeallocator
+0x006903b0,var_006903b0
+0x006903e8,var_006903e8
+0x00690510,var_00690510
+0x00690514,var_00690514
+0x00690554,_ZN2nw3lyt12s_pAllocatorE
+0x00690584,var_00690584
+0x006905dc,g_gfxFormatInfo16
+0x006915a4,g_pSoundDriver
+0x0069c330,pGpuCmdlistBase
+0x0069c334,pGpuCmdlistEnd
+0x0069c338,var_0069c338
+0x0069c33c,var_0069c33c
+0x0069c34c,var_0069c34c
+0x0069c3ac,var_0069c3ac
+0x0069c3c4,var_0069c3c4
+0x0069c3dc,var_0069c3dc
+0x0069c650,g_pGpuRenderState
+0x0069c678,var_0069c678
+0x0069c67c,var_0069c67c
+0x0069c680,var_0069c680
+0x0069c684,g_nngxCmdlistStorage
+0x0069ca00,var_0069ca00
+0x0069ca28,var_0069ca28
+0x0069ca3c,var_0069ca3c
+0x0069cac0,g_cfgInitialized
+0x0069cae4,var_0069cae4
+0x0069cae8,LDR_RO_SERVICEHANDLE
+0x0069cd1c,gSoundSystemState
+0x0069f4a0,_ZN2nn3fnd6detail12var_0069f4a0E
+0x006a3060,_ZN2nw2ut18g_heapFillPatternsE
+0x006a3964,_ZN4gfl24base13s_pSystemFontE
+0x006a3980,var_006a3980
+0x006a3b10,g_gfxUseCount
+
+# --- retail vtables and singleton slots --------------------------------------
+# Main::CommonApplication's vtable: its singleton ctor (ported as
+# GetSetCurrentApplication @ 0x1047dc) stores _ZTV...+0x8 in the object. The
+# class is declared with virtuals but no key function is defined (the 5 vfuncs
+# are still raw stubs), so the compiler never emits one. Base at 0x6473d0 is
+# {offset_to_top, typeinfo}; the object's vptr is 0x6473d8.
+0x006473d0,_ZTVN4Main17CommonApplicationE
+# gfl2::ro::RoManager's vtable (its constructor is plain C++ now: the vptr store
+# is the compiler's `_ZTV+8` reference). Base at 0x00648840 is
+# {offset_to_top, typeinfo}; the object's vptr is 0x00648848.
+0x00648840,_ZTVN4gfl22ro9RoManagerE
+# The other four InitializeGlobalModules constructors are functional-lane C++
+# now; their vtables are {offset_to_top, typeinfo} groups one word pair before
+# the vptr retail stores (CTR_DeviceManager 0x00648a64, nijiAllocator
+# 0x0064b928, nijiResidentAllocator 0x0064b9ac, SystemEventManager 0x0064b980).
+0x00648a5c,_ZTVN4gfl22ui17CTR_DeviceManagerE
+0x0064b920,_ZTVN6System13nijiAllocatorE
+0x0064b978,_ZTVN6System18SystemEventManagerE
+0x0064b9a4,_ZTVN6System21nijiResidentAllocatorE
+# Singleton instance slots (Singleton<RoManager>, Singleton<SystemEventManager>)
+# and the CTRGL singleton the ported code addresses by name.
+0x006a3958,var_006a3958
+0x006a397c,_ZN4gfl24base9SingletonIN6System18SystemEventManagerEE10s_pInstanceE
+0x006a39c4,_ZN4gfl24base9SingletonIN4gfl22ro9RoManagerEE10s_pInstanceE
+
+# --- mangled names of still-stubbed functions called by ported bodies -------
+0x001049c8,_ZN4gfl22ui13DeviceManager9GetButtonEh
+0x001049f8,_ZN4gfl22ui6Button6IsHoldEj12InputStateID
+0x00104a40,_ZN7GameSys11GameManager18GetUiDeviceManagerEv
+
+# --- .bss globals (past the image end, 0x6a4000..0x6d41bc) ------------------
+# nngx::State instance read by the ported nngx code.
+0x006af110,g_pNngxState
+0x005f954c,s_lytQuadTable

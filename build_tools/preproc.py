@@ -74,23 +74,36 @@ with open(sys.argv[1], 'r') as srcFile:
         definedSymbols: Set[str] = set()
         neededSymbols: Set[str] = set()
 
-        with open(sys.argv[2], 'w+') as nonMatchingsFile:
-            for dep in outdependencies:
-                depPath: Path = Path(sys.argv[3] + dep)
-                if not depPath.is_file():
-                    print(f"warning: GLOBAL_ASM dependency not found: {depPath}", file=sys.stderr)
-                    continue
-                nonMatchingsFile.write(f"\tGET {depPath}\n")
+        out = []
+        for dep in outdependencies:
+            depPath: Path = Path(sys.argv[3] + dep)
+            if not depPath.is_file():
+                print(f"warning: GLOBAL_ASM dependency not found: {depPath}", file=sys.stderr)
+                continue
+            out.append(f"\tGET {depPath}\n")
 
-                (definedSymbolsFromDep, neededSymbolsFromDep) = get_defined_and_needed_symbols_from_dependency(depPath)
-                definedSymbols = definedSymbols.union(definedSymbolsFromDep)
-                neededSymbols = neededSymbols.union(neededSymbolsFromDep)
+            (definedSymbolsFromDep, neededSymbolsFromDep) = get_defined_and_needed_symbols_from_dependency(depPath)
+            definedSymbols = definedSymbols.union(definedSymbolsFromDep)
+            neededSymbols = neededSymbols.union(neededSymbolsFromDep)
 
-            nonMatchingsFile.write("\n")
-            for neededSymbol in neededSymbols:
-                if neededSymbol not in definedSymbols:
-                    nonMatchingsFile.write(f"\tEXTERN {neededSymbol}\n")
+        out.append("\n")
+        for neededSymbol in neededSymbols:
+            if neededSymbol not in definedSymbols:
+                out.append(f"\tEXTERN {neededSymbol}\n")
 
-            nonMatchingsFile.write(vfe_section)
+        out.append(vfe_section)
 
-            nonMatchingsFile.write("\tEND\n")
+        out.append("\tEND\n")
+
+        # Only touch the output when it changed: ninja gates the armcc step on
+        # this file's mtime, so a rewrite of identical content reassembles the
+        # whole nonmatch TU for nothing.
+        content = ''.join(out)
+        try:
+            with open(sys.argv[2], 'r') as nonMatchingsFile:
+                if nonMatchingsFile.read() == content:
+                    sys.exit(0)
+        except FileNotFoundError:
+            pass
+        with open(sys.argv[2], 'w') as nonMatchingsFile:
+            nonMatchingsFile.write(content)

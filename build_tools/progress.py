@@ -1,0 +1,503 @@
+#!/usr/bin/env python3
+"""Reconstruction progress for the functionality-matching objective.
+
+Counts the retail function inventory against the two port lists:
+
+  data/decompiled_functions.txt   exact lane: compiled bytes equal retail
+  data/semantic_functions.txt     functional lane: compiles and behaves, bytes
+                                  differ (allowed only if the section fits)
+
+Everything else is still a raw-byte stub. Ported functions are also split into
+asm (embedded `__asm` transcription) and non-asm (compiled from C/C++), from the
+section armlink placed each symbol in: `.emb_text` is asm, `i.<symbol>` is a
+compiled split section. That needs the armlink map, so the split is reported as
+n/a until `momijis.axf` has been linked once (`--map` overrides the path).
+
+`--manifest` writes a per-function CSV (data/functions_manifest.csv by default)
+with the lane, the asm/source kind and the owning source file, which is the row
+set a decomp.dev/objdiff report can be generated from.
+
+The remaining (stub) work queue can be broken down three ways: `--by bucket`
+(1 MB address ranges from 0x00100000), `--by namespace` (the top-level
+namespace of the stub name, `(unnamed)` for `FUN_`/`func_`/`thunk_` and
+`(flat)` for names without `::`) and `--by size` (the row's own size column,
+not the span to the next address). `--top N` lists the N largest remaining
+functions, and `--holes` lists address ranges that no inventory row covers at
+all (`[addr, addr + size)`), i.e. the regions P0 of the roadmap has to analyse
+before they can be ported.
+
+Usage:
+    progress.py [--format text|csv|json] [--manifest [PATH]] [--no-source]
+                [--map PATH] [--by bucket|namespace|size] [--top N] [--holes]
+"""
+import argparse
+import csv
+import glob
+import json
+import os
+import re
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# code.bin spans 0x00100000..0x006a4000; the last inventory row's coverage is
+# clipped there (it is the row whose stub AREA emits the raw data tail).
+IMAGE_START = 0x00100000
+IMAGE_END = 0x6A4000
+BUCKET_SIZE = 0x100000
+
+# Row sizes (the CSV size column), not span-to-next: span is a linking concept
+# and would hide rows whose size leaves bytes unaccounted for.
+SIZE_BUCKETS = (
+    (0, 0, '0'),
+    (1, 16, '1-16'),
+    (17, 64, '17-64'),
+    (65, 256, '65-256'),
+    (257, 1024, '257-1024'),
+    (1025, None, '1025+'),
+)
+
+# Stub name -> address for the nine bootstrap-named stubs (same table as
+# replace_stub.py); everything else is func_XXXXXXXX.
+BOOTSTRAP = {
+    '__ctr_start': 0x00100000,
+    'nninitRegion': 0x00100024,
+    '_fp_init': 0x001045b4,
+    'nninitLocale': 0x0010693c,
+    'nninitSystem': 0x00104628,
+    'nninitStartUp': 0x00100ef0,
+    'nninitCallStaticInitializers': 0x00104580,
+    'nninitSetup': 0x00104608,
+    'nnMain': 0x00104500,
+}
+
+
+def stub_addr(name):
+    if name.startswith('func_'):
+        try:
+            return int(name[5:], 16)
+        except ValueError:
+            return None
+    return BOOTSTRAP.get(name)
+
+
+def load_inventory():
+    """{addr: (name, size)} from build_tools/code_bin_functions.csv."""
+    out = {}
+    path = os.path.join(REPO, 'build_tools', 'code_bin_functions.csv')
+    with open(path) as f:
+        for row in csv.reader(f):
+            if not row or row[0] == 'addr':
+                continue
+            out[int(row[0], 16)] = (row[1], int(row[3], 0))
+    return out
+
+
+def load_ports(path):
+    """[(stub, symbol, offset_or_None)] from a port list."""
+    out = []
+    if not os.path.exists(path):
+        return out
+    for line in open(path):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = line.split()
+        if len(parts) == 3 and not parts[2].endswith(('.cpp', '.c')):
+            out.append((parts[0], parts[2], int(parts[1], 0)))
+        elif len(parts) >= 2:
+            out.append((parts[0], parts[1], None))
+    return out
+
+
+MAP = os.path.join(REPO, 'build', 'release', 'momijis.axf.map')
+
+# Image symbol table rows: "<name> 0x<addr> ARM Code <size> <obj>(<section>)".
+# Local "Section" rows name the section instead of the symbol and are skipped.
+MAP_SYMBOL = re.compile(
+    r'^\s+(\S+)\s+0x[0-9a-fA-F]{8}\s+(ARM Code|Thumb Code)\s+\d+\s+\S+\(([^)]*)\)')
+
+
+def display_path(path):
+    rel = os.path.relpath(path, REPO)
+    return path if rel.startswith('..') else rel
+
+
+def load_code_sections(path):
+    """{symbol: section} for every code symbol in an armlink map."""
+    out = {}
+    with open(path, errors='replace') as f:
+        for line in f:
+            m = MAP_SYMBOL.match(line)
+            if m:
+                out[m.group(1)] = m.group(3)
+    return out
+
+
+def classify_ports(ports, sections):
+    """{symbol: 'asm'|'cpp'} for the ports the map has a code symbol for.
+
+    armcc puts every `__asm` function of a TU in that TU's single .emb_text
+    section; normal functions get their own `i.<symbol>` split section, so the
+    section an armlink map places a symbol in says which of the two it is.
+    """
+    out = {}
+    for _stub, sym, _offset in ports:
+        section = sections.get(sym)
+        if section is None:
+            continue
+        out[sym] = 'asm' if section == '.emb_text' else 'cpp'
+    return out
+
+
+def source_map(symbols):
+    """{symbol: relative source path} for the given symbols, via one grep pass."""
+    symbols = [s for s in symbols if s]
+    if not symbols:
+        return {}
+    import subprocess
+    import tempfile
+    roots = [os.path.join(REPO, 'src'), os.path.join(REPO, 'libs', '3ds_sdk', 'src')]
+    roots = [r for r in roots if os.path.isdir(r)]
+    if not roots:
+        return {}
+    with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
+        f.write('\n'.join(symbols) + '\n')
+        pattern_file = f.name
+    try:
+        proc = subprocess.run(['grep', '-rHoF', '-f', pattern_file, *roots],
+                              capture_output=True, text=True)
+    finally:
+        os.unlink(pattern_file)
+    out = {}
+    for line in proc.stdout.splitlines():
+        path, _, match = line.partition(':')
+        if match and match not in out:
+            out[match] = os.path.relpath(path, REPO)
+    return out
+
+
+def build_manifest(addrs_sorted, inventory, exact, semantic, with_source, kinds):
+    by_addr = {}
+    for stub, sym, offset in exact:
+        addr = stub_addr(stub)
+        if addr is None:
+            continue
+        by_addr.setdefault(addr, []).append((stub, sym, 'exact', offset))
+    for stub, sym, _offset in semantic:
+        addr = stub_addr(stub)
+        if addr is None:
+            continue
+        by_addr.setdefault(addr, []).append((stub, sym, 'semantic', None))
+
+    entries = []
+    for i, addr in enumerate(addrs_sorted):
+        name, _size = inventory[addr]
+        end = addrs_sorted[i + 1] if i + 1 < len(addrs_sorted) else 0x6A4000
+        records = by_addr.get(addr, [])
+        if records:
+            _stub, sym, kind, offset = records[0]
+        else:
+            sym, kind, offset = '', 'stub', None
+        entries.append({
+            'address': f'0x{addr:08X}',
+            'retail_size': end - addr,
+            'stub': name,
+            'symbol': sym,
+            'kind': kind,
+            'offset_label': '' if offset is None else f'0x{offset:x}',
+            'source': '',
+            'source_kind': kinds.get(sym, ''),
+        })
+
+    if with_source:
+        found = source_map({e['symbol'] for e in entries if e['symbol']})
+        for entry in entries:
+            if entry['symbol']:
+                entry['source'] = found.get(entry['symbol'], '')
+    return entries
+
+
+def stub_group(name):
+    """Breakdown key for a stub name: top-level namespace, (unnamed) or (flat)."""
+    if name.startswith(('FUN_', 'func_', 'thunk_')):
+        return '(unnamed)'
+    ns, sep, _rest = name.partition('::')
+    return ns if sep else '(flat)'
+
+
+def size_group(size):
+    for lo, hi, label in SIZE_BUCKETS:
+        if size >= lo and (hi is None or size <= hi):
+            return label
+    return SIZE_BUCKETS[-1][2]
+
+
+def stub_rows(addrs, inventory, ported):
+    """[(addr, name, size)] for the inventory rows with no port at all."""
+    return [(addr, inventory[addr][0], inventory[addr][1])
+            for addr in addrs if addr not in ported]
+
+
+def breakdown(addrs, inventory, rows, ported, mode):
+    """Rows for the requested stub breakdown, already in print order."""
+    if mode == 'bucket':
+        groups = {}
+        for addr in addrs:
+            lo = IMAGE_START + (addr - IMAGE_START) // BUCKET_SIZE * BUCKET_SIZE
+            rec = groups.setdefault(lo, [0, 0, 0, 0])
+            size = inventory[addr][1]
+            rec[0] += 1
+            rec[1] += size
+            if addr in ported:
+                rec[2] += 1
+                rec[3] += size
+        return [{
+            'group': f'0x{lo:08X}-0x{lo + BUCKET_SIZE - 1:08X}',
+            'count': count - done,
+            'bytes': nbytes - done_bytes,
+            'done_percent': round(100.0 * done / count, 2) if count else 0.0,
+        } for lo, (count, nbytes, done, done_bytes) in sorted(groups.items())]
+
+    if mode == 'namespace':
+        key = lambda name, size: stub_group(name)
+    else:
+        key = lambda name, size: size_group(size)
+    groups = {}
+    for _addr, name, size in rows:
+        label = key(name, size)
+        count, nbytes = groups.setdefault(label, [0, 0])
+        groups[label] = [count + 1, nbytes + size]
+
+    if mode == 'size':
+        order = [label for _lo, _hi, label in SIZE_BUCKETS]
+        return [{'group': label, 'count': groups[label][0], 'bytes': groups[label][1]}
+                for label in order if label in groups]
+    return [{'group': label, 'count': count, 'bytes': nbytes}
+            for label, (count, nbytes) in
+            sorted(groups.items(), key=lambda kv: (-kv[1][0], -kv[1][1], kv[0]))]
+
+
+def top_stubs(rows, count):
+    """The `count` largest remaining rows, by size then address."""
+    ranked = sorted(rows, key=lambda r: (-r[2], r[0]))[:count]
+    return [{'address': f'0x{addr:08X}', 'size': size, 'name': name}
+            for addr, name, size in ranked]
+
+
+def find_holes(addrs, inventory):
+    """[(start, end)] not covered by any row's [addr, addr + size)."""
+    out = []
+    cursor = IMAGE_START
+    for addr in addrs:
+        if addr > cursor:
+            out.append((cursor, addr))
+        cursor = max(cursor, addr + inventory[addr][1])
+    if cursor < IMAGE_END:
+        out.append((cursor, IMAGE_END))
+    return out
+
+
+def print_breakdown(mode, table):
+    title = {'bucket': 'remaining stubs by 1 MB address bucket',
+             'namespace': 'remaining stubs by namespace',
+             'size': 'remaining stubs by row size'}[mode]
+    label = {'bucket': 'bucket', 'namespace': 'namespace', 'size': 'size'}[mode]
+    width = min(max([len(label)] + [len(r['group']) for r in table]), 40)
+    print(f'\n{title}')
+    if mode == 'bucket':
+        print(f'  {label:<{width}}{"count":>7}{"bytes":>11}  {"done":>6}')
+    else:
+        print(f'  {label:<{width}}{"count":>7}{"bytes":>11}')
+    for row in table:
+        group = row['group']
+        if len(group) > width:
+            group = group[:width - 3] + '...'
+        line = f'  {group:<{width}}{row["count"]:>7}{row["bytes"]:>11}'
+        if mode == 'bucket':
+            line += f'  {row["done_percent"]:5.2f}%'
+        print(line)
+
+
+def print_top(rows):
+    print(f'\nlargest {len(rows)} remaining stubs')
+    print(f'  {"address":<10}  {"size":>6}  name')
+    for row in rows:
+        print(f'  {row["address"]:<10}  {row["size"]:>6}  {row["name"]}')
+
+
+def print_holes(ranges, largest):
+    total = sum(end - start for start, end in ranges)
+    print(f'\nuncovered by any inventory row: {len(ranges)} ranges, '
+          f'{total} bytes')
+    print(f'  largest {len(largest)}:')
+    print(f'  {"address":<10}  {"end":<10}  {"size":>9}')
+    for start, end in largest:
+        print(f'  0x{start:08X}  0x{end:08X}  {end - start:>9}')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--format', choices=('text', 'csv', 'json'), default='text')
+    ap.add_argument('--manifest', nargs='?', const='data/functions_manifest.csv',
+                    default=None, metavar='PATH',
+                    help='write the per-function manifest CSV (default path '
+                         'data/functions_manifest.csv)')
+    ap.add_argument('--no-source', action='store_true',
+                    help='skip the source-column scan (faster manifest)')
+    ap.add_argument('--map', default=MAP, metavar='PATH',
+                    help='armlink map used to split ports into asm/non-asm '
+                         '(default build/release/momijis.axf.map)')
+    ap.add_argument('--by', choices=('bucket', 'namespace', 'size'),
+                    help='break the remaining stubs down by address bucket, '
+                         'namespace or row size (text and json output)')
+    ap.add_argument('--top', type=int, default=0, metavar='N',
+                    help='list the N largest remaining functions')
+    ap.add_argument('--holes', action='store_true',
+                    help='list address ranges no inventory row covers')
+    args = ap.parse_args()
+
+    inventory = load_inventory()
+    addrs = sorted(inventory)
+    exact = load_ports(os.path.join(REPO, 'data', 'decompiled_functions.txt'))
+    semantic = load_ports(os.path.join(REPO, 'data', 'semantic_functions.txt'))
+
+    ported = {stub_addr(stub) for stub, _sym, _offset in exact + semantic}
+    ported.discard(None)
+    rows = stub_rows(addrs, inventory, ported) if (args.by or args.top or args.holes) else []
+
+    sections = load_code_sections(args.map) if os.path.exists(args.map) else {}
+    kinds = classify_ports(exact + semantic, sections)
+    ports = list(exact) + list(semantic)
+    unclassified = [p for p in ports if p[1] not in kinds]
+    if not sections:
+        print(f'note: {display_path(args.map)} not found - '
+              f'asm/non-asm split unavailable', file=sys.stderr)
+    else:
+        newest_list = max(os.path.getmtime(os.path.join(REPO, 'data', f))
+                          for f in ('decompiled_functions.txt', 'semantic_functions.txt'))
+        if os.path.getmtime(args.map) < newest_list:
+            print('note: the armlink map is older than the port lists - '
+                  'rebuild before trusting the asm/non-asm split', file=sys.stderr)
+
+    entries = build_manifest(addrs, inventory, exact, semantic,
+                             not args.no_source, kinds)
+    total = len(entries)
+    exact_n = sum(e['kind'] == 'exact' for e in entries)
+    semantic_n = sum(e['kind'] == 'semantic' for e in entries)
+    stub_n = total - exact_n - semantic_n
+    asm_n = sum(e['source_kind'] == 'asm' for e in entries)
+    cpp_n = sum(e['source_kind'] == 'cpp' for e in entries)
+    total_bytes = sum(e['retail_size'] for e in entries)
+    exact_bytes = sum(e['retail_size'] for e in entries if e['kind'] == 'exact')
+    semantic_bytes = sum(e['retail_size'] for e in entries if e['kind'] == 'semantic')
+
+    # consistency problems worth surfacing (bad stub names, duplicate rows,
+    # stubs absent from the inventory)
+    problems = []
+    known = set(addrs)
+    for label, ports in (('exact', exact), ('semantic', semantic)):
+        seen = set()
+        for stub, sym, offset in ports:
+            addr = stub_addr(stub)
+            if addr is None:
+                problems.append(f'{label}: unparseable stub {stub}')
+                continue
+            if addr not in known:
+                problems.append(f'{label}: {stub} not in code_bin_functions.csv')
+            if (stub, sym, offset) in seen:
+                problems.append(f'{label}: duplicate row {stub} {sym}')
+            seen.add((stub, sym, offset))
+
+    pct = lambda part, whole: (100.0 * part / whole) if whole else 0.0
+    stats = {
+        'total_functions': total,
+        'exact': exact_n,
+        'semantic': semantic_n,
+        'stub': stub_n,
+        'source_backed': exact_n + semantic_n,
+        'asm': asm_n,
+        'non_asm': cpp_n,
+        'unclassified': len(unclassified),
+        'exact_percent': round(pct(exact_n, total), 2),
+        'source_percent': round(pct(exact_n + semantic_n, total), 2),
+        'asm_percent': round(pct(asm_n, total), 2),
+        'non_asm_percent': round(pct(cpp_n, total), 2),
+        'byte_percent': round(pct(exact_bytes + semantic_bytes, total_bytes), 2),
+        'total_bytes': total_bytes,
+        'exact_bytes': exact_bytes,
+        'semantic_bytes': semantic_bytes,
+        'problems': problems,
+    }
+
+    if args.manifest:
+        path = args.manifest if os.path.isabs(args.manifest) else os.path.join(REPO, args.manifest)
+        os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+        fields = list(entries[0].keys())
+        with open(path, 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
+            w.writeheader()
+            w.writerows(entries)
+        print(f'wrote {len(entries)} rows to {os.path.relpath(path, REPO)}',
+              file=sys.stderr)
+
+    extras = {}
+    hole_ranges = []
+    largest_holes = []
+    if args.by:
+        extras['breakdown'] = {'by': args.by,
+                               'rows': breakdown(addrs, inventory, rows,
+                                                 ported, args.by)}
+    if args.top > 0:
+        extras['top'] = top_stubs(rows, args.top)
+    if args.holes:
+        hole_ranges = find_holes(addrs, inventory)
+        largest_holes = sorted(hole_ranges,
+                               key=lambda r: (-(r[1] - r[0]), r[0]))[:20]
+        extras['holes'] = {
+            'count': len(hole_ranges),
+            'bytes': sum(end - start for start, end in hole_ranges),
+            'ranges': [{'address': f'0x{start:08X}', 'end': f'0x{end:08X}',
+                        'size': end - start} for start, end in largest_holes],
+        }
+
+    if args.format == 'json':
+        print(json.dumps({**stats, **extras}, indent=2))
+    elif args.format == 'csv':
+        print(','.join(str(stats[k]) for k in
+                       ('total_functions', 'exact', 'semantic', 'stub',
+                        'asm', 'non_asm', 'exact_percent', 'source_percent')))
+    else:
+        print(f'functions        {total:>6}')
+        print(f'  exact ports    {exact_n:>6}  ({pct(exact_n, total):.2f}%)')
+        print(f'  semantic ports {semantic_n:>6}')
+        print(f'  raw stubs      {stub_n:>6}')
+        print(f'source-backed    {exact_n + semantic_n:>6}  '
+              f'({pct(exact_n + semantic_n, total):.2f}% of functions, '
+              f'{pct(exact_bytes + semantic_bytes, total_bytes):.2f}% of bytes)')
+        if sections:
+            print(f'  non-asm        {cpp_n:>6}  '
+                  f'({pct(cpp_n, total):.2f}% of the {total} discovered)')
+            print(f'  asm            {asm_n:>6}  '
+                  f'({pct(asm_n, total):.2f}% of the {total} discovered)')
+            if unclassified:
+                print(f'  not in map     {len(unclassified):>6}  '
+                      f'(rebuild to classify)')
+        else:
+            print('  non-asm              ?  (no armlink map to classify from)')
+        if problems:
+            print(f'\n{len(problems)} list problem(s):')
+            for p in problems[:10]:
+                print(f'  {p}')
+        if args.by:
+            print_breakdown(args.by, extras['breakdown']['rows'])
+        if args.top > 0:
+            print_top(extras['top'])
+        if args.holes:
+            print_holes(hole_ranges, largest_holes)
+    return 1 if problems else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
