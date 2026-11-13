@@ -1,55 +1,113 @@
-# Generated from CLion C/C++ Code Style settings
+# Clang-format rules for the Momiji-S decompilation (source_repo/).
+#
+# The layout below matches what the ported code already looks like: 4-space
+# indent, Allman braces, 120 columns, unindented outer namespaces and the
+# pointer on the left of its name. Naming is NOT enforced here (clang-format
+# cannot); the naming rules that come from the Ghidra program `code.bin` are:
+#
+#   namespaces   PascalCase from the .typeinfo/function namespaces
+#                (Main, GameSys, Field, App::Tool, nn, gfl2, ctr, std)
+#   classes      PascalCase           (CommonApplication, DeviceManager)
+#   methods      PascalCase           (Initialize, GetServiceHandle, ReleaseDevices)
+#   unknown slot vfunc_<slot>         (vfunc_3, vfunc_4) in vtable order
+#   unknown func FUN_<address>        (FUN_003fc208), thunk_FUN_<address>
+#   members      camelCase            (gameManager, crossKeyCount)
+#   pointers     p<Name>              (pArcFileHeap, pButton)
+#   unknown data m_unk<offset>        (m_unk0a)
+#   unknown type UNK_TYPE / UNK_SIZE1 / UNK_SIZE2 / UNK_SIZE8 / UNK_RETURN from
+#                <non_matchings.h> for a slot whose width is known, type is not
+#   null pointer NULL                 never 0 or nullptr, when the operand is a
+#                pointer rather than an integer
+#   casts        none, outside the shapes notes/source_style.md §6 lists
+#   kernel/SDK   libctru spelling     (Handle, u32, Result, svcSleepThread)
+#
+# Include order mirrors the namespace tree in the image: the 3DS ABI (nn/ctr)
+# first, then the engine (gfl2), then the game modules (App, Field, NetLib,
+# ...), then flat project headers and quoted headers.
+#
+# Whitespace is never removed: include blocks keep their blank-line grouping,
+# comments are not reflowed, and blank lines between definitions and around
+# access specifiers are left exactly as written. Embedded `__asm` bodies are
+# whitespace-sensitive and clang-format has no assembler grammar, so those TUs
+# are skipped (build_tools/format.py) or kept inside `// clang-format off`/`on`.
 ---
 Language: Cpp
 BasedOnStyle: LLVM
+
+# --- indentation / line width ------------------------------------------------
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 120
+ContinuationIndentWidth: 4
+ConstructorInitializerIndentWidth: 4
+# outermost namespace bodies stay flush; nested ones are still indented
+NamespaceIndentation: Inner
 AccessModifierOffset: -4
+IndentCaseBlocks: true
+
+# --- braces (Allman) ---------------------------------------------------------
+BreakBeforeBraces: Allman
+BreakConstructorInitializers: AfterColon
+BreakInheritanceList: AfterColon
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AlwaysBreakTemplateDeclarations: Yes
+
+# --- spacing -----------------------------------------------------------------
+PointerAlignment: Left
+DerivePointerAlignment: false
+SpaceAfterCStyleCast: false
+SpaceInEmptyParentheses: false
+SpacesInAngles: Never
+SpacesInCStyleCastParentheses: false
+SpacesInContainerLiterals: false
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+
+# --- whitespace preservation (never strip what is written) -------------------
+ReflowComments: false
+AlignEscapedNewlines: DontAlign
+AlignTrailingComments: true
 AlignConsecutiveAssignments: false
 AlignConsecutiveDeclarations: false
 AlignOperands: false
-AlignTrailingComments: false
-AlwaysBreakTemplateDeclarations: Yes
-BraceWrapping: 
-  AfterCaseLabel: true
-  AfterClass: true
-  AfterControlStatement: true
-  AfterEnum: true
-  AfterFunction: true
-  AfterNamespace: true
-  AfterStruct: true
-  AfterUnion: true
-  AfterExternBlock: false
-  BeforeCatch: true
-  BeforeElse: true
-  BeforeLambdaBody: true
-  BeforeWhile: true
-  SplitEmptyFunction: true
-  SplitEmptyRecord: true
-  SplitEmptyNamespace: true
-BreakBeforeBraces: Custom
-BreakConstructorInitializers: AfterColon
-BreakConstructorInitializersBeforeComma: false
-ColumnLimit: 120
-ConstructorInitializerAllOnOneLineOrOnePerLine: false
-IncludeCategories: 
-  - Regex: '^<.*'
-    Priority: 1
-  - Regex: '^".*'
-    Priority: 2
-  - Regex: '.*'
-    Priority: 3
-IncludeIsMainRegex: '([-_](test|unittest))?$'
-IndentCaseBlocks: true
-IndentWidth: 4
-InsertNewlineAtEOF: true
-MacroBlockBegin: ''
-MacroBlockEnd: ''
+SeparateDefinitionBlocks: Leave
+EmptyLineBeforeAccessModifier: Leave
+EmptyLineAfterAccessModifier: Leave
+KeepEmptyLinesAtTheStartOfBlocks: true
 MaxEmptyLinesToKeep: 2
-NamespaceIndentation: All
-PointerAlignment: Left
-SpaceInEmptyParentheses: false
-SpacesInAngles: false
-SpacesInConditionalStatement: false
-SpacesInCStyleCastParentheses: false
-SpacesInParentheses: false
-TabWidth: 4
+InsertNewlineAtEOF: true
+KeepEmptyLinesAtEOF: true
+
+# --- includes (order follows the Ghidra namespace tree) ----------------------
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+IncludeIsMainRegex: '([-_](test|unittest))?$'
+IncludeCategories:
+  # nn:: / ctr:: - the 3DS kernel + service ABI (libctru spelling)
+  - Regex: '^<(nn|ctr)/'
+    Priority: 1
+  # gfl2:: engine + nw:: NintendoWare middleware
+  - Regex: '^<(gfl2|nw)/'
+    Priority: 2
+  # game modules, one category per top-level Ghidra namespace
+  - Regex: '^<(App|AppLib|app|applib|AppRenderingPipeLine|Field|NetApp|NetAppLib|NetLib|NetEvent|gflnet2|Savedata|ExtSavedata|pead|System|imgdb|pml|poke_3d|PokeTool|GameSys|Main|MoLive|MoLive\w*|mw|print|Sound|Battle|BattleFes|BattleInst|BattleSpot|BattleTree|BattleVideo\w*|BattleRoyalResult|btl|movie|item|itemman|trainer|PawnScript|Box|Config|Connection|Evolution|EndRoll|EggHatching|CaptureTutorial|DendouDemo)/'
+    Priority: 3
+  # flat project headers (<entry.h>, <operators.h>, <cstring.h>, ...)
+  - Regex: '^<[A-Za-z0-9_]+\.(h|hpp)>'
+    Priority: 4
+  # quoted project headers ("static_variables.h", "non_matchings.hpp")
+  - Regex: '^"'
+    Priority: 5
+  # anything else: C/C++ standard and RWSTD headers
+  - Regex: '.*'
+    Priority: 6
+
+# --- misc --------------------------------------------------------------------
+FixNamespaceComments: true
+SortUsingDeclarations: false
+SpaceBeforeParens: ControlStatements
 ...

@@ -1,0 +1,10 @@
+# Paths clang-format must not touch (relative to this file).
+# Generated, vendored or extracted content only; hand-written sources are
+# formatted, but files whose body is embedded `__asm` need an explicit
+# `// clang-format off` (see .clang-format).
+build/**
+build_tools/n3dsdisasm/**
+build_tools/toolchain/**
+disassembly/**
+resources/**
+src/stubs/**
