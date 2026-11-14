@@ -148,6 +148,11 @@ address,symbol
 # the vptr retail stores (CTR_DeviceManager 0x00648a64, nijiAllocator
 # 0x0064b928, nijiResidentAllocator 0x0064b9ac, SystemEventManager 0x0064b980).
 0x00648a5c,_ZTVN4gfl22ui17CTR_DeviceManagerE
+# gfl2::gfx::CommonGLE (0x00354a60, now plain C++): {offset_to_top, typeinfo}
+# group at 0x00648f98, the object's vptr retail stores is 0x00648fa0. The
+# destructor is the key function and is not defined by the port, so no _ZTV is
+# emitted anywhere.
+0x00648f98,_ZTVN4gfl23gfx9CommonGLEE
 0x0064b920,_ZTVN6System13nijiAllocatorE
 0x0064b978,_ZTVN6System18SystemEventManagerE
 0x0064b9a4,_ZTVN6System21nijiResidentAllocatorE

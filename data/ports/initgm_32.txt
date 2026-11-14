@@ -1,0 +1,25 @@
+# batch_32 of the GameSys::InitializeGlobalModules call tree
+# <stub> <image-symbol> <translation-unit> [semantic]
+# 15 of the 16 entries are byte-exact; gfl2::gfx::CommonGLE::CommonGLE is
+# `semantic` (lane evidence in src/gfl2/gfx/CommonGLE_ctor.cpp).
+#
+# ctr::ldrro / RO manager
+func_00173584 _ZN3ctr5ldrro7LoadCRREjPvj libs/3ds_sdk/src/ctr/ldrro/LoadCRR.cpp
+func_00173094 ROLoadCRR_Wrapper src/gfl2/ro/ROLoadCRR_Wrapper.cpp
+func_0034cd5c _ZN4gfl22ro9RoManager23InitializeStaticModulesEPNS_4heap11CtrHeapBaseEPNS_2fs16AsyncFileManagerEPKcS9_i src/gfl2/ro/RoManager_InitializeStaticModules.cpp
+# gfl2::util / gfl2::gfx
+func_003645c4 _ZN4gfl24util8BitArray10InitializeEjPNS_4heap11CtrHeapBaseE src/gfl2/util/BitArray_Initialize.cpp
+func_00363b74 _ZN4gfl24util15GLHeapAllocatorC1EP11CtrHeapBase src/gfl2/util/GLHeapAllocator_ctor.cpp
+func_00354a60 _ZN4gfl23gfx9CommonGLEC1Ev src/gfl2/gfx/CommonGLE_ctor.cpp semantic
+# System::nijiAllocator / nijiResidentAllocator
+func_003f6b1c _ZN6System13nijiAllocator19InitializeFreeListsEPN4gfl24heap11CtrHeapBaseE src/System/nijiAllocator_InitializeFreeLists.cpp
+func_003f7194 _ZN6System13nijiAllocatorC1EPN4gfl24heap11CtrHeapBaseEih src/System/nijiAllocator_ctor.cpp
+func_003f6f24 _ZN6System21nijiResidentAllocator14InitializeVramEPNS_11NijiMemHeapE src/System/nijiResidentAllocator_InitializeVram.cpp
+func_003f8a7c _ZN6System21nijiResidentAllocatorC1EPN4gfl24heap11CtrHeapBaseEih src/System/nijiResidentAllocator_ctor.cpp
+# nngx
+func_0027a9f8 _ZN4nngx14IsWideVramModeEv src/nngx/IsWideVramMode.cpp
+func_00546be8 nngxGetVramStartAddr src/nngx/GetVramStartAddr.cpp
+func_0016ec48 _ZN4nngx15InitFramebufferEPNS_11FramebufferE src/nngx/InitFramebuffer.cpp
+func_0016ee14 _ZN4nngx20InitFramebufferStateEPv src/nngx/InitFramebufferState.cpp
+func_0016f8f4 _ZN4nngx18InitCommandRequestEPNS_10CmdRequestE src/nngx/InitCommandRequest.cpp
+func_0016f948 _ZN4nngx17InitCommandBufferEPNS_12CmdBlockHeadE src/nngx/InitCommandBuffer.cpp
