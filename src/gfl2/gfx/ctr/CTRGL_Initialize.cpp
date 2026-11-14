@@ -38,8 +38,9 @@ extern "C" u32* nngxSetDefault(void* pState, u32 value);
 extern "C" void* func_003502a4(s32 region, s32 param1, s32 param2, s32 size);
 extern "C" void* func_00350338(s32 region, s32 param1, s32 param2, void* pBlock);
 
-// gfl2::gfx::GLMemory::GetAllocator (0x00357864). GLMemory.h types the result
-// u32*; every call site uses it as the gfl2::gfx::IGLAllocator* it returns.
+// gfl2::gfx::GLMemory::GetAllocator (0x00357864), spelled as the free function
+// its image symbol names: the body reads only the three allocator globals, so
+// no object is involved.
 extern "C" gfl2::gfx::IGLAllocator* _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
 
 namespace
