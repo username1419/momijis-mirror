@@ -10,16 +10,20 @@
 // (plain C, so unmangled).
 #include <gfl2/heap/MemoryRegionDescriptor.h>
 
+// Upper bound of the heap region window, the end of the address range the
+// resize helpers may grow into.
 extern "C" u32 GetMemoryRegionLimit()
 {
     return var_00690514.limit;
 }
 
+// Current size of the heap region window in bytes.
 extern "C" u32 GetMemoryRegionSize()
 {
     return var_00690514.size;
 }
 
+// Base address of the heap region window.
 extern "C" u32 GetMemoryRegionBase()
 {
     return var_00690514.base;

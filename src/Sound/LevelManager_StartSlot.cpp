@@ -20,6 +20,7 @@
 // the two alignment nops it kept in front of the second call, that accounts for
 // the 36 bytes.
 #include <nn/types.h>
+#include <nw/snd/SoundHeap.h>
 
 namespace
 {
@@ -49,7 +50,6 @@ struct LevelManagerView
 // Starts `soundId` in the level holder and returns its handle: (sound system,
 // level holder, sound id, -1).
 extern "C" u32 func_00364b7c(u32 pSoundSystem, u32 pLevelHolder, s32 soundId, s32 arg4);
-extern "C" u32 _ZN2nw3snd9SoundHeap8AddBlockEv(void* pThis); // nw::snd::SoundHeap::AddBlock, 0x002c5174
 
 extern "C" u32 func_003bb68c(void* pThis, s32 soundId)
 {
@@ -61,7 +61,7 @@ extern "C" u32 func_003bb68c(void* pThis, s32 soundId)
     }
 
     u32 handle = func_00364b7c(pLevelManager->m_unk04, pLevelManager->m_unk08, soundId, -1);
-    pSlot->blockToken = _ZN2nw3snd9SoundHeap8AddBlockEv((void*)(pLevelManager->m_unk08 + 0xc));
+    pSlot->blockToken = ((nw::snd::SoundHeap*)(pLevelManager->m_unk08 + 0xc))->AddBlock();
     pSlot->handle = handle;
     pSlot->soundId = (u32)soundId;
     return handle;

@@ -28,22 +28,27 @@ namespace snd
             // They are dispatched through the vtable word at their slot
             // offset because the ported class declarations do not carry the
             // parameter lists these calls have.
+            // Calls vfunc_19: nonzero once the stream is ready to be read from.
             inline u32 StreamIsReady(void* pStream) // +0x4c vfunc_19
             {
                 return ((u32(*)(void*))((void**)(*(void**)pStream))[0x13])(pStream);
             }
+            // Calls vfunc_3: the stream object's validity flag.
             inline u32 StreamIsValid(void* pStream) // +0x0c vfunc_3
             {
                 return ((u32(*)(void*))((void**)(*(void**)pStream))[0x3])(pStream);
             }
+            // Calls vfunc_16: moves the read position, `origin` 0 being the file start.
             inline void StreamSeek(void* pStream, u32 offset, u32 origin) // +0x40 vfunc_16
             {
                 ((void (*)(void*, u32, u32))((void**)(*(void**)pStream))[0x10])(pStream, offset, origin);
             }
+            // Calls vfunc_9: reads `size` bytes and returns the count, negative on failure.
             inline s32 StreamRead(void* pStream, void* pDst, u32 size) // +0x24 vfunc_9
             {
                 return ((s32(*)(void*, void*, u32))((void**)(*(void**)pStream))[0x9])(pStream, pDst, size);
             }
+            // Calls vfunc_14: releases the stream object.
             inline void StreamClose(void* pStream) // +0x38 vfunc_14
             {
                 ((void (*)(void*))((void**)(*(void**)pStream))[0xe])(pStream);

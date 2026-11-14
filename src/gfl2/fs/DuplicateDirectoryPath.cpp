@@ -15,9 +15,7 @@
 extern "C" void func_0034a45c(gfl2::fs::Result* pResult); // Result::Result
 extern "C" u32 strlen(const char* pStr);
 extern "C" char* strcpy(char* pDst, const char* pSrc);
-// gfl2::heap::GflHeapAllocMemoryBlock is still the raw stub at 0x001089d0.
-extern "C" void* _ZN4gfl24heap23GflHeapAllocMemoryBlockEPNS0_11CtrHeapBaseEi(gfl2::heap::CtrHeapBase* pHeapBase,
-                                                                             s32 size);
+// gfl2::heap::GflHeapAllocMemoryBlock (0x001089d0) is declared in CtrHeapBase.h.
 
 namespace gfl2
 {
@@ -41,7 +39,7 @@ namespace fs
             size = (last == '\\' || last == '/') ? length : length + 1;
         }
 
-        char* pDst = (char*)_ZN4gfl24heap23GflHeapAllocMemoryBlockEPNS0_11CtrHeapBaseEi(pHeap, size + 1);
+        char* pDst = (char*)gfl2::heap::GflHeapAllocMemoryBlock(pHeap, size + 1);
         if (pDst == 0)
         {
             result.AddError(Result::RESULT_ALLOCATION_FAILED);

@@ -19,6 +19,7 @@ namespace heap
 {
     namespace
     {
+        // Links `pBlock` in after `pWhere` in the address-ordered block list.
         __forceinline void InsertAfter(MemoryBlock* pWhere, MemoryBlock* pBlock)
         {
             pBlock->pPrev = pWhere;
@@ -27,6 +28,7 @@ namespace heap
             pWhere->pNext = pBlock;
         }
 
+        // Starts the free list with a single block that points at itself both ways.
         __forceinline void LinkFirst(MemoryRegion* pRegion, MemoryBlock* pBlock)
         {
             pBlock->pNext = pBlock;

@@ -7,10 +7,15 @@
 // vtables: 0x006489b8
 namespace gfl2
 {
+namespace heap
+{
+struct CtrHeapBase;
+}
 namespace ui
 {
 class Accelerometer;
 class Button;
+class DeviceImplementer;
 class Gyroscope;
 class TouchPanel;
 class VectorDevice;
@@ -19,7 +24,7 @@ class DeviceManager
 {
 public:
     virtual ~DeviceManager();                    // +0x00 0x0034e8e0 D1 / 0x0034e8bc D0
-    virtual void vfunc_2();                      // +0x08 0x00103e62 stub
+    virtual void Update();                       // +0x08 0x00103e62 stub
     virtual void vfunc_3();                      // +0x0c 0x00103e62 stub
     virtual void vfunc_4();                      // +0x10 0x00103e62 stub
     virtual void vfunc_5();                      // +0x14 0x00103e62 stub
@@ -30,6 +35,11 @@ public:
     TouchPanel * GetTouchPanel(u8);              // 0x004b4a18
     Accelerometer * GetAccelerometer(u8);        // 0x004b4a44
     VectorDevice * GetStick(u8);                 // 0x004b4a70
+    // Device factories used by CTR_DeviceManager::vfunc_7: allocate the table
+    // entry when it is empty, construct it and bump the matching count.
+    void CreateCrossKey(heap::CtrHeapBase * pHeap, s32 index, DeviceImplementer * pImplementer);  // 0x0034dd94
+    void CreateStick(heap::CtrHeapBase * pHeap, s32 index, DeviceImplementer * pImplementer);     // 0x0034e744
+    void CreateButton(heap::CtrHeapBase * pHeap, s32 index, DeviceImplementer * pImplementer);    // 0x0034e79c
 
 private:
     void ReleaseDevices();                       // 0x0034e170, body shared by D1 and D0

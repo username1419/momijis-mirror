@@ -14,17 +14,15 @@ namespace nngx
 void InitSubState1(u32* pValue);    // 0x004d2314
 void InitSubState2(u32* pValue);    // 0x0053b770
 void InitGpuRegisters(u32* pFlags); // 0x004d5428
+void InitSubState0(u32* pState);    // still a raw stub
 } // namespace nngx
-
-// nngx::InitSubState0 - still a raw stub.
-extern "C" void _ZN4nngx13InitSubState0EPj(void* pSubStates);
 
 namespace nngx
 {
 s32 InitSubStateModules(void* pSubStates)
 {
     var_0069c678 = (u32)pSubStates;
-    _ZN4nngx13InitSubState0EPj(pSubStates);
+    InitSubState0((u32*)pSubStates);
     InitSubState1((u32*)var_0069c678 + 1);
     InitSubState2((u32*)var_0069c678 + 2);
     InitGpuRegisters((u32*)var_0069c678 + 3);

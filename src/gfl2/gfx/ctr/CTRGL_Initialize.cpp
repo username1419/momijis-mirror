@@ -41,7 +41,6 @@ extern "C" void* func_00350338(s32 region, s32 param1, s32 param2, void* pBlock)
 // gfl2::gfx::GLMemory::GetAllocator (0x00357864), spelled as the free function
 // its image symbol names: the body reads only the three allocator globals, so
 // no object is involved.
-extern "C" gfl2::gfx::IGLAllocator* _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
 
 namespace
 {
@@ -66,12 +65,12 @@ void gfl2::gfx::ctr::CTRGL::Initialize(CTRGLConfig* pConfig)
     //      CTRCommandList records at +0x48 and +0x94 ----
     for (u32 i = 0; i < 2; i++)
     {
-        gfl2::gfx::IGLAllocator* pAllocator = _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
+        gfl2::gfx::IGLAllocator* pAllocator = gfl2::gfx::GLMemory::GetAllocator();
         void* pBuffer = pAllocator->AllocAligned(pConfig->dwUnk0, RENDER_TARGET_BLOCK_ALIGNMENT);
         u32 stride = gfl2::gfx::GetRenderTargetStride(pConfig->dwUnk4);
         // Retail picks the allocator again for the entry buffer, which
         // RenderTarget_Initialize spells u32*.
-        pAllocator = _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
+        pAllocator = gfl2::gfx::GLMemory::GetAllocator();
         u32* pEntries = (u32*)pAllocator->AllocAligned(stride, RENDER_TARGET_BLOCK_ALIGNMENT);
 
         gfl2::gfx::RenderTarget* pTarget = &aCommandList[i].renderTarget;
@@ -107,10 +106,9 @@ void gfl2::gfx::ctr::CTRGL::Initialize(CTRGLConfig* pConfig)
     desc.bFormat = pConfig->bUnk8;
 
     *pGfxUseCount = *pGfxUseCount + 1;
-    gfl2::gfx::IGLAllocator* pAllocator = _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
-    gfl2::gfx::Surface* pSurface = (gfl2::gfx::Surface*)pAllocator->Alloc(RENDER_TARGET_OBJECT_SIZE);
-    void* pCreatedTarget0 = NULL;
-    if (pSurface != NULL)
+    gfl2::gfx::IGLAllocator* pAllocator = gfl2::gfx::GLMemory::GetAllocator();
+    gfl2::gfx::Surface* pSurface = pAllocator->Alloc<gfl2::gfx::Surface>(RENDER_TARGET_OBJECT_SIZE);
+    gfl2::gfx::ctr::CTRSurfaceObject* pCreatedTarget0 = NULL;    if (pSurface != NULL)
     {
         pCreatedTarget0 = CreateRenderTarget(pSurface, &desc, 0);
     }
@@ -121,9 +119,9 @@ void gfl2::gfx::ctr::CTRGL::Initialize(CTRGLConfig* pConfig)
     desc.bFormat = pConfig->bUnk9;
 
     *pGfxUseCount = *pGfxUseCount + 1;
-    pAllocator = _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
-    pSurface = (gfl2::gfx::Surface*)pAllocator->Alloc(RENDER_TARGET_OBJECT_SIZE);
-    void* pCreatedTarget1 = NULL;
+    pAllocator = gfl2::gfx::GLMemory::GetAllocator();
+    pSurface = pAllocator->Alloc<gfl2::gfx::Surface>(RENDER_TARGET_OBJECT_SIZE);
+    gfl2::gfx::ctr::CTRSurfaceObject* pCreatedTarget1 = NULL;
     if (pSurface != NULL)
     {
         pCreatedTarget1 = CreateRenderTarget(pSurface, &desc, 0);

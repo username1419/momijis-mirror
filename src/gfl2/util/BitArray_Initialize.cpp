@@ -17,6 +17,7 @@ namespace heap
 } // namespace heap
 } // namespace gfl2
 
+// Bytes needed for `bits` bits: the whole bytes, plus one for a partial byte.
 static u32 CalcByteCount(u32 bits)
 {
     return (bits >> 3) + ((bits & 7) != 0 ? 1 : 0);

@@ -159,6 +159,11 @@ address,symbol
 # 0x00648da0 is {offset_to_top, typeinfo}; the object's vptr is 0x00648da8. The
 # destructor is the key function and stays a raw stub, so no _ZTV is emitted.
 0x00648da0,_ZTVN4gfl23gfx3ctr13DisplayWindowE
+# gfl2::gfx::Surface: same shape. Its constructor (plain C++ in
+# Surface_Surface.cpp) stores `_ZTV+8`; the group base at 0x00648f6c is
+# {offset_to_top, typeinfo} and the object's vptr is 0x00648f74. The destructor
+# is the key function and stays a raw stub, so no _ZTV is emitted.
+0x00648f6c,_ZTVN4gfl23gfx7SurfaceE
 0x0064b920,_ZTVN6System13nijiAllocatorE
 0x0064b978,_ZTVN6System18SystemEventManagerE
 0x0064b9a4,_ZTVN6System21nijiResidentAllocatorE

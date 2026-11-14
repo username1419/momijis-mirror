@@ -20,6 +20,7 @@
 #include <GameSys/GameSys.h>
 #include <GameSys/DeviceDate.h>
 #include <GameSys/InitializeGlobalModulesHelpers.h>
+#include <System/DressUp.h>
 #include <System/Language.h>
 #include <System/NotificationManager.h>
 #include <System/SystemEventManager.h>
@@ -41,12 +42,14 @@
 #include <gfl2/gfx/GFGLBase.h>
 #include <gfl2/gfx/IGLAllocator.h>
 #include <gfl2/ui/CTR_DeviceManager.h>
+#include <gfl2/renderingengine/scenegraph/SceneGraphManager.h>
 #include <gfl2/renderingengine/scenegraph/resource/ResourceManager.h>
 #include <gfl2/heap/CtrHeapBase.h>
 #include <gfl2/heap/HeapId.h>
 #include <gfl2/heap/Manager.h>
 #include <gfl2/heap/NwAllocator.h>
 #include <gfl2/base/Singleton.h>
+#include <nn/os/os.h>
 #include <print/SystemFont.h>
 #include <operators.h>
 #include <static_variables.h>
@@ -74,19 +77,9 @@ namespace
 } // namespace
 
 // --- callees that are still raw stubs in this tree --------------------------
-extern "C" void _ZN6System7DressUp12LoadArchivesEv(void);                                       // System::DressUp::LoadArchives
 extern "C" u8 func_0017533c(void);                                         // ctr::cfgu::GetRegion
-extern "C" void _ZN2nn2os20RegisterInputDevicesEv(void);                                       // nn::os::RegisterInputDevices
 extern "C" void func_0035ac50(void* pAllocator, void* pAllocator2, void* pShaderResource); // System::Layout::Initialize
 extern "C" void func_003fbfd8(const void* pInfo, unsigned int param);      // release-build assert-stop handler (`nop; b .`)
-extern "C" void _ZN5print27SystemFont_CreateBattleFontEPN4gfl24heap11CtrHeapBaseES3_(void* pHeap, void* pHeap2);                  // print::SystemFont_CreateBattleFont
-extern "C" void _ZN5print33SystemFont_SetLytSystemBattleFontEv(void);                                       // print::SystemFont_SetLytSystemBattleFont
-// 0x005a25fc, semantic port in src/gfl2/gfx/GLMemory_CreateFrameBuffer.cpp;
-// GLMemory.h now declares it, this TU keeps the mangled spelling.
-extern "C" void* _ZN4gfl23gfx8GLMemory17CreateFrameBufferEPvjhhh(
-    void* pInstanceAllocator, u32 format, u8 param1, u8 param2, u8 param3);
-extern "C" void _ZN4gfl23gfx20CreateRenderPipelineEPNS0_12IGLAllocatorEjjjj(void* pMemory, u32 param1, u32 param2, u32 param3, u32 param4); // CreateRenderPipeline
-extern "C" void* _ZN4gfl215renderingengine10scenegraph17SceneGraphManager6CreateEPNS_3gfx12IGLAllocatorEPj(void* pMemory, void* pConfig);               // SceneGraphManager::Create
 extern "C" s64 func_0010ef90(void);                                         // nn::svc::GetSystemTick (swi 0x28)
 
 // _processSystemTick (0x004b7e54): raw system tick -> microseconds, converted in
@@ -246,12 +239,15 @@ void InitializeGlobalModules(void)
     detail::InstanceAllocatorRelease(ppInstanceAllocator, pInstanceAllocatorCount);
 
     // ---- the three frame buffers and the render pipeline ----
-    pGameManager->aHandleList[0] = _ZN4gfl23gfx8GLMemory17CreateFrameBufferEPvjhhh(pGLMemoryState->aAllocators[0], 0x17, 4, 0xf, 0);
-    pGameManager->aHandleList[1] = _ZN4gfl23gfx8GLMemory17CreateFrameBufferEPvjhhh(pGLMemoryState->aAllocators[0], 0x18, 4, 0xf, 0);
-    pGameManager->aHandleList[2] = _ZN4gfl23gfx8GLMemory17CreateFrameBufferEPvjhhh(pGLMemoryState->aAllocators[0], 0x19, 4, 0xf, 0);
-    _ZN4gfl23gfx20CreateRenderPipelineEPNS0_12IGLAllocatorEjjjj(pGLMemoryState->aAllocators[0], 400, 0xf0, 0x100, 8);
+    pGameManager->aHandleList[0] =
+        gfl2::gfx::GLMemory::CreateFrameBuffer(pGLMemoryState->aAllocators[0], 0x17, 4, 0xf, 0);
+    pGameManager->aHandleList[1] =
+        gfl2::gfx::GLMemory::CreateFrameBuffer(pGLMemoryState->aAllocators[0], 0x18, 4, 0xf, 0);
+    pGameManager->aHandleList[2] =
+        gfl2::gfx::GLMemory::CreateFrameBuffer(pGLMemoryState->aAllocators[0], 0x19, 4, 0xf, 0);
+    gfl2::gfx::CreateRenderPipeline(pGLMemoryState->aAllocators[0], 400, 0xf0, 0x100, 8);
 
-    _ZN2nn2os20RegisterInputDevicesEv();                                       // nn::os::RegisterInputDevices
+    nn::os::RegisterInputDevices();
 
     pGameManager->uiDeviceManager =
         detail::NewHeapObject<gfl2::ui::CTR_DeviceManager>(pHeapBase, sizeof(gfl2::ui::CTR_DeviceManager), pHeapBase);
@@ -283,7 +279,8 @@ void InitializeGlobalModules(void)
     sceneGraphConfig.fUnk20 = 1.0f;
     sceneGraphConfig.dwUnk24 = 3;
 
-    _ZN4gfl215renderingengine10scenegraph17SceneGraphManager6CreateEPNS_3gfx12IGLAllocatorEPj(pGLMemoryState->aAllocators[0], &sceneGraphConfig);    // SceneGraphManager::Create
+    gfl2::renderingengine::scenegraph::SceneGraphManager::Create(pGLMemoryState->aAllocators[0],
+                                                                 (u32*)&sceneGraphConfig);
 
     detail::InstanceAllocatorAcquire(ppInstanceAllocator, pInstanceAllocatorCount, pGLMemoryState->aAllocators[0]);
     if (*ppResourceManager == 0)
@@ -317,12 +314,11 @@ void InitializeGlobalModules(void)
     pGameManager->heapBase =
         detail::CreateHeap(pCharaHeap, gfl2::heap::HEAP_ID_LOCAL, CHARA_RESIDENT_HEAP_SIZE, false, "CharaResident");
 
-    _ZN6System7DressUp12LoadArchivesEv();                                       // System::DressUp::LoadArchives
+    System::DressUp::LoadArchives();
 
-    void* pBattleFontHeap = gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_BATTLE_FONT);
-    _ZN5print27SystemFont_CreateBattleFontEPN4gfl24heap11CtrHeapBaseES3_(
-        gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_APP), pBattleFontHeap);
-    _ZN5print33SystemFont_SetLytSystemBattleFontEv();                                       // print::SystemFont_SetLytSystemBattleFont
+    gfl2::heap::CtrHeapBase* pBattleFontHeap = gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_BATTLE_FONT);
+    print::SystemFont_CreateBattleFont(gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_APP), pBattleFontHeap);
+    print::SystemFont_SetLytSystemBattleFont();
 
     pGameManager->bUnk44 = 0;
     System::SetScreenCapturePostPermission(System::SCREEN_CAPTURE_POST_DISABLED);

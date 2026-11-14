@@ -27,11 +27,16 @@
 //   +0x1f0  draw slots         [index*0x48] (2)
 //   +0x280  render states      [index*0x10] (4)
 //   +0x2a4  textures           [index*8] (2)
+#include <new>
+
 #include <nn/types.h>
+#include <gfl2/gfx/ctr/CTRGL.h>
+#include <gfl2/gfx/ctr/CTRVertexShader.h>
 #include <gfl2/gfx/DrawUtilImpl.h>
 #include <gfl2/gfx/GFGLBase.h>
 #include <gfl2/gfx/GLMemory.h>
 #include <gfl2/gfx/IGLAllocator.h>
+#include <gfl2/math/Matrix44.h>
 #include <cstring.h>
 #include <rodata_table.h>
 #include <strings_table.h>
@@ -41,35 +46,20 @@ extern "C" void __aeabi_memclr4(void* pDest, u32 size);
 extern "C" void* __aeabi_vec_ctor_nocookie_nodtor(void* pDest, void* pCtor, u32 size, u32 count);
 
 // Unported callees, called through their stub symbols.
-extern "C" void*
-_ZN4gfl23gfx3ctr18CreateVertexBufferEPNS0_12IGLAllocatorEiijhPKv(void* pCtrGl, u32 a, u32 b, u32 c, u32 d,
-                                                                 void* pBuf); // ctr::CreateVertexBuffer
-extern "C" void* _ZN4gfl23gfx3ctr17CreateIndexBufferEjjjhPKv(u32 size, u32 a, u32 b, u32 c,
-                                                             void* pBuf); // ctr::CreateIndexBuffer
-extern "C" void* _ZN4gfl23gfx3ctr5CTRGL21CreateConstantBuffer_EP21ConstantBufferElementjjPv(
-    void* pFormat, u32 size, u32 a, void* pData);                          // ctr::CTRGL::CreateConstantBuffer_
-extern "C" void* _ZN4gfl23gfx3ctr22CreateBlendStateObjectEv(void* pCtrGl); // ctr::CreateBlendStateObject
 extern "C" void* func_00353e1c(void);                                      // ctr::CTRRasterizerStateObject::Create
 extern "C" void* func_00353fe8(void);                                      // ctr::CTRDepthStencilStateObject::Create
 extern "C" void* func_00353b30(void* pCtrGl);                              // ctr::CreateSamplerStateObject
 extern "C" void* func_00353600(void* pCtrGl, void* pImageData, u32 a);     // ctr::CreateTextureFromInfo
-extern "C" void*
-_ZN4gfl23gfx3ctr15CTRVertexShader6CreateEPNS1_5CTRGLEjjPKc(void* pCtrGl, void* pCode, u32 size,
-                                                           void* pConsts); // ctr::CTRVertexShader::Create
-extern "C" void* _ZN4gfl23gfx3ctr17CreatePixelShaderEPvPKvj(void* pCtrGl, void* pCommands,
-                                                            u32 size);                     // ctr::CreatePixelShader
 extern "C" void func_00357bf8(void* pImageData, void* pAllocator);                         // ImageData::ImageData
 extern "C" void func_00357a80(void* pImageData, void* pData, u32 a);                       // ImageData::Initialize
-extern "C" void _ZN4gfl23gfx8DrawUtil4Impl11SetMatrix34EPKf(void* pThis, void* pMatrix34); // Impl::SetMatrix34
-extern "C" void _ZN4gfl24math8Matrix44C1Ev(void* pMatrix44);                               // math::Matrix44::Matrix44
-extern "C" void _ZN4gfl24math8Matrix44aSERKS1_(void* pDst, void* pSrc);                    // math::Matrix44::operator=
 extern "C" void InitTextureEnv(void* pTextureEnv);                                         // InitTextureEnv
 extern "C" void InitTextureEnvStage(void* pTextureEnvStage);                               // InitTextureEnvStage
 extern "C" void* BuildTextureEnvCommands(void* pTextureEnv, void* pCommandBuffer);         // BuildTextureEnvCommands
 extern "C" void* AlignCommandBuffer16(void* pCursor, u32 size);                            // AlignCommandBuffer16
 // Emits the two-word MOC command {1, 0x000f023c|0x000f023d} and returns p + 2.
 extern "C" void* func_0016f1f4(void* pCursor, u32 value);
-// Ported already (func_004d1c74: 5-byte record copy; ImageData dtor).
+// Ported already (func_004d1c74: 5-byte record copy). ImageData declares no
+// destructor in its header, so its symbol stays explicit.
 extern "C" void func_004d1c74(void* pDst, void* pSrc);
 extern "C" void _ZN4gfl23gfx9ImageDataD1Ev(void* pThis);
 
@@ -130,8 +120,8 @@ namespace gfx
             void* pVertexData = pAllocator->AllocAligned(vertexCount * 0x60, 0x80);
             *(void**)(pSlot + 0x200) = pVertexData;
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            *(void**)(pSlot + 0x1fc) = _ZN4gfl23gfx3ctr18CreateVertexBufferEPNS0_12IGLAllocatorEiijhPKv(
-                GFGLBase<ctr::CTRGL>::s_Gp, 0x30, vertexCount << 1, GL_BUFFER_USAGE, 0, pVertexData);
+            *(void**)(pSlot + 0x1fc) = gfl2::gfx::ctr::CreateVertexBuffer(
+                (IGLAllocator*)GFGLBase<ctr::CTRGL>::s_Gp, 0x30, vertexCount << 1, GL_BUFFER_USAGE, 0, pVertexData);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             if (poolCount < 1)
@@ -204,7 +194,7 @@ namespace gfx
             }
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pThis + index * 4 + 0x18) =
-                _ZN4gfl23gfx3ctr17CreateIndexBufferEjjjhPKv(vertexCount << 2, GL_BUFFER_USAGE, 0, 0, pIndexData);
+                gfl2::gfx::ctr::CreateIndexBuffer(vertexCount << 2, GL_BUFFER_USAGE, 0, 0, pIndexData);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             pAllocator->Free((void*)pIndexData);
 
@@ -218,20 +208,20 @@ namespace gfx
 
             u8* pState = pThis + index * 0x10;
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            *(void**)(pState + 0x30) = _ZN4gfl23gfx3ctr5CTRGL21CreateConstantBuffer_EP21ConstantBufferElementjjPv(
-                &format0, GL_BUFFER_USAGE, 0, 0);
+            *(void**)(pState + 0x30) = ((ctr::CTRGL*)GFGLBase<ctr::CTRGL>::s_Gp)->CreateConstantBuffer_(
+                (ConstantBufferElement*)&format0, GL_BUFFER_USAGE, 0, 0);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            *(void**)(pState + 0x34) = _ZN4gfl23gfx3ctr5CTRGL21CreateConstantBuffer_EP21ConstantBufferElementjjPv(
-                &format0, GL_BUFFER_USAGE, 0, 0);
+            *(void**)(pState + 0x34) = ((ctr::CTRGL*)GFGLBase<ctr::CTRGL>::s_Gp)->CreateConstantBuffer_(
+                (ConstantBufferElement*)&format0, GL_BUFFER_USAGE, 0, 0);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            *(void**)(pState + 0x38) = _ZN4gfl23gfx3ctr5CTRGL21CreateConstantBuffer_EP21ConstantBufferElementjjPv(
-                &format0, GL_BUFFER_USAGE, 0, 0);
+            *(void**)(pState + 0x38) = ((ctr::CTRGL*)GFGLBase<ctr::CTRGL>::s_Gp)->CreateConstantBuffer_(
+                (ConstantBufferElement*)&format0, GL_BUFFER_USAGE, 0, 0);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            *(void**)(pState + 0x3c) = _ZN4gfl23gfx3ctr5CTRGL21CreateConstantBuffer_EP21ConstantBufferElementjjPv(
-                &format1, GL_BUFFER_USAGE, 0, 0);
+            *(void**)(pState + 0x3c) = ((ctr::CTRGL*)GFGLBase<ctr::CTRGL>::s_Gp)->CreateConstantBuffer_(
+                (ConstantBufferElement*)&format1, GL_BUFFER_USAGE, 0, 0);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             // ---- blend / rasterizer / depth-stencil / sampler states ----
@@ -243,7 +233,7 @@ namespace gfx
             // SetStencilMask, +0x30 SetStencilOp, +0x34 Apply. +0x08 is the rasterizer's
             // and the sampler's Commit.
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            void* pBlendState = _ZN4gfl23gfx3ctr22CreateBlendStateObjectEv(GFGLBase<ctr::CTRGL>::s_Gp);
+            void* pBlendState = gfl2::gfx::ctr::CreateBlendStateObject();
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             *(void**)(pState + 0x280) = pBlendState;
             CallV1(pBlendState, 0x18, 0);
@@ -307,8 +297,8 @@ namespace gfx
             void* pShaderCode = pAllocator->AllocAligned(0x201, 0x80);
             __aeabi_memcpy(pShaderCode, str_005bab00, 0x201);
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            *(void**)(pThis + index * 8 + 0x20) = _ZN4gfl23gfx3ctr15CTRVertexShader6CreateEPNS1_5CTRGLEjjPKc(
-                GFGLBase<ctr::CTRGL>::s_Gp, pShaderCode, 0x201, shaderConstants);
+            *(void**)(pThis + index * 8 + 0x20) = ctr::CTRVertexShader::Create(
+                GFGLBase<ctr::CTRGL>::s_Gp, (u32)pShaderCode, 0x201, (const char*)shaderConstants);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             // Pixel shader: build the texture-environment command list into a scratch
@@ -347,7 +337,7 @@ namespace gfx
             u32 commandSize = ((u32)pCommands - (u32)commandBuffer) & ~3u;
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pThis + index * 8 + 0x24) =
-                _ZN4gfl23gfx3ctr17CreatePixelShaderEPvPKvj(GFGLBase<ctr::CTRGL>::s_Gp, commandBuffer, commandSize);
+                gfl2::gfx::ctr::CreatePixelShader(GFGLBase<ctr::CTRGL>::s_Gp, commandBuffer, commandSize);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             // The slot's two Matrix44s and its four colour floats. +0x14 caches the slot
@@ -355,8 +345,9 @@ namespace gfx
             u32 matrix44[0x10];
             u8 savedIndex = *(u8*)(pThis + 0x14);
             *(u8*)(pThis + 0x14) = (u8)index;
-            _ZN4gfl24math8Matrix44C1Ev(matrix44);
-            _ZN4gfl24math8Matrix44aSERKS1_(pThis + (u32)(*(u8*)(pThis + 0x14)) * 0xd0 + 0x50, matrix44);
+            new (matrix44) math::Matrix44();
+            *(math::Matrix44*)(pThis + (u32)(*(u8*)(pThis + 0x14)) * 0xd0 + 0x50) =
+                *(math::Matrix44*)matrix44;
 
             // Twelve floats (three rows); 0x00361914 is the 0x10-byte row ctor.
             f32 matrix34[12];
@@ -373,10 +364,11 @@ namespace gfx
             matrix34[9] = 0.0f;
             matrix34[10] = 1.0f;
             matrix34[11] = 0.0f;
-            _ZN4gfl23gfx8DrawUtil4Impl11SetMatrix34EPKf(pThis, matrix34);
+            SetMatrix34(matrix34);
 
-            _ZN4gfl24math8Matrix44C1Ev(matrix44);
-            _ZN4gfl24math8Matrix44aSERKS1_(pThis + (u32)(*(u8*)(pThis + 0x14)) * 0xd0 + 0xd0, matrix44);
+            new (matrix44) math::Matrix44();
+            *(math::Matrix44*)(pThis + (u32)(*(u8*)(pThis + 0x14)) * 0xd0 + 0xd0) =
+                *(math::Matrix44*)matrix44;
 
             f32* pColor = (f32*)(pThis + (u32)(*(u8*)(pThis + 0x14)) * 0xd0 + 0x110);
             pColor[0] = 1.0f;

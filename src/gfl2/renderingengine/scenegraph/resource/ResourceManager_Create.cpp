@@ -29,8 +29,6 @@ extern "C" void* __aeabi_vec_ctor_nocookie_nodtor(void* pDst, void* pCtor, u32 s
 
 // gfl2::gfx::GLMemory::Allocate @ 0x00357a08 and AddObject @ 0x005a33cc
 // (ported by batch_52), and the resource node constructor @ 0x00338288.
-extern "C" void* _ZN4gfl23gfx8GLMemory8AllocateEj(u32 size);
-extern "C" void _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(void* pPool, void** ppObject);
 extern "C" void _ZN4gfl215renderingengine10scenegraph8resource20IResourceNodeFactoryC1Ev(void* pThis);
 
 namespace gfl2
@@ -55,7 +53,7 @@ namespace renderingengine
                 // over the IResourceNodeFactory one the constructor stored.
                 void* CreateResource(u32 size, u32 vtable)
                 {
-                    void* pObject = _ZN4gfl23gfx8GLMemory8AllocateEj(size);
+                    void* pObject = gfl2::gfx::GLMemory::Allocate(size);
                     if (pObject != 0)
                     {
                         _ZN4gfl215renderingengine10scenegraph8resource20IResourceNodeFactoryC1Ev(pObject);
@@ -115,54 +113,54 @@ namespace renderingengine
                 void* pObject;
 
                 pObject = CreateResource(0x0c, 0x00647dec); // ShaderResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x10, 0x00647e6c); // TextureResourceNodeFactory
                 if (pObject != 0)
                 {
                     ((u8*)pObject)[0x0c] = 0; // the factory's own +0x0c flag byte
                 }
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647ce8); // MeshResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647ed8); // MaterialResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x10, 0x00647d34); // GfMdlResourceNodeFactory
                 if (pObject != 0)
                 {
                     ((u8*)pObject)[0x0c] = 1; // the factory's own +0x0c flag byte
                 }
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647ef8); // AnimationResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647f9c); // BlendShapeAnimationResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647e4c); // LocatorResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647f5c); // MotionConfigResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647e0c); // DrawEnvResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647e90); // LightSetResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647d98); // CameraResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647f7c); // CollisionMeshResourceNodeFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x0c, 0x00647e2c); // GfBinaryMdlDataPackFactory
-                _ZN4gfl23gfx8GLMemory9AddObjectEPvPS2_(&m_poolVtbl, &pObject);
+                gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 return this;
             }

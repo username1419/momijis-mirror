@@ -15,9 +15,11 @@
 // retail's except for the pSource/readFlags pair noted at the request fill.
 #include <nn/types.h>
 #include <gfl2/debug/Debug.h>
+#include <gfl2/fs/ArcFile.h>
 #include <gfl2/fs/AsyncFileManager.h>
 #include <gfl2/fs/Result.h>
 #include <gfl2/heap/CtrHeapBase.h>
+#include <nw/font/ResFont.h>
 #include <print/SystemFont.h>
 
 namespace gfl2
@@ -28,18 +30,17 @@ namespace heap
 }
 } // namespace gfl2
 
-// Unported callees, called through their stub symbols.
-extern "C" void* _ZN4gfl22fs16AsyncFileManager10GetArcFileEj(gfl2::fs::AsyncFileManager* pThis,
-                                                             u32 arcId); // GetArcFile
-// ArcFile::GetDataSize. The first argument is the hidden AAPCS sret slot (the
-// header returns gfl2::fs::Result by value); the rest are (this, pSize, entry, pHeap).
-extern "C" void _ZN4gfl22fs7ArcFile11GetDataSizeEPjjPNS_4heap11CtrHeapBaseE(gfl2::fs::Result* pResult, void* pArcFile,
-                                                                            u32* pSize, u32 entryIndex,
+// ArcFile::GetDataSize returns Result by value, i.e. through the hidden sret
+// pointer, which costs eight bytes over this 316-byte span; the call keeps its
+// explicit sret argument so the section still fits.
+extern "C" void _ZN4gfl22fs7ArcFile11GetDataSizeEPjjPNS_4heap11CtrHeapBaseE(gfl2::fs::Result* pResult,
+                                                                            void* pArcFile, u32* pSize,
+                                                                            u32 entryIndex,
                                                                             gfl2::heap::CtrHeapBase* pHeap);
-extern "C" void _ZN4gfl22fs16AsyncFileManager22SyncArcFileLoadDataBufEP21ArcFileLoadDataBufReq(
-    gfl2::fs::AsyncFileManager* pThis, void* pRequest); // SyncArcFileLoadDataBuf
-extern "C" void* _ZN2nw4font7ResFontC2Ev(void* pThis);  // ResFont::ResFont (returns `this` in r0)
-extern "C" bool _ZN2nw4font7ResFont11SetResourceEPv(void* pThis, void* pResource); // ResFont::SetResource
+
+// The base-object constructor has no callable C++ form (a C++ construction emits
+// the complete-object C1 symbol), so it keeps its image symbol.
+extern "C" void* _ZN2nw4font7ResFontC2Ev(void* pThis); // ResFont::ResFont (returns `this` in r0)
 
 void* operator new(u32 size, gfl2::heap::CtrHeapBase* pHeap);
 
@@ -76,7 +77,7 @@ extern "C" void func_003ceef0(print::SystemFont* pSystemFont, gfl2::heap::CtrHea
         return;
     }
 
-    void* pArcFile = _ZN4gfl22fs16AsyncFileManager10GetArcFileEj(gfl2::fs::AsyncFileManager::GetInstance(), 0x19);
+    gfl2::fs::ArcFile* pArcFile = gfl2::fs::AsyncFileManager::GetInstance()->GetArcFile(0x19);
 
     u32 dataSize = 0;
     gfl2::fs::Result result;
@@ -107,7 +108,7 @@ extern "C" void func_003ceef0(print::SystemFont* pSystemFont, gfl2::heap::CtrHea
     request.reserved30 = 0;
     request.reserved34 = 0;
     request.pCompleteEvent = 0;
-    _ZN4gfl22fs16AsyncFileManager22SyncArcFileLoadDataBufEP21ArcFileLoadDataBufReq(pFileManager, &request);
+    pFileManager->SyncArcFileLoadDataBuf((::ArcFileLoadDataBufReq*)&request);
 
     if (pSystemFont->pBattleFont != NULL)
     {
@@ -120,7 +121,7 @@ extern "C" void func_003ceef0(print::SystemFont* pSystemFont, gfl2::heap::CtrHea
         pFont = _ZN2nw4font7ResFontC2Ev(pFont);
     }
     pSystemFont->pBattleFont = pFont;
-    if (!_ZN2nw4font7ResFont11SetResourceEPv(pFont, pSystemFont->pBattleFontData))
+    if (!((nw::font::ResFont*)pFont)->SetResource(pSystemFont->pBattleFontData))
     {
         gfl2::debug::GFLassertStop(0, 0, 0);
     }

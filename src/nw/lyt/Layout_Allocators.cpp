@@ -28,17 +28,22 @@ namespace lyt
     // from the retail data tail as one two-element array, nw::lyt::s_pAllocator.
     extern os::IAllocator* s_pAllocator[2];
 
+    // Installs the layout allocator in slot 0, the slot the runtime allocates its
+    // own objects from.
     void Layout::SetAllocator(os::IAllocator* pAllocator)
     {
         s_pAllocator[0] = pAllocator;
     }
 
+    // Installs both allocator slots: slot 0 through SetAllocator, slot 1 with the
+    // caller's buffer.
     void Layout::Initialize(os::IAllocator* pAllocator, void* pData)
     {
         SetAllocator(pAllocator);
         s_pAllocator[1] = (os::IAllocator*)pData;
     }
 
+    // Allocates from slot 1, the buffer Initialize installed.
     void* Layout::Alloc(u32 size, u32 align)
     {
         return s_pAllocator[1]->Alloc(size, (u8)align);

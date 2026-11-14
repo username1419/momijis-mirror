@@ -25,13 +25,9 @@
 // from +0x04. Both forms fill the full 1816-byte span.
 #include <ctr/gsp.h>
 #include <nw/lyt/LayoutRuntimeBlock.h>
+#include <nw/ut/BinaryBlock.h>
 #include <rodata_table.h>
 
-extern "C" void _ZN2nw2ut9InitBlockEPNS0_11BinaryBlockEPvjh(void* pBlock, void* pBuffer, u32 size,
-                                                            u32 align); // nw::ut::InitBlock
-extern "C" void _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(void* pBlock, const void* pSrc,
-                                                              u32 size);             // nw::ut::AppendBlock
-extern "C" void _ZN2nw2ut10AlignBlockEPNS0_11BinaryBlockEj(void* pBlock, u32 align); // nw::ut::AlignBlock
 extern "C" u32 nngxGetPhysicalAddr(void* pAddr);                                     // nngxGetPhysicalAddr
 
 namespace nw
@@ -63,9 +59,9 @@ namespace lyt
         u32 total = (size1 + size2 + *(const u32*)(pGlyph + 0x1c) * 6) * 4 + 0x358;
 
         // ---- the 0x358-byte header block and the quad table behind it ----
-        _ZN2nw2ut9InitBlockEPNS0_11BinaryBlockEPvjh(pBlock->mainBlock, pBuffer, total, 1);
+        nw::ut::InitBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, pBuffer, total, 1);
         u8* pAux = (u8*)pBuffer + total;
-        _ZN2nw2ut9InitBlockEPNS0_11BinaryBlockEPvjh(pBlock->auxBlock, pAux, 0x28, 1);
+        nw::ut::InitBlock((nw::ut::BinaryBlock*)pBlock->auxBlock, pAux, 0x28, 1);
         u8* pQuadTable = pAux + 0x28;
 
         // 23 x 6 quads: {row, pattern, u, v}. The pattern table is re-read
@@ -88,7 +84,7 @@ namespace lyt
 
         ctr::gsp::StoreDataCacheWrapper((u32)pQuadTable, 0x8a0);
 
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, rod_005f915c, 0x140);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)rod_005f915c, 0x140);
 
         u32 cmd[14];
         const u8* pTpl = rod_005f8fa4;
@@ -111,14 +107,15 @@ namespace lyt
             // count minus one.
             cmd[3] = (chunk * 0x100000 - 0x100000) | 0xf02cc;
             cmd[0] = index;
-            _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, cmd, 0x10);
-            _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, pRes + off + index * 4 + 4, chunk * 4 - 4);
-            _ZN2nw2ut10AlignBlockEPNS0_11BinaryBlockEj(pBlock->mainBlock, 8);
+            nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)cmd, 0x10);
+            nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)(pRes + off + index * 4 + 4),
+                                chunk * 4 - 4);
+            nw::ut::AlignBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, 8);
             count = *(const u32*)(pHdr + 0x0c);
             index += chunk;
         }
 
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, pTpl, 8);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)pTpl, 8);
 
         // ---- string table 2: 8-byte entries, only the first word is
         // appended for the bulk of a chunk ----
@@ -136,12 +133,12 @@ namespace lyt
             cmd[3] = 0xf02d6 | (chunk * 0x100000 - 0x100000);
             cmd[1] = *(const u32*)(pRes + off + index * 8);
             cmd[0] = index;
-            _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, cmd, 0x10);
+            nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)cmd, 0x10);
             for (u32 i = 1; i < chunk; i++)
             {
-                _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, pRes + off + (index + i) * 8, 4);
+                nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)(pRes + off + (index + i) * 8), 4);
             }
-            _ZN2nw2ut10AlignBlockEPNS0_11BinaryBlockEj(pBlock->mainBlock, 8);
+            nw::ut::AlignBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, 8);
             count = *(const u32*)(pHdr + 0x14);
             index += chunk;
         }
@@ -158,7 +155,7 @@ namespace lyt
             cmd[2] = ((*(const u32*)(pRec + 0x0c) & 0xffffff) >> 0x10) | (*(const u32*)(pRec + 0x10) << 8);
             cmd[3] = (*(const u32*)(pRec + 0x0c) << 0x10) | ((*(const u32*)(pRec + 8) & 0xffffff) >> 8);
             cmd[4] = (*(const u32*)(pRec + 4) & 0xffffff) | (*(const u32*)(pRec + 8) << 0x18);
-            _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, cmd, 0x18);
+            nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)cmd, 0x18);
         }
 
         // ---- texture descriptor of the quad table ----
@@ -171,16 +168,16 @@ namespace lyt
         cmd[4] = (phys - (phys & 0xfffffff0)) & 0xfffffff;
         cmd[5] = *(const u32*)(pGpu + 0x50);
         cmd[6] = *(const u32*)(pGpu + 0x54);
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, cmd, 0x1c);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)cmd, 0x1c);
 
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, rod_005f934c, 0x94);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)rod_005f934c, 0x94);
 
         for (u32 i = 0; i < 6; i++)
         {
             cmd[i] = *(const u32*)(pTpl + 0x330 + i * 4);
         }
         cmd[4] = *(const u32*)(pGlyph + 8) | 0x7fff0000;
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, cmd, 0x18);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)cmd, 0x18);
 
         // ---- texture channel assignment: chanFill holds the four channel
         // indices of each coordinate, texChannel the flags per texture ----
@@ -260,13 +257,13 @@ namespace lyt
         cmd[8] = active - 1;
         cmd[10] = active - 1;
         cmd[12] = active;
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, cmd, 0x38);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)cmd, 0x38);
 
         cmd[0] = *(u32*)chanFill;
         cmd[1] = *(const u32*)(pTpl + 0x14);
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, cmd, 8);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)cmd, 8);
 
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, chanFill + 4, 0x18);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)(chanFill + 4), 0x18);
 
         // Per-texture GX enable flags; bit 8 (a third texture) and bit 16 (a
         // fifth) are the two the record's first word reports.
@@ -305,15 +302,15 @@ namespace lyt
         cmd[1] = *(const u32*)(pTpl + 0x384);
         cmd[2] = flags;
         cmd[3] = *(const u32*)(pTpl + 0x38c);
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, cmd, 0x10);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)cmd, 0x10);
 
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, rod_005f8fe4, 0x98);
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, rod_005f907c, 0x30);
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->mainBlock, rod_005f90dc, 0x18);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)rod_005f8fe4, 0x98);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)rod_005f907c, 0x30);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->mainBlock, (void*)rod_005f90dc, 0x18);
 
         pBlock->dwPhysicalAddr = phys & 0xfffffff0;
 
-        _ZN2nw2ut11AppendBlockEPNS0_11BinaryBlockEPvj(pBlock->auxBlock, rod_005f90f4, 0x28);
+        nw::ut::AppendBlock((nw::ut::BinaryBlock*)pBlock->auxBlock, (void*)rod_005f90f4, 0x28);
     }
 } // namespace lyt
 } // namespace nw

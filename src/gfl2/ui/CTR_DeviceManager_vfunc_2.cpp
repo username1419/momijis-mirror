@@ -32,7 +32,7 @@ extern "C"
     void func_0034e330(gfl2::ui::CTR_DeviceManager* pManager);
 }
 
-void gfl2::ui::CTR_DeviceManager::vfunc_2()
+void gfl2::ui::CTR_DeviceManager::Update()
 {
     s32 count = 0;
 

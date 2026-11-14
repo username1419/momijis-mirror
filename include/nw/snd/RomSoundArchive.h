@@ -25,6 +25,7 @@ namespace nw
 class nw::snd::RomSoundArchive
 {
 public:
+    RomSoundArchive();
     virtual ~RomSoundArchive();
     virtual s32 vfunc_2();                    // 0x08, returns 0
     virtual s32 vfunc_3();                    // 0x0c, returns 0x7c

@@ -22,6 +22,7 @@ namespace gfl2
 {
 namespace ui
 {
+    // Creates the cross-key device in slot `index` unless it already exists.
     void DeviceManager::CreateCrossKey(heap::CtrHeapBase* pHeap, s32 index, DeviceImplementer* pImplementer)
     {
         if (pCrossKey[index] == 0)
@@ -32,6 +33,7 @@ namespace ui
         }
     }
 
+    // Creates the stick device in slot `index` unless it already exists.
     void DeviceManager::CreateStick(heap::CtrHeapBase* pHeap, s32 index, DeviceImplementer* pImplementer)
     {
         if (pStick[index] == 0)
@@ -42,6 +44,7 @@ namespace ui
         }
     }
 
+    // Creates the button device in slot `index` unless it already exists.
     void DeviceManager::CreateButton(heap::CtrHeapBase* pHeap, s32 index, DeviceImplementer* pImplementer)
     {
         if (pButton[index] == 0)

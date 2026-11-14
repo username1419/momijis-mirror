@@ -30,7 +30,15 @@ class GLMemory
 public:
     GLMemory();                                  // 0x00357970 _ZN4gfl23gfx8GLMemoryC1Ev
     virtual ~GLMemory();                         // +0x00 0x00357a04 _ZN4gfl23gfx8GLMemoryD1Ev
-    IGLAllocator* GetAllocator(void);            // 0x00357864
+    // 0x00357864. Static: the body reads only the allocator globals, and call
+    // sites pass the size in r0 with no receiver.
+    static IGLAllocator* GetAllocator(void);
+    // 0x00357a08. Bumps the gfx use count and returns a size-byte block from the
+    // allocator GetAllocator picks.
+    static void* Allocate(u32 size);
+    // 0x005a33cc. Ghidra's name and class are wrong (the receiver is a node pool);
+    // only the symbol's spelling is GLMemory's.
+    static u32 AddObject(void* pPool, void** ppObject);
     static GLMemory* New(void);                  // 0x00352f2c (builds a ctr::CTRDisplayList)
     // 0x00352568. The boot call site passes the surface size and three spare
     // bytes; the definition only reads the format id and re-derives the size.
@@ -54,6 +62,9 @@ protected:
 };
 
 typedef char __size_check_GLMemory[(sizeof(GLMemory) == 0x8) ? 1 : -1];
+
+// 0x00354b24: build the boot render pipeline over the GL allocator.
+void CreateRenderPipeline(IGLAllocator* pAllocator, u32 param1, u32 param2, u32 param3, u32 param4);
 }
 }
 

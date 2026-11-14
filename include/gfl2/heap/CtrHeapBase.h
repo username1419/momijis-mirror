@@ -16,6 +16,9 @@ struct CtrHeapBase : GflHeapBase {
     nn::fnd::ExpHeapBase* startHeapInner;
 };
 
+void* GflHeapAllocMemoryBlock(CtrHeapBase* pHeapBase, s32 size); // 0x001089d0
+void GflHeapFreeMemoryBlock(void* pBlock);                       // 0x00360758
+
 }
 
 }

@@ -22,6 +22,7 @@
 #include <ctr/gpu_regs.h>
 #include <ctr/gsp.h>
 #include <nn/gx/gx.h>
+#include <nngx/initgm37.h>
 #include <nngx/initgm39.h>
 #include <nngx/nngx.h>
 
@@ -31,16 +32,9 @@ extern "C"
     s32 nngxInitRenderState(void* pHeap);                        // nngx::InitRenderState
     s32 nngxInitStateList(void* pStateList);                     // nngx::InitStateList
     s32 nngxInitCmdlistStorage(void* pStorage);                  // nngx::InitCmdlistStorage
-    s32 _ZN4nngx17InitRegisterCacheEPv(void* pRegisterCache);    // nngx::InitRegisterCache
-    s32 _ZN4nngx19InitDisplayListPoolEPv(void* pPool);           // nngx::InitDisplayListPool
-    s32 _ZN4nngx19InitSubStateModulesEPv(void* pModules);        // nngx::InitSubStateModules
     u32 FUN_005438bc(void);                                      // src/nngx/func_005438bc.cpp
     void InitializeGPUDevice(void);                              // src/nngx/InitializeGPUDevice.cpp
-    s32 _ZN4nngx21IsGspRelayQueueSharedEv(void);                 // nngx::IsGspRelayQueueShared
     void* func_0027a650(void);                                   // GPU context mode word (+0x0c)
-    void _ZN4nngx20EnterCriticalSectionEv(void); // nngx::EnterCriticalSection
-    void _ZN4nngx20LeaveCriticalSectionEv(void); // nngx::LeaveCriticalSection
-    void _ZN4nngx16WaitGspInterruptEv(void);     // nngx::WaitGspInterrupt
     u64 func_0010ef90(void);                     // nn::svc::GetSystemTick (svc 0x28)
 }
 
@@ -126,12 +120,12 @@ bool nngxInitialize(nngxAllocator pAllocMemory, nngxDeallocator pFreeMemory)
     {
         goto fail;
     }
-    result = _ZN4nngx17InitRegisterCacheEPv((u8*)pHeap + 0x10cc);
+    result = nngx::InitRegisterCache((u8*)pHeap + 0x10cc);
     if (result < 0)
     {
         goto fail;
     }
-    result = _ZN4nngx19InitDisplayListPoolEPv((u8*)pHeap + 0x2840);
+    result = nngx::InitDisplayListPool((u8*)pHeap + 0x2840);
     if (result < 0)
     {
         goto fail;
@@ -181,7 +175,7 @@ bool nngxInitialize(nngxAllocator pAllocMemory, nngxDeallocator pFreeMemory)
     {
         goto fail;
     }
-    result = _ZN4nngx19InitSubStateModulesEPv((u8*)pHeap + 0x30ec);
+    result = nngx::InitSubStateModules((u8*)pHeap + 0x30ec);
     if (result < 0)
     {
         goto fail;
@@ -193,7 +187,7 @@ bool nngxInitialize(nngxAllocator pAllocMemory, nngxDeallocator pFreeMemory)
     pAllocator->dwUnk0x14 = bufferAddr;
 
     InitializeGPUDevice();
-    bSharedQueue = _ZN4nngx21IsGspRelayQueueSharedEv() != 0;
+    bSharedQueue = nngx::IsGspRelayQueueShared() != 0;
     pState->pUnk0x14 = func_0027a650(); // GPU context mode word (+0x0c)
     nngx::SetGpuHandler((void*)GPU_HANDLER_0, 0);
     nngx::SetGpuHandler((void*)GPU_HANDLER_1, 1);
@@ -398,9 +392,9 @@ bool nngxInitialize(nngxAllocator pAllocMemory, nngxDeallocator pFreeMemory)
             pState->bCmdlistActive = 1;
             if (pCmdlist->dwMode == 0x300)
             {
-                _ZN4nngx20EnterCriticalSectionEv();
+                nngx::EnterCriticalSection();
                 nngx::ExecuteCmdlist();
-                _ZN4nngx20LeaveCriticalSectionEv();
+                nngx::LeaveCriticalSection();
             }
         }
     }
@@ -430,7 +424,7 @@ bool nngxInitialize(nngxAllocator pAllocMemory, nngxDeallocator pFreeMemory)
                 break;
             }
         }
-        _ZN4nngx16WaitGspInterruptEv();
+        nngx::WaitGspInterrupt();
     }
 
     if (bSharedQueue && pAllocator->pfnFree != 0)
@@ -441,7 +435,7 @@ bool nngxInitialize(nngxAllocator pAllocMemory, nngxDeallocator pFreeMemory)
     pCmdlist = pState->pActiveCmdlist;
     if (pCmdlist != 0)
     {
-        _ZN4nngx20EnterCriticalSectionEv();
+        nngx::EnterCriticalSection();
         if (pState->bCmdlistActive == 0)
         {
             pState->bUnk0x12 = 0;
@@ -454,7 +448,7 @@ bool nngxInitialize(nngxAllocator pAllocMemory, nngxDeallocator pFreeMemory)
             *(u8*)(pCmdlist->dwEntryBase + pCmdlist->dwUnk0x24 * 0x1c - 0x1a) = 1;
             pState->bUnk0x18 = 1;
         }
-        _ZN4nngx20LeaveCriticalSectionEv();
+        nngx::LeaveCriticalSection();
     }
 
     nngxBindCmdlist(0);

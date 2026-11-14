@@ -17,6 +17,8 @@ namespace nw
 {
 namespace ut
 {
+    // Starts the bump allocator on the caller's buffer, aligning the data start up
+    // to 4 bytes and rounding the capacity down to 8.
     void InitBlock(BinaryBlock* pBlock, void* pStart, u32 size, u8 flag)
     {
         u32 dataAddress = ((u32)pStart + 3) & ~3u;
@@ -29,12 +31,14 @@ namespace ut
         pBlock->pData = (void*)dataAddress;
     }
 
+    // Copies one block onto the end of the buffer and advances the offset past it.
     void AppendBlock(BinaryBlock* pBlock, void* pData, u32 size)
     {
         __aeabi_memcpy((u8*)pBlock->pData + pBlock->dwOffset, pData, size);
         pBlock->dwOffset += size;
     }
 
+    // Rounds the offset up to the requested alignment, zeroing the padding it skips.
     void AlignBlock(BinaryBlock* pBlock, u32 align)
     {
         u32 offset = pBlock->dwOffset;

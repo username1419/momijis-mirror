@@ -57,6 +57,7 @@ namespace gfx
         }
     }
 
+    // Width of the surface layout the format id names.
     u32 GetFormatWidth(u32 format)
     {
         u32 index = format & 0xff;
@@ -64,6 +65,7 @@ namespace gfx
         return pInfo->width;
     }
 
+    // Height of the surface layout the format id names.
     u32 GetFormatHeight(u32 format)
     {
         u32 index = format & 0xff;

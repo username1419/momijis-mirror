@@ -17,8 +17,8 @@ extern "C" void nnMain()
     GameSys::GameManager* gameManager = gfl2::base::SingletonAccessor<GameSys::GameManager>::GetInstance();
     gfl2::ui::DeviceManager* deviceManager = gameManager->GetUiDeviceManager();
     gfl2::ui::Button* debugButton = deviceManager->GetButton(0);
-    deviceManager->vfunc_2();
-    deviceManager->vfunc_2();
+    deviceManager->Update();
+    deviceManager->Update();
     bool buttonHold = debugButton->IsHold(kDebugPacingKeyMask, ::INPUT_STATE_ID_CURRENT);
     if (buttonHold)
     {

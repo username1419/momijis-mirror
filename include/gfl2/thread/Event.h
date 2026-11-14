@@ -38,8 +38,12 @@ private:
     EventAdapter3ds* pAdapter;     // 0x04
 
 public:
+    Event(heap::CtrHeapBase* pHeap);   // 0x00367a68
+
     // 0x003679ac: pAdapter = new (pHeap) EventAdapter3ds().
     void Initialize();
+
+    void Signal();  // 0x00367a1c: pAdapter->vfunc_2()
 
     s32 Wait()
     {

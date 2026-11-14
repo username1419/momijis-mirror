@@ -145,6 +145,8 @@ extern "C" __declspec(noinline) u32* func_0016ecfc(u32* p, s32 flag)
     return p;
 }
 
+// Emits the whole matrix-setup block into the caller's command stream and returns
+// the cursor past it.
 u32* nngx::BuildMatrixCommandBlock(u32* p)
 {
     u32 zero = 0;

@@ -32,16 +32,20 @@ namespace Sound
 {
 namespace System
 {
+    // Stops every sound: the sound system releases its actors as it moves to
+    // output mode 0.
     void StopAll(void* pSystem)
     {
         ((SystemView*)pSystem)->m_pSoundSystem->SetOutput(0);
     }
 
+    // Moves the sound system to output mode 1.
     void SetOutput1(void* pSystem)
     {
         ((SystemView*)pSystem)->m_pSoundSystem->SetOutput(1);
     }
 
+    // Moves the sound system to output mode 2.
     void SetOutput2(void* pSystem)
     {
         ((SystemView*)pSystem)->m_pSoundSystem->SetOutput(2);

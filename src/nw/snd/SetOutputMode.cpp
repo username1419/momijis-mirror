@@ -22,7 +22,6 @@
 #include <nw/snd/internal/driver/CommandQueue.h>
 
 // Stub: CommandBuffer::AllocCommand is not ported yet.
-extern "C" u8* _ZN2nw3snd8internal6driver13CommandBuffer12AllocCommandEj(void* pBuffer, u32 size);
 
 namespace nw
 {
@@ -61,7 +60,7 @@ extern "C" void func_002bcee0(void* pSystem, u32 mode)
     // ---- driver command 0x3a, parameter 8 ----
     nw::snd::internal::driver::CommandBuffer* pBuffer =
         (nw::snd::internal::driver::CommandBuffer*)nw::snd::internal::driver::GetCommandBufferInstance();
-    u8* pCmd = _ZN2nw3snd8internal6driver13CommandBuffer12AllocCommandEj(pBuffer, 5);
+    u8* pCmd = (u8*)pBuffer->AllocCommand(5);
     // The command header takes the queue cursor (+0x184, CommandBuffer::m_cursor,
     // private in the header), the id byte at +0x04 and one word argument.
     *(u32*)(pCmd + 0xc) = *(u32*)((u8*)pBuffer + 0x184);

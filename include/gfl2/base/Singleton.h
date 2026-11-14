@@ -1,30 +1,42 @@
-//
-// Created by dm on 26/09/2026.
-//
-
 #ifndef MOMIJIS_SINGLETON_H
 #define MOMIJIS_SINGLETON_H
-#include </home/dm/projects/rev_eng/pkmn_us/source_repo/libs/3ds_sdk/include/nn/types.h>
+
+#include <nn/types.h>
+#include <gfl2/debug/Debug.h>
 
 namespace gfl2
 {
-    namespace base
+namespace base
+{
+    // The instance slot of Singleton<T> lives in the retail data tail (0x006a39xx),
+    // so each instantiation names its own address and the template itself stays
+    // empty: the base adds no data and therefore cannot move the vptr.
+    template <class T>
+    struct SingletonSlot;
+
+    // The empty singleton base: its constructor is what publishes `this` into the
+    // slot (and stops when an instance already exists). Derived classes see it
+    // inlined ahead of their own vptr store, exactly as retail schedules it.
+    template <class T>
+    class Singleton
     {
-        template<class T>
-        class Singleton
+    protected:
+        Singleton()
         {
-            T* m_instance;
-        };
+            GFL_ASSERT_STOP(*SingletonSlot<T>::Get() == 0);
+            *SingletonSlot<T>::Get() = (T*)this;
+        }
+    };
 
-        template<class T>
-        class SingletonAccessor
-        {
-            static Singleton<T> m_singleton;
-            public:
-            static T* GetInstance();
-        };
-    }
-}
+    template <class T>
+    class SingletonAccessor
+    {
+        static Singleton<T> m_singleton;
 
+    public:
+        static T* GetInstance();
+    };
+} // namespace base
+} // namespace gfl2
 
 #endif // MOMIJIS_SINGLETON_H

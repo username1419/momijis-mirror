@@ -17,7 +17,7 @@
 //
 // Every virtual is currently defined by an out-of-line __asm TU that pins the
 // retail bytes (one .emb_text per TU). Do not define one in C++ without
-// accounting for the _ZTV emission rule in notes/vfunc_porting.md.
+// accounting for the _ZTV emission rule in notes/vtable_porting.md.
 namespace MoLive
 {
     class Stream

@@ -30,6 +30,8 @@ namespace nw
 {
 namespace snd
 {
+    // Resolves a file id to its file record, through the reader and, when the
+    // stream-file object is open, its file virtual as well.
     u32 SoundArchive::ReadFileInfo(u32 id, void* pInfo)
     {
         u32 result = ((internal::SoundArchiveFileReader*)m_pFileReader)->GetFilePosById(id, (u32*)pInfo);
@@ -44,6 +46,8 @@ namespace snd
         return result;
     }
 
+    // Resolves a group id to its {first id, last id, entry pointer} record, through
+    // the reader and, when the stream-file object is open, its group virtual as well.
     u32 SoundArchive::ReadGroupInfo(u32 id, void* pInfo)
     {
         u32 result = ((internal::SoundArchiveFileReader*)m_pFileReader)->GetGroupInfo(id, pInfo);

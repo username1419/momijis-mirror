@@ -32,9 +32,7 @@
 #include <operators.h>
 #include <new>
 
-// operator new[] (u32, gfl2::heap::CtrHeapBase*) @ 0x004d1b04 and the array
-// helper @ 0x00100050.
-extern "C" void* _ZnajPN4gfl24heap11CtrHeapBaseE(u32 size, gfl2::heap::CtrHeapBase* pHeap);
+// The array helper @ 0x00100050.
 extern "C" void* __aeabi_vec_ctor_nocookie_nodtor(void* pDst, void* pCtor, u32 size, u32 count);
 
 namespace NetLib
@@ -121,7 +119,7 @@ namespace Error
         }
         m_p04 = pHead;
 
-        ListEntry* pItems = (ListEntry*)_ZnajPN4gfl24heap11CtrHeapBaseE(3 * sizeof(ListEntry), pListHeap);
+        ListEntry* pItems = new (pListHeap) ListEntry[3];
         if (pItems != 0)
         {
             __aeabi_vec_ctor_nocookie_nodtor(pItems, (void*)0x005a3ba8, sizeof(ListEntry), 3);

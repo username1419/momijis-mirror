@@ -7,28 +7,19 @@
 //
 // Image symbol: _ZN6System30SetScreenCapturePostPermissionENS_27ScreenCapturePostPermissionE
 //
-// The mutex pair is still an embedded-asm port (libs/3ds_sdk/src/ctr/aptu/) that
-// ctr/aptu.h does not declare, so it is declared here by its image symbol.
+// The mutex pair is an embedded-asm port under libs/3ds_sdk/src/ctr/aptu/,
+// declared in ctr/aptu.h.
 #include <ctr/aptu.h>
 #include <nn/types.h>
 #include <System/ScreenCapture.h>
-
-namespace ctr
-{
-namespace aptu
-{
-    extern "C" void _ZN3ctr4aptu18AcquireGlobalMutexEv(void); // AcquireGlobalMutex @ 0x00107d1c
-    extern "C" void _ZN3ctr4aptu18ReleaseGlobalMutexEv(void); // ReleaseGlobalMutex @ 0x00107e14
-} // namespace aptu
-} // namespace ctr
 
 namespace System
 {
 nn::Result SetScreenCapturePostPermission(ScreenCapturePostPermission permission)
 {
-    ctr::aptu::_ZN3ctr4aptu18AcquireGlobalMutexEv();
+    ctr::aptu::AcquireGlobalMutex();
     nn::Result result = ctr::aptu::SetScreenCapturePostPermission((ctr::aptu::ScreenCapturePostPermission)permission);
-    ctr::aptu::_ZN3ctr4aptu18ReleaseGlobalMutexEv();
+    ctr::aptu::ReleaseGlobalMutex();
     return result;
 }
 } // namespace System

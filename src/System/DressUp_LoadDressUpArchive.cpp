@@ -28,29 +28,20 @@
 #include <System/DressUp.h>
 
 #include <gfl2/debug/Debug.h>
+#include <gfl2/fs/ArcFile.h>
 #include <gfl2/fs/AsyncFileManager.h>
+#include <gfl2/fs/BinLinkerAccessor.h>
 #include <gfl2/fs/Result.h>
 #include <gfl2/heap/CtrHeapBase.h>
 #include <gfl2/thread/ThreadStatic.h>
 #include <static_variables.h>
 
-extern "C" void _ZN4gfl22fs16AsyncFileManager17AddArcFileOpenReqEP14ArcFileOpenReq(gfl2::fs::AsyncFileManager* pThis,
-                                                                                   void* pRequest); // AddArcFileOpenReq
-extern "C" void
-_ZN4gfl22fs16AsyncFileManager21AddArcFileLoadDataReqEP18ArcFileLoadDataReq(gfl2::fs::AsyncFileManager* pThis,
-                                                                           void* pRequest); // AddArcFileLoadDataReq
+// MessageArcId is only ever an opaque enum declaration (a defined enum would
+// mangle as its underlying type and lose retail's `12MessageArcId` spelling), so
+// the call cannot go through the header declaration.
 extern "C" u32
 _ZN4gfl22fs16AsyncFileManager21IsArcFileOpenFinishedE12MessageArcId(gfl2::fs::AsyncFileManager* pThis,
-                                                                    u32 msgArcId); // IsArcFileOpenFinished
-extern "C" u32 _ZNK4gfl22fs16AsyncFileManager25IsArcFileLoadDataFinishedEPPv(gfl2::fs::AsyncFileManager* pThis,
-                                                                             void* pDst); // IsArcFileLoadDataFinished
-extern "C" void* _ZN4gfl22fs16AsyncFileManager10GetArcFileEj(gfl2::fs::AsyncFileManager* pThis,
-                                                             u32 arcId); // GetArcFile
-extern "C" void _ZNK4gfl22fs7ArcFile12GetDataCountEPj(gfl2::fs::Result* pResult, void* pArcFile,
-                                                      u32* pCount);                   // ArcFile::GetDataCount
-extern "C" u32 _ZNK4gfl22fs17BinLinkerAccessor10GetDataMaxEv(void* pAccessor);        // BinLinkerAccessor::GetDataMax
-extern "C" u32 _ZNK4gfl22fs17BinLinkerAccessor7GetDataEh(void* pAccessor, u32 index); // BinLinkerAccessor::GetData
-extern "C" void _ZN4gfl26thread12ThreadStatic12CurrentSleepEi(s32 milliSeconds);      // ThreadStatic::CurrentSleep
+                                                                    u32 msgArcId);
 
 void* operator new[](u32 size, gfl2::heap::CtrHeapBase* pHeap);
 
@@ -223,14 +214,14 @@ namespace DressUp
                 // Queue the message archive and one open request per entry archive.
                 OpenReq request;
                 FillOpenReq(&request, pSlot, pSlot->messageArcId);
-                _ZN4gfl22fs16AsyncFileManager17AddArcFileOpenReqEP14ArcFileOpenReq(pAsyncFileManager, &request);
+                pAsyncFileManager->AddArcFileOpenReq((::ArcFileOpenReq*)&request);
 
                 for (u32 i = 0; i < ARC_ID_COUNT; i++)
                 {
                     if (pSlot->pArcIds[i] >= 0)
                     {
                         FillOpenReq(&request, pSlot, (DressUpArcId)pSlot->pArcIds[i]);
-                        _ZN4gfl22fs16AsyncFileManager17AddArcFileOpenReqEP14ArcFileOpenReq(pAsyncFileManager, &request);
+                        pAsyncFileManager->AddArcFileOpenReq((::ArcFileOpenReq*)&request);
                     }
                 }
                 pSlot->state = pSlot->state + 1;
@@ -241,7 +232,7 @@ namespace DressUp
                 if (_ZN4gfl22fs16AsyncFileManager21IsArcFileOpenFinishedE12MessageArcId(pAsyncFileManager,
                                                                                         pSlot->messageArcId) == 0)
                 {
-                    _ZN4gfl26thread12ThreadStatic12CurrentSleepEi(1);
+                    gfl2::thread::ThreadStatic::CurrentSleep(1);
                     continue;
                 }
 
@@ -258,13 +249,13 @@ namespace DressUp
                 }
                 if (!bAllOpened)
                 {
-                    _ZN4gfl26thread12ThreadStatic12CurrentSleepEi(1);
+                    gfl2::thread::ThreadStatic::CurrentSleep(1);
                     continue;
                 }
 
                 LoadDataReq request;
                 FillLoadDataReq(&request, pSlot, pSlot->messageArcId, 0, &pSlot->pBlob, 4);
-                _ZN4gfl22fs16AsyncFileManager21AddArcFileLoadDataReqEP18ArcFileLoadDataReq(pAsyncFileManager, &request);
+                pAsyncFileManager->AddArcFileLoadDataReq((::ArcFileLoadDataReq*)&request);
 
                 for (u32 i = 0; i < ARC_ID_COUNT; i++)
                 {
@@ -274,35 +265,29 @@ namespace DressUp
                     }
 
                     u32 dataCount = 0;
-                    gfl2::fs::Result result;
-                    void* pArcFile =
-                        _ZN4gfl22fs16AsyncFileManager10GetArcFileEj(pAsyncFileManager, (u32)pSlot->pArcIds[i]);
-                    _ZNK4gfl22fs7ArcFile12GetDataCountEPj(&result, pArcFile, &dataCount);
+                    gfl2::fs::ArcFile* pArcFile = pAsyncFileManager->GetArcFile((u32)pSlot->pArcIds[i]);
+                    gfl2::fs::Result result = pArcFile->GetDataCount(&dataCount);
 
                     FillLoadDataReq(&request, pSlot, (DressUpArcId)pSlot->pArcIds[i], dataCount - 3,
                                     &pSlot->pLoadData0[i], 8);
-                    _ZN4gfl22fs16AsyncFileManager21AddArcFileLoadDataReqEP18ArcFileLoadDataReq(pAsyncFileManager,
-                                                                                               &request);
+                    pAsyncFileManager->AddArcFileLoadDataReq((::ArcFileLoadDataReq*)&request);
 
                     FillLoadDataReq(&request, pSlot, (DressUpArcId)pSlot->pArcIds[i], dataCount - 2,
                                     &pSlot->pLoadData1[i], 8);
-                    _ZN4gfl22fs16AsyncFileManager21AddArcFileLoadDataReqEP18ArcFileLoadDataReq(pAsyncFileManager,
-                                                                                               &request);
+                    pAsyncFileManager->AddArcFileLoadDataReq((::ArcFileLoadDataReq*)&request);
 
                     FillLoadDataReq(&request, pSlot, (DressUpArcId)pSlot->pArcIds[i], dataCount - 1,
                                     &pSlot->pLoadData2[i], 4);
-                    _ZN4gfl22fs16AsyncFileManager21AddArcFileLoadDataReqEP18ArcFileLoadDataReq(pAsyncFileManager,
-                                                                                               &request);
+                    pAsyncFileManager->AddArcFileLoadDataReq((::ArcFileLoadDataReq*)&request);
                 }
                 pSlot->state = pSlot->state + 1;
             }
             else if (state == 2)
             {
                 // Every load must finish before the data-offset table is built.
-                if (_ZNK4gfl22fs16AsyncFileManager25IsArcFileLoadDataFinishedEPPv(pAsyncFileManager, &pSlot->pBlob) ==
-                    0)
+                if (pAsyncFileManager->IsArcFileLoadDataFinished(&pSlot->pBlob) == 0)
                 {
-                    _ZN4gfl26thread12ThreadStatic12CurrentSleepEi(1);
+                    gfl2::thread::ThreadStatic::CurrentSleep(1);
                     continue;
                 }
 
@@ -313,12 +298,9 @@ namespace DressUp
                     {
                         continue;
                     }
-                    if (_ZNK4gfl22fs16AsyncFileManager25IsArcFileLoadDataFinishedEPPv(pAsyncFileManager,
-                                                                                      &pSlot->pLoadData0[i]) == 0 ||
-                        _ZNK4gfl22fs16AsyncFileManager25IsArcFileLoadDataFinishedEPPv(pAsyncFileManager,
-                                                                                      &pSlot->pLoadData1[i]) == 0 ||
-                        _ZNK4gfl22fs16AsyncFileManager25IsArcFileLoadDataFinishedEPPv(pAsyncFileManager,
-                                                                                      &pSlot->pLoadData2[i]) == 0)
+                    if (pAsyncFileManager->IsArcFileLoadDataFinished((void**)&pSlot->pLoadData0[i]) == 0 ||
+                        pAsyncFileManager->IsArcFileLoadDataFinished((void**)&pSlot->pLoadData1[i]) == 0 ||
+                        pAsyncFileManager->IsArcFileLoadDataFinished((void**)&pSlot->pLoadData2[i]) == 0)
                     {
                         bAllLoaded = false;
                         break;
@@ -326,21 +308,21 @@ namespace DressUp
                 }
                 if (!bAllLoaded)
                 {
-                    _ZN4gfl26thread12ThreadStatic12CurrentSleepEi(1);
+                    gfl2::thread::ThreadStatic::CurrentSleep(1);
                     continue;
                 }
 
-                void* pAccessor = pSlot->pBlob;
-                u32 dataMax = _ZNK4gfl22fs17BinLinkerAccessor10GetDataMaxEv(&pAccessor);
+                gfl2::fs::BinLinkerAccessor* pAccessor = (gfl2::fs::BinLinkerAccessor*)&pSlot->pBlob;
+                u32 dataMax = pAccessor->GetDataMax();
                 if (dataMax >= 2)
                 {
                     u32 count = (dataMax - 1) & 0xffff;
                     pSlot->pDataTable = new (pSlot->pHeap) s32[count];
                     for (u32 i = 0; i < count; i++)
                     {
-                        pSlot->pDataTable[i] = (s32)_ZNK4gfl22fs17BinLinkerAccessor7GetDataEh(&pAccessor, i);
+                        pSlot->pDataTable[i] = (s32)pAccessor->GetData(u8(i));
                     }
-                    pSlot->pDataLast = (void*)_ZNK4gfl22fs17BinLinkerAccessor7GetDataEh(&pAccessor, count);
+                    pSlot->pDataLast = (void*)pAccessor->GetData(u8(count));
                 }
                 else
                 {
@@ -354,7 +336,7 @@ namespace DressUp
                 return;
             }
 
-            _ZN4gfl26thread12ThreadStatic12CurrentSleepEi(1);
+            gfl2::thread::ThreadStatic::CurrentSleep(1);
         }
     }
 } // namespace DressUp

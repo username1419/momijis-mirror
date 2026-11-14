@@ -13,11 +13,13 @@ namespace gfl2
 {
 namespace ui
 {
+    // Lets vfunc_3 report the circle-pad directions through this button.
     void CTR_Button::EnableCirclePad()
     {
         bCirclePadEnabled = 1;
     }
 
+    // Restricts vfunc_3 to the d-pad bits again.
     void CTR_Button::DisableCirclePad()
     {
         bCirclePadEnabled = 0;

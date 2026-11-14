@@ -21,6 +21,7 @@
 // byte is at +0x1.
 #include <nn/types.h>
 #include <nngx/initgm39.h>
+#include <nngx/nngx.h>
 #include <rodata_table.h>
 #include <static_variables.h>
 
@@ -28,10 +29,15 @@
 // nngxInitialize publishes a raw buffer address into them; retail also uses them
 // as pointer lvalues, so this TU writes them through a pointer view of the same
 // words instead of casting at every use.
+//
+// Next free word of the GSP command buffer, where the register writers append.
 inline u32*& CmdCursor()
 {
     return *(u32**)&pGpuCmdlistBase;
 }
+
+// End of the GSP command buffer; the writers leave the buffer alone once the
+// cursor has reached it.
 inline u32*& CmdLimit()
 {
     return *(u32**)&pGpuCmdlistEnd;
@@ -45,8 +51,6 @@ inline u32*& CmdLimit()
 
 // nngx::WriteRegister(reg, mask, value) / nngx::WriteRegisterFromArray(reg,
 // size, pData) - still raw stubs.
-extern "C" void _ZN4nngx13WriteRegisterEjjj(u32 reg, u32 mask, u32 value);
-extern "C" void _ZN4nngx22WriteRegisterFromArrayEjjPj(u32 reg, u32 size, const void* pData);
 extern "C" void __aeabi_memclr4(void* pDest, u32 size);
 
 namespace
@@ -109,7 +113,7 @@ void InitGpuRegisters(u32* pFlags)
     WriteGspReg(0, 0x000f0242);
     WriteGspReg(0, 0x000f024a);
     WriteGspReg(0, 0x0005025e);
-    _ZN4nngx13WriteRegisterEjjj(0x101, 7, 0);
+    nngx::WriteRegister(0x101, 7, 0);
     WriteGspReg(0x00010140, 0x000f011f);
     WriteGspReg(0x00e40100, 0x000f0100);
     WriteGspReg(0x01010000, 0x000f0101);
@@ -125,8 +129,8 @@ void InitGpuRegisters(u32* pFlags)
     WriteGspReg(0xffffff, 0x0007006a);
     WriteGspReg(3, 0x000f0102);
     WriteGspReg(0x3000000, 0x00080226);
-    _ZN4nngx13WriteRegisterEjjj(0x40, 0x10, 0);
-    _ZN4nngx13WriteRegisterEjjj(0x50, 7, 0x1f1f1f1f);
+    nngx::WriteRegister(0x40, 0x10, 0);
+    nngx::WriteRegister(0x50, 7, 0x1f1f1f1f);
     WriteGspReg(0x100, 0x000f0058);
     WriteGspReg(1, 0x000f004c);
     WriteGspReg(0, 0x000f006f);
@@ -143,14 +147,14 @@ void InitGpuRegisters(u32* pFlags)
         WriteGspReg(i << 8, 0x000f01c5);
         for (u32 j = 0; j < 0x100; j += 8)
         {
-            _ZN4nngx13WriteRegisterEjjj(0x1c8, 8, 0);
+            nngx::WriteRegister(0x1c8, 8, 0);
         }
     }
 
     WriteGspReg(0x80000000, 0x000f0290);
     for (u32 j = 0; j < 0x60; j += 2)
     {
-        _ZN4nngx13WriteRegisterEjjj(0x291, 8, 0);
+        nngx::WriteRegister(0x291, 8, 0);
     }
 
     // Clear the 0x4000-byte texture/LUT scratch area with a zeroed buffer.
@@ -161,9 +165,9 @@ void InitGpuRegisters(u32* pFlags)
     }
     __aeabi_memclr4(pZeroBuf, 0x4000);
     WriteGspReg(0, 0x000f02cb);
-    _ZN4nngx22WriteRegisterFromArrayEjjPj(0x2cc, 0x200, pZeroBuf);
+    nngx::WriteRegisterFromArray(0x2cc, 0x200, (u32*)pZeroBuf);
     WriteGspReg(0x200, 0x000f029b);
-    _ZN4nngx22WriteRegisterFromArrayEjjPj(0x29c, 0xe00, pZeroBuf);
+    nngx::WriteRegisterFromArray(0x29c, 0xe00, (u32*)pZeroBuf);
     WriteGspReg(0, 0x000f02bf);
     if (NNGX_ALLOCATOR->pfnFree != 0)
     {
@@ -176,8 +180,8 @@ void InitGpuRegisters(u32* pFlags)
         WriteGspReg(0, (i + 0x2b1) | 0x000f0000);
     }
 
-    _ZN4nngx13WriteRegisterEjjj(0x28b, 2, 0xffffffff);
-    _ZN4nngx13WriteRegisterEjjj(0x205, 0x24, 0);
+    nngx::WriteRegister(0x28b, 2, 0xffffffff);
+    nngx::WriteRegister(0x205, 0x24, 0);
     WriteGspReg(1, 0x000f01d4);
     WriteGspReg(0xfefcf8f0, 0x000f00ae);
 

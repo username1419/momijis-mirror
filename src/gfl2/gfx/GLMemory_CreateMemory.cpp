@@ -30,12 +30,6 @@
 
 #include <static_variables.h>
 
-// gfl2::gfx::GLMemory::GetAllocator (0x00357864, ported as
-// src/gfl2/gfx/GLMemory_GetAllocator.cpp). The body reads only the three
-// allocator globals, so it is called through its image symbol rather than an
-// object, as in ctr::CTRGL::Initialize.
-extern "C" gfl2::gfx::IGLAllocator* _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
-
 namespace
 {
 
@@ -90,7 +84,7 @@ gfl2::gfx::GLMemory* gfl2::gfx::GLMemory::CreateMemory(ctr::CTRGL* pCtrGl, u8 fo
 
     // ---- the main display's render target ----
     *pGfxUseCount = *pGfxUseCount + 1;
-    IGLAllocator* pAllocator = _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
+    IGLAllocator* pAllocator = GLMemory::GetAllocator();
     Surface* pSurface = pAllocator->Alloc<Surface>(RENDER_TARGET_SIZE);
     ctr::CTRSurfaceObject* pRenderTarget0 = NULL;
     if (pSurface != NULL)
@@ -105,7 +99,7 @@ gfl2::gfx::GLMemory* gfl2::gfx::GLMemory::CreateMemory(ctr::CTRGL* pCtrGl, u8 fo
     desc.mode = 2;
     desc.formatId = 0xf;
     *pGfxUseCount = *pGfxUseCount + 1;
-    pAllocator = _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
+    pAllocator = GLMemory::GetAllocator();
     pSurface = pAllocator->Alloc<Surface>(RENDER_TARGET_SIZE);
     ctr::CTRSurfaceObject* pRenderTarget1 = NULL;
     if (pSurface != NULL)
@@ -116,7 +110,7 @@ gfl2::gfx::GLMemory* gfl2::gfx::GLMemory::CreateMemory(ctr::CTRGL* pCtrGl, u8 fo
 
     // ---- the DisplayWindow object itself ----
     *pGfxUseCount = *pGfxUseCount + 1;
-    pAllocator = _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
+    pAllocator = GLMemory::GetAllocator();
     ctr::DisplayWindow* pWindow = pAllocator->Alloc<ctr::DisplayWindow>();
     if (pWindow != NULL)
     {
@@ -134,7 +128,7 @@ gfl2::gfx::GLMemory* gfl2::gfx::GLMemory::CreateMemory(ctr::CTRGL* pCtrGl, u8 fo
     u32 bufferSize = width * height * COLOR_BUFFER_BYTES_PER_PIXEL;
     for (u32 i = 0; i < COLOR_BUFFER_COUNT; i++)
     {
-        IGLAllocator* pBufferAllocator = _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
+        IGLAllocator* pBufferAllocator = GLMemory::GetAllocator();
         pWindow->aColorBuffer[i] = pBufferAllocator->AllocAligned(bufferSize, COLOR_BUFFER_ALIGNMENT);
     }
     return pWindow;

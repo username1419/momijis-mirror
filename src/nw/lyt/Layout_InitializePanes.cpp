@@ -19,7 +19,6 @@
 // 0x002c659c: runtime-block size for the resource word at +0x04; the +0x08 word
 // is passed along but unused.
 extern "C" u32 func_002c659c(void* pResource, void* pUnused0x08);
-extern "C" void* _ZN2nw3lyt6Layout5AllocEjj(u32 size, u32 align); // Layout::Alloc
 
 namespace nw
 {
@@ -35,7 +34,7 @@ namespace lyt
         LayoutRuntimeBlock* pBlock = (LayoutRuntimeBlock*)((u8*)this + 0xc);
         void* pResource = *(void**)((u8*)this + 4);
         u32 size = func_002c659c(pResource, *(void**)((u8*)this + 8));
-        void* pBuffer = _ZN2nw3lyt6Layout5AllocEjj(size, 4);
+        void* pBuffer = Layout::Alloc(size, 4);
         func_002c7958(pBlock, pBuffer, pResource);
         pBlock->bPanesInitialized = 1;
     }

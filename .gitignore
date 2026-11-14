@@ -11,4 +11,4 @@ build_resources/*
 /src/stubs/
 /data/momijis.ld
 /data/keep_symbols.txt
-.cmake
+.cmake/build_tools/temp/

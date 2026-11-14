@@ -15,16 +15,19 @@
 #include <nn/types.h>
 #include <static_variables.h>
 
+// The third {handle, block pointer} pair of the HID record, at +0x24.
 extern "C" void* GetHIDData(void)
 {
     return &var_006b92a0[0x24]; // record + 0x24
 }
 
+// The touch panel's {handle, block pointer} pair inside the HID record.
 extern "C" void* GetHIDTouchData(void)
 {
     return &var_006b92a0[0x8]; // record + 0x8
 }
 
+// The pad's {handle, block pointer} pair, at the start of the HID record.
 extern "C" void* GetHIDPadData(void)
 {
     return var_006b92a0; // record base

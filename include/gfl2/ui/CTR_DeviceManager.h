@@ -8,7 +8,7 @@
 // 0x190 (the vtable pass recovered 0x160; the constructor writes up to 0x18c).
 // vtable 0x00648a60 (vptr 0x00648a64), slots:
 //   +0x00 0x0034f0d4 D1 / 0x0034f004 D0
-//   +0x08 0x0034ec64 vfunc_2  per-frame input update
+//   +0x08 0x0034ec64 Update  per-frame input update
 //   +0x0c 0x0034eb58 vfunc_3  create accelerometer
 //   +0x10 0x0034ec18 vfunc_4  release accelerometer
 //   +0x14 0x0034ea08 vfunc_5  create gyroscope
@@ -16,7 +16,7 @@
 //   +0x1c 0x0034debc vfunc_7  create buttons, cross keys, stick, touch panel
 //
 // The +0x40 and +0x100 blocks are the ring-buffer readers that the implementers
-// created by vfunc_7 point at; vfunc_2 refreshes them before the registered
+// created by vfunc_7 point at; Update refreshes them before the registered
 // devices are updated. The +0x150 tail holds the accelerometer/gyroscope and
 // HID readers created by the constructor and vfunc_3/vfunc_5.
 namespace gfl2
@@ -72,8 +72,9 @@ struct CTR_TouchSample
 class CTR_DeviceManager: public DeviceManager
 {
 public:
+    CTR_DeviceManager(heap::CtrHeapBase * pHeap);  // +0x00 0x0034eef4
     virtual ~CTR_DeviceManager();    // +0x00
-    virtual void vfunc_2();          // +0x08 0x0034ec64
+    virtual void Update();          // +0x08 0x0034ec64
 
 private:
     u8 m_unk3c[0x4];                 // 0x3c
@@ -83,7 +84,15 @@ private:
     CTR_TouchSource m_touchSource;   // 0x100
     CTR_TouchSample m_touchState;    // 0x110
     CTR_TouchSample m_touchSamples[7]; // 0x118
-    u8 m_unk150[0x40];               // 0x150 accel/gyro/HID readers
+    // Accelerometer/gyroscope sources and samples, created lazily by
+    // vfunc_3/vfunc_5 and released by vfunc_4/vfunc_6.
+    void* pAccelerometerSource;      // 0x150
+    void* pAccelerometerSample;      // 0x154
+    void* pGyroscopeSource;          // 0x158
+    void* pGyroscopeConfig;          // 0x15c
+    void* pHIDData;                  // 0x160 GetHIDData()
+    s32 nUnk164;                     // 0x164
+    u8 m_unk168[0x28];               // 0x168
 };
 
 typedef char __size_check_CTR_DeviceManager[(sizeof(CTR_DeviceManager) == 0x190) ? 1 : -1];

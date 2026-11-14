@@ -6,6 +6,12 @@ namespace gfl2
     namespace debug
     {
         void GFLassertStop(const char* param_1, unsigned int param_2, const char* param_3);
+
+        // Called from GFLassertStop's polling loop with (r0, r1) = (&0x001074e0, 1):
+        // a fixed code address and a constant, not the file/line strings of
+        // GFLassert. The boot handler is the release-build one at 0x003fbfd8.
+        typedef void (*AssertStopCallback)(const void* pInfo, unsigned int param);
+        void SetAssertStopCallback(AssertStopCallback pCallback);  // 0x00364678
         char* GFLassert(char* param_1, unsigned int param_2, int param_3, char* param_4);
     }
 }

@@ -24,6 +24,7 @@
 // call here and overruns the span at 264 bytes, so it stays out.
 #include <gfl2/debug/Debug.h>
 
+#include <ctr/cfgu.h>
 #include <System/Language.h>
 
 #include <static_variables.h>
@@ -36,8 +37,6 @@ enum
     kLanguageEnglish = 2,
 };
 
-extern "C" u32 _ZN3ctr4cfgu11GetLanguageEv(void);
-extern "C" void _ZN6System8Language3SetEj(u32 language);
 
 namespace System
 {
@@ -50,7 +49,7 @@ void Language::Initialize(Language* pLanguage)
     var_006a3980 = (u32)pLanguage;
 
     // Console (cfg:u) language id -> the text languages this build carries.
-    u32 consoleLanguage = _ZN3ctr4cfgu11GetLanguageEv();
+    u32 consoleLanguage = ctr::cfgu::GetLanguage();
     u8 language = 0;
     switch (consoleLanguage)
     {
@@ -107,6 +106,6 @@ void Language::Initialize(Language* pLanguage)
         setting = language - 1;
         break;
     }
-    _ZN6System8Language3SetEj(setting);
+    Language::Set(setting);
 }
 } // namespace System

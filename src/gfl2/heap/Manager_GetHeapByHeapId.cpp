@@ -6,6 +6,8 @@ namespace gfl2
 {
     namespace heap
     {
+        // Returns the heap block registered under `heapId`, asserting when the id
+        // has no live heap.
         // 0x00107374. Its own TU on purpose: retail calls GetHeapManagerNode
         // instead of inlining it, which only survives across translation units.
         CtrHeapBase* Manager::GetHeapByHeapId(HeapId heapId)

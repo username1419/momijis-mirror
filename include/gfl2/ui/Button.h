@@ -18,11 +18,17 @@ enum InputStateID
 
 namespace gfl2
 {
+namespace heap
+{
+struct CtrHeapBase;
+}
 namespace ui
 {
+class DeviceImplementer;
 class Button: public Device
 {
 public:
+    Button(heap::CtrHeapBase * pHeap, DeviceImplementer * pImplementer);  // 0x0034f3a8
     // Retail vtable order: Update is slot 0 (inherited, not overridden here).
     virtual ~Button();                           // +0x04 0x0034f41c D1 / +0x08 0x0034f40c D0
     virtual bool RawStateEquals();               // +0x0c 0x004b4f68 _ZN4gfl22ui6Button14RawStateEqualsEv
