@@ -29,6 +29,8 @@
 //   +0x2a4  textures           [index*8] (2)
 #include <nn/types.h>
 #include <gfl2/gfx/DrawUtilImpl.h>
+#include <gfl2/gfx/GFGLBase.h>
+#include <gfl2/gfx/GLMemory.h>
 #include <gfl2/gfx/IGLAllocator.h>
 #include <cstring.h>
 #include <rodata_table.h>
@@ -39,10 +41,6 @@ extern "C" void __aeabi_memclr4(void* pDest, u32 size);
 extern "C" void* __aeabi_vec_ctor_nocookie_nodtor(void* pDest, void* pCtor, u32 size, u32 count);
 
 // Unported callees, called through their stub symbols.
-extern "C" void _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(
-    void* pAllocator); // InstanceAllocator_IncrementReferenceCount
-extern "C" void
-_ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv(void); // InstanceAllocator_DecrementReferenceCount
 extern "C" void*
 _ZN4gfl23gfx3ctr18CreateVertexBufferEPNS0_12IGLAllocatorEiijhPKv(void* pCtrGl, u32 a, u32 b, u32 c, u32 d,
                                                                  void* pBuf); // ctr::CreateVertexBuffer
@@ -91,21 +89,26 @@ typedef void* (*VFunc4)(void* pThis, u32 a, u32 b, u32 c, u32 d);
 
 // The created render-state objects are only ever driven through their vtable;
 // `offset` is the byte offset of the slot.
+//
+// Calls the no-argument virtual at `offset`.
 __inline void CallV0(void* pObject, u32 offset)
 {
     ((VFunc0)(*(void***)pObject)[offset / 4])(pObject);
 }
 
+// Calls the one-argument virtual at `offset`.
 __inline void CallV1(void* pObject, u32 offset, u32 a)
 {
     ((VFunc1)(*(void***)pObject)[offset / 4])(pObject, a);
 }
 
+// Calls the two-argument virtual at `offset`.
 __inline void CallV2(void* pObject, u32 offset, u32 a, u32 b)
 {
     ((VFunc2)(*(void***)pObject)[offset / 4])(pObject, a, b);
 }
 
+// Calls the four-argument virtual at `offset`.
 __inline void CallV4(void* pObject, u32 offset, u32 a, u32 b, u32 c, u32 d)
 {
     ((VFunc4)(*(void***)pObject)[offset / 4])(pObject, a, b, c, d);
@@ -126,10 +129,10 @@ namespace gfx
             // ---- vertex buffer ----
             void* pVertexData = pAllocator->AllocAligned(vertexCount * 0x60, 0x80);
             *(void**)(pSlot + 0x200) = pVertexData;
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pSlot + 0x1fc) = _ZN4gfl23gfx3ctr18CreateVertexBufferEPNS0_12IGLAllocatorEiijhPKv(
-                var_006a3958, 0x30, vertexCount << 1, GL_BUFFER_USAGE, 0, pVertexData);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+                GFGLBase<ctr::CTRGL>::s_Gp, 0x30, vertexCount << 1, GL_BUFFER_USAGE, 0, pVertexData);
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             if (poolCount < 1)
             {
@@ -142,14 +145,14 @@ namespace gfx
             IGLAllocator* pPoolAllocator = pAllocator;
             if (pPoolAllocator == 0)
             {
-                pPoolAllocator = var_0066ed44;
+                pPoolAllocator = g_pNewParameterAllocator;
                 if (pPoolAllocator == 0)
                 {
-                    pPoolAllocator = var_0066ed3c;
+                    pPoolAllocator = g_pInstanceAllocator;
                 }
                 if (pPoolAllocator == 0)
                 {
-                    pPoolAllocator = var_0066ed38;
+                    pPoolAllocator = g_pUserAllocator;
                 }
             }
             *(void**)(pDraw + 0x28) = pPoolAllocator;
@@ -199,10 +202,10 @@ namespace gfx
                     pIndices[i * 2 + 1] = (u16)(i * 2 + 1);
                 }
             }
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pThis + index * 4 + 0x18) =
                 _ZN4gfl23gfx3ctr17CreateIndexBufferEjjjhPKv(vertexCount << 2, GL_BUFFER_USAGE, 0, 0, pIndexData);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             pAllocator->Free((void*)pIndexData);
 
             // ---- four constant buffers ----
@@ -214,22 +217,22 @@ namespace gfx
             *(u16*)((u8*)&format1 + 2) = *(u16*)0x0064e849;
 
             u8* pState = pThis + index * 0x10;
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pState + 0x30) = _ZN4gfl23gfx3ctr5CTRGL21CreateConstantBuffer_EP21ConstantBufferElementjjPv(
                 &format0, GL_BUFFER_USAGE, 0, 0);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pState + 0x34) = _ZN4gfl23gfx3ctr5CTRGL21CreateConstantBuffer_EP21ConstantBufferElementjjPv(
                 &format0, GL_BUFFER_USAGE, 0, 0);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pState + 0x38) = _ZN4gfl23gfx3ctr5CTRGL21CreateConstantBuffer_EP21ConstantBufferElementjjPv(
                 &format0, GL_BUFFER_USAGE, 0, 0);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pState + 0x3c) = _ZN4gfl23gfx3ctr5CTRGL21CreateConstantBuffer_EP21ConstantBufferElementjjPv(
                 &format1, GL_BUFFER_USAGE, 0, 0);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             // ---- blend / rasterizer / depth-stencil / sampler states ----
             // These objects carry no declared virtuals in this tree, so the vtable calls
@@ -239,9 +242,9 @@ namespace gfx
             // SetDepthWriteEnable, +0x20 SetStencilEnable, +0x28 SetStencilFunc, +0x2c
             // SetStencilMask, +0x30 SetStencilOp, +0x34 Apply. +0x08 is the rasterizer's
             // and the sampler's Commit.
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
-            void* pBlendState = _ZN4gfl23gfx3ctr22CreateBlendStateObjectEv(var_006a3958);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
+            void* pBlendState = _ZN4gfl23gfx3ctr22CreateBlendStateObjectEv(GFGLBase<ctr::CTRGL>::s_Gp);
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             *(void**)(pState + 0x280) = pBlendState;
             CallV1(pBlendState, 0x18, 0);
             CallV1(pBlendState, 0x1c, 1);
@@ -249,17 +252,17 @@ namespace gfx
             CallV2(pBlendState, 0x2c, 6, 7);
             CallV0(pBlendState, 0x34);
 
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             void* pRasterizerState = func_00353e1c();
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             *(void**)(pState + 0x284) = pRasterizerState;
             *(u8*)((u8*)pRasterizerState + 8) = 0;
             *(u8*)((u8*)pRasterizerState + 9) = 1;
             CallV0(pRasterizerState, 0x08);
 
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             void* pDepthState = func_00353fe8();
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             *(void**)(pState + 0x288) = pDepthState;
             CallV1(pDepthState, 0x18, 0);
             CallV1(pDepthState, 0x14, 1);
@@ -269,9 +272,9 @@ namespace gfx
             CallV1(pDepthState, 0x2c, 0xff);
             CallV0(pDepthState, 0x34);
 
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
-            void* pSamplerState = func_00353b30(var_006a3958);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
+            void* pSamplerState = func_00353b30(GFGLBase<ctr::CTRGL>::s_Gp);
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             *(void**)(pState + 0x28c) = pSamplerState;
             CallV0(pSamplerState, 0x08);
 
@@ -282,9 +285,9 @@ namespace gfx
             void* pImage = pAllocator->AllocAligned(0x181, 0x80);
             __aeabi_memcpy(pImage, str_005ba900, 0x181);
             func_00357a80(imageData, pImage, 0);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
-            *(void**)(pThis + index * 8 + 0x2a4) = func_00353600(var_006a3958, imageData, 0);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
+            *(void**)(pThis + index * 8 + 0x2a4) = func_00353600(GFGLBase<ctr::CTRGL>::s_Gp, imageData, 0);
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             // ---- vertex and pixel shaders ----
             // Vertex shader constants: five words from 0x005bad04 with the 5-byte record
@@ -303,10 +306,10 @@ namespace gfx
 
             void* pShaderCode = pAllocator->AllocAligned(0x201, 0x80);
             __aeabi_memcpy(pShaderCode, str_005bab00, 0x201);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pThis + index * 8 + 0x20) = _ZN4gfl23gfx3ctr15CTRVertexShader6CreateEPNS1_5CTRGLEjjPKc(
-                var_006a3958, pShaderCode, 0x201, shaderConstants);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+                GFGLBase<ctr::CTRGL>::s_Gp, pShaderCode, 0x201, shaderConstants);
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             // Pixel shader: build the texture-environment command list into a scratch
             // buffer. The environment is two 9-byte stages (identical values here).
@@ -342,10 +345,10 @@ namespace gfx
             pCommands = (u8*)AlignCommandBuffer16(pCommands, (((u32)pCommands - (u32)commandBuffer) & ~3u) + 8);
             pCommands = (u8*)func_0016f1f4(pCommands, 1);
             u32 commandSize = ((u32)pCommands - (u32)commandBuffer) & ~3u;
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+            gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
             *(void**)(pThis + index * 8 + 0x24) =
-                _ZN4gfl23gfx3ctr17CreatePixelShaderEPvPKvj(var_006a3958, commandBuffer, commandSize);
-            _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+                _ZN4gfl23gfx3ctr17CreatePixelShaderEPvPKvj(GFGLBase<ctr::CTRGL>::s_Gp, commandBuffer, commandSize);
+            gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             // The slot's two Matrix44s and its four colour floats. +0x14 caches the slot
             // index the two setters below read, so retail swaps it, calls them, restores.

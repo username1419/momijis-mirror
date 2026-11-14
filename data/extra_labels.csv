@@ -82,6 +82,7 @@ address,symbol
 0x0066ed30,g_pCtrGlDevice
 0x0066ed38,g_pUserAllocator
 0x0066ed3c,g_pInstanceAllocator
+0x0066ed40,g_instanceAllocatorCount
 0x0066ed40,var_0066ed40
 0x0066ed44,g_pNewParameterAllocator
 0x0066ed4c,var_0066ed4c
@@ -158,6 +159,7 @@ address,symbol
 0x0064b9a4,_ZTVN6System21nijiResidentAllocatorE
 # Singleton instance slots (Singleton<RoManager>, Singleton<SystemEventManager>)
 # and the CTRGL singleton the ported code addresses by name.
+0x006a3958,_ZN4gfl23gfx8GFGLBaseINS0_3ctr5CTRGLEE4s_GpE
 0x006a3958,var_006a3958
 0x006a397c,_ZN4gfl24base9SingletonIN6System18SystemEventManagerEE10s_pInstanceE
 0x006a39c4,_ZN4gfl24base9SingletonIN4gfl22ro9RoManagerEE10s_pInstanceE

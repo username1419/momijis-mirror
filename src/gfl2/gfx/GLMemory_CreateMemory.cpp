@@ -23,10 +23,6 @@
 // every caller (this one included) uses it as the allocator.
 extern "C" void* _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
 
-// 0x0066ed44 / 0x0066ed3c / 0x0066ed38 (raw data tail, declared only)
-extern "C" void* g_pNewParameterAllocator;
-extern "C" void* g_pInstanceAllocator;
-extern "C" void* g_pUserAllocator;
 // 0x006a3b10, live GL objects on the current device
 extern "C" u32 g_gfxUseCount;
 
@@ -62,7 +58,9 @@ enum
 
 } // namespace
 
-gfl2::gfx::GLMemory* gfl2::gfx::GLMemory::CreateMemory(ctr::CTRGL* pCtrGl, u8 format)
+gfl2::gfx::GLMemory* gfl2::gfx::GLMemory::CreateMemory(ctr::CTRGL* pCtrGl, u8 format, u32 /*width*/,
+                                                      u32 /*height*/, bool /*compressed*/, u8 /*param1*/,
+                                                      u8 /*param2*/, u8 /*param3*/)
 {
     // 0x17/0x18 are the wide (top screen, 400x240) frame-buffer formats, 0x19 the
     // 320x240 bottom-screen one; anything else keeps the 2-pixel placeholder.

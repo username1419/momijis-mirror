@@ -21,6 +21,7 @@
 // has no scatter region.
 #include <nn/types.h>
 
+#include <gfl2/gfx/GLMemory.h>
 #include <gfl2/renderingengine/scenegraph/resource/ResourceManager.h>
 #include <static_variables.h>
 
@@ -68,20 +69,22 @@ namespace renderingengine
             {
                 *(const void**)this = (const void*)RESOURCE_MANAGER_VTABLE;
 
-                // The cached allocators: var_0066ed44 is consumed (zeroed below), then
-                // var_0066ed3c; the var_0066ed38 read sits on retail's compiled-out
-                // GFL_ASSERT path (the four zeroed argument registers before it) and the
-                // guard above makes it unreachable.
+                // The cached allocators: the "new parameter" override is consumed
+                // (zeroed below), then the instance allocator; the user-allocator
+                // read sits on retail's compiled-out GFL_ASSERT path (the four
+                // zeroed argument registers before it) and the guard above makes
+                // it unreachable.
                 pAllocator = 0;
-                if (var_0066ed44 != 0 || var_0066ed3c != 0)
+                if (gfl2::gfx::g_pNewParameterAllocator != 0 || gfl2::gfx::g_pInstanceAllocator != 0)
                 {
-                    pAllocator = var_0066ed44;
+                    pAllocator = gfl2::gfx::g_pNewParameterAllocator;
                     if (pAllocator == 0)
                     {
-                        pAllocator = var_0066ed3c != 0 ? var_0066ed3c : var_0066ed38;
+                        pAllocator = gfl2::gfx::g_pInstanceAllocator != 0 ? gfl2::gfx::g_pInstanceAllocator
+                                                                          : gfl2::gfx::g_pUserAllocator;
                     }
                 }
-                var_0066ed44 = 0;
+                gfl2::gfx::g_pNewParameterAllocator = 0;
 
                 // ---- the embedded 32-entry node pool ----
                 m_poolVtbl = (void*)POOL_VTABLE;

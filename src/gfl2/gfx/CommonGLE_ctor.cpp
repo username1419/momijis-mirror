@@ -19,11 +19,6 @@
 
 #include <gfl2/gfx/CommonGLE.h>
 
-// 0x0066ed44 / 0x0066ed3c (raw data tail, declared only): the "new parameter"
-// override and the instance allocator. The user allocator (0x0066ed38) is only
-// the pick's last fallback, inside GetAllocator.
-extern "C" gfl2::gfx::IGLAllocator* g_pNewParameterAllocator;
-extern "C" gfl2::gfx::IGLAllocator* g_pInstanceAllocator;
 
 namespace gfl2
 {

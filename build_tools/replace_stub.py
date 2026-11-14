@@ -386,8 +386,14 @@ def main():
             if not line or line.startswith('#'):
                 continue
             parts = line.split()
-            if len(parts) == 3:
-                ported_labels.add((parts[0], int(parts[1], 0), parts[2]))
+            # an offset-label record is `<func> <offset> <symbol>`; a semantic
+            # record's optional third field is the defining TU
+            try:
+                offset = int(parts[1], 0) if len(parts) == 3 else None
+            except ValueError:
+                offset = None
+            if offset is not None:
+                ported_labels.add((parts[0], offset, parts[2]))
             elif len(parts) >= 2:
                 dec[parts[0]] = parts[1]
 

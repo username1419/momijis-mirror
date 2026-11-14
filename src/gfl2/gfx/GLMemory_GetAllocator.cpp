@@ -16,12 +16,6 @@
 
 #include <gfl2/gfx/GLMemory.h>
 
-// 0x0066ed44 / 0x0066ed3c / 0x0066ed38 (raw data tail, declared only): the
-// "new parameter" override, the instance allocator and the user allocator.
-extern "C" gfl2::gfx::IGLAllocator* g_pNewParameterAllocator;
-extern "C" gfl2::gfx::IGLAllocator* g_pInstanceAllocator;
-extern "C" gfl2::gfx::IGLAllocator* g_pUserAllocator;
-
 namespace gfl2
 {
 namespace gfx

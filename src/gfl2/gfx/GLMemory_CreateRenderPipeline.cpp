@@ -14,14 +14,9 @@
 #include <nn/types.h>
 #include <gfl2/debug/Debug.h>
 #include <gfl2/gfx/DrawUtilImpl.h>
+#include <gfl2/gfx/GLMemory.h>
 #include <gfl2/gfx/IGLAllocator.h>
 #include <static_variables.h>
-
-// The instance-allocator reference pair (0x003578b4 / 0x00357928). Retail's
-// symbols are the GLMemory member spellings, but the argument arrives in r0, so
-// they are called as free functions taking the allocator.
-extern "C" void _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(void* pAllocator);
-extern "C" void _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv(void);
 
 namespace gfl2
 {
@@ -46,18 +41,18 @@ namespace gfx
             return;
         }
 
-        _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv(pAllocator);
+        gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
         var_006a3b10++;
 
         // The object comes from the parameter allocator if one is installed,
         // otherwise from the instance allocator, otherwise from the user allocator.
-        IGLAllocator* pMemoryAllocator = var_0066ed44;
+        IGLAllocator* pMemoryAllocator = g_pNewParameterAllocator;
         if (pMemoryAllocator == NULL)
         {
-            pMemoryAllocator = var_0066ed3c;
+            pMemoryAllocator = g_pInstanceAllocator;
             if (pMemoryAllocator == NULL)
             {
-                pMemoryAllocator = var_0066ed38;
+                pMemoryAllocator = g_pUserAllocator;
             }
         }
 
@@ -68,7 +63,7 @@ namespace gfx
         }
         pRenderPipeline = pMemory;
 
-        _ZN4gfl23gfx8GLMemory41InstanceAllocator_DecrementReferenceCountEv();
+        gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
     }
 } // namespace gfx
 } // namespace gfl2

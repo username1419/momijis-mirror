@@ -22,11 +22,6 @@
 
 #include <gfl2/gfx/Surface.h>
 
-// 0x0066ed44 / 0x0066ed3c / 0x0066ed38 (raw data tail, declared only). The
-// friendly names are the labels gen_stubs.py exports for these slots.
-extern "C" void* g_pNewParameterAllocator;
-extern "C" void* g_pInstanceAllocator;
-extern "C" void* g_pUserAllocator;
 // gfl2::gfx::GLMemory::GetAllocator (ported, 0x00357864)
 extern "C" u32* _ZN4gfl23gfx8GLMemory12GetAllocatorEv();
 
