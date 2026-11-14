@@ -28,6 +28,7 @@ extern "C" u32 g_instanceAllocatorCount;           // 0x0066ed40
 class GLMemory
 {
 public:
+    GLMemory();                                  // 0x00357970 _ZN4gfl23gfx8GLMemoryC1Ev
     virtual ~GLMemory();                         // +0x00 0x00357a04 _ZN4gfl23gfx8GLMemoryD1Ev
     IGLAllocator* GetAllocator(void);            // 0x00357864
     static GLMemory* New(void);                  // 0x00352f2c (builds a ctr::CTRDisplayList)

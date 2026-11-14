@@ -154,6 +154,11 @@ address,symbol
 # destructor is the key function and is not defined by the port, so no _ZTV is
 # emitted anywhere.
 0x00648f98,_ZTVN4gfl23gfx9CommonGLEE
+# gfl2::gfx::ctr::DisplayWindow: its constructor (plain C++ in
+# GLMemory_CreateMemory.cpp) stores the compiler's `_ZTV+8` reference. Base at
+# 0x00648da0 is {offset_to_top, typeinfo}; the object's vptr is 0x00648da8. The
+# destructor is the key function and stays a raw stub, so no _ZTV is emitted.
+0x00648da0,_ZTVN4gfl23gfx3ctr13DisplayWindowE
 0x0064b920,_ZTVN6System13nijiAllocatorE
 0x0064b978,_ZTVN6System18SystemEventManagerE
 0x0064b9a4,_ZTVN6System21nijiResidentAllocatorE
