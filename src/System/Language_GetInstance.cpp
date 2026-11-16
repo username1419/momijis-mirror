@@ -5,9 +5,8 @@
 //
 // Image symbol: _ZN6System8Language11GetInstanceEv
 //
-// The pointer is the generated `int var_006a3980` of include/static_variables.h
-// (the retail data-tail word at 0x006a3980), so it is read as that word and typed
-// as a Language*.
+// The pointer is the data-tail word at 0x006a3980, typed as a Language* by
+// include/static_variables.h.
 #include <System/Language.h>
 
 #include <static_variables.h>
@@ -16,6 +15,6 @@ namespace System
 {
 Language* Language::GetInstance()
 {
-    return (Language*)var_006a3980;
+    return var_006a3980;
 }
 } // namespace System
