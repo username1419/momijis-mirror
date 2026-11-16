@@ -1,15 +1,18 @@
-#include <gfl2/heap/Manager.h>
+// gfl2::heap::Manager::GetHeapByHeapId @ 0x00107374 (112-byte retail span,
+// 0x00107374..0x001073e4).
+// Returns the heap block registered under `heapId`, asserting when the id has no
+// live heap. Its own TU on purpose: retail calls GetHeapManagerNode instead of
+// inlining it, which only survives across translation units.
+//
+// Image symbol: _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
 #include <gfl2/debug/Debug.h>
+#include <gfl2/heap/Manager.h>
 #include <static_variables.h>
 
 namespace gfl2
 {
     namespace heap
     {
-        // Returns the heap block registered under `heapId`, asserting when the id
-        // has no live heap.
-        // 0x00107374. Its own TU on purpose: retail calls GetHeapManagerNode
-        // instead of inlining it, which only survives across translation units.
         CtrHeapBase* Manager::GetHeapByHeapId(HeapId heapId)
         {
             HeapManagerNode* pNode = GetHeapManagerNode(heapId);
