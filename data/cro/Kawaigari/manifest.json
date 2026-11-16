@@ -1,0 +1,129 @@
+{
+  "hashes": [
+    [
+      128,
+      384
+    ],
+    [
+      384,
+      163840
+    ],
+    [
+      163840,
+      208060
+    ],
+    [
+      208060,
+      208628
+    ]
+  ],
+  "header": {
+    "bss_size": 116,
+    "code_offset": 384,
+    "code_size": 163456,
+    "data_offset": 208060,
+    "data_size": 568,
+    "export_indexed_symbol_num": 0,
+    "export_indexed_symbol_table_offset": 164008,
+    "export_named_symbol_num": 6,
+    "export_named_symbol_table_offset": 163912,
+    "export_strings_offset": 164008,
+    "export_strings_size": 177,
+    "export_tree_num": 6,
+    "export_tree_table_offset": 163960,
+    "external_relocation_num": 754,
+    "external_relocation_table_offset": 164208,
+    "file_size": 208896,
+    "fixed_size": 0,
+    "import_anonymous_symbol_num": 68,
+    "import_anonymous_symbol_table_offset": 175992,
+    "import_indexed_symbol_num": 0,
+    "import_indexed_symbol_table_offset": 175992,
+    "import_module_num": 1,
+    "import_module_table_offset": 164188,
+    "import_named_symbol_num": 342,
+    "import_named_symbol_table_offset": 173256,
+    "import_strings_offset": 176536,
+    "import_strings_size": 19534,
+    "internal_relocation_num": 999,
+    "internal_relocation_table_offset": 196072,
+    "magic": 810504771,
+    "module_name_offset": 163840,
+    "module_name_size": 10,
+    "name_offset": 163840,
+    "next_module": 0,
+    "nnro_control_object": 2530944,
+    "on_exit": 4294967295,
+    "on_load": 4294967295,
+    "on_unresolved": 4294967295,
+    "prev_module": 0,
+    "segment_num": 5,
+    "segment_table_offset": 163852,
+    "static_anonymous_symbol_num": 0,
+    "static_anonymous_symbol_table_offset": 196072,
+    "static_relocation_num": 0,
+    "static_relocation_table_offset": 196072,
+    "unknown_zero": 0
+  },
+  "module_name": "Kawaigari",
+  "name": "Kawaigari",
+  "regions": [
+    {
+      "kind": "code",
+      "offset": 384,
+      "segment": 0,
+      "size": 158752,
+      "span": 163456
+    },
+    {
+      "kind": "rodata",
+      "offset": 159744,
+      "segment": 1,
+      "size": 3612
+    },
+    {
+      "kind": "data",
+      "offset": 208060,
+      "segment": 2,
+      "size": 568
+    }
+  ],
+  "retail_size": 208896,
+  "segments": [
+    {
+      "index": 0,
+      "offset": 384,
+      "size": 158752,
+      "type": 0,
+      "type_name": "code"
+    },
+    {
+      "index": 1,
+      "offset": 159744,
+      "size": 3612,
+      "type": 1,
+      "type_name": "rodata"
+    },
+    {
+      "index": 2,
+      "offset": 208060,
+      "size": 568,
+      "type": 2,
+      "type_name": "data"
+    },
+    {
+      "index": 3,
+      "offset": 0,
+      "size": 84,
+      "type": 3,
+      "type_name": "bss"
+    },
+    {
+      "index": 4,
+      "offset": 0,
+      "size": 0,
+      "type": 0,
+      "type_name": "code"
+    }
+  ]
+}
