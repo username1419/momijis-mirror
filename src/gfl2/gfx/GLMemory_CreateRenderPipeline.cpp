@@ -57,7 +57,7 @@ namespace gfx
         }
 
         void* pMemory = pMemoryAllocator->Alloc(DRAW_UTIL_OBJECT_SIZE);
-        if (pMemory != 0)
+        if (pMemory != NULL)
         {
             pMemory = DrawUtil::Impl::InitializeMemory(pMemory, pAllocator, width, height, format, unk);
         }
