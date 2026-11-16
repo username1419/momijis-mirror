@@ -108,7 +108,8 @@ void gfl2::gfx::ctr::CTRGL::Initialize(CTRGLConfig* pConfig)
     *pGfxUseCount = *pGfxUseCount + 1;
     gfl2::gfx::IGLAllocator* pAllocator = gfl2::gfx::GLMemory::GetAllocator();
     gfl2::gfx::Surface* pSurface = pAllocator->Alloc<gfl2::gfx::Surface>(RENDER_TARGET_OBJECT_SIZE);
-    gfl2::gfx::ctr::CTRSurfaceObject* pCreatedTarget0 = NULL;    if (pSurface != NULL)
+    gfl2::gfx::ctr::CTRSurfaceObject* pCreatedTarget0 = NULL;
+    if (pSurface != NULL)
     {
         pCreatedTarget0 = CreateRenderTarget(pSurface, &desc, 0);
     }
