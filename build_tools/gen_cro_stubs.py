@@ -64,8 +64,12 @@ def read_ports(path):
     return ports, semantic
 
 
-def read_functions(path):
-    """[(offset, name, size)] with offsets relative to the code segment."""
+def read_function_rows(path):
+    """[{offset, name, size, kind}] with offsets relative to the code segment.
+
+    Every row is kept, folded functions included; callers decide which kinds
+    they draw regions for.
+    """
     if not path or not os.path.exists(path):
         return None
     rows = []
@@ -75,8 +79,6 @@ def read_functions(path):
             raise SystemExit("error: empty function table %s" % path)
         for row in reader:
             kind = (row.get("kind") or "body").strip()
-            if kind == "folded":
-                continue
             name = (row.get("name") or "").strip()
             if not name:
                 raise SystemExit("error: function table row has no name: %r" % row)
@@ -91,8 +93,18 @@ def read_functions(path):
             if meaning == "file_offset":
                 value -= CODE_BASE
             size = int(row.get("size") or 0)
-            rows.append((value, name, size))
-    rows.sort()
+            rows.append({"offset": value, "name": name, "size": size, "kind": kind})
+    rows.sort(key=lambda r: r["offset"])
+    return rows
+
+
+def read_functions(path):
+    """[(offset, name, size)] with offsets relative to the code segment."""
+    all_rows = read_function_rows(path)
+    if all_rows is None:
+        return None
+    rows = [(r["offset"], r["name"], r["size"])
+            for r in all_rows if r["kind"] != "folded"]
     for i in range(1, len(rows)):
         prev_off, prev_name, prev_size = rows[i - 1]
         off, name, _size = rows[i]
