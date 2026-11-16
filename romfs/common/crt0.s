@@ -1,32 +1,54 @@
-; Minimal CTR startup object for a CRO link.
+; Minimal startup object for a CRO link.
 ;
 ; The Nintendo-branded armlink in build_tools/standard-win_32-pentium-rel only
-; emits an executable image when the input named crt0.o carries the CTR startup
-; chain (a crt0.o without these references reports L6048U).  The entry is never
-; called: the linker output is used as a container image, and the packed bytes
-; start at 0x180.  The functions this calls are satisfied by link_stub.s and
-; live next to this object in the 0x0-0x180 header gap.
+; creates an executable image for input that satisfies two checks: an input
+; file named crt0.o must be present, and the image must define the eight CTR
+; startup symbols below.  Nothing else about them is inspected - the call
+; chain, the entry point and the symbol types are irrelevant, the names only
+; have to exist as labels in a code section.  An image missing one of the
+; names is refused with L6048U (reason 6); one built without crt0.o on the
+; command line is refused with L6048U (reason 3).
+;
+; The linker output is only used as a source of section bytes at retail
+; addresses, so these stubs are never called.  Everything here lands at 0x0,
+; inside the CRO header gap (0x0-0x180), and cro_pack.py copies only the
+; sections that fall inside the loadable segments, so these bytes are dropped.
 
 	AREA |i.cro_crt0|, CODE, READONLY, ALIGN=2
 __ctr_start PROC
-	BL nninitRegion
-	BL _fp_init
-	BL nninitLocale
-	BL nninitSystem
-	BLX nninitStartUp
-	BL nninitCallStaticInitializers
-	BL nninitSetup
-	BL nnMain
-	B _ZN2nn3svc11ExitProcessEv
+	BX lr
+	ENDP
+nninitRegion PROC
+	BX lr
+	ENDP
+_fp_init PROC
+	BX lr
+	ENDP
+nninitLocale PROC
+	BX lr
+	ENDP
+nninitSystem PROC
+	BX lr
+	ENDP
+nninitStartUp PROC
+	BX lr
+	ENDP
+nninitCallStaticInitializers PROC
+	BX lr
+	ENDP
+nninitSetup PROC
+	BX lr
+	ENDP
+nnMain PROC
+	BX lr
 	ENDP
 	EXPORT __ctr_start [CODE]
-	IMPORT _ZN2nn3svc11ExitProcessEv
-	IMPORT _fp_init
-	IMPORT nnMain
-	IMPORT nninitCallStaticInitializers
-	IMPORT nninitLocale
-	IMPORT nninitRegion
-	IMPORT nninitSetup
-	IMPORT nninitStartUp
-	IMPORT nninitSystem
+	EXPORT nninitRegion [CODE]
+	EXPORT _fp_init [CODE]
+	EXPORT nninitLocale [CODE]
+	EXPORT nninitSystem [CODE]
+	EXPORT nninitStartUp [CODE]
+	EXPORT nninitCallStaticInitializers [CODE]
+	EXPORT nninitSetup [CODE]
+	EXPORT nnMain [CODE]
 	END

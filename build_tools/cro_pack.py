@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Write a CRO0 container from a linked module image.
+"""Write a CRO0 container from a linked module ELF image.
 
 The manifest produced by `cro_layout.py` pins every offset in the retail
-container.  `--image` is the output of the module link, laid out at the same
-file offsets (the module scatter uses file offsets as link addresses).  Table
-bytes, padding and the module name come from the retail container, which is
-used as a template; only the three loadable segments, the relocation sites the
-loader would patch, and the four SHA-256 words are written by this tool.
+container.  `--axf` is the module link, whose scatter places every execution
+region at its retail file offset.  Sections are taken from the ELF at their
+link addresses - not from `fromelf --bincombined`, which writes the image at
+the load addresses armlink assigns internally.  Table bytes, padding and the
+module name come from the retail container, which is used as a template; only
+the loadable segments, the relocation sites the loader would patch, and the
+four SHA-256 words are written by this tool.
 
 Usage:
     cro_pack.py --manifest data/cro/AnaiTest/manifest.json \
                 --retail image_dump/romfs/AnaiTest.cro \
-                --image build/release/romfs/AnaiTest/image.bin \
+                --axf build/release/romfs/AnaiTest/AnaiTest.axf \
                 --output build/release/romfs/AnaiTest/AnaiTest.cro
 
     cro_pack.py --manifest ... --retail ... --repack   # hash-only identity gate
@@ -24,12 +26,15 @@ import os
 import struct
 import sys
 
-ABSOLUTE_RELOC_TYPES = {2, 38}  # AbsoluteAddress, AbsoluteAddress2
+ABS_RELOC_TYPES = {2, 38}  # AbsoluteAddress, AbsoluteAddress2
 RELOCATION_TABLE_NAMES = (
     ("external_relocation_table_offset", "external_relocation_num"),
     ("internal_relocation_table_offset", "internal_relocation_num"),
     ("static_relocation_table_offset", "static_relocation_num"),
 )
+
+ELF_SHT_NOBITS = 8
+ELF_SHF_ALLOC = 0x2
 
 
 def load_manifest(path):
@@ -44,29 +49,59 @@ def region(manifest, kind):
     return None
 
 
-def copy_range(dst, image, offset, size, what):
-    """Overlay `size` bytes from `image` at `offset`; short input reads as zero."""
-    if size == 0:
-        return
-    if offset > len(dst):
-        raise SystemExit("error: %s offset 0x%x lies outside the container" % (what, offset))
-    available = max(0, min(size, len(image) - offset))
-    if available:
-        dst[offset : offset + available] = image[offset : offset + available]
-    if available < size:
-        dst[offset + available : offset + size] = b"\x00" * (size - available)
+def read_elf_sections(path):
+    """[(address, bytes)] for every allocated section that has file content."""
+    data = open(path, "rb").read()
+    if data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 1:
+        raise SystemExit("error: %s is not a little-endian ELF32 image" % path)
+    shoff, = struct.unpack_from("<I", data, 0x20)
+    shentsize, shnum = struct.unpack_from("<HH", data, 0x2E)
+    if shoff == 0 or shentsize < 40:
+        raise SystemExit("error: %s has no usable section header table" % path)
+    sections = []
+    for i in range(shnum):
+        off = shoff + i * shentsize
+        _name, sh_type, sh_flags, address, file_offset, size = struct.unpack_from(
+            "<IIIIII", data, off
+        )
+        if not sh_flags & ELF_SHF_ALLOC or sh_type == ELF_SHT_NOBITS or size == 0:
+            continue
+        blob = data[file_offset : file_offset + size]
+        if len(blob) != size:
+            raise SystemExit(
+                "error: section at 0x%x runs past the end of %s" % (address, path)
+            )
+        sections.append((address, blob))
+    sections.sort()
+    return sections
 
 
-def overlay_segments(dst, image, manifest):
-    """Overlay the linker output.  The code region includes its rodata padding."""
-    code = region(manifest, "code")
-    if not code:
-        raise SystemExit("error: manifest has no code region")
-    copy_range(dst, image, code["offset"], code.get("span", code["size"]), "code")
-    for kind in ("rodata", "data"):
-        r = region(manifest, kind)
-        if r:
-            copy_range(dst, image, r["offset"], r["size"], kind)
+def overlay_segments(dst, sections, manifest):
+    """Copy each linked section to its link address.
+
+    Only the segments the manifest rebuilds are written.  Sections below the
+    first segment sit in the CRO header gap (the crt0 helper) and are dropped;
+    a section that does not fit a segment means a compiled TU emitted data
+    without a scatter region and the layout would silently shift, so it is an
+    error.
+    """
+    rebuilt = [(r["offset"], r["offset"] + r["size"]) for r in manifest["regions"]]
+    if not rebuilt:
+        raise SystemExit("error: manifest has no regions")
+    gap_end = min(start for start, _stop in rebuilt)
+    for address, blob in sections:
+        end = address + len(blob)
+        if end <= gap_end:
+            continue
+        for start, stop in rebuilt:
+            if start <= address and end <= stop:
+                dst[address:end] = blob
+                break
+        else:
+            raise SystemExit(
+                "error: linked section 0x%x..0x%x is outside the rebuilt segments; "
+                "give it a scatter region" % (address, end)
+            )
 
 
 def iter_relocations(data, manifest):
@@ -95,7 +130,7 @@ def zero_relocation_sites(dst, retail, manifest):
     zeroed = 0
     rebuilt = {r["segment"] for r in manifest["regions"]}
     for _i, type_, tag in iter_relocations(retail, manifest):
-        if type_ not in ABSOLUTE_RELOC_TYPES:
+        if type_ not in ABS_RELOC_TYPES:
             continue
         seg_index = tag & 0xF
         off = tag >> 4
@@ -150,7 +185,7 @@ def main():
     )
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--retail", required=True)
-    ap.add_argument("--image", help="linked module image (omit with --repack)")
+    ap.add_argument("--axf", help="linked module image (omit with --repack)")
     ap.add_argument("--output", help="output .cro path (omit with --repack)")
     ap.add_argument(
         "--repack",
@@ -170,8 +205,8 @@ def main():
     dst = bytearray(retail)
 
     if args.repack:
-        if args.image or args.output:
-            ap.error("--repack takes neither --image nor --output")
+        if args.axf or args.output:
+            ap.error("--repack takes neither --axf nor --output")
         write_hashes(dst, manifest)
         if bytes(dst) != retail:
             runs, lines = describe_differences(dst, retail)
@@ -181,11 +216,10 @@ def main():
         print("%s: repack is byte-identical" % manifest["name"])
         return 0
 
-    if not args.image or not args.output:
-        ap.error("--image and --output are required unless --repack is used")
+    if not args.axf or not args.output:
+        ap.error("--axf and --output are required unless --repack is used")
 
-    image = open(args.image, "rb").read()
-    overlay_segments(dst, image, manifest)
+    overlay_segments(dst, read_elf_sections(args.axf), manifest)
     if not args.no_zero_relocs:
         zero_relocation_sites(dst, retail, manifest)
     write_hashes(dst, manifest)

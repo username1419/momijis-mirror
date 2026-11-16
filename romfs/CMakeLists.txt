@@ -2,11 +2,12 @@
 #
 # One armlink image per module, linked at the retail file offsets (the scatter
 # file pins each segment and, once a function table exists, each function).
-# cro_pack.py writes the container; the retail .cro supplies the tables, the
-# padding and the oracle bytes.  See notes/cro_porting.md for the format rules.
+# cro_pack.py reads the linked ELF and writes the container; the retail .cro
+# supplies the tables, the padding and the oracle bytes.  See
+# notes/cro_porting.md for the format rules.
 
-if(NOT ARM_ASM OR NOT ARM_LINK OR NOT ARM_FROMELF)
-    message(STATUS "romfs CROs need armasm/armlink/fromelf - skipping")
+if(NOT ARM_ASM OR NOT ARM_LINK)
+    message(STATUS "romfs CROs need armasm/armlink - skipping")
     return()
 endif()
 
@@ -60,26 +61,26 @@ set(CRO_INCLUDE_FLAGS
     "-I${CMAKE_SOURCE_DIR}/include"
     "-I${CMAKE_SOURCE_DIR}/libs/3ds_sdk/include")
 
+# The scatter keeps every execution region at its retail file offset inside a
+# single load region.  armlink assigns the load addresses inside a load region
+# by packing its contents, so they say nothing about where a region sits in the
+# module; cro_pack.py reads the ELF section headers instead.  That packing is
+# what L6221E warns about, hence the suppression.
 set(CRO_LINK_FLAGS
-    --cpu=MPCore --entry=__ctr_start --startup=__ctr_start
+    --cpu=MPCore --entry=__ctr_start
     --library_type=standardlib --scanlib --legacyalign --tailreorder
     --datacompressor=off --mangled --symbols --vfemode=force
-    --diag_suppress=6238,6306 --no_remove)
+    --diag_suppress=6221,6238,6306 --no_remove)
 
-# crt0.o must keep its basename: the Nintendo armlink only creates an executable
-# image for an input named crt0.o carrying the CTR startup chain (see common/).
+# crt0.o must keep its basename: the Nintendo armlink refuses to create an
+# image unless this input exists and the link defines the CTR startup symbols
+# it carries (see common/crt0.s).
 add_custom_command(
     OUTPUT "${CRO_COMMON_BUILD}/crt0.o"
     COMMAND ${ARM_ASM_CMD} --cpu=MPCore --apcs=//interwork
             "${CRO_COMMON_SRC}/crt0.s" -o "${CRO_COMMON_BUILD}/crt0.o"
     DEPENDS "${CRO_COMMON_SRC}/crt0.s"
     COMMENT "Assembling the CRO startup object")
-add_custom_command(
-    OUTPUT "${CRO_COMMON_BUILD}/link_stub.o"
-    COMMAND ${ARM_ASM_CMD} --cpu=MPCore --apcs=//interwork
-            "${CRO_COMMON_SRC}/link_stub.s" -o "${CRO_COMMON_BUILD}/link_stub.o"
-    DEPENDS "${CRO_COMMON_SRC}/link_stub.s"
-    COMMENT "Assembling the CRO link stub")
 
 set(CRO_MODULE_TARGETS)
 
@@ -171,10 +172,8 @@ foreach(name ${CRO_MODULE_NAMES})
 
     set(axf "${module_build}/${name}.axf")
     set(map "${module_build}/${name}.axf.map")
-    set(image "${module_build}/image.bin")
     set(cro_out "${module_build}/${name}.cro")
-    set(link_objects ${module_objects}
-        "${CRO_COMMON_BUILD}/crt0.o" "${CRO_COMMON_BUILD}/link_stub.o")
+    set(link_objects ${module_objects} "${CRO_COMMON_BUILD}/crt0.o")
 
     add_custom_command(
         OUTPUT "${axf}"
@@ -185,18 +184,11 @@ foreach(name ${CRO_MODULE_NAMES})
         COMMENT "Linking ${name}.axf")
 
     add_custom_command(
-        OUTPUT "${image}"
-        COMMAND ${ARM_FROMELF_CMD} --bincombined --bincombined_padding=1,0x00
-                "${axf}" --output="${image}"
-        DEPENDS "${axf}"
-        COMMENT "Extracting ${name} image")
-
-    add_custom_command(
         OUTPUT "${cro_out}"
         COMMAND ${PYTHON} "${CMAKE_SOURCE_DIR}/build_tools/cro_pack.py"
                 --manifest "${manifest}" --retail "${retail}"
-                --image "${image}" --output "${cro_out}"
-        DEPENDS "${image}" "${manifest}" "${retail}"
+                --axf "${axf}" --output "${cro_out}"
+        DEPENDS "${axf}" "${manifest}" "${retail}"
         COMMENT "Packing ${name}.cro")
 
     add_custom_target(cro-${name} DEPENDS "${cro_out}")

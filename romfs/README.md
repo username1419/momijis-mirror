@@ -35,10 +35,20 @@ to a compiled definition under `romfs/<Name>/src`; its section is pinned with a
 
 ## Linker details
 
-`romfs/common/crt0.s` and `link_stub.s` occupy the `0x0`-`0x180` header gap.
-The startup object is required: this Nintendo-branded armlink refuses to emit
-an ELF image (L6048U) unless an input named `crt0.o` carries the full CTR
-startup chain. Both helper objects are discarded by `cro_pack.py`.
+`romfs/common/crt0.s` occupies the `0x0`-`0x180` header gap and is discarded by
+`cro_pack.py`. It exists because this Nintendo-branded armlink refuses to emit
+an image (L6048U) unless the link has an input named `crt0.o` and defines the
+eight CTR startup symbols (`nninitRegion`, `_fp_init`, `nninitLocale`,
+`nninitSystem`, `nninitStartUp`, `nninitCallStaticInitializers`, `nninitSetup`,
+`nnMain`). The names only have to exist as code labels; no call chain and no
+entry point is inspected.
+
+The scatter puts every execution region at its retail file offset inside one
+load region. armlink assigns load addresses inside a load region by packing its
+contents, so `fromelf --bincombined` would emit a compacted image with the
+segments in the wrong places. `cro_pack.py` therefore takes the bytes from the
+linked ELF, placing each allocated section at its own link address, and rejects
+any section that does not fit a rebuilt segment.
 
 `cro_pack.py` zeroes the words at `AbsoluteAddress` relocation sites (retail
 stores those in the relocation table, not in the segment), then recomputes the

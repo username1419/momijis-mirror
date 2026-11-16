@@ -47,6 +47,9 @@ def in_spans(index, spans):
     return False
 
 
+HASH_BLOCK_END = 0x80  # four SHA-256 words covering the rest of the container
+
+
 def compare_module(name, built_path, retail_path, semantic_path):
     built = open(built_path, "rb").read()
     retail = open(retail_path, "rb").read()
@@ -62,13 +65,14 @@ def compare_module(name, built_path, retail_path, semantic_path):
     first = None
     allowed = 0
     for i, (a, b) in enumerate(zip(built, retail)):
-        if a != b:
-            if first is None:
-                first = i
-            if in_spans(i, spans):
-                allowed += 1
-            else:
-                differing += 1
+        if a == b or i < HASH_BLOCK_END:
+            continue
+        if first is None:
+            first = i
+        if in_spans(i, spans):
+            allowed += 1
+        else:
+            differing += 1
     lane = "functional" if spans else "exact"
     if differing:
         return 1, differing, "%s, first diff 0x%x (%d allowed in spans)" % (

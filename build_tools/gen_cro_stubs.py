@@ -13,6 +13,11 @@ not exceed armasm's source-size limit; `stubs.list` names every file to build.
 relative to the start of the code segment (Ghidra file offset minus 0x180).
 `addr` (Ghidra file offset) and `file_offset` are also accepted.
 
+All regions share one load region (`lr_cro 0x0`) and carry absolute addresses.
+That is enough because `cro_pack.py` reads the linked ELF and copies each
+allocated section to its own link address; the load addresses armlink packs
+inside the region are never used.
+
 `ports.txt` lines: `<function-name> <image-symbol>`; a trailing `semantic`
 field records the functional lane.  The compiled definition must exist under
 `romfs/<Name>/src`.
@@ -30,7 +35,6 @@ import os
 import sys
 
 CRT0_OFFSET = 0x0
-LINK_STUB_OFFSET = 0x80
 CODE_BASE = 0x180
 MAX_DCB_SOURCE_BYTES = 900000
 
@@ -108,14 +112,19 @@ def dcb_lines(blob):
     return lines
 
 
-def draw_region(out, load_name, exec_name, address, selector):
-    out.append("%s 0x%x" % (load_name, address))
-    out.append("{")
+def draw_region(out, exec_name, address, selector):
+    """One execution region with an absolute address.
+
+    Every region lives in the single load region lr_cro (see main): armlink
+    assigns load addresses by packing the regions it finds inside a load
+    region, so where they sit in the load image says nothing about where they
+    sit in the module.  cro_pack.py takes the addresses from the ELF section
+    headers instead, which is why no per-region load region is needed.
+    """
     out.append("  %s 0x%x" % (exec_name, address))
     out.append("  {")
     out.append("    * (%s)" % selector)
     out.append("  }")
-    out.append("}")
 
 
 def write_incbin_sources(out_dir, incbin_base, areas):
@@ -186,11 +195,10 @@ def main():
 
     os.makedirs(args.out_dir, exist_ok=True)
     areas = []
-    scatter = []
+    scatter = ["lr_cro 0x0", "{"]
     drawn = 0
 
-    draw_region(scatter, "lr_crt0", "er_crt0", CRT0_OFFSET, "i.cro_crt0")
-    draw_region(scatter, "lr_link_stub", "er_link_stub", LINK_STUB_OFFSET, "i.cro_link_stub")
+    draw_region(scatter, "er_crt0", CRT0_OFFSET, "i.cro_crt0")
 
     def segment(kind):
         for r in manifest["regions"]:
@@ -216,9 +224,7 @@ def main():
         name = "i.cro_code_%x_%s" % (start, suffix)
         areas.append((name, blob))
         address = code["offset"] + start
-        draw_region(
-            scatter, "lr_code_%d" % drawn, "er_code_%d" % drawn, address, name
-        )
+        draw_region(scatter, "er_code_%d" % drawn, address, name)
         drawn += 1
         stub_bytes += len(blob)
 
@@ -227,7 +233,6 @@ def main():
         address = code["offset"] + offset
         draw_region(
             scatter,
-            "lr_port_%d" % drawn,
             "er_port_%d" % drawn,
             address,
             ":gdef:%s" % symbol,
@@ -272,9 +277,7 @@ def main():
         if len(blob) != r["size"]:
             raise SystemExit("error: retail %s segment is truncated" % kind)
         areas.append(("i.cro_%s" % kind, blob))
-        draw_region(
-            scatter, "lr_%s" % kind, "er_%s" % kind, r["offset"], "i.cro_%s" % kind
-        )
+        draw_region(scatter, "er_%s" % kind, r["offset"], "i.cro_%s" % kind)
         stub_bytes += len(blob)
 
     if functions is None:
@@ -285,12 +288,13 @@ def main():
         sources = write_dcb_sources(args.out_dir, areas)
     with open(os.path.join(args.out_dir, "stubs.list"), "w") as f:
         f.write("\n".join(sources) + "\n")
+    scatter.append("}")
     with open(os.path.join(args.out_dir, "scatter.ld"), "w") as f:
         f.write("\n".join(scatter) + "\n")
 
     print(
-        "%s: %d stub bytes, %d ported functions, %d scatter regions, %d sources"
-        % (manifest["name"], stub_bytes, ported, drawn + 2, len(sources))
+        "%s: %d stub bytes, %d ported functions, %d execution regions, %d sources"
+        % (manifest["name"], stub_bytes, ported, drawn + 1, len(sources))
     )
     if semantic:
         print("  functional lane: %s" % ", ".join(sorted(semantic)))
