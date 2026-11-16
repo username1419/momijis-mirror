@@ -6,8 +6,7 @@
 #include <nn/types.h>
 #include <gfl2/debug/Debug.h>
 
-// Retail data tail (emitted raw by the func_006281d4 stub) - not defined here.
-extern u32 var_0066eccc;
+#include <static_variables.h>
 
 namespace gfl2
 {
@@ -15,7 +14,7 @@ namespace debug
 {
     void SetAssertStopCallback(AssertStopCallback pCallback)
     {
-        var_0066eccc = (u32)pCallback;
+        var_0066eccc = pCallback;
     }
 } // namespace debug
 } // namespace gfl2

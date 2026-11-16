@@ -1,5 +1,6 @@
 #pragma once
 
+#include <gfl2/debug/Debug.h>
 #include <gfl2/gfx/ctr/CTRGL.h>
 #include <gfl2/gfx/GLMemory.h>
 #include <gfl2/gfx/GLMemoryState.h>
@@ -23685,7 +23686,8 @@ extern UNK_TYPE var_0066ecbc;
 extern UNK_TYPE var_0066ecc0;
 extern UNK_TYPE var_0066ecc4;
 extern UNK_TYPE var_0066ecc8;
-extern UNK_TYPE var_0066eccc;
+// GFLassertStop's published handler (gfl2::debug::SetAssertStopCallback).
+extern gfl2::debug::AssertStopCallback var_0066eccc;
 extern UNK_TYPE var_0066ecd0;
 extern UNK_TYPE var_0066ecd4;
 extern UNK_TYPE var_0066ecd8;
