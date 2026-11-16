@@ -6,9 +6,8 @@
 //
 // Image symbol: _ZN6System23HomeSleepAndPowerSystem21SetSystemEventManagerEPNS_18SystemEventManagerE
 //
-// static_variables.h owns 0x00670148 as the generated `int var_00670148`, so the
-// object is reached by taking that word's address; its layout is
-// include/System/HomeSleepAndPowerSystem.h's HomeSleepAndPower.
+// static_variables.h owns the object as `System::HomeSleepAndPower var_00670148`
+// (include/System/HomeSleepAndPowerSystem.h carries its layout).
 #include <System/HomeSleepAndPowerSystem.h>
 
 #include <static_variables.h>
@@ -17,7 +16,6 @@ namespace System
 {
 void HomeSleepAndPowerSystem::SetSystemEventManager(SystemEventManager* pManager)
 {
-    HomeSleepAndPower* pSystem = (HomeSleepAndPower*)&var_00670148;
-    pSystem->pSystemEventManager = pManager;
+    var_00670148.pSystemEventManager = pManager;
 }
 } // namespace System

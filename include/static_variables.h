@@ -16,6 +16,7 @@
 #include <nw/lyt/Layout.h>
 #include <Sound/System.h>
 #include <System/DressUp.h>
+#include <System/HomeSleepAndPowerSystem.h>
 #include <System/Language.h>
 #include <System/Layout.h>
 #include "static_variables_fwd.h"
@@ -25010,7 +25011,8 @@ extern UNK_TYPE var_00670138;
 extern UNK_TYPE var_0067013c;
 extern UNK_TYPE var_00670140;
 extern UNK_TYPE var_00670144;
-extern UNK_TYPE var_00670148;
+// The process-wide System::HomeSleepAndPower object.
+extern System::HomeSleepAndPower var_00670148;
 extern UNK_TYPE var_0067014c;
 extern UNK_TYPE var_00670150;
 extern UNK_TYPE var_00670154;
