@@ -11,6 +11,8 @@ namespace system
 {
     Date::Date()
     {
+        // Retail clears both words with one stm; spelling the two members
+        // separately makes armcc materialise the second zero on its own.
         *(u64*)this = 0;
     }
 } // namespace system
