@@ -5,6 +5,8 @@ A decompilation (attempt) for Pokémon Ultra Sun v1.0 (USA). The current goal of
 
 This project is currenly an early stage work-in-progress.
 
+<img src="progress.svg" alt="Decompilation progress: 5.5% of functions ported to C++ byte-exact, 0.7% functionally matched, 93.8% not yet ported to C++" width="860">
+
 **Note:** This project does not contain any assets necessary to build the ROM. A prior copy of the game is required to extract the needed assets.
 
 ## Installation

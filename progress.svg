@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" role="img" aria-labelledby="title desc">
+  <title id="title">Momiji-S decompilation progress</title>
+  <desc id="desc">Of 25,095 functions in code.bin, 1,371 are ported to C++ byte-exact and 179 are functionally matched; 23,545 are not yet ported to C++. C++ coverage by 1 MB address bank ranges from 4.3% to 7.7%.</desc>
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .bg { fill: #ffffff; }
+    .addr, .num { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 22px; font-weight: 600; fill: #1f2328; }
+    .subtitle { font-size: 13px; fill: #59636e; }
+    .heading { font-size: 14px; font-weight: 600; fill: #1f2328; }
+    .addr { font-size: 12px; fill: #1f2328; }
+    .pct { font-size: 12px; font-weight: 600; fill: #1f2328; }
+    .left { font-size: 12px; fill: #59636e; }
+    .legend { font-size: 12.5px; fill: #1f2328; }
+    .exact { fill: #2da44e; }
+    .semantic { fill: #bf8700; }
+    .remaining { fill: #d1d9e0; }
+    .track { fill: #eff2f5; }
+    .rule { stroke: #d1d9e0; stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .title, .heading, .addr, .pct, .legend { fill: #e6edf3; }
+      .subtitle, .left { fill: #9198a1; }
+      .exact { fill: #3fb950; }
+      .semantic { fill: #d29922; }
+      .remaining { fill: #30363d; }
+      .track { fill: #21262d; }
+      .rule { stroke: #30363d; }
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="860" height="420"/>
+
+  <text class="title" x="36" y="42">Decompilation progress</text>
+  <text class="subtitle" x="36" y="64">Pokémon Ultra Sun v1.0 (USA) · code.bin · 25,095 functions · 5.91 MB of code</text>
+
+  <defs>
+    <clipPath id="bar"><rect x="36" y="92" width="788" height="46" rx="6"/></clipPath>
+  </defs>
+  <g clip-path="url(#bar)">
+    <rect class="exact" x="36" y="92" width="43.0" height="46"/>
+    <rect class="semantic" x="79.0" y="92" width="5.6" height="46"/>
+    <rect class="remaining" x="84.6" y="92" width="739.4" height="46"/>
+  </g>
+
+  <g transform="translate(36,168)">
+    <rect class="exact" x="0" y="-10" width="12" height="12" rx="2"/>
+    <text class="legend" x="20" y="1">C++ exact <tspan class="num">1,371</tspan> · 5.5%</text>
+    <rect class="semantic" x="204" y="-10" width="12" height="12" rx="2"/>
+    <text class="legend" x="224" y="1">C++ semantic <tspan class="num">179</tspan> · 0.7%</text>
+    <rect class="remaining" x="428" y="-10" width="12" height="12" rx="2"/>
+    <text class="legend" x="448" y="1">Not yet C++ <tspan class="num">23,545</tspan> · 93.8%</text>
+  </g>
+
+  <text class="subtitle" x="36" y="196">C/C++-compiled ports only; assembly transcriptions are excluded. 6.2% of functions, 1.3% of bytes.</text>
+
+  <line class="rule" x1="36" y1="216" x2="824" y2="216"/>
+
+  <text class="heading" x="36" y="244">C++ coverage by 1 MB bank</text>
+
+  <g>
+    <text class="addr" x="36" y="273">0x00100000</text>
+    <rect class="track" x="180" y="262" width="470" height="16" rx="3"/>
+    <rect class="exact" x="180" y="262" width="33.1" height="16" rx="3"/>
+    <text class="pct" x="662" y="274">7.1%</text>
+    <text class="left" x="726" y="274">4,440 left</text>
+
+    <text class="addr" x="36" y="303">0x00200000</text>
+    <rect class="track" x="180" y="292" width="470" height="16" rx="3"/>
+    <rect class="exact" x="180" y="292" width="27.8" height="16" rx="3"/>
+    <text class="pct" x="662" y="304">5.9%</text>
+    <text class="left" x="726" y="304">5,195 left</text>
+
+    <text class="addr" x="36" y="333">0x00300000</text>
+    <rect class="track" x="180" y="322" width="470" height="16" rx="3"/>
+    <rect class="exact" x="180" y="322" width="20.1" height="16" rx="3"/>
+    <text class="pct" x="662" y="334">4.3%</text>
+    <text class="left" x="726" y="334">5,965 left</text>
+
+    <text class="addr" x="36" y="363">0x00400000</text>
+    <rect class="track" x="180" y="352" width="470" height="16" rx="3"/>
+    <rect class="exact" x="180" y="352" width="36.3" height="16" rx="3"/>
+    <text class="pct" x="662" y="364">7.7%</text>
+    <text class="left" x="726" y="364">6,221 left</text>
+
+    <text class="addr" x="36" y="393">0x00500000</text>
+    <rect class="track" x="180" y="382" width="470" height="16" rx="3"/>
+    <rect class="exact" x="180" y="382" width="25.3" height="16" rx="3"/>
+    <text class="pct" x="662" y="394">5.4%</text>
+    <text class="left" x="726" y="394">1,723 left</text>
+  </g>
+</svg>
