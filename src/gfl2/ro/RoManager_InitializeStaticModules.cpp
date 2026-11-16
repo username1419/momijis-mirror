@@ -52,22 +52,22 @@ namespace ro
         u32 crrSizeBytes = 0;
 
         m_crsFileBuffer = importFileBuffer(this, pHeapBase, pFileManager, pStaticCrsPath, &crsSizeBytes);
-        if (m_crsFileBuffer == 0)
+        if (m_crsFileBuffer == NULL)
         {
-            debug::GFLassertStop(0, 0, 0);
+            debug::GFLassertStop(NULL, 0, NULL);
         }
 
         m_crrFileBuffer = importFileBuffer(this, pHeapBase, pFileManager, pStaticCrrPath, &crrSizeBytes);
-        if (m_crrFileBuffer == 0)
+        if (m_crrFileBuffer == NULL)
         {
-            debug::GFLassertStop(0, 0, 0);
+            debug::GFLassertStop(NULL, 0, NULL);
         }
 
         ROInitializeWrapper(m_crsFileBuffer, crsSizeBytes);
         m_crrAddress = ROLoadCRR_Wrapper(m_crrFileBuffer, crrSizeBytes);
-        if (m_crrAddress == 0)
+        if (m_crrAddress == NULL)
         {
-            debug::GFLassertStop(0, 0, 0);
+            debug::GFLassertStop(NULL, 0, NULL);
         }
 
         m_moduleCapacity = count;
@@ -78,17 +78,17 @@ namespace ro
         m_pModuleFiles = (void**)heap::GflHeapAllocMemoryBlock(pHeapBase, count << 2);
         m_pModuleData = (void**)heap::GflHeapAllocMemoryBlock(pHeapBase, count << 2);
 
-        if (m_pModuleHandles == 0)
+        if (m_pModuleHandles == NULL)
         {
-            debug::GFLassertStop(0, 0, 0);
+            debug::GFLassertStop(NULL, 0, NULL);
         }
-        if (m_pModuleFiles == 0)
+        if (m_pModuleFiles == NULL)
         {
-            debug::GFLassertStop(0, 0, 0);
+            debug::GFLassertStop(NULL, 0, NULL);
         }
-        if (m_pModuleData == 0)
+        if (m_pModuleData == NULL)
         {
-            debug::GFLassertStop(0, 0, 0);
+            debug::GFLassertStop(NULL, 0, NULL);
         }
 
         m_initialized = true;
