@@ -1,0 +1,129 @@
+{
+  "hashes": [
+    [
+      128,
+      384
+    ],
+    [
+      384,
+      16384
+    ],
+    [
+      16384,
+      22452
+    ],
+    [
+      22452,
+      22520
+    ]
+  ],
+  "header": {
+    "bss_size": 168,
+    "code_offset": 384,
+    "code_size": 16000,
+    "data_offset": 22452,
+    "data_size": 68,
+    "export_indexed_symbol_num": 0,
+    "export_indexed_symbol_table_offset": 16480,
+    "export_named_symbol_num": 1,
+    "export_named_symbol_table_offset": 16456,
+    "export_strings_offset": 16480,
+    "export_strings_size": 19,
+    "export_tree_num": 2,
+    "export_tree_table_offset": 16464,
+    "external_relocation_num": 72,
+    "external_relocation_table_offset": 16500,
+    "file_size": 24576,
+    "fixed_size": 0,
+    "import_anonymous_symbol_num": 0,
+    "import_anonymous_symbol_table_offset": 17788,
+    "import_indexed_symbol_num": 0,
+    "import_indexed_symbol_table_offset": 17788,
+    "import_module_num": 0,
+    "import_module_table_offset": 16500,
+    "import_named_symbol_num": 53,
+    "import_named_symbol_table_offset": 17364,
+    "import_strings_offset": 17788,
+    "import_strings_size": 3630,
+    "internal_relocation_num": 86,
+    "internal_relocation_table_offset": 21420,
+    "magic": 810504771,
+    "module_name_offset": 16384,
+    "module_name_size": 11,
+    "name_offset": 16384,
+    "next_module": 0,
+    "nnro_control_object": 156608,
+    "on_exit": 4294967295,
+    "on_load": 4294967295,
+    "on_unresolved": 4294967295,
+    "prev_module": 0,
+    "segment_num": 5,
+    "segment_table_offset": 16396,
+    "static_anonymous_symbol_num": 0,
+    "static_anonymous_symbol_table_offset": 21420,
+    "static_relocation_num": 0,
+    "static_relocation_table_offset": 21420,
+    "unknown_zero": 0
+  },
+  "module_name": "RaderChart",
+  "name": "RaderChart",
+  "regions": [
+    {
+      "kind": "code",
+      "offset": 384,
+      "segment": 0,
+      "size": 10236,
+      "span": 16000
+    },
+    {
+      "kind": "rodata",
+      "offset": 12288,
+      "segment": 1,
+      "size": 684
+    },
+    {
+      "kind": "data",
+      "offset": 22452,
+      "segment": 2,
+      "size": 68
+    }
+  ],
+  "retail_size": 24576,
+  "segments": [
+    {
+      "index": 0,
+      "offset": 384,
+      "size": 10236,
+      "type": 0,
+      "type_name": "code"
+    },
+    {
+      "index": 1,
+      "offset": 12288,
+      "size": 684,
+      "type": 1,
+      "type_name": "rodata"
+    },
+    {
+      "index": 2,
+      "offset": 22452,
+      "size": 68,
+      "type": 2,
+      "type_name": "data"
+    },
+    {
+      "index": 3,
+      "offset": 0,
+      "size": 136,
+      "type": 3,
+      "type_name": "bss"
+    },
+    {
+      "index": 4,
+      "offset": 0,
+      "size": 0,
+      "type": 0,
+      "type_name": "code"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "hashes": [
+    [
+      128,
+      384
+    ],
+    [
+      384,
+      221184
+    ],
+    [
+      221184,
+      283904
+    ],
+    [
+      283904,
+      303012
+    ]
+  ],
+  "header": {
+    "bss_size": 64,
+    "code_offset": 384,
+    "code_size": 220800,
+    "data_offset": 283904,
+    "data_size": 19108,
+    "export_indexed_symbol_num": 0,
+    "export_indexed_symbol_table_offset": 221276,
+    "export_named_symbol_num": 1,
+    "export_named_symbol_table_offset": 221252,
+    "export_strings_offset": 221276,
+    "export_strings_size": 19,
+    "export_tree_num": 2,
+    "export_tree_table_offset": 221260,
+    "external_relocation_num": 1248,
+    "external_relocation_table_offset": 221336,
+    "file_size": 303104,
+    "fixed_size": 0,
+    "import_anonymous_symbol_num": 17,
+    "import_anonymous_symbol_table_offset": 240064,
+    "import_indexed_symbol_num": 0,
+    "import_indexed_symbol_table_offset": 240064,
+    "import_module_num": 2,
+    "import_module_table_offset": 221296,
+    "import_named_symbol_num": 469,
+    "import_named_symbol_table_offset": 236312,
+    "import_strings_offset": 240200,
+    "import_strings_size": 25979,
+    "internal_relocation_num": 1477,
+    "internal_relocation_table_offset": 266180,
+    "magic": 810504771,
+    "module_name_offset": 221184,
+    "module_name_size": 6,
+    "name_offset": 221184,
+    "next_module": 0,
+    "nnro_control_object": 3100288,
+    "on_exit": 4294967295,
+    "on_load": 4294967295,
+    "on_unresolved": 4294967295,
+    "prev_module": 0,
+    "segment_num": 5,
+    "segment_table_offset": 221192,
+    "static_anonymous_symbol_num": 0,
+    "static_anonymous_symbol_table_offset": 266180,
+    "static_relocation_num": 0,
+    "static_relocation_table_offset": 266180,
+    "unknown_zero": 0
+  },
+  "module_name": "Zukan",
+  "name": "Zukan",
+  "regions": [
+    {
+      "kind": "code",
+      "offset": 384,
+      "segment": 0,
+      "size": 196700,
+      "span": 220800
+    },
+    {
+      "kind": "rodata",
+      "offset": 200704,
+      "segment": 1,
+      "size": 18336
+    },
+    {
+      "kind": "data",
+      "offset": 283904,
+      "segment": 2,
+      "size": 19108
+    }
+  ],
+  "retail_size": 303104,
+  "segments": [
+    {
+      "index": 0,
+      "offset": 384,
+      "size": 196700,
+      "type": 0,
+      "type_name": "code"
+    },
+    {
+      "index": 1,
+      "offset": 200704,
+      "size": 18336,
+      "type": 1,
+      "type_name": "rodata"
+    },
+    {
+      "index": 2,
+      "offset": 283904,
+      "size": 19108,
+      "type": 2,
+      "type_name": "data"
+    },
+    {
+      "index": 3,
+      "offset": 0,
+      "size": 32,
+      "type": 3,
+      "type_name": "bss"
+    },
+    {
+      "index": 4,
+      "offset": 0,
+      "size": 0,
+      "type": 0,
+      "type_name": "code"
+    }
+  ]
+}

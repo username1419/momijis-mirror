@@ -471,3 +471,12 @@ add_custom_target(check-nostubs
     COMMAND ${PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/build_tools/check_nostubs.py
     COMMENT "Checking the tree needs no retail assembly..."
 )
+
+# RomFS CRO0 dynamic modules (one armlink image per module, packed to retail
+# offsets).  Off by default because it is a second, much larger campaign; see
+# notes/cro_porting.md.  Configure with -DMOMIJIS_CRO=ON and either build all
+# (target 'cro') or one module (target 'cro-<Name>').
+option(MOMIJIS_CRO "Build the RomFS CRO0 modules under romfs/" OFF)
+if(MOMIJIS_CRO)
+    add_subdirectory(romfs)
+endif()

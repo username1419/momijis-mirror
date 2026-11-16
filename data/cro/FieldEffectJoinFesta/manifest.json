@@ -1,0 +1,129 @@
+{
+  "hashes": [
+    [
+      128,
+      384
+    ],
+    [
+      384,
+      20480
+    ],
+    [
+      20480,
+      31560
+    ],
+    [
+      31560,
+      31700
+    ]
+  ],
+  "header": {
+    "bss_size": 80,
+    "code_offset": 384,
+    "code_size": 20096,
+    "data_offset": 31560,
+    "data_size": 140,
+    "export_indexed_symbol_num": 0,
+    "export_indexed_symbol_table_offset": 20588,
+    "export_named_symbol_num": 1,
+    "export_named_symbol_table_offset": 20564,
+    "export_strings_offset": 20588,
+    "export_strings_size": 19,
+    "export_tree_num": 2,
+    "export_tree_table_offset": 20572,
+    "external_relocation_num": 185,
+    "external_relocation_table_offset": 20628,
+    "file_size": 32768,
+    "fixed_size": 0,
+    "import_anonymous_symbol_num": 11,
+    "import_anonymous_symbol_table_offset": 23600,
+    "import_indexed_symbol_num": 0,
+    "import_indexed_symbol_table_offset": 23600,
+    "import_module_num": 1,
+    "import_module_table_offset": 20608,
+    "import_named_symbol_num": 94,
+    "import_named_symbol_table_offset": 22848,
+    "import_strings_offset": 23688,
+    "import_strings_size": 6201,
+    "internal_relocation_num": 139,
+    "internal_relocation_table_offset": 29892,
+    "magic": 810504771,
+    "module_name_offset": 20480,
+    "module_name_size": 21,
+    "name_offset": 20480,
+    "next_module": 0,
+    "nnro_control_object": 188096,
+    "on_exit": 4294967295,
+    "on_load": 4294967295,
+    "on_unresolved": 4294967295,
+    "prev_module": 0,
+    "segment_num": 5,
+    "segment_table_offset": 20504,
+    "static_anonymous_symbol_num": 0,
+    "static_anonymous_symbol_table_offset": 29892,
+    "static_relocation_num": 0,
+    "static_relocation_table_offset": 29892,
+    "unknown_zero": 0
+  },
+  "module_name": "FieldEffectJoinFesta",
+  "name": "FieldEffectJoinFesta",
+  "regions": [
+    {
+      "kind": "code",
+      "offset": 384,
+      "segment": 0,
+      "size": 11952,
+      "span": 20096
+    },
+    {
+      "kind": "rodata",
+      "offset": 16384,
+      "segment": 1,
+      "size": 784
+    },
+    {
+      "kind": "data",
+      "offset": 31560,
+      "segment": 2,
+      "size": 140
+    }
+  ],
+  "retail_size": 32768,
+  "segments": [
+    {
+      "index": 0,
+      "offset": 384,
+      "size": 11952,
+      "type": 0,
+      "type_name": "code"
+    },
+    {
+      "index": 1,
+      "offset": 16384,
+      "size": 784,
+      "type": 1,
+      "type_name": "rodata"
+    },
+    {
+      "index": 2,
+      "offset": 31560,
+      "size": 140,
+      "type": 2,
+      "type_name": "data"
+    },
+    {
+      "index": 3,
+      "offset": 0,
+      "size": 48,
+      "type": 3,
+      "type_name": "bss"
+    },
+    {
+      "index": 4,
+      "offset": 0,
+      "size": 0,
+      "type": 0,
+      "type_name": "code"
+    }
+  ]
+}

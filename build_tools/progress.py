@@ -17,18 +17,28 @@ n/a until `momijis.axf` has been linked once (`--map` overrides the path).
 with the lane, the asm/source kind and the owning source file, which is the row
 set a decomp.dev/objdiff report can be generated from.
 
-The remaining (stub) work queue can be broken down three ways: `--by bucket`
+The remaining (stub) work queue can be broken down four ways: `--by bucket`
 (1 MB address ranges from 0x00100000), `--by namespace` (the top-level
 namespace of the stub name, `(unnamed)` for `FUN_`/`func_`/`thunk_` and
-`(flat)` for names without `::`) and `--by size` (the row's own size column,
-not the span to the next address). `--top N` lists the N largest remaining
+`(flat)` for names without `::`), `--by size` (the row's own size column,
+not the span to the next address) and `--by module` (the CRO0 module that owns
+the row, `code.bin` for its own). `--top N` lists the N largest remaining
 functions, and `--holes` lists address ranges that no inventory row covers at
 all (`[addr, addr + size)`), i.e. the regions P0 of the roadmap has to analyse
 before they can be ported.
 
+The RomFS CRO0 modules are counted as well, from `data/cro/<Name>/functions.csv`
+and `ports.txt`: their rows join the namespace/size/module breakdown, the
+largest-stub list and the manifest CSV (which gains a `module` column), and the
+summary gains a CRO0 block. Modules without a function table are reported as
+such - they build from one raw code span, so there is nothing to count yet - and
+`--holes` and `--by bucket` stay code.bin-only because a module has its own
+address space.
+
 Usage:
     progress.py [--format text|csv|json] [--manifest [PATH]] [--no-source]
-                [--map PATH] [--by bucket|namespace|size] [--top N] [--holes]
+                [--map PATH] [--by bucket|namespace|size|module] [--top N]
+                [--holes]
 """
 import argparse
 import csv
@@ -37,6 +47,8 @@ import json
 import os
 import re
 import sys
+
+from gen_cro_stubs import read_function_rows, read_ports
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -111,11 +123,128 @@ def load_ports(path):
 
 
 MAP = os.path.join(REPO, 'build', 'release', 'momijis.axf.map')
+CRO_DATA_DIR = os.path.join(REPO, 'data', 'cro')
+CRO_BUILD_DIR = os.path.join(REPO, 'build', 'release', 'romfs')
 
 # Image symbol table rows: "<name> 0x<addr> ARM Code <size> <obj>(<section>)".
 # Local "Section" rows name the section instead of the symbol and are skipped.
 MAP_SYMBOL = re.compile(
     r'^\s+(\S+)\s+0x[0-9a-fA-F]{8}\s+(ARM Code|Thumb Code)\s+\d+\s+\S+\(([^)]*)\)')
+
+
+def load_cro_modules():
+    """One dict per `data/cro/<Name>/manifest.json`.
+
+    `rows` is None for a module with no function table: the build links its
+    whole code segment as one raw span, so its functions are not known yet.
+    """
+    modules = []
+    pattern = os.path.join(CRO_DATA_DIR, '*', 'manifest.json')
+    for path in sorted(glob.glob(pattern)):
+        base = os.path.dirname(path)
+        with open(path) as f:
+            manifest = json.load(f)
+        code = next((r for r in manifest['regions'] if r['kind'] == 'code'), None)
+        if code is None:
+            continue
+        ports, semantic = read_ports(os.path.join(base, 'ports.txt'))
+        modules.append({
+            'name': manifest['name'],
+            'code_offset': code['offset'],
+            'code_size': code['size'],
+            'rows': read_function_rows(os.path.join(base, 'functions.csv')),
+            'ports': ports,
+            'semantic': semantic,
+        })
+    return modules
+
+
+def cro_kinds(modules):
+    """{(module, symbol): 'asm'|'cpp'} from each module's armlink map."""
+    out = {}
+    for module in modules:
+        path = os.path.join(CRO_BUILD_DIR, module['name'],
+                            module['name'] + '.axf.map')
+        if not os.path.exists(path):
+            continue
+        sections = load_code_sections(path)
+        for symbol in module['ports'].values():
+            section = sections.get(symbol)
+            if section is not None:
+                out[(module['name'], symbol)] = (
+                    'asm' if section == '.emb_text' else 'cpp')
+    return out
+
+
+def analyse_cro(modules):
+    """{stats, rows, entries} over the module inventories.
+
+    Countable rows are the ones that are neither `folded` (part of a
+    neighbour's span) nor `veneer` (a loader-patched import stub). Veneers are
+    surfaced separately so their bytes are not mistaken for unported work.
+    """
+    stats = {'modules': len(modules), 'tabled': 0, 'functions': 0, 'exact': 0,
+             'semantic': 0, 'stub': 0, 'veneers': 0, 'bytes': 0,
+             'exact_bytes': 0, 'semantic_bytes': 0, 'stub_bytes': 0,
+             'code_bytes': 0, 'tabled_bytes': 0}
+    rows = []
+    entries = []
+    for module in modules:
+        stats['code_bytes'] += module['code_size']
+        if module['rows'] is None:
+            continue
+        stats['tabled'] += 1
+        stats['tabled_bytes'] += sum(r['size'] for r in module['rows']
+                                     if r['kind'] != 'folded')
+        for row in module['rows']:
+            if row['kind'] == 'folded':
+                continue
+            if row['kind'] == 'veneer':
+                stats['veneers'] += 1
+                continue
+            name, size = row['name'], row['size']
+            address = module['code_offset'] + row['offset']
+            symbol = module['ports'].get(name, '')
+            if not symbol:
+                lane = 'stub'
+            elif name in module['semantic']:
+                lane = 'semantic'
+            else:
+                lane = 'exact'
+            stats['functions'] += 1
+            stats['bytes'] += size
+            stats[lane] += 1
+            stats[lane + '_bytes'] += size
+            if lane == 'stub':
+                rows.append((address, name, size, module['name']))
+            entries.append({
+                'address': f'0x{address:08X}',
+                'retail_size': size,
+                'stub': name,
+                'symbol': symbol,
+                'kind': lane,
+                'offset_label': '',
+                'source': '',
+                'source_kind': '',
+                'module': module['name'],
+            })
+    return {'stats': stats, 'rows': rows, 'entries': entries}
+
+
+def cro_problems(modules):
+    """Port lists that name functions the module's table does not have."""
+    out = []
+    for module in modules:
+        known = None if module['rows'] is None else {
+            row['name'] for row in module['rows']}
+        for name in module['ports']:
+            if known is None:
+                out.append(f"CRO {module['name']}: {name} ported without a "
+                           f"function table")
+            elif name not in known:
+                out.append(f"CRO {module['name']}: ported function {name} is "
+                           f"not in functions.csv")
+    return out
 
 
 def display_path(path):
@@ -157,7 +286,8 @@ def source_map(symbols):
         return {}
     import subprocess
     import tempfile
-    roots = [os.path.join(REPO, 'src'), os.path.join(REPO, 'libs', '3ds_sdk', 'src')]
+    roots = [os.path.join(REPO, 'src'), os.path.join(REPO, 'libs', '3ds_sdk', 'src'),
+             os.path.join(REPO, 'romfs')]
     roots = [r for r in roots if os.path.isdir(r)]
     if not roots:
         return {}
@@ -208,6 +338,7 @@ def build_manifest(addrs_sorted, inventory, exact, semantic, with_source, kinds)
             'offset_label': '' if offset is None else f'0x{offset:x}',
             'source': '',
             'source_kind': kinds.get(sym, ''),
+            'module': '',
         })
 
     if with_source:
@@ -234,8 +365,8 @@ def size_group(size):
 
 
 def stub_rows(addrs, inventory, ported):
-    """[(addr, name, size)] for the inventory rows with no port at all."""
-    return [(addr, inventory[addr][0], inventory[addr][1])
+    """[(addr, name, size, module)] for the inventory rows with no port."""
+    return [(addr, inventory[addr][0], inventory[addr][1], '')
             for addr in addrs if addr not in ported]
 
 
@@ -260,12 +391,14 @@ def breakdown(addrs, inventory, rows, ported, mode):
         } for lo, (count, nbytes, done, done_bytes) in sorted(groups.items())]
 
     if mode == 'namespace':
-        key = lambda name, size: stub_group(name)
+        key = lambda name, size, module: stub_group(name)
+    elif mode == 'module':
+        key = lambda name, size, module: module or 'code.bin'
     else:
-        key = lambda name, size: size_group(size)
+        key = lambda name, size, module: size_group(size)
     groups = {}
-    for _addr, name, size in rows:
-        label = key(name, size)
+    for _addr, name, size, module in rows:
+        label = key(name, size, module)
         count, nbytes = groups.setdefault(label, [0, 0])
         groups[label] = [count + 1, nbytes + size]
 
@@ -281,8 +414,9 @@ def breakdown(addrs, inventory, rows, ported, mode):
 def top_stubs(rows, count):
     """The `count` largest remaining rows, by size then address."""
     ranked = sorted(rows, key=lambda r: (-r[2], r[0]))[:count]
-    return [{'address': f'0x{addr:08X}', 'size': size, 'name': name}
-            for addr, name, size in ranked]
+    return [{'address': f'0x{addr:08X}', 'size': size, 'name': name,
+             'module': module}
+            for addr, name, size, module in ranked]
 
 
 def find_holes(addrs, inventory):
@@ -301,8 +435,10 @@ def find_holes(addrs, inventory):
 def print_breakdown(mode, table):
     title = {'bucket': 'remaining stubs by 1 MB address bucket',
              'namespace': 'remaining stubs by namespace',
-             'size': 'remaining stubs by row size'}[mode]
-    label = {'bucket': 'bucket', 'namespace': 'namespace', 'size': 'size'}[mode]
+             'size': 'remaining stubs by row size',
+             'module': 'remaining stubs by owning module'}[mode]
+    label = {'bucket': 'bucket', 'namespace': 'namespace', 'size': 'size',
+             'module': 'module'}[mode]
     width = min(max([len(label)] + [len(r['group']) for r in table]), 40)
     print(f'\n{title}')
     if mode == 'bucket':
@@ -320,10 +456,17 @@ def print_breakdown(mode, table):
 
 
 def print_top(rows):
+    with_module = any(row['module'] for row in rows)
     print(f'\nlargest {len(rows)} remaining stubs')
-    print(f'  {"address":<10}  {"size":>6}  name')
+    header = f'  {"address":<10}  {"size":>6}'
+    if with_module:
+        header += f'  {"module":<20}'
+    print(header + '  name')
     for row in rows:
-        print(f'  {row["address"]:<10}  {row["size"]:>6}  {row["name"]}')
+        line = f'  {row["address"]:<10}  {row["size"]:>6}'
+        if with_module:
+            line += f'  {row["module"]:<20}'
+        print(line + f'  {row["name"]}')
 
 
 def print_holes(ranges, largest):
@@ -349,9 +492,10 @@ def main():
     ap.add_argument('--map', default=MAP, metavar='PATH',
                     help='armlink map used to split ports into asm/non-asm '
                          '(default build/release/momijis.axf.map)')
-    ap.add_argument('--by', choices=('bucket', 'namespace', 'size'),
+    ap.add_argument('--by', choices=('bucket', 'namespace', 'size', 'module'),
                     help='break the remaining stubs down by address bucket, '
-                         'namespace or row size (text and json output)')
+                         'namespace, row size or owning module (text and json '
+                         'output)')
     ap.add_argument('--top', type=int, default=0, metavar='N',
                     help='list the N largest remaining functions')
     ap.add_argument('--holes', action='store_true',
@@ -366,6 +510,11 @@ def main():
     ported = {stub_addr(stub) for stub, _sym, _offset in exact + semantic}
     ported.discard(None)
     rows = stub_rows(addrs, inventory, ported) if (args.by or args.top or args.holes) else []
+
+    cro_modules = load_cro_modules()
+    cro = analyse_cro(cro_modules) if cro_modules else None
+    if cro and rows:
+        rows.extend(cro['rows'])
 
     sections = load_code_sections(args.map) if os.path.exists(args.map) else {}
     kinds = classify_ports(exact + semantic, sections)
@@ -393,6 +542,20 @@ def main():
     exact_bytes = sum(e['retail_size'] for e in entries if e['kind'] == 'exact')
     semantic_bytes = sum(e['retail_size'] for e in entries if e['kind'] == 'semantic')
 
+    cro_entries = []
+    if cro:
+        kinds_by_module = cro_kinds(cro_modules)
+        for entry in cro['entries']:
+            if entry['symbol']:
+                entry['source_kind'] = kinds_by_module.get(
+                    (entry['module'], entry['symbol']), '')
+        if not args.no_source:
+            found = source_map({e['symbol'] for e in cro['entries'] if e['symbol']})
+            for entry in cro['entries']:
+                if entry['symbol']:
+                    entry['source'] = found.get(entry['symbol'], '')
+        cro_entries = cro['entries']
+
     # consistency problems worth surfacing (bad stub names, duplicate rows,
     # stubs absent from the inventory)
     problems = []
@@ -409,10 +572,15 @@ def main():
             if (stub, sym, offset) in seen:
                 problems.append(f'{label}: duplicate row {stub} {sym}')
             seen.add((stub, sym, offset))
+    if cro:
+        problems.extend(cro_problems(cro_modules))
 
     pct = lambda part, whole: (100.0 * part / whole) if whole else 0.0
+    cro_functions = cro['stats']['functions'] if cro else 0
     stats = {
         'total_functions': total,
+        'cro_functions': cro_functions,
+        'all_functions': total + cro_functions,
         'exact': exact_n,
         'semantic': semantic_n,
         'stub': stub_n,
@@ -430,16 +598,19 @@ def main():
         'semantic_bytes': semantic_bytes,
         'problems': problems,
     }
+    if cro:
+        stats['cro'] = cro['stats']
 
     if args.manifest:
         path = args.manifest if os.path.isabs(args.manifest) else os.path.join(REPO, args.manifest)
         os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
-        fields = list(entries[0].keys())
+        all_entries = entries + cro_entries
+        fields = list(all_entries[0].keys())
         with open(path, 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
             w.writeheader()
-            w.writerows(entries)
-        print(f'wrote {len(entries)} rows to {os.path.relpath(path, REPO)}',
+            w.writerows(all_entries)
+        print(f'wrote {len(all_entries)} rows to {os.path.relpath(path, REPO)}',
               file=sys.stderr)
 
     extras = {}
@@ -467,7 +638,8 @@ def main():
     elif args.format == 'csv':
         print(','.join(str(stats[k]) for k in
                        ('total_functions', 'exact', 'semantic', 'stub',
-                        'asm', 'non_asm', 'exact_percent', 'source_percent')))
+                        'asm', 'non_asm', 'exact_percent', 'source_percent',
+                        'cro_functions', 'all_functions')))
     else:
         print(f'functions        {total:>6}')
         print(f'  exact ports    {exact_n:>6}  ({pct(exact_n, total):.2f}%)')
@@ -486,6 +658,26 @@ def main():
                       f'(rebuild to classify)')
         else:
             print('  non-asm              ?  (no armlink map to classify from)')
+        if cro:
+            c = cro['stats']
+            print(f'CRO0 modules     {c["modules"]:>6}  '
+                  f'({c["tabled"]} with a function table, '
+                  f'{c["code_bytes"]} code bytes)')
+            if c['tabled']:
+                done = c['exact'] + c['semantic']
+                print(f'  functions      {c["functions"]:>6}')
+                print(f'  exact ports    {c["exact"]:>6}')
+                print(f'  semantic ports {c["semantic"]:>6}')
+                print(f'  raw stubs      {c["stub"]:>6}')
+                if c['veneers']:
+                    print(f'  veneers        {c["veneers"]:>6}  '
+                          f'(loader-patched, never ported)')
+                print(f'  source-backed  {done:>6}  '
+                      f'({pct(done, c["functions"]):.2f}% of functions, '
+                      f'{pct(c["exact_bytes"] + c["semantic_bytes"], c["bytes"]):.2f}%'
+                      f' of bytes)')
+                print(f'all functions    {total + c["functions"]:>6}  '
+                      f'(code.bin + CRO0)')
         if problems:
             print(f'\n{len(problems)} list problem(s):')
             for p in problems[:10]:
