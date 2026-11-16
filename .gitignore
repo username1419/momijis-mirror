@@ -12,3 +12,5 @@ build_resources/*
 /data/momijis.ld
 /data/keep_symbols.txt
 .cmake/build_tools/temp/
+
+__pycache__/
