@@ -17,6 +17,7 @@
 // and this function contains five of those pairs.
 #include <new>
 #include <nn/types.h>
+#include <ctr/cfgu.h>
 #include <GameSys/GameSys.h>
 #include <GameSys/DeviceDate.h>
 #include <GameSys/InitializeGlobalModulesHelpers.h>
@@ -77,14 +78,13 @@ namespace
 } // namespace
 
 // --- callees that are still raw stubs in this tree --------------------------
-extern "C" u8 func_0017533c(void);                                         // ctr::cfgu::GetRegion
-extern "C" void func_0035ac50(void* pAllocator, void* pAllocator2, void* pShaderResource); // System::Layout::Initialize
-extern "C" void func_003fbfd8(const void* pInfo, unsigned int param);      // release-build assert-stop handler (`nop; b .`)
-extern "C" s64 func_0010ef90(void);                                         // nn::svc::GetSystemTick (swi 0x28)
+// release-build assert-stop handler (`nop; b .`)
+extern "C" void func_003fbfd8(const void* pInfo, unsigned int param);
 
-// _processSystemTick (0x004b7e54): raw system tick -> microseconds, converted in
-// place. The tree's definition returns void; the value comes back in r0:r1.
-extern "C" s64 _processSystemTick(void* pSystemTick);
+// nn::svc::GetSystemTick (SDK wrapper at 0x0010ef90). Retail inlines the
+// supervisor call into this body, so the call is spelled as the intrinsic.
+extern "C" s64 __svc(0x28) svcGetSystemTick(void);
+
 extern "C" void __aeabi_memcpy(void* pDst, const void* pSrc, u32 size);
 
 namespace System
@@ -165,8 +165,8 @@ void InitializeGlobalModules(void)
     gfl2::system::Date::GetNow(&date);
 
     s64 hashInput[2];
-    hashInput[0] = func_0010ef90();
-    hashInput[1] = _processSystemTick(&date);
+    hashInput[0] = svcGetSystemTick();
+    hashInput[1] = gfl2::system::ConvertSystemTickToMicroseconds(&date);
 
     // +0x14 is CalculateSha256. The object is constructed by an unpinned
     // constructor but carries the real CTR_SHA256Calculator vtable, so the slot
@@ -262,12 +262,12 @@ void InitializeGlobalModules(void)
     pGameManager->nwAllocator2 = detail::NewNwAllocator(pHeapBase);
 
     print::SystemFont* pSystemFont = gfl2::base::SingletonAccessor<print::SystemFont>::GetInstance();
-    func_0035ac50(pGameManager->nwAllocator, pGameManager->nwAllocator2, pSystemFont->pShaderResource);
+    System::Layout::Initialize(pGameManager->nwAllocator, pGameManager->nwAllocator2, pSystemFont->pShaderResource);
 
     print::SystemFont::InitializeBattleFont();
 
     // ---- scene graph + resource manager ----
-    detail::SceneGraphConfig sceneGraphConfig;
+    gfl2::renderingengine::scenegraph::SceneGraphManager::CreateConfig sceneGraphConfig;
     sceneGraphConfig.dwBufferSize = 0x2000;
     sceneGraphConfig.fUnk04 = 0.0f;
     sceneGraphConfig.fUnk08 = 0.0f;
@@ -279,8 +279,7 @@ void InitializeGlobalModules(void)
     sceneGraphConfig.fUnk20 = 1.0f;
     sceneGraphConfig.dwUnk24 = 3;
 
-    gfl2::renderingengine::scenegraph::SceneGraphManager::Create(pGLMemoryState->aAllocators[0],
-                                                                 (u32*)&sceneGraphConfig);
+    gfl2::renderingengine::scenegraph::SceneGraphManager::Create(pGLMemoryState->aAllocators[0], &sceneGraphConfig);
 
     detail::InstanceAllocatorAcquire(ppInstanceAllocator, pInstanceAllocatorCount, pGLMemoryState->aAllocators[0]);
     if (*ppResourceManager == 0)
@@ -308,7 +307,7 @@ void InitializeGlobalModules(void)
     detail::CreateHeap(gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_SYSTEM), 8, SYSTEM_EXTRA_HEAP_SIZE,
                        false, 0);
 
-    pGameManager->bRegion = func_0017533c();
+    pGameManager->bRegion = ctr::cfgu::GetRegion();
 
     gfl2::heap::CtrHeapBase* pCharaHeap = gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_CHARA);
     pGameManager->heapBase =
