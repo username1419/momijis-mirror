@@ -50,7 +50,7 @@ To access the Ghidra repository, use the following details (may change):
 
 ## License
 
-All source code under `build_tools/`, `src/`, and `include/` is licensed in the BSD 4-Clause License, unless stated otherwise.
+All source code under `build_tools/`, `src/`, `include/`, and `romfs/` is licensed in the BSD 4-Clause License, unless stated otherwise.
 
 ```
 BSD 4-Clause License
