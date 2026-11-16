@@ -14,7 +14,7 @@ u32 GetLanguageIndex(Language* pLanguage)
     // +0x00 holds the language bitmask; the class has no other data. The case
     // blocks sit in source order in the tail, so `default` stays between case 1
     // and case 3 the way retail laid them out.
-    switch (*(const u8*)pLanguage)
+    switch (pLanguage->GetLanguageCode())
     {
     case 1:
         return 0;
