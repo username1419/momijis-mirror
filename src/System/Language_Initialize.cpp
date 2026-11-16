@@ -8,11 +8,10 @@
 //
 // Image symbol: _ZN6System8Language10InitializeEPS0_
 //
-// The published pointer is the 0x006a3980 word of the retail data tail
-// (var_006a3980, typed by include/static_variables.h as the generated UNK_TYPE).
-// Both callees are still raw stubs in this tree, so they are called through their
-// stub symbols: ctr::cfgu::GetLanguage (0x00173eb4) and System::Language::Set
-// (0x003d1278).
+// The published pointer is the 0x006a3980 word of the retail data tail, typed as
+// System::Language* by include/static_variables.h. Both callees are declared in
+// their headers (ctr/cfgu.h, System/Language.h) and resolve to the raw stub bytes:
+// ctr::cfgu::GetLanguage (0x00173eb4) and System::Language::Set (0x003d1278).
 //
 // Lane: semantic. Statements, literals and the missing early return after
 // GFLassertStop are retail's. What does not reproduce is the switch dispatch:
@@ -42,11 +41,11 @@ namespace System
 {
 void Language::Initialize(Language* pLanguage)
 {
-    if (var_006a3980 != 0)
+    if (var_006a3980 != NULL)
     {
         gfl2::debug::GFLassertStop(NULL, 0, NULL);
     }
-    var_006a3980 = (u32)pLanguage;
+    var_006a3980 = pLanguage;
 
     // Console (cfg:u) language id -> the text languages this build carries.
     u32 consoleLanguage = ctr::cfgu::GetLanguage();
@@ -87,7 +86,7 @@ void Language::Initialize(Language* pLanguage)
         language = kLanguageEnglish;
         break;
     }
-    *(u8*)pLanguage = language;
+    pLanguage->m_language = language;
 
     // The code handed to Set is one below the language bitmask, except for the
     // codes that read as English.

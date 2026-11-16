@@ -15,6 +15,7 @@
 #include <nw/lyt/Layout.h>
 #include <Sound/System.h>
 #include <System/DressUp.h>
+#include <System/Language.h>
 #include <System/Layout.h>
 #include "static_variables_fwd.h"
 #include "non_matchings.hpp"
@@ -77766,7 +77767,8 @@ extern UNK_TYPE var_006a3970;
 extern UNK_TYPE var_006a3974;
 extern UNK_TYPE var_006a3978;
 extern UNK_TYPE var_006a397c;
-extern UNK_TYPE var_006a3980;
+// The process-wide System::Language object System::Language::Initialize publishes.
+extern System::Language* var_006a3980;
 // SingletonAccessor<GameSys::GameManager> slot: the GameManager pointer.
 extern GameSys::GameManager* var_006a3984;
 extern UNK_TYPE var_006a3988;
