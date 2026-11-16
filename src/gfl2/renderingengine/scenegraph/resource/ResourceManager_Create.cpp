@@ -16,9 +16,10 @@
 // container's fields every iteration and needs 25. The section is 992 of the
 // 1016 retail bytes.
 //
-// The class's vptr is a fixed retail word, so it is stored through `this`: a C++
-// definition of a polymorphic class would publish a relocatable _ZTV word that
-// has no scatter region.
+// The constructor publishes the vptr through the compiler's `_ZTV+8` reference
+// and zeroes the allocator word; Create then fills the rest.
+#include <new>
+
 #include <nn/types.h>
 
 #include <gfl2/gfx/GLMemory.h>
@@ -43,7 +44,6 @@ namespace renderingengine
             {
                 enum
                 {
-                    RESOURCE_MANAGER_VTABLE = 0x00647984, // the object's own vptr
                     POOL_VTABLE = 0x006493c4,             // published at +0x80, read by AddObject
                     NODE_CTOR = 0x005a3a70,               // the 0x10-byte pool node constructor
                     NODE_COUNT = 0x20,
@@ -54,7 +54,7 @@ namespace renderingengine
                 void* CreateResource(u32 size, u32 vtable)
                 {
                     void* pObject = gfl2::gfx::GLMemory::Allocate(size);
-                    if (pObject != 0)
+                    if (pObject != NULL)
                     {
                         _ZN4gfl215renderingengine10scenegraph8resource20IResourceNodeFactoryC1Ev(pObject);
                         *(u32*)pObject = vtable;
@@ -65,18 +65,17 @@ namespace renderingengine
 
             ResourceManager* ResourceManager::Create()
             {
-                *(const void**)this = (const void*)RESOURCE_MANAGER_VTABLE;
+                new (this) ResourceManager();
 
                 // The cached allocators: the "new parameter" override is consumed
                 // (zeroed below), then the instance allocator; the user-allocator
                 // read sits on retail's compiled-out GFL_ASSERT path (the four
                 // zeroed argument registers before it) and the guard above makes
                 // it unreachable.
-                pAllocator = 0;
-                if (gfl2::gfx::g_pNewParameterAllocator != 0 || gfl2::gfx::g_pInstanceAllocator != 0)
+                if (gfl2::gfx::g_pNewParameterAllocator != NULL || gfl2::gfx::g_pInstanceAllocator != NULL)
                 {
                     pAllocator = gfl2::gfx::g_pNewParameterAllocator;
-                    if (pAllocator == 0)
+                    if (pAllocator == NULL)
                     {
                         pAllocator = gfl2::gfx::g_pInstanceAllocator != 0 ? gfl2::gfx::g_pInstanceAllocator
                                                                           : gfl2::gfx::g_pUserAllocator;
@@ -101,7 +100,7 @@ namespace renderingengine
                     // Retail subtracts one node unconditionally: for i == 0 that lands on
                     // the last slot of m_valueSlots, just below the node array.
                     pNode->pPrev = pNode - 1;
-                    pNode->pNext = i + 1 < NODE_COUNT ? &m_nodes[i + 1] : 0;
+                    pNode->pNext = i + 1 < NODE_COUNT ? &m_nodes[i + 1] : NULL;
                     m_slotIndex[i] = 0;
                 }
 
@@ -116,7 +115,7 @@ namespace renderingengine
                 gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x10, 0x00647e6c); // TextureResourceNodeFactory
-                if (pObject != 0)
+                if (pObject != NULL)
                 {
                     ((u8*)pObject)[0x0c] = 0; // the factory's own +0x0c flag byte
                 }
@@ -129,7 +128,7 @@ namespace renderingengine
                 gfl2::gfx::GLMemory::AddObject(&m_poolVtbl, &pObject);
 
                 pObject = CreateResource(0x10, 0x00647d34); // GfMdlResourceNodeFactory
-                if (pObject != 0)
+                if (pObject != NULL)
                 {
                     ((u8*)pObject)[0x0c] = 1; // the factory's own +0x0c flag byte
                 }
