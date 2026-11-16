@@ -23,6 +23,29 @@
 // followed at +0xc by the GLMemory region base, which is allocated on first use.
 // The layout lives in gfl2/gfx/GLMemoryState.h.
 
+namespace
+{
+    // Bytes reserved per heap; GameSys::InitializeGameHeaps creates each id with
+    // the size retail passes here.
+    enum
+    {
+        GL_MEMORY_REGION_SIZE = 0x8000,
+        MESSAGE_HEAP_SIZE = 0x200000,
+        EVENT_HEAP_SIZE = 0x452000,
+        GAME_EVENT_HEAP_SIZE = 0x20000,
+        RESOURCE_HEAP_SIZE = 0x1d4000,
+        LOADER_HEAP_SIZE = 0x1000,
+        APP_HEAP_SIZE = 0x2660000,
+        SOUND_HEAP_SIZE = 0x10000,
+        SOUND_AUX_HEAP_SIZE = 0x1d6000,
+        NETWORK_HEAP_SIZE = 0x142420,
+        NETWORK_ERROR_LIST_HEAP_SIZE = 0x10000,
+        NETWORK_ERROR_DIALOG_HEAP_SIZE = 0x3c00,
+        UNNAMED_HEAP_2A_SIZE = 0x14a00,
+        SAVE_DATA_HEAP_SIZE = 0x80000,
+    };
+} // namespace
+
 namespace GameSys
 {
 void InitializeGameHeaps()
@@ -35,28 +58,30 @@ void InitializeGameHeaps()
     gfl2::heap::CtrHeapBase* pHeapGame = gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_GAME);
 
     gfl2::gfx::GLMemoryState* pGLMemoryState = &var_0066fbfc;
-    if (pGLMemoryState->pRegionBase == 0)
+    if (pGLMemoryState->pRegionBase == NULL)
     {
-        u32 regionSize = 0x8000;
+        u32 regionSize = GL_MEMORY_REGION_SIZE;
         void* pRegion = gfl2::heap::GflHeapAllocMemoryBlock(pHeapSystem, regionSize);
         pGLMemoryState->pRegionBase = pRegion;
         gfl2::heap::MemoryRegion::Initialize(pRegion, regionSize);
     }
 
-    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_MESSAGE, 0x200000, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_EVENT, 0x452000, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_GAME_EVENT, 0x20000, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapSystem, gfl2::heap::HEAP_ID_RESOURCE, 0x1d4000, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapSystem, gfl2::heap::HEAP_ID_LOADER, 0x1000, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapApplication, gfl2::heap::HEAP_ID_APP, 0x2660000, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_SOUND, 0x10000, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_SOUND_AUX, 0x1d6000, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapRegion, gfl2::heap::HEAP_ID_NETWORK, 0x142420, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_NETWORK_ERROR_LIST, 0x10000, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_NETWORK_ERROR_DIALOG, 0x3c00, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_MESSAGE, MESSAGE_HEAP_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_EVENT, EVENT_HEAP_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_GAME_EVENT, GAME_EVENT_HEAP_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapSystem, gfl2::heap::HEAP_ID_RESOURCE, RESOURCE_HEAP_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapSystem, gfl2::heap::HEAP_ID_LOADER, LOADER_HEAP_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapApplication, gfl2::heap::HEAP_ID_APP, APP_HEAP_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_SOUND, SOUND_HEAP_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_SOUND_AUX, SOUND_AUX_HEAP_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapRegion, gfl2::heap::HEAP_ID_NETWORK, NETWORK_HEAP_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_NETWORK_ERROR_LIST, NETWORK_ERROR_LIST_HEAP_SIZE, 0,
+                                   false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_NETWORK_ERROR_DIALOG,
+                                   NETWORK_ERROR_DIALOG_HEAP_SIZE, 0, false, 0);
     // 0x2a is still unnamed (Ghidra shows it as NetworkErrorList|Region); only
     // JoinFestaPersonalDataManager fetches it.
-    gfl2::heap::Manager::CreateHeap(pHeapGame, 0x2a, 0x14a00, 0, false, 0);
-    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_SAVE_DATA, 0x80000, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapGame, 0x2a, UNNAMED_HEAP_2A_SIZE, 0, false, 0);
+    gfl2::heap::Manager::CreateHeap(pHeapGame, gfl2::heap::HEAP_ID_SAVE_DATA, SAVE_DATA_HEAP_SIZE, 0, false, 0);
 }
 } // namespace GameSys
