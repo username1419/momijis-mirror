@@ -17,6 +17,9 @@ n/a until `momijis.axf` has been linked once (`--map` overrides the path).
 with the lane, the asm/source kind and the owning source file, which is the row
 set a decomp.dev/objdiff report can be generated from.
 
+`--svg` writes the README progress chart (progress.svg by default): an overall
+exact/semantic/stub bar plus one coverage bar per 1 MB address bank.
+
 The remaining (stub) work queue can be broken down four ways: `--by bucket`
 (1 MB address ranges from 0x00100000), `--by namespace` (the top-level
 namespace of the stub name, `(unnamed)` for `FUN_`/`func_`/`thunk_` and
@@ -37,8 +40,8 @@ address space.
 
 Usage:
     progress.py [--format text|csv|json] [--manifest [PATH]] [--no-source]
-                [--map PATH] [--by bucket|namespace|size|module] [--top N]
-                [--holes]
+                [--svg [PATH]] [--map PATH] [--by bucket|namespace|size|module]
+                [--top N] [--holes]
 """
 import argparse
 import csv
@@ -122,9 +125,13 @@ def load_ports(path):
     return out
 
 
-MAP = os.path.join(REPO, 'build', 'release', 'momijis.axf.map')
+MAP = next((p for p in (
+    os.path.join(os.path.dirname(REPO), 'build', 'release', 'momijis.axf.map'),
+    os.path.join(REPO, 'build', 'release', 'momijis.axf.map'),
+) if os.path.exists(p)),
+    os.path.join(os.path.dirname(REPO), 'build', 'release', 'momijis.axf.map'))
 CRO_DATA_DIR = os.path.join(REPO, 'data', 'cro')
-CRO_BUILD_DIR = os.path.join(REPO, 'build', 'release', 'romfs')
+CRO_BUILD_DIR = os.path.join(os.path.dirname(REPO), 'build', 'release', 'romfs')
 
 # Image symbol table rows: "<name> 0x<addr> ARM Code <size> <obj>(<section>)".
 # Local "Section" rows name the section instead of the symbol and are skipped.
@@ -432,6 +439,170 @@ def find_holes(addrs, inventory):
     return out
 
 
+def bank_progress(inventory, exact, semantic, kinds):
+    """One dict per 1 MB address bank: totals and per-lane C++ function counts.
+
+    Only ports the armlink map places in a compiled split section count as C++;
+    embedded-assembly transcriptions (`__asm`) stay in the "left" remainder.
+    The inventory's final `typeinfo` row is a marker for the non-code tail, not
+    a function, so it is not charted.
+    """
+    def cpp_addrs(ports):
+        return {stub_addr(stub) for stub, sym, _off in ports
+                if kinds.get(sym) == 'cpp'} - {None}
+
+    exact_cpp = cpp_addrs(exact)
+    semantic_cpp = cpp_addrs(semantic)
+    groups = {}
+    for addr in sorted(inventory):
+        name, size = inventory[addr]
+        if name == 'typeinfo':
+            continue
+        lo = IMAGE_START + (addr - IMAGE_START) // BUCKET_SIZE * BUCKET_SIZE
+        rec = groups.setdefault(lo, {'count': 0, 'exact': 0, 'semantic': 0,
+                                     'bytes': 0})
+        rec['count'] += 1
+        rec['bytes'] += size
+        if addr in exact_cpp:
+            rec['exact'] += 1
+        elif addr in semantic_cpp:
+            rec['semantic'] += 1
+    return [{'lo': lo, **rec} for lo, rec in sorted(groups.items())]
+
+
+SVG_STYLE = """  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .bg { fill: #ffffff; }
+    .addr, .num { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 22px; font-weight: 600; fill: #1f2328; }
+    .subtitle { font-size: 13px; fill: #59636e; }
+    .heading { font-size: 14px; font-weight: 600; fill: #1f2328; }
+    .addr { font-size: 12px; fill: #1f2328; }
+    .pct { font-size: 12px; font-weight: 600; fill: #1f2328; }
+    .left { font-size: 12px; fill: #59636e; }
+    .legend { font-size: 12.5px; fill: #1f2328; }
+    .exact { fill: #2da44e; }
+    .semantic { fill: #bf8700; }
+    .remaining { fill: #d1d9e0; }
+    .track { fill: #eff2f5; }
+    .rule { stroke: #d1d9e0; stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .title, .heading, .addr, .pct, .legend { fill: #e6edf3; }
+      .subtitle, .left { fill: #9198a1; }
+      .exact { fill: #3fb950; }
+      .semantic { fill: #d29922; }
+      .remaining { fill: #30363d; }
+      .track { fill: #21262d; }
+      .rule { stroke: #30363d; }
+    }
+  </style>
+"""
+
+
+def write_svg(path, stats, banks):
+    """Write the README progress chart: overall bar plus one bar per bank."""
+    def num(n):
+        return f'{n:,}'
+
+    def pct(part, whole):
+        return 100.0 * part / whole if whole else 0.0
+
+    total = stats['total_functions']
+    exact_n, semantic_n = stats['exact_cpp'], stats['semantic_cpp']
+    done = exact_n + semantic_n
+    stub_n = total - done
+    byte_pct = stats['cpp_byte_percent']
+    asm_n = stats['asm']
+    bank_pcts = [pct(b['exact'] + b['semantic'], b['count']) for b in banks]
+
+    bar_x, bar_w = 36, 788
+    exact_w = bar_w * exact_n / total if total else 0.0
+    semantic_w = bar_w * semantic_n / total if total else 0.0
+    height = 420 + 30 * (len(banks) - 5)
+
+    desc = (f'Of {num(total)} functions in code.bin, {num(exact_n)} are ported '
+            f'to C++ byte-exact and {num(semantic_n)} are functionally matched; '
+            f'{num(stub_n)} are not yet ported to C++, {num(asm_n)} of them '
+            f'assembly transcriptions. C++ coverage by 1 MB address bank ranges '
+            f'from {min(bank_pcts):.1f}% to {max(bank_pcts):.1f}%.')
+
+    out = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="860" '
+        f'height="{height}" viewBox="0 0 860 {height}" role="img" '
+        'aria-labelledby="title desc">',
+        '  <title id="title">Momiji-S decompilation progress</title>',
+        f'  <desc id="desc">{desc}</desc>',
+        '',
+        SVG_STYLE,
+        f'  <rect class="bg" x="0" y="0" width="860" height="{height}"/>',
+        '',
+        '  <text class="title" x="36" y="42">Decompilation progress</text>',
+        '  <text class="subtitle" x="36" y="64">Pokémon Ultra Sun v1.0 (USA) · '
+        f'code.bin · {num(total)} functions · '
+        f'{stats["total_bytes"] / 1e6:.2f} MB of code</text>',
+        '',
+        '  <defs>',
+        f'    <clipPath id="bar"><rect x="{bar_x}" y="92" width="{bar_w}" '
+        'height="46" rx="6"/></clipPath>',
+        '  </defs>',
+        '  <g clip-path="url(#bar)">',
+        f'    <rect class="exact" x="{bar_x}" y="92" width="{exact_w:.1f}" height="46"/>',
+        f'    <rect class="semantic" x="{bar_x + exact_w:.1f}" y="92" '
+        f'width="{semantic_w:.1f}" height="46"/>',
+        f'    <rect class="remaining" x="{bar_x + exact_w + semantic_w:.1f}" y="92" '
+        f'width="{bar_w - exact_w - semantic_w:.1f}" height="46"/>',
+        '  </g>',
+        '',
+        '  <g transform="translate(36,168)">',
+        '    <rect class="exact" x="0" y="-10" width="12" height="12" rx="2"/>',
+        f'    <text class="legend" x="20" y="1">C++ exact '
+        f'<tspan class="num">{num(exact_n)}</tspan> · '
+        f'{pct(exact_n, total):.1f}%</text>',
+        '    <rect class="semantic" x="204" y="-10" width="12" height="12" rx="2"/>',
+        f'    <text class="legend" x="224" y="1">C++ semantic '
+        f'<tspan class="num">{num(semantic_n)}</tspan> · '
+        f'{pct(semantic_n, total):.1f}%</text>',
+        '    <rect class="remaining" x="428" y="-10" width="12" height="12" rx="2"/>',
+        f'    <text class="legend" x="448" y="1">Not C++ '
+        f'<tspan class="num">{num(stub_n)}</tspan> · '
+        f'{pct(stub_n, total):.1f}%</text>',
+        '  </g>',
+        '',
+        f'  <text class="subtitle" x="36" y="196">{pct(done, total):.1f}% of '
+        f'functions ported to C++, {byte_pct:.1f}% of bytes. Byte-exact and '
+        'functional lanes only; assembly transcriptions are excluded.</text>',
+        '',
+        '  <line class="rule" x1="36" y1="216" x2="824" y2="216"/>',
+        '',
+        '  <text class="heading" x="36" y="244">C++ coverage by 1 MB bank</text>',
+        '',
+        '  <g>',
+    ]
+    for i, bank in enumerate(banks):
+        y = 262 + 30 * i
+        ty = y + 12
+        share = pct(bank['exact'], bank['count'])
+        sem_share = pct(bank['semantic'], bank['count'])
+        out += [
+            f'    <text class="addr" x="36" y="{ty}">0x{bank["lo"]:08X}</text>',
+            f'    <rect class="track" x="180" y="{y}" width="470" height="16" rx="3"/>',
+            f'    <rect class="exact" x="180" y="{y}" '
+            f'width="{470 * share / 100.0:.1f}" height="16" rx="3"/>',
+            f'    <rect class="semantic" x="{180 + 470 * share / 100.0:.1f}" '
+            f'y="{y}" width="{470 * sem_share / 100.0:.1f}" height="16" rx="3"/>',
+            f'    <text class="pct" x="662" y="{ty}">'
+            f'{share + sem_share:.1f}%</text>',
+            f'    <text class="left" x="726" y="{ty}">'
+            f'{num(bank["count"] - bank["exact"] - bank["semantic"])} left</text>',
+            '',
+        ]
+    out += ['  </g>', '</svg>']
+
+    with open(path, 'w') as f:
+        f.write('\n'.join(out) + '\n')
+
+
 def print_breakdown(mode, table):
     title = {'bucket': 'remaining stubs by 1 MB address bucket',
              'namespace': 'remaining stubs by namespace',
@@ -500,6 +671,10 @@ def main():
                     help='list the N largest remaining functions')
     ap.add_argument('--holes', action='store_true',
                     help='list address ranges no inventory row covers')
+    ap.add_argument('--svg', nargs='?', const='progress.svg', default=None,
+                    metavar='PATH',
+                    help='write the README progress chart (default '
+                         'progress.svg)')
     args = ap.parse_args()
 
     inventory = load_inventory()
@@ -541,6 +716,9 @@ def main():
     total_bytes = sum(e['retail_size'] for e in entries)
     exact_bytes = sum(e['retail_size'] for e in entries if e['kind'] == 'exact')
     semantic_bytes = sum(e['retail_size'] for e in entries if e['kind'] == 'semantic')
+    cpp_bytes = sum(e['retail_size'] for e in entries
+                    if e['kind'] in ('exact', 'semantic')
+                    and e['source_kind'] == 'cpp')
 
     cro_entries = []
     if cro:
@@ -596,6 +774,12 @@ def main():
         'total_bytes': total_bytes,
         'exact_bytes': exact_bytes,
         'semantic_bytes': semantic_bytes,
+        'exact_cpp': sum(e['kind'] == 'exact' and e['source_kind'] == 'cpp'
+                         for e in entries),
+        'semantic_cpp': sum(e['kind'] == 'semantic' and e['source_kind'] == 'cpp'
+                            for e in entries),
+        'cpp_bytes': cpp_bytes,
+        'cpp_byte_percent': round(pct(cpp_bytes, total_bytes), 2),
         'problems': problems,
     }
     if cro:
@@ -612,6 +796,13 @@ def main():
             w.writerows(all_entries)
         print(f'wrote {len(all_entries)} rows to {os.path.relpath(path, REPO)}',
               file=sys.stderr)
+
+    if args.svg:
+        path = args.svg if os.path.isabs(args.svg) else os.path.join(REPO, args.svg)
+        os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+        write_svg(path, stats,
+                  bank_progress(inventory, exact, semantic, kinds))
+        print(f'wrote {display_path(path)}', file=sys.stderr)
 
     extras = {}
     hole_ranges = []
