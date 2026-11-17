@@ -46,12 +46,12 @@ extern "C" void __aeabi_memclr4(void* pDest, u32 size);
 extern "C" void* __aeabi_vec_ctor_nocookie_nodtor(void* pDest, void* pCtor, u32 size, u32 count);
 
 // Unported callees, called through their stub symbols.
-extern "C" void* func_00353e1c(void);                                      // ctr::CTRRasterizerStateObject::Create
-extern "C" void* func_00353fe8(void);                                      // ctr::CTRDepthStencilStateObject::Create
-extern "C" void* func_00353b30(void* pCtrGl);                              // ctr::CreateSamplerStateObject
-extern "C" void* func_00353600(void* pCtrGl, void* pImageData, u32 a);     // ctr::CreateTextureFromInfo
-extern "C" void func_00357bf8(void* pImageData, void* pAllocator);                         // ImageData::ImageData
-extern "C" void func_00357a80(void* pImageData, void* pData, u32 a);                       // ImageData::Initialize
+extern "C" void* _ZN4gfl23gfx3ctr24CTRRasterizerStateObject6CreateEv(void);                                      // ctr::CTRRasterizerStateObject::Create
+extern "C" void* _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject6CreateEv(void);                                      // ctr::CTRDepthStencilStateObject::Create
+extern "C" void* _ZN4gfl23gfx3ctr24CreateSamplerStateObjectEPv(void* pCtrGl);                              // ctr::CreateSamplerStateObject
+extern "C" void* _ZN4gfl23gfx3ctr21CreateTextureFromInfoEPvS3_a(void* pCtrGl, void* pImageData, u32 a);     // ctr::CreateTextureFromInfo
+extern "C" void _ZN4gfl23gfx9ImageDataC1EPv(void* pImageData, void* pAllocator);                         // ImageData::ImageData
+extern "C" void _ZN4gfl23gfx9ImageData10InitializeEPvi(void* pImageData, void* pData, u32 a);                       // ImageData::Initialize
 extern "C" void InitTextureEnv(void* pTextureEnv);                                         // InitTextureEnv
 extern "C" void InitTextureEnvStage(void* pTextureEnvStage);                               // InitTextureEnvStage
 extern "C" void* BuildTextureEnvCommands(void* pTextureEnv, void* pCommandBuffer);         // BuildTextureEnvCommands
@@ -243,7 +243,7 @@ namespace gfx
             CallV0(pBlendState, 0x34);
 
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            void* pRasterizerState = func_00353e1c();
+            void* pRasterizerState = _ZN4gfl23gfx3ctr24CTRRasterizerStateObject6CreateEv();
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             *(void**)(pState + 0x284) = pRasterizerState;
             *(u8*)((u8*)pRasterizerState + 8) = 0;
@@ -251,7 +251,7 @@ namespace gfx
             CallV0(pRasterizerState, 0x08);
 
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            void* pDepthState = func_00353fe8();
+            void* pDepthState = _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject6CreateEv();
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             *(void**)(pState + 0x288) = pDepthState;
             CallV1(pDepthState, 0x18, 0);
@@ -263,7 +263,7 @@ namespace gfx
             CallV0(pDepthState, 0x34);
 
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            void* pSamplerState = func_00353b30(GFGLBase<ctr::CTRGL>::s_Gp);
+            void* pSamplerState = _ZN4gfl23gfx3ctr24CreateSamplerStateObjectEPv(GFGLBase<ctr::CTRGL>::s_Gp);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
             *(void**)(pState + 0x28c) = pSamplerState;
             CallV0(pSamplerState, 0x08);
@@ -271,12 +271,12 @@ namespace gfx
             // ---- texture ----
             // An ImageData over the 0x181-byte blob at 0x005ba900.
             u32 imageData[0x4c];
-            func_00357bf8(imageData, pAllocator);
+            _ZN4gfl23gfx9ImageDataC1EPv(imageData, pAllocator);
             void* pImage = pAllocator->AllocAligned(0x181, 0x80);
             __aeabi_memcpy(pImage, str_005ba900, 0x181);
-            func_00357a80(imageData, pImage, 0);
+            _ZN4gfl23gfx9ImageData10InitializeEPvi(imageData, pImage, 0);
             gfl2::gfx::GLMemory::InstanceAllocator_IncrementReferenceCount(pAllocator);
-            *(void**)(pThis + index * 8 + 0x2a4) = func_00353600(GFGLBase<ctr::CTRGL>::s_Gp, imageData, 0);
+            *(void**)(pThis + index * 8 + 0x2a4) = _ZN4gfl23gfx3ctr21CreateTextureFromInfoEPvS3_a(GFGLBase<ctr::CTRGL>::s_Gp, imageData, 0);
             gfl2::gfx::GLMemory::InstanceAllocator_DecrementReferenceCount();
 
             // ---- vertex and pixel shaders ----

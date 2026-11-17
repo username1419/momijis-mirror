@@ -46,6 +46,17 @@ namespace NetAppLib
             virtual void vfunc_16();  // +0x40
             virtual void vfunc_17();  // +0x44
             virtual void vfunc_19();  // +0x4c
+
+            // The host's own per-step flags, cleared again by vfunc_14.
+            u8 m_unk12f0[0x9]; // 0x12f0
+            u8 m_flag12f9;   // 0x12f9  set by vfunc_0 packet 0
+            u8 m_flag12fa;   // 0x12fa  set by vfunc_0 packet 0
+            u8 m_flag12fb;   // 0x12fb
+            u8 m_unk12fc;    // 0x12fc
+            u8 m_flag12fd;   // 0x12fd
+            u8 m_flag12fe;   // 0x12fe
+            u8 m_flag12ff;   // 0x12ff
+            u8 m_flag1300;   // 0x1300
         };
     }
 }

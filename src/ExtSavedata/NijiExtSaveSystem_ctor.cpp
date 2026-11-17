@@ -1,29 +1,30 @@
-// ExtSavedata::NijiExtSaveSystem::NijiExtSaveSystem @ 0x0015c4dc (144 bytes):
-// clear the outer record, allocate the 0x470-byte ext-save work object,
-// initialize it, publish it in the first field and fill in its size info.
+// ExtSavedata::NijiExtSaveSystem::NijiExtSaveSystem @ 0x0015c4dc (retail span
+// 0x0015c4dc..0x0015c56c, 144 bytes).
+// Constructor of the ext-save owner record: zeroes the handle, thread interface
+// and size fields, allocates the 0x470-byte System::NijiExtSaveSystem work
+// object on the caller's heap, initializes it, publishes it in the first field
+// and fills in its save-size info.
 //
 // Image symbol: _ZN11ExtSavedata17NijiExtSaveSystemC1EPN4gfl24heap11CtrHeapBaseE
 //
-// Lane: semantic. The C++ equivalent cannot reproduce retail: armcc branches
-// around the conditional InitializeMembers call where retail if-converts it
-// (`movne r1, r5; blne`), and the result does not fit the 144-byte span.
-// Faithful C++:
+// Lane: asm. armcc branches around the `InitializeMembers` call (`beq` after the
+// `cmp r0,#0`), while retail if-converts it as `movne r1, r5; blne`; no source
+// spelling of the conditional produce that pair, and the branchy form does not
+// fit the 144-byte span.
 //
-//     m_unk0 = 0;
-//     *(u32*)&m_unk4[0] = 0;      // three byte stores at 0x4..0x6
-//     threadInterface = 0;
-//     *(u32*)&m_unkc[0] = 0;      // three byte stores at 0xc..0xe
-//     *(u32*)m_unk424 = 0;
-//     m_unk428 = 0;
-//     *(u32*)m_unk42c = 0;        // one byte store at 0x42c
-//     m_unk430 = 0;
-//     System::NijiExtSaveSystem* pMembers =
-//         (System::NijiExtSaveSystem*)operator new(0x470, heapBase);
-//     if (pMembers != 0) pMembers = (System::NijiExtSaveSystem*)pMembers->InitializeMembers(heapBase);
-//     m_unk0 = (u32)pMembers;
-//     u32 saveDataSize = System::NijiExtSaveSystem::GetSaveDataSize();
-//     u64 extSaveSize = System::NijiExtSaveSystem::GetExtSaveDataSize();
-//     SetSaveDataInfo((u32*)pMembers, extSaveSize, ((u64)saveDataSize << 32) | 0xf);
+// C++ equivalent:
+//   m_unk0 = 0;
+//   *(u32*)&m_unk4[0] = 0;   // three byte stores at 0x4..0x6
+//   threadInterface = 0;
+//   *(u32*)&m_unkc[0] = 0;   // three byte stores at 0xc..0xe
+//   *(u32*)m_unk424 = 0; m_unk428 = 0; *(u32*)m_unk42c = 0; m_unk430 = 0;
+//   System::NijiExtSaveSystem* pMembers =
+//       new (heapBase) System::NijiExtSaveSystem;
+//   if (pMembers != NULL)
+//       pMembers = (System::NijiExtSaveSystem*)pMembers->InitializeMembers(heapBase);
+//   m_unk0 = (u32)pMembers;
+//   SetSaveDataInfo(pMembers, /* ext size */ ..., /* save size */ ..., 0xf);
+
 #include <ExtSavedata/NijiExtSaveSystem.h>
 #include <System/NijiExtSaveSystem.h>
 #include <gfl2/heap/CtrHeapBase.h>

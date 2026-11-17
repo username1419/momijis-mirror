@@ -3,6 +3,14 @@
 
 #include <nn/types.h>
 
+namespace gfl2
+{
+    namespace heap
+    {
+        struct CtrHeapBase;
+    }
+}
+
 namespace app
 {
     namespace util
@@ -12,6 +20,14 @@ namespace app
     namespace tool
     {
         class MenuCursor;
+
+        // app::util::Heap has no header in this tree; the cursor only reads the
+        // allocator block the heap was created from, at +0x08.
+        struct HeapView
+        {
+            u8 m_unk00[0x8];                     // 0x00..0x07
+            gfl2::heap::CtrHeapBase* pHeapBase;  // 0x08
+        };
 
         // app::tool::CursorController (typeinfo 0x00624ed0, vtable 0x00646bd0,
         // 11 slots).  Owned/parented object that drives one app::tool::MenuCursor:
@@ -42,7 +58,8 @@ namespace app
         public:
             // 0x00 vptr, 0x04 owner heap, 0x08 draw anim resource id,
             // 0x0c entry count, 0x10 current index.
-            u8 m_unk00[0x54];            // 0x00..0x53
+            HeapView* m_pHeap;           // 0x04, owner heap
+            u8 m_unk08[0x4c];            // 0x08..0x53
             MenuCursor* m_pMenuCursor;   // 0x54
             void* m_pListener;           // 0x58, notified with vfunc_2(this, 1)
             u8 m_bVisible;               // 0x5c
@@ -52,7 +69,7 @@ namespace app
             virtual void Setup(app::util::Heap* pHeap, void* pLytSys,
                                const void* pLytWkSetUp, void* pAppLytAccessor,
                                bool visible);                                  // +0x08
-            virtual void Cleanup() const;                                      // +0x0c
+            virtual bool Cleanup() const;   // +0x0c; retail returns its flag in r0
             virtual void OnUpdate();                                           // +0x10
             virtual void OnDraw(s32 display);                                  // +0x14
             virtual u32 OnKeyAction(void* pButton, void* pVector,
@@ -69,6 +86,8 @@ namespace app
                 virtual void OnButtonSelected(u32 key);                         // +0x08
             };
         };
+
+        typedef char __size_check_CursorController[(sizeof(CursorController) == 0x60) ? 1 : -1];
     }
 }
 

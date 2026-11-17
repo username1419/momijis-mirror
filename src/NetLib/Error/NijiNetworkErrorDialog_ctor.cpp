@@ -12,11 +12,13 @@
 //
 // Image symbol: _ZN6NetLib5Error22NijiNetworkErrorDialogC1Ev
 //
-// The class is declared without virtual functions on purpose: retail's vptr is
-// a fixed literal, while a C++ constructor of a polymorphic class would store a
-// relocatable _ZTV word that has no scatter region. The destructor
-// (NijiNetworkErrorDialog_vfunc_0.cpp) frees m_p08 with operator delete[] and
-// m_p04 with operator delete, which is where the member roles come from.
+// The class is polymorphic: the destructor (NijiNetworkErrorDialog_vfunc_0.cpp)
+// is its key function and stays a raw stub, so this TU only references
+// `_ZTVN6NetLib5Error22NijiNetworkErrorDialogE` (exported from the raw data tail)
+// and the compiler's constructor publishes the vptr that retail's literal
+// 0x0064b5f4 holds. The destructor (NijiNetworkErrorDialog_vfunc_0.cpp) frees
+// m_p08 with operator delete[] and m_p04 with operator delete, which is where the
+// member roles come from.
 //
 // Lane: semantic. Same instruction forms, but retail's pool words live outside
 // the span (the vptr load points at 0x003f1098) while this section carries two
@@ -58,10 +60,10 @@ namespace Error
     class NijiNetworkErrorDialog
     {
     public:
-        NijiNetworkErrorDialog(); // 0x003f0f74
+        NijiNetworkErrorDialog();  // 0x003f0f74
+        virtual ~NijiNetworkErrorDialog(); // +0x00, defined in the raw stubs
 
     private:
-        u32 m_vptr;                // 0x00
         ListEntry* m_p04;          // 0x04 list head
         ListEntry* m_p08;          // 0x08 three items
         u32 m_0c;                  // 0x0c item count
@@ -76,7 +78,6 @@ namespace Error
 
     NijiNetworkErrorDialog::NijiNetworkErrorDialog()
     {
-        m_vptr = 0x0064b5f4;
         m_p04 = 0;
         m_p08 = 0;
         m_0c = 0;
@@ -92,10 +93,9 @@ namespace Error
         gfl2::str::MsgData* pMsgData = 0;
         if (pMemory != 0)
         {
-            // 0x3a is the message block the dialog reads; MsgData's header
-            // forward-declares CtrHeapBase in the global namespace, hence the cast.
-            pMsgData =
-                new (pMemory) gfl2::str::MsgData(print::GetMessageArcId(langIndex), 0x3a, (CtrHeapBase*)pHeap, 1);
+            // 0x3a is the message block the dialog reads.
+            pMsgData = new (pMemory)
+                gfl2::str::MsgData(print::GetMessageArcId(langIndex), 0x3a, pHeap, gfl2::str::MsgData::LOAD_TYPE_1);
         }
         m_p18 = pMsgData;
 

@@ -6,7 +6,7 @@
 // each) is free, start `soundId` through the level holder and stamp the slot
 // with {handle, id, token}; otherwise leave it alone and return 0.
 //
-// Image symbol: func_003bb68c (the image carries no name for it).
+// Image symbol: _ZN5Sound14SELevelManager9StartSlotEi (the image carries no name for it).
 //
 // Retail's function runs to 0x003bb708 (124 bytes), but
 // build_tools/code_bin_functions.csv splits its tail at 0x003bb6e4
@@ -49,9 +49,9 @@ struct LevelManagerView
 
 // Starts `soundId` in the level holder and returns its handle: (sound system,
 // level holder, sound id, -1).
-extern "C" u32 func_00364b7c(u32 pSoundSystem, u32 pLevelHolder, s32 soundId, s32 arg4);
+extern "C" u32 _ZN4gfl25sound11SoundSystem13LoadSoundDataEPNS0_9SoundHeapEjj(u32 pSoundSystem, u32 pLevelHolder, s32 soundId, s32 arg4);
 
-extern "C" u32 func_003bb68c(void* pThis, s32 soundId)
+extern "C" u32 _ZN5Sound14SELevelManager9StartSlotEi(void* pThis, s32 soundId)
 {
     LevelManagerView* pLevelManager = (LevelManagerView*)pThis;
     LevelSlot* pSlot = &pLevelManager->m_pLevels[pLevelManager->m_nCount];
@@ -60,7 +60,7 @@ extern "C" u32 func_003bb68c(void* pThis, s32 soundId)
         return 0;
     }
 
-    u32 handle = func_00364b7c(pLevelManager->m_unk04, pLevelManager->m_unk08, soundId, -1);
+    u32 handle = _ZN4gfl25sound11SoundSystem13LoadSoundDataEPNS0_9SoundHeapEjj(pLevelManager->m_unk04, pLevelManager->m_unk08, soundId, -1);
     pSlot->blockToken = ((nw::snd::SoundHeap*)(pLevelManager->m_unk08 + 0xc))->AddBlock();
     pSlot->handle = handle;
     pSlot->soundId = (u32)soundId;

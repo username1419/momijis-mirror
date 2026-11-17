@@ -45,9 +45,13 @@ namespace gflnet2
                 virtual void vfunc2_9(); // secondary vtable slot 9: 0x004ce758
 
             private:
-                u8 m_unk04[0x197];       // 0x04
+                u8 m_unk04[0x30];        // 0x04
+                void* m_pMatchmaking34;  // 0x34 gflnet2::nex::NexMatchMakingClient
+                u8 m_unk38[0x162];       // 0x38
+                u8 m_b19a;               // 0x19a set by vfunc_10 (matchmaking failed)
                 u8 m_bJoinRequest19b;    // 0x19b, set by vfunc_11 / vfunc2_4
                 u8 m_bStationFound19c;   // 0x19c, set by vfunc_13 / vfunc2_9
+                u8 m_b19d;               // 0x19d set by vfunc_12 (recoverable error)
             };
         }
     }

@@ -21,7 +21,7 @@ extern "C" void nndbgPanic();
 // nn::cfg::ReleaseCFGUService, still recorded under its stub name so the 13
 // ports that branch to 0x001752b8 keep working
 // (libs/3ds_sdk/src/nn/cfg/ReleaseCFGUService.cpp).
-extern "C" void func_001752b8();
+extern "C" void ReleaseCFGUService();
 
 // 0x0069cac0 (raw data tail, declared only).
 extern "C" u8 g_cfgInitialized;
@@ -41,7 +41,7 @@ namespace system
             {
                 nndbgPanic();
             }
-            func_001752b8();
+            ReleaseCFGUService();
             g_cfgInitialized = 1;
         }
 

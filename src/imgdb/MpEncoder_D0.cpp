@@ -1,0 +1,32 @@
+// imgdb::MpEncoder deleting destructor: same body as D1 followed by
+// operator delete.
+//
+// Retail span 0x003cea68..0x003ceaac (68 bytes).
+#include <imgdb/MpEncoder.h>
+
+extern "C"
+{
+__asm void _ZN5imgdb9MpEncoderD0Ev()
+{
+    IMPORT func_00301810
+    IMPORT func_003c0058
+    push     {r4, lr}
+    ldr      r2, [pc, #52]
+    ldr      r1, [r0, #144]
+    mov      r4, r0
+    str      r2, [r0]
+    cmp      r1, #0
+    beq      l_003cea9c
+    bl       func_003c0058
+    ldr      r0, [r0]
+    ldr      r1, [r4, #144]
+    ldr      r2, [r0]
+    ldr      r2, [r2, #4]
+    blx      r2
+l_003cea9c
+    mov      r0, r4
+    pop      {r4, lr}
+    b        func_00301810
+    DCD 0x0064ae28
+}
+}

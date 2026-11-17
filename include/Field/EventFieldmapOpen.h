@@ -26,7 +26,7 @@ namespace Field
         virtual void vfunc_3();
         virtual void vfunc_4();
         virtual void vfunc_5();
-        virtual void vfunc_7();
+        virtual void vfunc_7(void* pfnRequestFadeOut, void* pfnIsFadeOutDone, void* pFadeOutParam);
         virtual void vfunc_8();
         virtual void vfunc_9();
         virtual void vfunc_10();

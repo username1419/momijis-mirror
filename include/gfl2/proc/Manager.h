@@ -28,8 +28,15 @@ public:
     explicit Manager(heap::CtrHeapBase* pHeapBase);  // 0x00363348
     BaseProcess* GetBaseProcess();                   // 0x00362f0c
 
+    // Primary vtable 0x00649320 (vptr 0x00649328): +0x00 vfunc_0, +0x04
+    // vfunc_1, +0x08 the deleting destructor. The first two are image symbols
+    // defined in their own TUs; the third keeps its D0 spelling. The
+    // constructor publishes the vptr through `_ZTV+8`, so neither vfunc needs a
+    // definition here.
+    virtual void vfunc_0(); // +0x00 0x0036324c
+    virtual void vfunc_1(); // +0x04 0x00363380
+
 private:
-    u32 m_vptr;                    // 0x00 0x00649328
     heap::CtrHeapBase* pHeapBase;  // 0x04
     u8 m_unk08;                    // 0x08
     u8 m_unk09;                    // 0x09

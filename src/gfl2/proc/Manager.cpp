@@ -9,7 +9,6 @@ namespace proc
 Manager::Manager(heap::CtrHeapBase* pHeapBase)
 {
     this->pState = 0;
-    this->m_vptr = 0x00649328;
     this->m_unk08 = 0;
     this->m_unk09 = 0;
     this->m_unk0A = 0;

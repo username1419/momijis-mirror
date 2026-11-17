@@ -55,7 +55,7 @@ namespace heap
 } // namespace heap
 } // namespace gfl2
 
-extern "C" void func_0034a45c(gfl2::fs::Result* pResult); // Result::Result
+extern "C" void _ZN4gfl22fs6ResultC1Ev(gfl2::fs::Result* pResult); // Result::Result
 
 namespace gfl2
 {
@@ -65,7 +65,7 @@ namespace fs
                                   const char* pPath, u32 a, u32 b, bool priority)
     {
         Result result;
-        func_0034a45c(&result);
+        _ZN4gfl22fs6ResultC1Ev(&result);
 
         if (pDevice->m_bInitialized == 0)
         {

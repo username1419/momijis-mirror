@@ -20,7 +20,7 @@ namespace Field
     public:
         virtual ~EventRizaadonRide();
         virtual bool vfunc_2();
-        virtual void vfunc_3();
+        virtual void vfunc_3(void* pManager);
         virtual void vfunc_4();
         virtual void vfunc_5();
         virtual void vfunc_7();

@@ -13,7 +13,7 @@
 #include <gfl2/fs/Result.h>
 #include <gfl2/heap/CtrHeapBase.h>
 
-extern "C" void func_0034a45c(gfl2::fs::Result* pResult); // Result::Result
+extern "C" void _ZN4gfl22fs6ResultC1Ev(gfl2::fs::Result* pResult); // Result::Result
 extern "C" s32 strlen(const char* pStr);
 extern "C" char* strcpy(char* pDst, const char* pSrc);
 // gfl2::heap::GflHeapAllocMemoryBlock (0x001089d0) is declared in CtrHeapBase.h.
@@ -26,7 +26,7 @@ namespace fs
                     const char* pName)
     {
         Result result;
-        func_0034a45c(&result);
+        _ZN4gfl22fs6ResultC1Ev(&result);
 
         u32 prefixLength = 0;
         if (pPrefix != 0)

@@ -1,3 +1,6 @@
+#ifndef MOMIJIS_APPLIB_FADE_LAYOUTFADE_H
+#define MOMIJIS_APPLIB_FADE_LAYOUTFADE_H
+
 #include <nn/types.h>
 
 // AppLib::Fade::LayoutFade (typeinfo 0x00626f00, vtable 0x0064af10): drives a
@@ -20,9 +23,9 @@
 //   +0x38 vfunc_14 0x004be2ac  get the byte at +0x80
 //   +0x3c vfunc_15 0x004be2bc  GetColors: copy the two quads at +0x38/+0x58
 //
-// Layout: +0x0c layout handle, +0x10 app::util::G2DUtil*, +0x18 fade state,
-// +0x1c anime kind, +0x20/+0x28 anime ids, +0x24 pane id, +0x2c pane id,
-// +0x30/+0x34 frame counters, +0x38/+0x58 colour quads, +0x68/+0x70/+0x80 flags.
+// Layout: +0x10 app::util::G2DUtil*, +0x18 fade state, +0x1c anime kind (1..4),
+// +0x20/+0x28 anime ids, +0x24/+0x2c pane ids, +0x30/+0x34 frame counters,
+// +0x38/+0x58 colour quads, +0x68/+0x70/+0x80 flags.
 namespace AppLib
 {
     namespace Fade
@@ -30,30 +33,44 @@ namespace AppLib
         class LayoutFade
         {
         public:
-            virtual void vfunc_0();                                  // +0x0
-            virtual void vfunc_1();                                  // +0x4
-            virtual void vfunc_2(u32 a2);                            // +0x8
-            virtual void vfunc_3(s32 a2, f32 a3, f32 a4);            // +0xc
-            virtual void vfunc_4(s32 a2, s32 a3);                    // +0x10
-            virtual void vfunc_5(s32 a2);                            // +0x14
-            virtual bool vfunc_6();                                  // +0x18
-            virtual bool vfunc_7();                                  // +0x1c
-            virtual void vfunc_8(bool a2);                           // +0x20
-            virtual s32 vfunc_9();                                   // +0x24
-            virtual void vfunc_10();                                 // +0x28
-            virtual void vfunc_11(u32 a2, f32 a3);                   // +0x2c
-            virtual void vfunc_12();                                 // +0x30
-            virtual s32 vfunc_13();                                  // +0x34
-            virtual u8 vfunc_14();                                   // +0x38
-            virtual void vfunc_15(void* pQuad0, void* pQuad1);       // +0x3c
+            virtual void vfunc_0();                            // +0x0
+            virtual void vfunc_1();                            // +0x4
+            virtual void vfunc_2(u32 a2);                      // +0x8
+            virtual void vfunc_3(s32 fadeType, f32* pColor0, f32* pColor1, u32 frameCount,
+                                 bool bUnk);                   // +0xc (pinned ...Ev, see the TU)
+            virtual void vfunc_4(s32 a2, s32 a3);              // +0x10
+            virtual void vfunc_5(s32 a2);                      // +0x14
+            virtual bool vfunc_6();                            // +0x18
+            virtual bool vfunc_7();                            // +0x1c
+            virtual void vfunc_8(bool a2);                     // +0x20
+            virtual s32 vfunc_9();                             // +0x24
+            virtual void vfunc_10();                           // +0x28
+            virtual void vfunc_11(u32 a2, f32 a3);             // +0x2c
+            virtual void vfunc_12();                           // +0x30
+            virtual s32 vfunc_13();                            // +0x34
+            virtual u8 vfunc_14();                             // +0x38
+            virtual void vfunc_15(void* pQuad0, void* pQuad1); // +0x3c
 
         private:
-            u8 m_unk04[0x64];   // 0x04 (layout handle, G2DUtil, state, ids, colours)
-            s8 m_flag68;        // 0x68
-            u8 m_unk69[7];      // 0x69
-            s8 m_flag70;        // 0x70
-            u8 m_unk71[0xf];    // 0x71
-            u8 m_flag80;        // 0x80
+            u8 m_unk04[0xc];   // 0x04..0x0f (layout handle)
+            void* m_pG2DUtil;  // 0x10 app::util::G2DUtil
+            u8 m_unk14[4];     // 0x14..0x17
+            s32 m_nState;      // 0x18
+            s32 m_nFadeKind;   // 0x1c 1..4, picks the pane/anime pair below
+            u32 m_dwAnimeId0;  // 0x20
+            u32 m_dwPaneId0;   // 0x24
+            u32 m_dwAnimeId1;  // 0x28
+            u32 m_dwPaneId1;   // 0x2c
+            s32 m_nFrame;      // 0x30
+            s32 m_nFrameCount; // 0x34
+            u8 m_unk38[0x30];  // 0x38..0x67 the two colour quads
+            s8 m_flag68;       // 0x68
+            u8 m_unk69[7];     // 0x69..0x6f
+            s8 m_flag70;       // 0x70
+            u8 m_unk71[0xf];   // 0x71..0x7f
+            u8 m_flag80;       // 0x80
         };
     }
 }
+
+#endif // MOMIJIS_APPLIB_FADE_LAYOUTFADE_H

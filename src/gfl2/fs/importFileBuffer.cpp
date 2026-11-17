@@ -23,9 +23,9 @@
 #include <gfl2/fs/Result.h>
 #include <gfl2/heap/CtrHeapBase.h>
 
-// Image symbol func_0034a45c, still the raw stub name: gfl2::fs::Result's
+// Image symbol _ZN4gfl22fs6ResultC1Ev, still the raw stub name: gfl2::fs::Result's
 // zeroing constructor (see src/gfl2/fs/Result_Result.cpp).
-extern "C" void func_0034a45c(void* pResult); // gfl2::fs::Result::Result()
+extern "C" void _ZN4gfl22fs6ResultC1Ev(void* pResult); // gfl2::fs::Result::Result()
 
 // roManager is the caller's ABI slot and is not read here (retail ignores it
 // too); it stays a void* so no class type has to be named.
@@ -36,7 +36,7 @@ extern "C" __softfp void* importFileBuffer(void* roManager, gfl2::heap::CtrHeapB
     void* pBuffer = 0;
 
     gfl2::fs::Result result;
-    func_0034a45c(&result);
+    _ZN4gfl22fs6ResultC1Ev(&result);
 
     // Fields are stored in retail's order, which streams the value of each into
     // the request frame as it is computed, not in layout order.
