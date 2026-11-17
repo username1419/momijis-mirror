@@ -1,0 +1,27 @@
+// gfl2::gfx::BlendStateObject::vfunc_6 @ 0x0034fc7c (retail span
+// 0x0034fc7c..0x0034fc84, 8 bytes).
+//
+// Stores the caller's word into the descriptor word at +0x14, the same slot
+// vfunc_2 resets to 0 when the descriptor is rebuilt.
+//
+// Image symbol: _ZN4gfl23gfx16BlendStateObject7vfunc_6Ev
+//
+// Lane: asm. The pinned symbol spells no parameters (`7vfunc_6Ev`), so the C++
+// declaration that keeps the mangled name is `void vfunc_6()`, which cannot
+// receive the word the body stores from r1; the virtual's real signature is
+// wider than the stub spelling. No header declares gfl2::gfx::BlendStateObject
+// either.
+//
+// C++ equivalent:
+//   void BlendStateObject::vfunc_6(u32 dwValue)
+//   {
+//       dwUnk14 = dwValue; // the caller's word arrives in r1
+//   }
+extern "C"
+{
+__asm void _ZN4gfl23gfx16BlendStateObject7vfunc_6Ev()
+{
+    str r1, [r0, #20]
+    bx lr
+}
+}

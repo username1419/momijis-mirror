@@ -6,8 +6,8 @@
 #include <gfl2/fs/ArcFile.h>
 #include <gfl2/fs/Result.h>
 
-// gfl2::fs::Result::Result() is the raw stub func_0034a45c.
-extern "C" void func_0034a45c(void* pResult);
+// gfl2::fs::Result::Result() is the raw stub _ZN4gfl22fs6ResultC1Ev.
+extern "C" void _ZN4gfl22fs6ResultC1Ev(void* pResult);
 
 namespace gfl2
 {
@@ -16,7 +16,7 @@ namespace fs
     Result ArcFile::GetDataCount(u32* pCount) const
     {
         Result result;
-        func_0034a45c(&result);
+        _ZN4gfl22fs6ResultC1Ev(&result);
         *pCount = entryCount;
         return result;
     }

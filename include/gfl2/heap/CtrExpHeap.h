@@ -26,12 +26,12 @@ namespace gfl2
         class CTRExpHeap : gfl2::heap::CtrHeapBase
         {
         public:
-            s32 GetHeapAlignment()
+            virtual s32 GetHeapAlignment()
             {
                 return 4;
             }
 
-            void* AllocateMemory(u32 size, s32 alignment)
+            virtual void* AllocateMemory(u32 size, s32 alignment)
             {
                 nn::fnd::ExpHeapBase* startHeapInner = this->startHeapInner;
                 nn::os::CriticalSection* criticalSection = &startHeapInner->criticalSection;
@@ -41,20 +41,19 @@ namespace gfl2
                 return ret;
             }
 
-            void Free(void* param_1)
-            {
-                nn::fnd::ExpHeapBase* startHeapInner = this->startHeapInner;
-                nn::os::CriticalSection* criticalSection = &startHeapInner->criticalSection;
-                criticalSection->Enter();
-                startHeapInner->Free(param_1);
-                criticalSection->Leave();
-            }
+            // GflHeapBase's slot 25; defined in CTRExpHeap_Free.cpp (as asm, see
+            // that file for why the body cannot be C++).
+            virtual void Free(void* pBlock);
 
             virtual void vfunc_5();   // +0x14, forwards to the inner heap's slot 5
             virtual s32 vfunc_9();    // +0x24, returns the inner heap's slot 4 result
-            virtual s32 vfunc_12();   // +0x30, returns the inner heap's slot 3 result
             virtual void vfunc_28();  // +0x70, no-op
             virtual s32 vfunc_29();   // +0x74, returns 0
+            // +0x30, returns the inner heap's slot 3 result; its TU is
+            // src/gfl2/heap/CTRExpHeap_vfunc_12.cpp.
+            virtual s32 vfunc_12();
+            // +0x5c (vfunc_23, really FinalizeHeap) is not declared here: its
+            // return type is still unsettled in GflHeapBase.h.
         };
     }
 }

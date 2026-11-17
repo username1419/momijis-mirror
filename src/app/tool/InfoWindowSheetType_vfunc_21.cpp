@@ -1,0 +1,18 @@
+// app::tool::InfoWindowSheetType::vfunc_21 @ 0x00302ce0 (retail span
+// 0x00302ce0..0x00302ce4, 4 bytes), vtable slot 0x54. One branch into the inherited
+// app::tool::InfoWindowBase::vfunc_21; this class adds nothing to the slot.
+//
+// Image symbol: _ZN3app4tool19InfoWindowSheetType8vfunc_21Ev
+//
+// Embedded asm: the whole body is that `b` tail call, so retail emits no frame and no vptr
+// store; a C++ override that only calls the base still emits both.
+
+extern "C"
+{
+// C++: void app::tool::InfoWindowSheetType::vfunc_21() { InfoWindowBase::vfunc_21(); }
+__asm void _ZN3app4tool19InfoWindowSheetType8vfunc_21Ev()
+{
+    IMPORT _ZN3app4tool14InfoWindowBase8vfunc_21Ev
+    b _ZN3app4tool14InfoWindowBase8vfunc_21Ev
+}
+}

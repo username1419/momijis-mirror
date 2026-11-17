@@ -30,7 +30,7 @@ struct SystemView
 };
 } // namespace
 
-extern "C" u32 func_003bb68c(void* pLevelManager, s32 soundId); // level-slot start
+extern "C" u32 _ZN5Sound14SELevelManager9StartSlotEi(void* pLevelManager, s32 soundId); // level-slot start
 extern "C" u32 func_003bb734(void* pLevelManager);              // advance to the next level slot
 
 namespace Sound
@@ -40,7 +40,7 @@ namespace System
     u32 SetMasterVolumeInternal(void* pSystem, u32 volume)
     {
         SystemView* pSystemView = (SystemView*)pSystem;
-        func_003bb68c(pSystemView->pLevelManager, (s32)FindSoundId(volume));
+        _ZN5Sound14SELevelManager9StartSlotEi(pSystemView->pLevelManager, (s32)FindSoundId(volume));
         return func_003bb734(pSystemView->pLevelManager);
     }
 } // namespace System

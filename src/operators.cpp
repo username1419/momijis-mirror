@@ -1,3 +1,29 @@
+// gfl2::heap::AllocateHeapMemoryInternal @ 0x00108898 (312-byte retail span,
+// 0x00108898..0x001089d0).
+// The allocator every `new (pHeap) T` ends in: it takes the heap's alignment
+// adjustment for the request (0x20, or |alignment| when that is larger),
+// allocates size+adjust, clears the block when the caller asked for a cleared
+// allocation, writes the 0x20-byte block header in front of the returned
+// pointer (its own word from the heap's slot 9, the adjustment as a halfword at
+// +4, then the heap's initialization hook on +6), copies the header into the
+// block when the adjustment exceeds 0x20 and finishes through the heap's
+// reference count. A failed allocation releases the heap handle through slot 3
+// and stops.
+//
+// Image symbol: _Z26AllocateHeapMemoryInternalPN4gfl24heap11CtrHeapBaseEjib
+// (the same TU carries AllocateHeapMemory and the two placement operator new
+// overloads, which are ordinary C++).
+//
+// Lane: asm, for two shapes retail keeps in the body. At +0x54 and +0x11c the
+// inlined GFL_ASSERT blocks are the argument setup for
+// gfl2::debug::GFLassert(NULL, 0, 0, NULL) with the call absent, closed by the
+// `mov r0, r0` barrier (0xe1a00000), the shape source_style.md section 2
+// documents from src/gfl2/gfx/GLMemory_InstanceAllocator_IncrementReferenceCount.cpp;
+// no C++ statement emits it. Retail also keeps an ARMv6 nop (0xe320f000)
+// between `cmp r1, #0` and its `beq` at +0x4c, a slot armcc does not leave in a
+// compare/branch pair. Everything else is expressible: the five `blx rN` calls
+// are GflHeapBase slots 24 (AllocateMemory), 9, 27, 20 (GetReferenceCount) and
+// 3, and the adjustment is the header's inline CalcAllocateAdjustSize.
 #include <cstring.h>
 #include <gfl2/debug/Debug.h>
 #include <operators.h>

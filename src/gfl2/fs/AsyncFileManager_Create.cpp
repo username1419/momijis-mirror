@@ -17,7 +17,7 @@
 #include <gfl2/fs/Result.h>
 #include <operators.h>
 
-extern "C" void func_0034a45c(gfl2::fs::Result* pResult); // Result::Result
+extern "C" void _ZN4gfl22fs6ResultC1Ev(gfl2::fs::Result* pResult); // Result::Result
 extern "C" void fs_AsyncFileManager_ctor(gfl2::fs::AsyncFileManager* pThis, gfl2::heap::CtrHeapBase* pHeap,
                                          gfl2::fs::CtrRomDevice* pRomDevice, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8,
                                          u32 a9);
@@ -29,7 +29,7 @@ namespace fs
     void AsyncFileManager::Create(Result* pResult, heap::CtrHeapBase* pHeap, u32 a, u32 b, u32 c)
     {
         Result result;
-        func_0034a45c(&result);
+        _ZN4gfl22fs6ResultC1Ev(&result);
 
         FsLibraryState* pState = (FsLibraryState*)var_00690584; // 0x00690584, fs library block
         if (pState->pAsyncFileManager == 0)

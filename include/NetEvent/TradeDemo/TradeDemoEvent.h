@@ -1,6 +1,8 @@
 #ifndef MOMIJIS_NETEVENT_TRADEDEMO_TRADEDEMOEVENT_H
 #define MOMIJIS_NETEVENT_TRADEDEMO_TRADEDEMOEVENT_H
 
+#include <nn/types.h>
+
 // NetEvent::TradeDemo::TradeDemoEvent (typeinfo 0x00627a4c, vtable 0x0064ce50).
 //
 // Single base: GameSys::GameEvent (no secondary vtable).
@@ -24,6 +26,15 @@ namespace NetEvent
             virtual bool vfunc_4(void* pArg);      // +0x10
             virtual void vfunc_5();                // +0x14
             virtual bool vfunc_6();                // +0x18 (GameSys::GameEvent)
+
+        private:
+            u8 m_unk04[0x04];    // 0x04
+            u32 m_dwState8;      // 0x08
+            u8 m_unk0c[0x10];    // 0x0c
+            void* m_pTimer1c;    // 0x1c
+            void* m_pTimer20;    // 0x20
+            void* m_pHelper24;   // 0x24
+            void* m_pHelper28;   // 0x28
         };
     }
 }

@@ -93,6 +93,9 @@ namespace Field
             virtual void vfunc_36(u32 kind);
 
         private:
+            // vfunc_9 reads the create and setup flags of every slot.
+            friend class FieldMoveModelManager;
+
             u8    m_unk04[0x1c];        // 0x04  instance-node base subobject (secondary vptr at 0x08)
             void* m_pAllocator;         // 0x20  System::nijiAllocator
             u32   m_owner24;            // 0x24
@@ -102,8 +105,9 @@ namespace Field
             u8    m_rotation[16];       // 0x5c  Quaternion
             u32   m_moveKind;           // 0x6c
             u8    m_unk70[0x4c];        // 0x70
-            u32   m_createdBC;          // 0xbc
-            u8    m_unkC0[0x10];        // 0xc0
+            u32   m_createdBC;          // 0xbc  setup finished
+            u32   dwUnkC0;              // 0xc0  non-zero once the model object exists
+            u8    m_unkC4[0xc];         // 0xc4
             u32   m_modelType;          // 0xd0  0/1/2
             u8    m_unkD4[0x24];        // 0xd4
             void* m_pModel;             // 0xf8  poke_3d::model::BaseModel*

@@ -12,7 +12,7 @@
 #include <gfl2/fs/Result.h>
 #include <gfl2/heap/CtrHeapBase.h>
 
-extern "C" void func_0034a45c(gfl2::fs::Result* pResult); // Result::Result
+extern "C" void _ZN4gfl22fs6ResultC1Ev(gfl2::fs::Result* pResult); // Result::Result
 extern "C" u32 strlen(const char* pStr);
 extern "C" char* strcpy(char* pDst, const char* pSrc);
 // gfl2::heap::GflHeapAllocMemoryBlock (0x001089d0) is declared in CtrHeapBase.h.
@@ -25,7 +25,7 @@ namespace fs
                                 const char* pSrc)
     {
         Result result;
-        func_0034a45c(&result);
+        _ZN4gfl22fs6ResultC1Ev(&result);
 
         u32 length = strlen(pSrc);
         u32 size;
@@ -59,7 +59,7 @@ namespace fs
             }
 
             Result trailing;
-            func_0034a45c(&trailing);
+            _ZN4gfl22fs6ResultC1Ev(&trailing);
 
             u32 capacity = size + 1;
             if (length == 0)

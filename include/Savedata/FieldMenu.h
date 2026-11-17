@@ -25,6 +25,9 @@ namespace Savedata
         virtual void vfunc_4();  // +0x10
         virtual void vfunc_5(void* pSrc);  // +0x14
 
+        // The 0x4c-byte payload at +0x04. `Reset` walks it as: +0x04 reserved (8),
+        // +0x0c/+0x12 the two rows of six entry ids, +0x18 the ride shortcut,
+        // +0x1c the ride flags, +0x30 the menu selection mask, +0x34 the nickname.
         u8 m_payload04[kPayloadSize];  // +0x04
     };
 }

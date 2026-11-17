@@ -17,6 +17,12 @@ class EventAdapter3ds
 public:
     EventAdapter3ds();           // 0x00367488
 
+    // The two destructors (0x003674c8 D1 / 0x003674b8 D0) are their own pinned
+    // slots and stay asm. Declaring them first keeps every slot below at
+    // retail's vtable offset and makes the destructor this class's key
+    // function, so no ported slot emits _ZTV.
+    virtual ~EventAdapter3ds();  // +0x00
+
     virtual void vfunc_2();      // +0x08 signal
     virtual s32 Wait();          // +0x0c wait, returns 1
     virtual bool vfunc_4();      // +0x10 reports the signal state
@@ -50,10 +56,7 @@ public:
         return this->pAdapter->Wait();
     }
 
-    void Clear()
-    {
-        this->pAdapter->Clear();
-    }
+    void Clear();  // 0x003679e0: pAdapter->Clear()
 };
 
 typedef char __size_check_Event[(sizeof(Event) == 0x8) ? 1 : -1];

@@ -1,11 +1,11 @@
 // gfl2::gfx::DrawUtil::Impl::InitializeMemory @ 0x003574d8 (364-byte retail
 // span, 0x003574d8..0x00357644; Ghidra files it as
 // gfl2::gfx::GLMemory::InitializeMemory). Construction body of the draw-utility
-// object: publishes the GLMemory vptr first and the DrawUtil::Impl vptr after the
-// base is "built", resolves the allocator (new-parameter override, else instance,
-// else user), builds the two 0xd0-byte matrix blocks and the two 0x48-byte draw
-// slots in place, and - when a size was given - clears the 27 scalar fields,
-// stores the description words and hands the object to Impl::Initialize.
+// object: constructs the real Impl (whose base constructor publishes the
+// GLMemory vptr and picks the allocator, then its own vptr), builds the two
+// 0xd0-byte matrix blocks and the two 0x48-byte draw slots in place, and - when
+// a size was given - clears the 27 scalar fields, stores the description words
+// and hands the object to Impl::Initialize.
 // Called only from gfl2::gfx::CreateRenderPipeline, on the 0x2b8-byte block it
 // allocated.
 //
@@ -20,20 +20,17 @@
 // with `vldr s16` but the pinned image symbol ends in four `j`s (u32), so it must
 // stay u32 here.
 //
-// Lane: semantic. Retail saves eight registers with a 0x8-byte frame and
-// interleaves the description stores (format, width/height, the float word, the
-// allocator) with the tail of the 27 field clears; armcc 4.1 needs seven
-// registers and a 0x4-byte frame for the C++ if/else chain, so the section
-// differs from +0x1 (register save order).
+// Lane: semantic. Retail inlines the whole GLMemory construction; the port calls
+// the existing GLMemory constructor, so the section is 296 of the 364 bytes. The
+// register allocation also differs: retail saves eight registers with a 0x8-byte
+// frame and interleaves the description stores with the tail of the 27 field
+// clears, while armcc 4.1 needs seven registers and a 0x4-byte frame here.
+#include <new>
+
 #include <nn/types.h>
 #include <gfl2/gfx/DrawUtilImpl.h>
 #include <gfl2/gfx/IGLAllocator.h>
 #include <cstring.h>
-
-// Raw data-tail globals, declared only (0x0066ed44 / 0x0066ed3c / 0x0066ed38).
-extern "C" void* g_pNewParameterAllocator;
-extern "C" void* g_pInstanceAllocator;
-extern "C" void* g_pUserAllocator;
 
 // __aeabi_vec_ctor_nocookie_nodtor(dest, ctor, elementSize, count) - armcc's
 // in-place array construction helper (libc runtime, no stub region).
@@ -49,9 +46,7 @@ namespace gfx
         {
             enum
             {
-                GLMEMORY_VTABLE = 0x00648fd0,       // +0x00: live only while the base exists
-                DRAW_UTIL_IMPL_VTABLE = 0x00648fb0, // +0x00 after the base is built
-                MATRIX_BLOCK_SIZE = 0xd0,           // matrix block, ctor 0x00355f7c
+                MATRIX_BLOCK_SIZE = 0xd0, // matrix block, ctor 0x00355f7c
                 MATRIX_BLOCK_COUNT = 2,
                 DRAW_SLOT_SIZE = 0x48, // draw slot, ctor 0x003553e0
                 DRAW_SLOT_COUNT = 2,
@@ -63,28 +58,7 @@ namespace gfx
         {
             // Retail keeps the object base in r4 across both array constructions and only
             // re-derives it from the second helper's result.
-            u8* pThis = (u8*)pMemory;
-
-            // ---- vptr of the base subobject, then the allocator word ----
-            *(u32*)(pThis + 0x00) = GLMEMORY_VTABLE;
-            *(u32*)(pThis + 0x04) = 0;
-            if (g_pNewParameterAllocator != 0 || g_pInstanceAllocator != 0)
-            {
-                IGLAllocator* pFallback = (IGLAllocator*)g_pNewParameterAllocator;
-                if (pFallback == 0)
-                {
-                    pFallback = (IGLAllocator*)g_pInstanceAllocator;
-                    if (pFallback == 0)
-                    {
-                        pFallback = (IGLAllocator*)g_pUserAllocator;
-                    }
-                }
-                *(void**)(pThis + 0x04) = pFallback;
-            }
-
-            // ---- the parameter allocator is consumed by this object ----
-            g_pNewParameterAllocator = 0;
-            *(u32*)(pThis + 0x00) = DRAW_UTIL_IMPL_VTABLE;
+            u8* pThis = (u8*)new (pMemory) Impl();
             *(u32*)(pThis + 0x10) = 0;
             *(u8*)(pThis + 0x14) = 0;
 

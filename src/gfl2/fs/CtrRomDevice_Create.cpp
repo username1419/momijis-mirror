@@ -17,7 +17,7 @@
 #include <gfl2/heap/CtrHeapBase.h>
 #include <operators.h>
 
-extern "C" void func_0034a45c(gfl2::fs::Result* pResult); // Result::Result
+extern "C" void _ZN4gfl22fs6ResultC1Ev(gfl2::fs::Result* pResult); // Result::Result
 
 namespace gfl2
 {
@@ -27,7 +27,7 @@ namespace fs
                              u32 b, bool priority)
     {
         Result result;
-        func_0034a45c(&result);
+        _ZN4gfl22fs6ResultC1Ev(&result);
 
         FsLibraryState* pState = (FsLibraryState*)var_00690584; // 0x00690584, fs library block
         if (pState->pRomDevice == 0)

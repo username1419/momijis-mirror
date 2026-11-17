@@ -20,7 +20,7 @@ namespace Field
         virtual ~EventNormalLose();
         virtual bool vfunc_2();
         virtual void vfunc_3();
-        virtual bool vfunc_4(int param_2);
+        virtual bool vfunc_4(void* pManager);
         virtual void vfunc_5();
 
     private:

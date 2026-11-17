@@ -1,5 +1,6 @@
 // gfl2::gfx::ctr::CTRGL::CreateInstance @ 0x00354600 (292-byte retail span,
-// 0x00354600..0x00354724, including the 3-word literal pool).
+// 0x00354600..0x00354724: the body plus the first of its three literal-pool
+// words; the other two open the next function row).
 // Runs the gfl2::gfx::CommonGLE base constructor on the 0x334-byte block that
 // GameSys::InitializeGlobalModules reserved for the renderer, publishes the CTRGL
 // vptr and initialises every sub-object: the two CTRCommandList records at
@@ -20,7 +21,8 @@
 // One deliberate exception to the no-cast rule: C++ has no expression that
 // stores a vptr, and retail republishes CTRGL's table over the base's after
 // CommonGLE's constructor, so that single word is written through the object's
-// address (see the comment at the store).
+// address (see the comment at the store). notes/vptr_store_generation.md records
+// the inline-constructor spellings that were rejected here.
 #include <new>
 
 #include <nn/types.h>
@@ -30,20 +32,6 @@
 #include <nngx/nngx_init.h>
 
 #include <static_variables.h>
-
-// gfl2::gfx::ctr::CTRCommandList::CTRCommandList (0x0035053c), still a raw stub.
-// armlib's array constructor takes it as an opaque function pointer.
-extern "C" void func_0035053c(void);
-
-// armlib's array constructor, used for the two CTRCommandList records: `new
-// CTRCommandList[2]` cannot reach it while the element constructor is a stub
-// rather than a C++ constructor.
-extern "C" void __aeabi_vec_ctor_nocookie_nodtor(void* pArray, void* pConstructor, u32 elementSize, u32 count);
-
-// nngx::SetDefault (0x0016f254) and the default-colour builder (0x00279108) are
-// not declared in nngx_init.h.
-extern "C" u32* nngxSetDefault(void* pState, u32 value);
-extern "C" void* nngxSetDefaultColor(void* pColor);
 
 namespace
 {
@@ -55,6 +43,23 @@ enum
 };
 
 } // namespace
+
+// ---- callees that are still raw stubs ----
+
+extern "C" void _ZN4gfl23gfx3ctr14CTRCommandListC1Ev(void); // gfl2::gfx::ctr::CTRCommandList::CTRCommandList (0x0035053c)
+
+// ---- entry points no header declares ----
+
+// nngxSetDefault (0x0016f254) fills the five-word default render state at +0x2ac
+// and returns it; nngxSetDefaultColor (0x00279108) clears the two colour floats
+// of the config record at +0x2c4. Both are image symbols with no header
+// declaration.
+extern "C" u32* nngxSetDefault(void* pState, u32 value);
+extern "C" void* nngxSetDefaultColor(void* pColor);
+
+// armlib's array constructor (0x00100050): `new CTRCommandList[2]` cannot reach
+// it while the element constructor is a stub rather than a C++ constructor.
+extern "C" void __aeabi_vec_ctor_nocookie_nodtor(void* pArray, void* pConstructor, u32 elementSize, u32 count);
 
 namespace gfl2
 {
@@ -79,6 +84,7 @@ namespace gfx
             *(u32*)pObject = CTRGL_VTABLE;
 
             // ---- base state at +0x10 and the two render-target pointers ----
+            // Retail stores a single byte here, not a word.
             pObject->m_unk10[0] = 0;
             pObject->m_unk14 = NULL; // render-target surface
             pObject->m_unk18 = NULL; // depth-stencil surface
@@ -89,7 +95,7 @@ namespace gfx
             pObject->pRenderTarget1 = NULL;
 
             // ---- the two CTRCommandList records at +0x48 and +0x94 ----
-            __aeabi_vec_ctor_nocookie_nodtor(&pObject->aCommandList[0], (void*)func_0035053c,
+            __aeabi_vec_ctor_nocookie_nodtor(&pObject->aCommandList[0], (void*)_ZN4gfl23gfx3ctr14CTRCommandListC1Ev,
                                              sizeof(CTRCommandList), COMMAND_LIST_COUNT);
 
             // ---- framebuffer bookkeeping at +0xe0..+0x108 ----
@@ -140,7 +146,7 @@ namespace gfx
             pObject->m_unkF8 = 0;
             pObject->m_unk104 = 0;
 
-            var_0066ed30 = pObject;
+            var_0066ed30 = pObject; // renderer device pointer CTRGL::Initialize runs against
             return pObject;
         }
 

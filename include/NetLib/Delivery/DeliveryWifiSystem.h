@@ -25,6 +25,26 @@ namespace NetLib
 {
     namespace Delivery
     {
+        // The receive listener at +0x18. Only the slots the ported TUs call are
+        // declared; the object itself is created elsewhere.
+        class DeliveryRecvListener
+        {
+        public:
+            virtual void vfunc_0(void* pArg);              // +0x00
+            virtual void vfunc_1(u32 nValue);              // +0x04
+            virtual void vfunc_2();                        // +0x08
+            virtual void vfunc_3(void* pArg, u32 nValue);  // +0x0c
+        };
+
+        // The file-list filter at +0x64. NetLib::Delivery::DeliveryManager derives
+        // from it (RTTI 0x00627198 names DeliveryFileListFilter as the second
+        // base); slot 0 hands the request buffer back a record index.
+        class DeliveryFileListFilter
+        {
+        public:
+            virtual u32 vfunc_0(void* pData, u32 dwSize);  // +0x00
+        };
+
         class DeliveryWifiSystem : public DeliverySystem
         {
         public:
@@ -46,9 +66,30 @@ namespace NetLib
             virtual void vfunc_16();                    // +0x40
 
         private:
-            u8 m_unk04[0x14];                           // 0x04
-            void* m_pDownload18;                        // 0x18, BOSS download object
+            u8 m_bInitialized04;                        // 0x04
+            u8 m_unk05[0x03];                           // 0x05
+            void* m_pHeap08;                            // 0x08 gfl2::heap::CtrHeapBase*
+            u32 m_unk0c;                                // 0x0c
+            void* m_pVtblBossEventListener10;           // 0x10
+            void* m_pVtblWifiConnectListener14;         // 0x14
+            DeliveryRecvListener* m_pDownload18;        // 0x18, the receive listener (Ghidra: pRecvListener)
+            u32 m_dwTaskId1c;                           // 0x1c BOSS task id
+            u32 m_dwRequestedSize20;                    // 0x20
+            u8 m_bActive24;                             // 0x24
+            u8 m_bUnk25;                                // 0x25 set when the download finished (Ghidra: bFinished)
+            u8 m_bAbort26;                              // 0x26
+            u8 m_bUnk27;                                // 0x27 set when the download failed (Ghidra: bFailed)
+            u8 m_event28[0x08];                         // 0x28 nn::os::LightEvent
+            u8 m_event30[0x08];                         // 0x30 nn::os::LightEvent
+            s32 m_nResult38;                            // 0x38
+            u32 m_aRequest3c[8];                        // 0x3c the 0x20-byte task record
+            u32 m_unk5c;                                // 0x5c
+            void* m_pSearchAttributes60;                // 0x60 BOSS_SEARCH_ATTRIBUTES*
+            DeliveryFileListFilter* m_pFileListFilter64; // 0x64
+            u8 m_bWirelessMode68;                       // 0x68
         };
+
+        typedef char __size_check_DeliveryWifiSystem[(sizeof(DeliveryWifiSystem) == 0x6c) ? 1 : -1];
     }
 }
 

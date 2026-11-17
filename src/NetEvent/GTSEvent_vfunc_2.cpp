@@ -1,0 +1,26 @@
+// NetEvent::GTS::GTSEvent::vfunc_2 @ 0x0043b43c (retail span
+// 0x0043b43c..0x0043b444, 8 bytes).
+//
+// vtable slot +0x8: constant true. No state is read, no call is made and the
+// argument registers are left alone.
+//
+// Image symbol: _ZN8NetEvent3GTS8GTSEvent7vfunc_2Ev
+//
+// Lane: asm. The bytes are the plain leaf (`mov r0, #1` / `bx lr`) that
+// `return true;` gives, so what blocks a conversion is only that
+// NetEvent::GTS::GTSEvent has no header in this tree: there is no declaration
+// for the override to be defined against.
+//
+// C++ equivalent:
+//   bool GTSEvent::vfunc_2()   // +0x08
+//   {
+//       return true;
+//   }
+extern "C"
+{
+__asm void _ZN8NetEvent3GTS8GTSEvent7vfunc_2Ev()
+{
+    mov r0, #1
+    bx lr
+}
+}

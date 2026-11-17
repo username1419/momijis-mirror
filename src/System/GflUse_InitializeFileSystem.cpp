@@ -1,32 +1,35 @@
-// System::GflUse::InitializeFileSystem @ 0x003fc300 (312 bytes of code + a 4-word
-// literal pool): bring up gfl2::fs — the file threads and the AsyncFileManager
-// singleton — and publish the manager in the GameManager's +0x8 field. The
-// Result values of the four setup calls are folded into the 8-byte local at
-// sp+0x410, which nothing reads afterwards.
+// System::GflUse::InitializeFileSystem @ 0x003fc300 (328-byte retail span,
+// 0x003fc300..0x003fc448; 312 bytes of code and a 4-word literal pool).
+//
+// Brings up gfl2::fs, the file threads and the AsyncFileManager singleton, and
+// publishes the manager in the GameManager's +0x08 field. The Result values of the
+// four setup calls are folded into the 8-byte local at sp+0x410, which nothing
+// reads afterwards; the two words at the GameManager's +0x08/+0x0c are cleared
+// before the first call.
 //
 // Image symbol: _ZN6System6GflUse20InitializeFileSystemEPN4gfl24heap11CtrHeapBaseE
 //
-// Retail's stack frame is fixed at 0x430 bytes and the last block before the
-// GameManager store is two dead `mov r1, r4 / mov r0, r6 / mov r0, r0` pairs
-// (interworking markers around the SetFileThread call), so the body is
-// transcribed. Faithful C++:
+// Lane: asm. Retail's 0x430-byte frame carries two `mov r1, r4 / mov r0, r6 /
+// mov r0, r0` interworking marker pairs after the SetFileThread call, and its
+// literal pool is ordered by value rather than by first use; neither is reachable
+// from a C++ body.
 //
-//     Result result;                              // sp+0x410
-//     u8 readyFlag = 0;                           // sp+0x418
-//     ((GameManager*)0x006a5518)->pAsyncFileManager = 0;
-//     ((GameManager*)0x006a5518)->m_unk0c = 0;
-//     Result work;                                // sp
-//     gfl2::fs::Initialize(&work);   result = work;
-//     gfl2::fs::CheckReady(&work, &readyFlag);   result = work;
-//     Result r;                                   // sp+0x420
-//     FileThread_Create(&r, heap, (void*)0x005d9a5c, (void*)0x005d9a64, 0x1000, 0x80, 1);
-//     result = r;
-//     AsyncFileManager_Create(&r, heap, 0xf, 0x11, 0x1e0);   // sp+8
-//     result = r;
-//     AsyncFileManager* pManager = AsyncFileManager::GetInstance();
-//     SetFileThread(&r, pManager, 0, heap, (void*)0x0066fc14, 0x14d, 0, 0);
-//     ((GameManager*)0x006a5518)->pAsyncFileManager = pManager;
-//     return pManager;
+// C++ equivalent:
+//   gfl2::fs::AsyncFileManager* InitializeFileSystem(gfl2::heap::CtrHeapBase* pHeap)
+//   {
+//       gfl2::fs::Result result;
+//       u8 readyFlag = 0;
+//       pGameManager->pAsyncFileManager = NULL;
+//       pGameManager->m_unk0c = 0;
+//       gfl2::fs::Initialize(&work);
+//       gfl2::fs::CheckReady(&work, &readyFlag);
+//       gfl2::fs::CtrRomDevice_Create(&result, pHeap, 0x005d9a5c, 0x005d9a64, 0x1000, 0x80, true);
+//       gfl2::fs::AsyncFileManager::Create(&result, pHeap, 0xf, 0x11, 0x1e0);
+//       gfl2::fs::AsyncFileManager* pManager = gfl2::fs::AsyncFileManager::GetInstance();
+//       gfl2::fs::AsyncFileManager::SetFileThread(&result, pManager, 0, pHeap, 0x0066fc14, 0x14d, 0);
+//       pGameManager->pAsyncFileManager = pManager;
+//       return pManager;
+//   }
 #include <gfl2/fs/AsyncFileManager.h>
 #include <gfl2/fs/Result.h>
 #include <gfl2/heap/CtrHeapBase.h>

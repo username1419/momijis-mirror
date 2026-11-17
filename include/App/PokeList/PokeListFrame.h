@@ -25,7 +25,7 @@ namespace App
             virtual void vfunc_7();                    // +0x1c
             virtual void vfunc_8(void* pArg);          // +0x20
             virtual int vfunc_9(int nArg);             // +0x24
-            virtual void vfunc_10(int nArg);           // +0x28
+            virtual void vfunc_10();                   // +0x28
             virtual void vfunc_11(int nArg);           // +0x2c
             virtual void vfunc_12(int nArg);           // +0x30
             virtual void vfunc_13();                   // +0x34
