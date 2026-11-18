@@ -10,7 +10,7 @@
 //   +0x08 vfunc_2                        0x0044fe00  returns this + 4
 //   +0x0c GetSize                        0x0044eb04  returns 0x39c
 //   +0x10 vfunc_4                        0x0044fc98  clears and rebuilds the parties
-//   +0x14 vfunc_5                        0x0044fe08  copies 0x39c bytes in
+//   +0x14 CopyFrom                       0x0044fe08  copies 0x39c bytes in
 namespace Savedata
 {
     class BattleFesSave
@@ -22,7 +22,7 @@ namespace Savedata
         virtual void* vfunc_2();        // +0x08 payload pointer
         virtual u32   GetSize();        // +0x0c payload size
         virtual void  vfunc_4();        // +0x10 reset to defaults
-        virtual void  vfunc_5(const void* pSrc);  // +0x14 copy payload in
+        virtual void  CopyFrom(const void* pSrc);  // +0x14 copy payload in
 
         u8 m_payload04[kPayloadSize];  // +0x04
     };
