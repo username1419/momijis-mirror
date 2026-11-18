@@ -13,8 +13,8 @@
 // retail's assignment.
 #include <gfl2/heap/Manager.h>
 
-// src/operators.cpp: the shared allocation core (embedded assembler, no scatter
-// region of its own).
+// src/AllocateHeapMemoryInternal.cpp: the shared allocation core (embedded
+// assembler, its own scatter region).
 void* AllocateHeapMemoryInternal(gfl2::heap::CtrHeapBase* pHeap, u32 size, s32 alignment, bool isClearMemory);
 
 namespace gfl2
