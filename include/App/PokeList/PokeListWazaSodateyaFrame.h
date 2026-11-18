@@ -4,13 +4,16 @@
 #include <nn/types.h>
 
 // App::PokeList::PokeListWazaSodateyaFrame, the frame of the move-tutor list.
-// Slots 0x1c and 0x24 are ported; the layout is described only as far as the
+// Slots 0x1c to 0x34 are ported; the layout is described only as far as the
 // worker pointer the ported slots touch.
 namespace App
 {
     namespace PokeList
     {
-        // The worker the frame owns at +0x68; only slot 0x18 (vfunc_6) is called.
+        // The view the frame creates at +0x68 in vfunc_8. RTTI says the object is
+        // an App::PokeList::PokeListWazaSodateyaDraw (typeinfo 0x00624cfc, primary
+        // vtable 0x006464e8), which is an app::ui::UIView; this stand-in only
+        // spells the slots the frame's ports dispatch, at their retail offsets.
         class PokeListWazaSodateyaWorker
         {
         public:
@@ -36,6 +39,7 @@ namespace App
             virtual void vfunc_7();                  // +0x1c
             virtual void vfunc_8();                  // +0x20
             virtual bool vfunc_9();                  // +0x24
+            virtual void vfunc_10();                 // +0x28
 
         private:
             // vptr at +0x0. The +0x4..+0x67 blob is the App::PokeList::
