@@ -42,11 +42,6 @@ address,symbol
 0x0069fc5c,srvSessionHandle
 
 # --- ARM runtime / library names the compiled C++ emits calls to -------------
-# operator delete(void*) @ 0x301810 is a 4-byte veneer branching to the real
-# allocator teardown. Ported deleting destructors reference _ZdlPv; without this
-# label armlink extracts cpplib's delete.o (and armlib's h1_free.o /
-# rt_heap_descriptor.o), which have no Execution region.
-0x00301810,_ZdlPv
 # nn::nex::String::String(wchar_t const*) @ 0x2384c0 is still a raw stub; ported
 # nex code constructs return-value Strings inline, so it calls the retail bytes.
 0x002384c0,_ZN2nn3nex6StringC2EPKw
