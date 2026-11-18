@@ -1,16 +1,19 @@
 // App::PokeList::PokeListWazaSodateyaFrame::vfunc_10 @ 0x002ec324 (20-byte
 // retail span, 0x002ec324..0x002ec338).
-// Slot 0x28: updates the frame tree of the worker stored at +0x68 when one is
-// attached.
+// Vtable slot 0x28: refreshes the view tree at +0x68 when the frame has one.
+// The member is the App::PokeList::PokeListWazaSodateyaDraw view that vfunc_8
+// creates.
 //
 // Image symbol: _ZN3App8PokeList25PokeListWazaSodateyaFrame8vfunc_10Ev
 //
-// Lane: exact. The update is the last statement in the non-null arm, so armcc
-// emits it as a branch and falls back to a bare return.
+// Lane: exact. The update is the last statement of the non-null arm, so armcc
+// emits it as a tail branch and leaves a bare return behind the null test.
 #include <App/PokeList/PokeListWazaSodateyaFrame.h>
 
-// Identity from the asm body's own symbol: updates a frame tree.
-extern "C" void func_002ee27c(void* pTree);
+// app::ui::UIView::UpdateTree: sets the view's +0x6e update flag, then dispatches
+// the view's own virtual Update slot (+0x34). The method is still a raw stub and
+// UIView.h does not declare it, so the stub label is what a caller can name.
+extern "C" void func_002ee27c(void* pView);
 
 namespace App
 {
@@ -18,9 +21,9 @@ namespace App
     {
         void PokeListWazaSodateyaFrame::vfunc_10()
         {
-            if (m_pUnk68 != NULL)
+            if (m_pWorker != NULL)
             {
-                func_002ee27c(m_pUnk68);
+                func_002ee27c(m_pWorker);
             }
         }
     } // PokeList
