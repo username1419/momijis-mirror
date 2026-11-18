@@ -1,27 +1,32 @@
 // System::Skybox::PartsBase::vfunc_5 @ 0x003ff2e8 (16-byte retail span,
 // 0x003ff2e8..0x003ff2f8).
 //
-// Vtable slot +0x14, shared by every skybox part: stores the caller's float in
-// m_fValue14 and raises the "value changed" flag at +0x11 so the next update
-// re-reads it.
+// +0x14 slot of the skybox parts: caches the caller's float in m_fValue14 and
+// marks it pending at +0x11. The next vfunc_4 draw of the same object sees the
+// flag, pushes m_fValue14 into the part through vtable slot 0x44 and clears it
+// (src/System/Skybox/Sky_vfunc_4.cpp; Cloud and SunMoon take the same shape).
 //
-// Image symbol: _ZN6System6Skybox9PartsBase7vfunc_5Ev
+// Image symbol: _ZN6System6Skybox9PartsBase7vfunc_5Ef
 //
-// Lane: asm. The pinned symbol takes no parameters while the body reads the value
-// from s0 (the header declares `vfunc_5(float)`), so a C++ definition would mangle
-// to ...Ef and lose the pin.
+// The slot holds this address in five vtables: PartsBase's own and those of the
+// four parts that copy its field block (Sky, Cloud, SunMoon, CloudySky).
+// ResourceManager and Skybox are separate root classes with destructor slots
+// only; include/System/Skybox/PartsBase.h maps the slot.
 //
+// Lane: asm. From C++ armcc schedules the flag's `mov r1, #1` ahead of the
+// float store; retail stores s0 first and verify_function.py reports the swap at
+// +0x0. The mangled symbol carries the header's `vfunc_5(f32)` parameter.
+#include <System/Skybox/PartsBase.h>
+
 // C++ equivalent:
 //   void PartsBase::vfunc_5(f32 value)
 //   {
 //       m_fValue14 = value;
 //       m_bDirty11 = true;
 //   }
-#include <System/Skybox/PartsBase.h>
-
 extern "C"
 {
-__asm void _ZN6System6Skybox9PartsBase7vfunc_5Ev()
+__asm void _ZN6System6Skybox9PartsBase7vfunc_5Ef()
 {
     vstr s0, [r0, #20]
     mov r1, #1
