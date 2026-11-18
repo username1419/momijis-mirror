@@ -9392,3 +9392,4 @@ func_0036061c _ZN4gfl24heap11NwAllocatorC1EP11CtrHeapBase
 func_003cf13c _ZN5print10SystemFontC1Ev
 func_0010076c func_0010076c
 # func_001008de (mbsinit, 2 mod 4) is covered by the func_0010076c carrier section above
+func_00301810 _ZdlPv
