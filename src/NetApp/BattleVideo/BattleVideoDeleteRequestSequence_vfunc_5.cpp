@@ -14,7 +14,7 @@
 // Lane: asm. Both `func_0049fd24` results are tested with `cmp r0, #0` followed
 // by an ARMv6 nop before the branch; armcc leaves no nop in a compare/branch pair
 // and no C++ statement emits one (the same shape keeps
-// src/operators.cpp an asm TU).
+// src/AllocateHeapMemoryInternal.cpp an asm TU).
 #include <NetApp/BattleVideo/BattleVideoDeleteRequestSequence.h>
 
 // C++ equivalent, result vector and record fields as raw offsets (the header
