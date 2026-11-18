@@ -8,8 +8,8 @@
 // Image symbol: _ZN4gfl24heap28GflHeapAllocMemoryBlockAlignEPNS0_11CtrHeapBaseEii
 #include <gfl2/heap/CtrHeapBase.h>
 
-// src/operators.cpp: the shared allocation core (embedded assembler, no scatter
-// region of its own).
+// src/AllocateHeapMemoryInternal.cpp: the shared allocation core (embedded
+// assembler, its own scatter region).
 void* AllocateHeapMemoryInternal(gfl2::heap::CtrHeapBase* pHeap, u32 size, s32 alignment, bool isClearMemory);
 
 namespace gfl2
