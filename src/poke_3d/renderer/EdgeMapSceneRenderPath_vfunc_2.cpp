@@ -9,11 +9,11 @@
 
 extern "C" void func_0033f098(void*); // SetCamera
 extern "C" void func_0033eb6c(void*); // SetDrawableNode
-extern "C" void func_0033cf40(UNK_TYPE); // DrawManager update
+extern "C" void func_0033cf40(void*); // DrawManager update
 
 void poke_3d::renderer::EdgeMapSceneRenderPath::vfunc_2()
 {
     func_0033f098(this);
     func_0033eb6c(this);
-    func_0033cf40(m_unk4);
+    func_0033cf40(m_pDrawManager);
 }
