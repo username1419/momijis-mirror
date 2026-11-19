@@ -33,7 +33,8 @@ public:
 
 private:
     // vptr at +0x0
-    u8 m_unk4[0x40];                                            // 0x4
+    void* m_pDrawManager;                                       // 0x04
+    u8 m_unk8[0x3c];                                            // 0x08
     s32 m_unk44;                                                // 0x44
     s32 m_unk48;                                                // 0x48
     u8 m_unk4C[0x8];                                            // 0x4c
