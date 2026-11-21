@@ -11,9 +11,9 @@
 //   +0x00 ~CTRSaveLoadControl 0x00456520  Complete destructor: stores the class vtable, deletes the object at +0x10
 //   +0x04 ~CTRSaveLoadControl 0x004564e0  Deleting destructor: same teardown, then `operator delete`.
 //   +0x08 RegisterSaveData 0x0045598c  Registers a save-data interface in the directory: sums its padded size,
-//   +0x0c vfunc_3      0x00455694  Begins a save: flags +0x1d and enqueues control request (15, 1).
-//   +0x10 vfunc_4      0x0045556c  Polls request kind 1, copies out the result byte and enqueues (15, 2).
-//   +0x14 vfunc_5      0x00456394  Enqueues control request (15, 3).
+//   +0x0c BeginSave     0x00455694  Begins a save: flags +0x1d and enqueues control request (15, 1).
+//   +0x10 EndSave      0x0045556c  Polls request kind 1, copies out the result byte and enqueues (15, 2).
+//   +0x14 StartRequest3 0x00456394  Enqueues control request (15, 3).
 //   +0x18 vfunc_6      0x00456334  Polls request kind 3 and copies out the result byte at +0x1c.
 //   +0x1c vfunc_7      0x004555a8  Commits the CTR backup: builds the backup system, stores the result at
 //   +0x20 vfunc_8      0x004563b4  Attaches the caller object at +0x20, arms its vtable slots +0x24/+0x1c and
@@ -30,59 +30,65 @@
 
 namespace Savedata
 {
-    namespace detail
-    {
-        class SaveDataInterfaceView;
-    }
+class SaveData;
+class CTRSaveLoadControlThread;
 
-    class CTRSaveLoadControl
-    {
-    public:
-        virtual ~CTRSaveLoadControl();  // +0x00 complete, +0x04 deleting
-        // +0x08: declared with the arguments retail reads (r1 container, r2 name),
-        // so the image symbol keeps the parameter list this TU compiles.
-        virtual s32 RegisterSaveData(detail::SaveDataInterfaceView* pSaveData, const wchar_t* pName);
-        virtual void vfunc_3(void* pSaveData);  // +0x0c
-        virtual void vfunc_4();  // +0x10, takes its out pointer from r1
-        virtual void vfunc_5();  // +0x14, takes the request words from r1/r2
-        virtual void vfunc_6();  // +0x18
-        virtual void vfunc_7();  // +0x1c
-        virtual void vfunc_8();  // +0x20
-        virtual bool vfunc_9(u8* pResultOut);  // +0x24
-        virtual void vfunc_10();  // +0x28
-        virtual void vfunc_11();  // +0x2c
-        virtual void vfunc_12();  // +0x30
-        virtual void vfunc_13();  // +0x34
-        virtual void vfunc_14();  // +0x38
-        virtual void vfunc_15();  // +0x3c
-        virtual void vfunc_16();  // +0x40
-        virtual void vfunc_17();  // +0x44
-        virtual void vfunc_18();  // +0x48
-
-        // One 48-byte directory entry: the registered save container at +0x00,
-        // its summed size at +0x08 (stored as a u64, high word zero) and the
-        // UTF-16 path at +0x10.
-        struct DirectoryEntry
-        {
-            void* pData;      // +0x00
-            u32 m_unk04;      // +0x04, no ported slot reads or writes it
-            u64 size;         // +0x08
-            wchar_t name[16]; // +0x10, "data:/" plus the caller's name
-        };
-
-        // The constructor at 0x00456448 allocates both owned blocks: operator new
-        // plus FsCtrBackupSystem::FsCtrBackupSystem for +0x04, and a zeroed
-        // new[] of 48-byte entries, sized by the constructor's argument, for +0x10.
-        gfl2::fs::FsCtrBackupSystem* m_pBackup04;  // +0x04, deleted through its virtual destructor
-        s32 m_entryCount08;                        // +0x08 appended entries, the add slot's index
-        s32 m_capacity0c;                          // +0x0c constructor argument, sizes the array
-        DirectoryEntry* m_pDirectory10;             // +0x10 entry array, freed with delete[]
-        u32 m_unk14[2];                            // +0x14..0x1b
-        u8 m_bLastResult;                          // +0x1c, result byte of the polled request
-        u8 m_bBeginSave;                           // +0x1d, set while a save is being started
-        // The object continues past +0x1e (the caller object attached at +0x20
-        // and the buffer it points at); nothing ported so far reads or sizes it.
-    };
+namespace detail
+{
+    class SaveDataInterfaceView;
 }
+
+// The controller sits at +0x00 of a Savedata::CTRSaveLoadControlThread (the
+// thread's constructor builds it in place), so every request writer takes the
+// thread object and the 5th argument is the request's write-back target.
+class CTRSaveLoadControl
+{
+public:
+    virtual ~CTRSaveLoadControl(); // +0x00 complete, +0x04 deleting
+    // +0x08: declared with the arguments retail reads (r1 container, r2 name),
+    // so the image symbol keeps the parameter list this TU compiles.
+    virtual s32 RegisterSaveData(detail::SaveDataInterfaceView* pSaveData, const wchar_t* pName);
+    virtual void BeginSave(SaveData* pSaveData);      // +0x0c, the caller's save-data block
+    virtual bool EndSave(u8* pOut);                   // +0x10, caller's result byte out, reports completion
+    virtual bool StartRequest3(u32 nArg0, u32 nArg1); // +0x14, the request's two words
+    virtual void vfunc_6();                           // +0x18
+    virtual void vfunc_7();                           // +0x1c
+    virtual void vfunc_8();                           // +0x20
+    virtual bool vfunc_9(u8* pResultOut);             // +0x24
+    virtual void vfunc_10();                          // +0x28
+    virtual void vfunc_11();                          // +0x2c
+    virtual void vfunc_12();                          // +0x30
+    virtual void vfunc_13();                          // +0x34
+    virtual void vfunc_14();                          // +0x38
+    virtual void vfunc_15();                          // +0x3c
+    virtual void vfunc_16();                          // +0x40
+    virtual void vfunc_17();                          // +0x44
+    virtual void vfunc_18();                          // +0x48
+
+    // One 48-byte directory entry: the registered save container at +0x00,
+    // its summed size at +0x08 (stored as a u64, high word zero) and the
+    // UTF-16 path at +0x10.
+    struct DirectoryEntry
+    {
+        void* pData;      // +0x00
+        u32 m_unk04;      // +0x04, no ported slot reads or writes it
+        u64 size;         // +0x08
+        wchar_t name[16]; // +0x10, "data:/" plus the caller's name
+    };
+
+    // The constructor at 0x00456448 allocates both owned blocks: operator new
+    // plus FsCtrBackupSystem::FsCtrBackupSystem for +0x04, and a zeroed
+    // new[] of 48-byte entries, sized by the constructor's argument, for +0x10.
+    gfl2::fs::FsCtrBackupSystem* m_pBackup04; // +0x04, deleted through its virtual destructor
+    s32 m_entryCount08;                       // +0x08 appended entries, the add slot's index
+    s32 m_capacity0c;                         // +0x0c constructor argument, sizes the array
+    DirectoryEntry* m_pDirectory10;           // +0x10 entry array, freed with delete[]
+    u32 m_unk14[2];                           // +0x14..0x1b
+    u8 m_bLastResult;                         // +0x1c, result byte of the polled request
+    u8 m_bBeginSave;                          // +0x1d, set while a save is being started
+    // The object continues past +0x1e (the caller object attached at +0x20
+    // and the buffer it points at); nothing ported so far reads or sizes it.
+};
+} // namespace Savedata
 
 #endif // MOMIJIS_SAVEDATA_C_T_R_SAVE_LOAD_CONTROL_H
