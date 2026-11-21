@@ -14,7 +14,7 @@
 //   +0x0c BeginSave     0x00455694  Begins a save: flags +0x1d and enqueues control request (15, 1).
 //   +0x10 EndSave      0x0045556c  Polls request kind 1, copies out the result byte and enqueues (15, 2).
 //   +0x14 StartRequest3 0x00456394  Enqueues control request (15, 3).
-//   +0x18 vfunc_6      0x00456334  Polls request kind 3 and copies out the result byte at +0x1c.
+//   +0x18 PollRequest3 0x00456334  Polls request kind 3 and copies out the result byte at +0x1c.
 //   +0x1c vfunc_7      0x004555a8  Commits the CTR backup: builds the backup system, stores the result at
 //   +0x20 vfunc_8      0x004563b4  Attaches the caller object at +0x20, arms its vtable slots +0x24/+0x1c and
 //   +0x24 vfunc_9      0x00456360  Polls request kind 4, runs the notify helper and copies out the result.
@@ -51,7 +51,7 @@ public:
     virtual void BeginSave(SaveData* pSaveData);      // +0x0c, the caller's save-data block
     virtual bool EndSave(u8* pOut);                   // +0x10, caller's result byte out, reports completion
     virtual bool StartRequest3(u32 nArg0, u32 nArg1); // +0x14, the request's two words
-    virtual void vfunc_6();                           // +0x18
+    virtual bool PollRequest3(u8* pResultOut);        // +0x18
     virtual void vfunc_7();                           // +0x1c
     virtual void vfunc_8();                           // +0x20
     virtual bool vfunc_9(u8* pResultOut);             // +0x24
