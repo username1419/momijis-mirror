@@ -139,6 +139,22 @@ address,symbol
 # is the compiler's `_ZTV+8` reference). Base at 0x00648840 is
 # {offset_to_top, typeinfo}; the object's vptr is 0x00648848.
 0x00648840,_ZTVN4gfl22ro9RoManagerE
+# gfl2::renderingengine::scenegraph::resource::ResourceManager: its constructor
+# runs in Create (placement new on the caller's block) and publishes `_ZTV+8`.
+# Group at 0x0064797c is {offset_to_top, typeinfo}; the object's vptr is
+# 0x00647984. The destructor is the key function and stays a raw stub.
+0x0064797c,_ZTVN4gfl215renderingengine10scenegraph8resource15ResourceManagerE
+# gfl2::proc::Manager's constructor is plain C++ and publishes `_ZTV+8`. Group at
+# 0x00649320 is {offset_to_top, typeinfo}; the object's vptr is 0x00649328.
+0x00649320,_ZTVN4gfl24proc7ManagerE
+# gfl2::heap::NwAllocator's constructor is plain C++ now: armcc schedules its
+# vptr store last, as retail does. Group at 0x006491d8, object vptr 0x006491e0.
+0x006491d8,_ZTVN4gfl24heap11NwAllocatorE
+# gfl2::fs::List's constructor is the plain-C image symbol
+# fs_AsyncFileManager_ReqList_ctor (the AsyncFileManager constructor imports it
+# by that name); it publishes `_ZTV+8`. Group at 0x0064874c, object vptr
+# 0x00648754.
+0x0064874c,_ZTVN4gfl22fs4ListE
 # The other four InitializeGlobalModules constructors are functional-lane C++
 # now; their vtables are {offset_to_top, typeinfo} groups one word pair before
 # the vptr retail stores (CTR_DeviceManager 0x00648a64, nijiAllocator
@@ -154,11 +170,26 @@ address,symbol
 # 0x00648da0 is {offset_to_top, typeinfo}; the object's vptr is 0x00648da8. The
 # destructor is the key function and stays a raw stub, so no _ZTV is emitted.
 0x00648da0,_ZTVN4gfl23gfx3ctr13DisplayWindowE
+# gfl2::gfx::ctr::CTRSurface: CreateRenderTarget builds it with the real derived
+# constructor, which runs Surface's constructor and then stores `_ZTV+8`. Group
+# at 0x00648d74 is {offset_to_top, typeinfo}; the object's vptr is 0x00648d7c.
+# The destructor is the key function and stays a raw stub, so no _ZTV is emitted.
+0x00648d74,_ZTVN4gfl23gfx3ctr10CTRSurfaceE
+# gfl2::gfx::DrawUtil::Impl: InitializeMemory constructs it with its real
+# constructor (GLMemory's constructor runs first, then this vptr). Group at
+# 0x00648fa8 is {offset_to_top, typeinfo}; the object's vptr is 0x00648fb0. The
+# destructor is the key function and stays a raw stub.
+0x00648fa8,_ZTVN4gfl23gfx8DrawUtil4ImplE
 # gfl2::gfx::Surface: same shape. Its constructor (plain C++ in
 # Surface_Surface.cpp) stores `_ZTV+8`; the group base at 0x00648f6c is
 # {offset_to_top, typeinfo} and the object's vptr is 0x00648f74. The destructor
 # is the key function and stays a raw stub, so no _ZTV is emitted.
 0x00648f6c,_ZTVN4gfl23gfx7SurfaceE
+# NetLib::Error::NijiNetworkErrorDialog: its constructor is plain C++ and stores
+# the compiler's `_ZTV+8` reference. The group at 0x0064b5ec is
+# {offset_to_top, typeinfo}; the object's vptr is 0x0064b5f4. The destructor is
+# the key function and stays a raw stub (vfunc_0), so no _ZTV is emitted.
+0x0064b5ec,_ZTVN6NetLib5Error22NijiNetworkErrorDialogE
 0x0064b920,_ZTVN6System13nijiAllocatorE
 0x0064b978,_ZTVN6System18SystemEventManagerE
 0x0064b9a4,_ZTVN6System21nijiResidentAllocatorE
@@ -178,3 +209,60 @@ address,symbol
 # nngx::State instance read by the ported nngx code.
 0x006af110,g_pNngxState
 0x005f954c,s_lytQuadTable
+0x001008de,mbsinit
+0x0010ef90,_ZN2nn3svc13GetSystemTickEv
+0x0035ac2c,_ZN5print30SystemFont_SetLytSystemNumFontEv
+0x0035fd20,_ZN4gfl24base17SingletonAccessorIN6NetLib4Wifi19SubscriptionManagerEE11GetInstanceEv
+0x0035fd30,_ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
+0x0035fdd0,_ZN4gfl24base17SingletonAccessorIN7gflnet24boss11BossManagerEE11GetInstanceEv
+0x0035fe10,_ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta24JoinFestaPacketEventListEE11GetInstanceEv
+0x0035fe20,_ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta26JoinFestaAttractionManagerEE11GetInstanceEv
+0x00366ec8,_ZN4gfl26crypto3ctr20CTR_SHA256CalculatorC1EPNS_4heap11CtrHeapBaseEjj
+0x004bf530,_ZNK7GameSys11GameManager19GetAsyncFileManagerEv
+0x003e9444,_ZN6NetLib3P2P20P2pConnectionManagerC1Ev
+0x003efd04,_ZN6NetLib4Wifi19SubscriptionManagerC1Ev
+0x003f1550,_ZN6NetLib5Error23NijiNetworkErrorManagerC1EPNS0_22NijiNetworkErrorDialogE
+0x003f21b8,_ZN6NetLib6Beacon17LocalBeaconTraderC1Ev
+0x0040994c,_ZN7gflnet23ndm10NdmManagerC1EPN4gfl24heap11CtrHeapBaseE
+0x0041b38c,_ZN7gflnet24boss11BossManager10InitializeEPv
+0x0041ca5c,_ZN7gflnet24boss11BossManagerC1Ev
+0x00486ca8,_ZN9NetAppLib9JoinFesta22JoinFestaPacketManagerC1Ev
+0x0048bb9c,_ZN9NetAppLib9JoinFesta24JoinFestaPacketEventListC1EPNS0_28JoinFestaPersonalDataManagerEPN4gfl24heap11CtrHeapBaseE
+0x0048d83c,_ZN9NetAppLib9JoinFesta26JoinFestaAttractionManagerC1EPN4gfl24heap11CtrHeapBaseE
+0x0048fcb8,_ZN9NetAppLib9JoinFesta28JoinFestaPersonalDataManagerC1EPN4gfl24heap11CtrHeapBaseE
+0x0035053c,_ZN4gfl23gfx3ctr14CTRCommandListC1Ev
+0x00175be0,_ZN2nn3dsp3CTR6detail20SendSemaphoreCommandEPjj
+0x00175c98,_ZN2nn3dsp3CTR6detail24SendSemaphoreMaskCommandEPjj
+0x00175cd0,_ZN2nn3dsp3CTR6detail23WriteProcessPipeCommandEPjjPvj
+0x00175dbc,_ZN2nn3dsp3CTR6detail30GetSemaphoreEventHandleCommandEPjS4_
+0x0025dab4,_ZN2nn3snd3CTR6detail18SendSoundModeToDspEPNS1_6DspsndEj
+0x0027a340,_ZN4nngx16GspInterruptWaitEPNS_13GSPGPU_structE
+0x0035fda0,_ZN4gfl24base17SingletonAccessorIN7gflnet23ndm10NdmManagerEE11GetInstanceEv
+0x0025d384,_ZN2nn3snd3CTR6detail24SetHeadsetConnectedOnDspEPNS1_6DspsndEi
+0x00494818,_ZN4gfl26system4Date7GetHourEv
+0x003e856c,_ZN6NetLib3P2P20P2pConnectionManager15DisconnectStartEb
+0x003e8714,_ZN6NetLib3P2P20P2pConnectionManager16IsConnectSuccessEv
+
+# --- armlib wide-string helpers, called by CTRSaveLoadControl::RegisterSaveData --------
+# The RVDS 4.1 armlib wcs* members are compiled for 16-bit wchar_t and are not
+# exported by any header this tree carries. Naming them after the C library
+# function makes armlink pull its own wcscpy.o/wcsncat.o instead (L6224E), so
+# they are exported here at the retail addresses the call sites use.
+0x00100d28,wcscpy
+0x00100d6a,wcsncat
+
+# --- Save control + JoinFesta singleton access, called by CTRSaveLoadControl -----------
+# The two JoinFesta singleton slots (raw data tail) read by the ported getters at
+# 0x0035fe00 / 0x0035fe30, the two condition-mask stubs (exported under the names
+# their C++ declarations mangle to; the stubs export func_003f8bc4 /
+# func_003f8c1c only and static.crs spells them
+# System::HomeSleepAndPowerSystem::AddConditions/SubConditions), and the request
+# writer, whose image symbol names the thread class while the readable
+# declaration takes the controller it is embedded in.
+0x006a39ac,_ZN4gfl24base9SingletonIN9NetAppLib9JoinFesta22JoinFestaPacketManagerEE10s_pInstanceE
+0x006a39b8,_ZN4gfl24base9SingletonIN9NetAppLib9JoinFesta28JoinFestaPersonalDataManagerEE10s_pInstanceE
+0x003f8bc4,_ZN6System23HomeSleepAndPowerSystem13AddConditionsENS_21E_HOME_SLEEP_TYPE_BITE
+0x0048ee54,_ZN9NetAppLib9JoinFesta22JoinFestaPacketManager20SetMyDataUnavailableEv
+0x0048f1ec,_ZN9NetAppLib9JoinFesta22JoinFestaPacketManager24SetMyDataUnavailableFastEv
+0x003f8c1c,_ZN6System23HomeSleepAndPowerSystem13SubConditionsENS_21E_HOME_SLEEP_TYPE_BITE
+0x004556d8,_ZN8Savedata24CTRSaveLoadControlThread9StartSaveEPNS_18CTRSaveLoadControlEPN4gfl24heap11CtrHeapBaseEPNS3_2fs15FsCtrBackupFileEPNS_8SaveDataEj

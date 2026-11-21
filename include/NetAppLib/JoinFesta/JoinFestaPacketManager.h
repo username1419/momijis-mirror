@@ -1,8 +1,13 @@
 #ifndef MOMIJIS_NETAPPLIB_JOINFESTA_JOINFESTAPACKETMANAGER_H
 #define MOMIJIS_NETAPPLIB_JOINFESTA_JOINFESTAPACKETMANAGER_H
 
-// NetAppLib::JoinFesta::JoinFestaPacketManager (vtable 0x0064e544). Dispatches
-// the Festival Plaza broadcast packets; two listener lists at +0x24/+0x28.
+#include <NetAppLib/JoinFesta/JoinFestaPersonalDataManager.h>
+#include <gfl2/base/Singleton.h>
+#include <gfl2/thread/Thread.h>
+
+// NetAppLib::JoinFesta::JoinFestaPacketManager (vtable 0x0064e544, Singleton
+// instance slot 0x006a39ac). Dispatches the Festival Plaza broadcast packets;
+// two listener lists at +0x24/+0x28.
 //   +0x00 vfunc_0  0x00486de4  destructor
 //   +0x04 vfunc_1  0x00486da4  deleting destructor
 //   +0x08 vfunc_2  0x00485718  notify the game manager of the network mode
@@ -27,8 +32,34 @@ namespace NetAppLib
             virtual void vfunc_6();   // +0x18
             virtual void vfunc_7();   // +0x1c
             virtual void vfunc_8();   // +0x20
+
+            // 0x0048ee54 (0x0048f1ec is the identical body): sets +0x2d and the
+            // +0x278 byte of the data object it owns at +0x14. Not ported yet.
+            void SetMyDataUnavailable();
+            void SetMyDataUnavailableFast();
         };
     }
 }
+
+namespace gfl2
+{
+namespace base
+{
+    // 0x006a39ac, the Singleton<JoinFestaPacketManager> instance pointer (raw
+    // data tail; named with its image symbol because static_variables.h owns the
+    // var_006a39ac spelling with a different type).
+    extern "C" NetAppLib::JoinFesta::JoinFestaPacketManager*
+        _ZN4gfl24base9SingletonIN9NetAppLib9JoinFesta22JoinFestaPacketManagerEE10s_pInstanceE;
+
+    template <>
+    struct SingletonSlot<NetAppLib::JoinFesta::JoinFestaPacketManager>
+    {
+        static NetAppLib::JoinFesta::JoinFestaPacketManager** Get()
+        {
+            return &_ZN4gfl24base9SingletonIN9NetAppLib9JoinFesta22JoinFestaPacketManagerEE10s_pInstanceE;
+        }
+    };
+} // namespace base
+} // namespace gfl2
 
 #endif // MOMIJIS_NETAPPLIB_JOINFESTA_JOINFESTAPACKETMANAGER_H
