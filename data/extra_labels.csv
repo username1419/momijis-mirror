@@ -139,6 +139,12 @@ address,symbol
 # is the compiler's `_ZTV+8` reference). Base at 0x00648840 is
 # {offset_to_top, typeinfo}; the object's vptr is 0x00648848.
 0x00648840,_ZTVN4gfl22ro9RoManagerE
+# gfl2::fs::FsCtrBackupFile's vtable, needed by
+# src/Savedata/CTRSaveLoadControl_vfunc_7.cpp: the function deletes a temporary
+# file through `delete`, whose deleting-destructor call is a `_ZTV+8` reference.
+# The class destructors are still __asm stubs, so no TU emits the table. Group
+# at 0x006485e8 is {offset_to_top, typeinfo}; the object's vptr is 0x006485f0.
+0x006485e8,_ZTVN4gfl22fs15FsCtrBackupFileE
 # gfl2::renderingengine::scenegraph::resource::ResourceManager: its constructor
 # runs in Create (placement new on the caller's block) and publishes `_ZTV+8`.
 # Group at 0x0064797c is {offset_to_top, typeinfo}; the object's vptr is
