@@ -5,6 +5,8 @@
 
 #include <gfl2/fs/FsCtrBackupSystem.h>
 
+#include <Savedata/SaveObserver.h>
+
 // Savedata::CTRSaveLoadControl (typeinfo 0x00627bd8, vtable 0x0064d26c), the CTR SD/EXTDATA save controller
 // derived from Savedata::SaveLoadControl.
 //
@@ -27,6 +29,14 @@
 //   +0x40 vfunc_16     0x00455c2c  Verifies the existing save: queries the media/backup state, then compares
 //   +0x44 vfunc_17     0x00455e4c  Sums the padded sizes of all entries of a save-data interface
 //   +0x48 vfunc_18     0x004557d4  Copies every entry of a save-data interface into the destination buffer,
+
+namespace gfl2
+{
+namespace heap
+{
+    class CtrHeapBase;
+}
+} // namespace gfl2
 
 namespace Savedata
 {
@@ -52,8 +62,15 @@ public:
     virtual bool EndSave(u8* pOut);                   // +0x10, caller's result byte out, reports completion
     virtual bool StartRequest3(u32 nArg0, u32 nArg1); // +0x14, the request's two words
     virtual bool PollRequest3(u8* pResultOut);        // +0x18
-    virtual void vfunc_7();                           // +0x1c
-    virtual void vfunc_8();                           // +0x20
+    // +0x1c: writes a container and its heap into the backup medium. The stub
+    // record spelled this slot `...7vfunc_7Ev` although retail reads the heap in
+    // r1 and the container in r2; it is repinned to the declaration retail
+    // implements, the way +0x18 PollRequest3 was.
+    virtual void CommitBackup(gfl2::heap::CtrHeapBase* pHeap, void* pContainer);
+    // +0x20: retail reads the request's data word in r1 and the observer in r2,
+    // so the declaration names both argument types and mangles
+    // ...7vfunc_8EjPNS_6detail12SaveObserverE.
+    virtual void vfunc_8(u32 nArg, detail::SaveObserver* pObserver);
     virtual bool vfunc_9(u8* pResultOut);             // +0x24
     virtual void vfunc_10();                          // +0x28
     virtual void vfunc_11();                          // +0x2c
@@ -86,8 +103,10 @@ public:
     u32 m_unk14[2];                           // +0x14..0x1b
     u8 m_bLastResult;                         // +0x1c, result byte of the polled request
     u8 m_bBeginSave;                          // +0x1d, set while a save is being started
-    // The object continues past +0x1e (the caller object attached at +0x20
-    // and the buffer it points at); nothing ported so far reads or sizes it.
+    // +0x1e and +0x24 are unnamed; +0x20 holds the observer vfunc_8 attaches.
+    u16 m_unk1e;                          // +0x1e, unnamed
+    detail::SaveObserver* m_pObserver20;  // +0x20, attached observer
+    u32 m_unk24;                          // +0x24, unnamed
 };
 } // namespace Savedata
 

@@ -1,63 +1,46 @@
-// C++ equivalent:
-//   bool CTRSaveLoadControl::vfunc_8(int a, SaveObserver *pObserver)
-//   {
-//       if (this->pObserver != 0) return true;    // already attached
-//       GetService();
-//       FUN_0048ee54();
-//       FUN_003f8bc4(4);
-//       this->pObserver = pObserver;
-//       pObserver->vtable[0x24/4](pObserver);
-//       pObserver->vtable[0x1c/4](pObserver);
-//       Enqueue(0, 0xf, 4, a, pObserver);
-//       return true;
-//   }
+// Savedata::CTRSaveLoadControl::vfunc_8 @ 0x004563b4 (148-byte retail span,
+// 0x004563b4..0x00456448).
 //
-// Retail span 0x004563b4 (148 bytes).
-extern "C"
+// Primary vtable slot +0x20: attaches the observer the caller passes at +0x20 and
+// arms its vtable slots +0x24 and +0x1c. When +0x20 is still empty it first takes
+// the JoinFesta packet manager singleton, marks its data unavailable and raises the
+// JoinFesta home-sleep condition, the same pair BeginSave and EndSave drive. It then
+// enqueues control request (15, 4) on the observer and reports success.
+//
+// Image symbol: _ZN8Savedata18CTRSaveLoadControl7vfunc_8EjPNS_6detail12SaveObserverE
+//
+// Lane: semantic. The slot has no name in the image (no RTTI, no export); the stub
+// record spelled it `...7vfunc_8Ev`, but retail reads r1 as the request's data word
+// and r2 as the observer, so the declaration takes both. The empty-slot branch is
+// retail's compiled-out GFL_ASSERT: `mov r3,#0` / `mov r2,r3` / `mov r1,r3` /
+// `mov r0,r3` followed by a `mov r0, r0` barrier, a shape no source form produces
+// (a written assert calls GFLassertStop instead). Two trailing `nop`s separate the
+// singleton and the packet-manager calls. The body is 40 bytes narrower than the
+// span; regen emits the zero pad at 0x00456420 as its own AREA.
+
+#include <nn/types.h>
+
+#include <NetAppLib/JoinFesta/JoinFestaPacketManager.h>
+#include <Savedata/CTRSaveLoadControl.h>
+#include <System/HomeSleepAndPowerSystem.h>
+
+// 0x004556d8: enqueues control request (nKind, nSubKind) for the controller at
+// pThis, carrying nArg and the observer.
+extern "C" u32 func_004556d8(void* pThis, u32 nKind, u32 nSubKind, u32 nArg, void* pObserver);
+
+namespace Savedata
 {
-__asm void _ZN8Savedata18CTRSaveLoadControl7vfunc_8Ev()
+void CTRSaveLoadControl::vfunc_8(u32 nArg, detail::SaveObserver* pObserver)
 {
-    IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta22JoinFestaPacketManagerEE11GetInstanceEv
-    IMPORT func_0048ee54
-    IMPORT func_003f8bc4
-    IMPORT func_004556d8
-    push {r3, r4, r5, r6, r7, lr}
-    mov r5, r0
-    mov r6, r1
-    ldr r0, [r0, #32]
-    mov r4, r2
-    cmp r0, #0
-    beq |L_004563e4|
-    mov r3, #0
-    mov r2, r3
-    mov r1, r3
-    mov r0, r3
-    mov r0, r0
-|L_004563e4|
-    nop
-    bl _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta22JoinFestaPacketManagerEE11GetInstanceEv
-    nop
-    nop
-    bl func_0048ee54
-    mov r0, #4
-    nop
-    bl func_003f8bc4
-    str r4, [r5, #32]
-    ldr r1, [r4]
-    mov r0, r4
-    ldr r1, [r1, #36]
-    blx r1
-    ldr r0, [r4]
-    ldr r1, [r0, #28]
-    mov r0, r4
-    blx r1
-    mov r3, r6
-    mov r2, #4
-    mov r1, #15
-    mov r0, r5
-    str r4, [sp]
-    bl func_004556d8
-    mov r0, #1
-    pop {r3, r4, r5, r6, r7, pc}
+    if (m_pObserver20 == NULL)
+    {
+        gfl2::base::SingletonAccessor<NetAppLib::JoinFesta::JoinFestaPacketManager>::GetInstance()
+            ->SetMyDataUnavailable();
+        System::HomeSleepAndPowerSystem::AddConditions(System::HOME_SLEEP_TYPE_JOIN_FESTA);
+    }
+    m_pObserver20 = pObserver;
+    pObserver->vfunc_9();
+    pObserver->vfunc_7();
+    func_004556d8(this, 15, 4, nArg, pObserver);
 }
-}
+} // namespace Savedata
