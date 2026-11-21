@@ -9,28 +9,30 @@ This project is currenly an early stage work-in-progress.
 
 **Note:** This project does not contain any assets necessary to build the ROM. A prior copy of the game is required to extract the needed assets.
 
-## Installation
+## Building
 
-[//]: <> (This might not reflect the current build process. TODO change this later)
-These instructions and the tools in this repository all assume a Windows development environment. Cross-platform support may be added in the future.
+These instructions assume a POSIX host. The ARM Compiler 4.1 build 894 that built the game is bundled under `build_tools/standard-win_32-pentium-rel/` and runs through Wine on Linux. You do not need to set `ARMCC_PATH`, `RVCT40INC` or `RVCT40LIB`; the build points at the bundled compiler and its license in `build_tools/license.dat`.
 
-To set up the repository, place a USA version of `Pokémon Ultra Sun v1.0 (USA)` in the `disassembly` directory of the repository and name it `baserom.3ds`.
+1. Put a copy of the USA cartridge image at `misc/pkmn_us_us.cci` in the workspace root, or pass its path with `-DBASEROM=...` when configuring. The build extracts `code.bin`, the exheader and the RomFS modules from it.
+2. Provision the local toolchain and configure. Run these from the workspace root, the directory that contains `source_repo/`:
 
-Download and extract the contents of RVCT4.0 [Build 821] for Windows. Once extracted, the following environment variables must be set:
+   ```bash
+   source_repo/build_tools/setup_local_toolchain.sh
+   source_repo/build_tools/toolchain/bin/arm-none-eabi-cmake -S source_repo -B build/release -G Ninja
+   ```
 
-* `ARMCC_PATH`: The root directory of the extracted contents, such that `$ARMCC_PATH/win_32-pentium` is the folder containing the compiler binaries
-* `RVCT40INC`: The include directory for ARM's Windows headers, most likely equal to `$ARMCC_PATH/include/windows`
-* `RVCT40LIB`: The library director for ARM's libaries, most likely equal to `$ARMCC_PATH/lib`
+   CMake uses `source_repo/.venv` for the Python tooling and the bundled `devkitARM` objdump for asm-differ. Set `MOMIJIS_PYTHON`, `ARMCC_PATH` or `DEVKITARM` only to override those defaults.
+3. Build and verify:
 
-You will also need to have installed cmake, make, and python for Windows.
+   ```bash
+   cmake --build build/release --target check
+   ```
 
-To begin, run `cmake -B build -S . -G "Unix Makefiles"`. This should configure the build using the ARM compiler toolchain. If this succeeds, perform the first build using `cmake --build build -t check`. If all goes well, you should see:
+   `check` regenerates the stub tree and scatter file, builds `momijis.axf` and `code.bin`, then compares the result with the retail executable. It prints `result: PASS` with the semantic span count and byte count when the image matches.
 
-```
-build/code.bin: OK
-```
+   `--target code` builds the image without the comparison, `--target diff` runs asm-differ on one function, and `--target progress` reports the current port counts. The header, stub and scatter generation runs automatically before every build; `--target regen` runs it without linking.
 
-Note: to speed up the build, you can pass `-jN`, where N is the number of threads to use in the build.
+Ninja builds in parallel by default. Pass `--parallel N` to `cmake --build` to cap the job count.
 
 ## Contribution
 

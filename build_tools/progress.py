@@ -134,9 +134,11 @@ CRO_DATA_DIR = os.path.join(REPO, 'data', 'cro')
 CRO_BUILD_DIR = os.path.join(os.path.dirname(REPO), 'build', 'release', 'romfs')
 
 # Image symbol table rows: "<name> 0x<addr> ARM Code <size> <obj>(<section>)".
+# Embedded-__asm ports are placed in .emb_text, which armlink types as "Data".
 # Local "Section" rows name the section instead of the symbol and are skipped.
 MAP_SYMBOL = re.compile(
-    r'^\s+(\S+)\s+0x[0-9a-fA-F]{8}\s+(ARM Code|Thumb Code)\s+\d+\s+\S+\(([^)]*)\)')
+    r'^\s+(\S+)\s+0x[0-9a-fA-F]{8}\s+(?:ARM Code|Thumb Code|Data)\s+'
+    r'\d+\s+\S+\(([^)]*)\)')
 
 
 def load_cro_modules():
@@ -266,7 +268,7 @@ def load_code_sections(path):
         for line in f:
             m = MAP_SYMBOL.match(line)
             if m:
-                out[m.group(1)] = m.group(3)
+                out[m.group(1)] = m.group(2)
     return out
 
 
