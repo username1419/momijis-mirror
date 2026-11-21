@@ -36,17 +36,53 @@ exactly like the exact ones here (no stub, region pinned at the retail address);
 the difference is only in verification (check_functional.py).
 
 Usage:
-    gen_stubs.py <funcs.csv> <code.bin> <repo_root>
+    gen_stubs.py [funcs.csv] [code.bin] [repo_root]
+
+The positional arguments are optional; they default to the checkout's own
+build_tools/code_bin_functions.csv, the retail image and the source_repo root.
+Normally the build calls this through build_tools/regen.py (the 'regen' target),
+so a manual run is only needed for debugging.
 """
+import argparse
 import bisect
 import csv
 import io
+import json
 import os
 import re
 import struct
+import subprocess
 import sys
 
-funcs_csv, code_bin_path, repo = sys.argv[1], sys.argv[2], sys.argv[3]
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _default_image():
+    for path in (os.path.join(REPO, 'disassembly', 'baserom', 'exefs', 'code.bin'),
+                 os.path.join(REPO, '..', 'image_dump', 'exefs', 'code.bin')):
+        if os.path.isfile(path):
+            return path
+    return os.path.join(REPO, 'disassembly', 'baserom', 'exefs', 'code.bin')
+
+
+_ap = argparse.ArgumentParser(description=__doc__)
+_ap.add_argument('funcs_csv', nargs='?',
+                 default=os.path.join(REPO, 'build_tools', 'code_bin_functions.csv'))
+_ap.add_argument('code_bin', nargs='?', default=_default_image())
+_ap.add_argument('repo', nargs='?', default=REPO)
+_ap.add_argument('--jobs', type=int, default=min(8, os.cpu_count() or 4),
+                 help='parallel compiles for the semantic-size measurement')
+_ap.add_argument('--semantic-cache', default=None,
+                 help='semantic-size cache (default: build/release/semantic_sizes.json)')
+_ap.add_argument('--no-semantic-cache', action='store_true',
+                 help='re-measure every semantic port (slow)')
+_args = _ap.parse_args()
+
+funcs_csv, code_bin_path, repo = _args.funcs_csv, _args.code_bin, os.path.abspath(_args.repo)
+if not os.path.isfile(funcs_csv):
+    raise SystemExit(f'error: function CSV not found: {funcs_csv}')
+if not os.path.isfile(code_bin_path):
+    raise SystemExit(f'error: retail image not found: {code_bin_path}')
 
 CODE = open(code_bin_path, 'rb').read()
 BASE = 0x100000
@@ -209,9 +245,137 @@ def find_objdump():
     return None
 
 
+SEM_CACHE_VERSION = 1
+
+
+def semantic_cache_path():
+    if _args.no_semantic_cache:
+        return None
+    if _args.semantic_cache:
+        return os.path.abspath(_args.semantic_cache)
+    # build_tools/temp is stable across build-dir reconfigures and gitignored
+    return os.path.join(repo, 'build_tools', 'temp', 'semantic_sizes.json')
+
+
+def _stat_key(path):
+    st = os.stat(path)
+    return st.st_mtime_ns, st.st_size
+
+
+def _write_if_changed(path, data):
+    try:
+        with open(path, 'rb') as f:
+            if f.read() == data:
+                return
+    except FileNotFoundError:
+        pass
+    with open(path, 'wb') as f:
+        f.write(data)
+
+
+def semantic_input_stamp():
+    """A cheap stamp of every header a semantic TU could include.
+
+    A section's size can change when a header changes even though the TU's own
+    mtime did not, so any header edit invalidates the cached sizes (the walk is
+    a few thousand stats; the recompiles it avoids are ~2 minutes).
+    """
+    newest, count = 0, 0
+    roots = (os.path.join(repo, 'include'),
+             os.path.join(repo, 'libs', '3ds_sdk', 'include'),
+             os.path.join(repo, 'src'),
+             os.path.join(repo, 'libs', '3ds_sdk', 'src'))
+    for root in roots:
+        for dirpath, _dirs, files in os.walk(root):
+            for fn in files:
+                if not fn.endswith(('.h', '.hpp', '.inl', '.inc')):
+                    continue
+                try:
+                    st = os.stat(os.path.join(dirpath, fn))
+                except OSError:
+                    continue
+                newest = max(newest, st.st_mtime_ns)
+                count += 1
+    return [newest, count]
+
+
+def load_semantic_cache(path, inputs):
+    if not path:
+        return {}
+    try:
+        with open(path) as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if (data.get('version') != SEM_CACHE_VERSION
+            or data.get('flags') != SEM_FLAGS
+            or data.get('inputs') != inputs):
+        return {}
+    return data.get('entries', {})
+
+
+def save_semantic_cache(path, entries, inputs):
+    if not path:
+        return
+    payload = json.dumps({'version': SEM_CACHE_VERSION, 'flags': SEM_FLAGS,
+                          'inputs': inputs, 'entries': entries},
+                         indent=0, sort_keys=True) + '\n'
+    _write_if_changed(path, payload.encode())
+
+
+def compile_tu(cand, out, objdump):
+    """{symbol: compiled section size} for one TU, or None on failure."""
+    cmd = [SEM_CC] + SEM_FLAGS + ['-I', 'include', '-I', 'libs/3ds_sdk/include',
+                                  '-c', cand, '-o', out]
+    r = subprocess.run(cmd, cwd=repo, capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    t = subprocess.run([objdump, '-t', out], capture_output=True, text=True).stdout
+    # the scatter pins the whole SECTION, so its size (not the symbol size) is
+    # what occupies the retail address range
+    secsize = {}
+    for h in subprocess.run([objdump, '-h', '-w', out], capture_output=True,
+                            text=True).stdout.splitlines():
+        f = h.split()
+        if len(f) >= 3 and f[0].isdigit() and f[1].startswith('i.'):
+            secsize[f[1]] = int(f[2], 16)
+    defs = {}
+    for line in t.splitlines():
+        p = line.split()
+        if len(p) >= 6 and p[1] in ('g', 'w') and p[2] == 'F':
+            defs[p[-1]] = max(int(p[4], 16), secsize.get(p[3], 0))
+    return defs
+
+
+def candidate_tus(sym, hint, cached_tu):
+    """[repo-relative TU] that may define `sym`, best guess first."""
+    out = []
+    for tu in (hint, cached_tu):
+        if tu:
+            out.append(tu)
+    for root in ('src', 'libs/3ds_sdk/src'):
+        path = os.path.join(repo, root)
+        if not os.path.isdir(path):
+            continue
+        p = subprocess.run(['grep', '-rlF', '--include=*.cpp', sym, path],
+                           capture_output=True, text=True)
+        out += [os.path.relpath(f, repo) for f in p.stdout.split()
+                if f.endswith('.cpp')]
+    seen, uniq = set(), []
+    for tu in out:
+        if tu not in seen:
+            seen.add(tu)
+            uniq.append(tu)
+    return uniq
+
+
 def measure_semantic_sizes(wanted):
-    """{symbol: compiled size}; `wanted` maps symbol -> explicit TU (or None)."""
-    import subprocess
+    """{symbol: compiled size}; `wanted` maps symbol -> explicit TU (or None).
+
+    Sizes are cached in build/release/semantic_sizes.json keyed by TU mtime, so
+    an unchanged port is never recompiled. Fresh TUs are compiled in parallel:
+    an armcc invocation under Wine costs ~1s and there are ~180 semantic ports.
+    """
     if not (os.path.isfile(SEM_CC)):
         print(f'warning: {SEM_CC} not found - cannot measure semantic ports; '
               'they stay stubbed', file=sys.stderr)
@@ -221,49 +385,93 @@ def measure_semantic_sizes(wanted):
         print('warning: arm-none-eabi-objdump not found - cannot measure '
               'semantic ports; they stay stubbed', file=sys.stderr)
         return {}
+
+    cache_path = semantic_cache_path()
+    inputs = semantic_input_stamp()
+    cache = load_semantic_cache(cache_path, inputs)
+    old_cache = json.dumps(cache, sort_keys=True)
+
     sizes = {}
-    todo = dict(wanted)
-    tdir = os.path.join(repo, 'build_tools', 'temp')
+    todo = {}
+    for sym, hint in wanted.items():
+        rec = cache.get(sym)
+        if rec:
+            tu = os.path.join(repo, rec.get('tu', ''))
+            try:
+                stat = _stat_key(tu)
+            except OSError:
+                stat = None
+            if stat == (rec.get('mtime'), rec.get('size_of_tu')):
+                sizes[sym] = rec['size']
+                continue
+        todo[sym] = hint
+
+    if not todo:
+        return sizes
+
+    chosen = {}
+    for sym, hint in todo.items():
+        rec = cache.get(sym, {})
+        # Every semantic record names its TU; the source-tree grep is only a
+        # fallback, and costs ~50 ms each, so do not run it for a known TU.
+        if hint and os.path.isfile(os.path.join(repo, hint)):
+            chosen[sym] = [hint]
+            continue
+        cands = candidate_tus(sym, hint, rec.get('tu'))
+        if cands:
+            chosen[sym] = cands
+    groups = {}
+    for sym, cands in chosen.items():
+        groups.setdefault(cands[0], []).append(sym)
+
+    tdir = os.path.join(repo, 'build_tools', 'temp', 'semantic_objs')
     os.makedirs(tdir, exist_ok=True)
-    while todo:
-        sym, tu = todo.popitem()
-        cands = []
-        if tu:
-            cands.append(os.path.join(repo, tu))
-        for root in ('src', 'libs/3ds_sdk/src'):
-            p = subprocess.run(['grep', '-rlF', sym, os.path.join(repo, root)],
-                               capture_output=True, text=True)
-            cands += [f for f in p.stdout.split() if f.endswith('.cpp')]
-        found = False
-        for cand in dict.fromkeys(cands):
-            if not os.path.isfile(cand):
-                continue
-            out = os.path.join(tdir, 'sem_' + os.path.basename(cand) + '.o')
-            cmd = [SEM_CC] + SEM_FLAGS + ['-I', 'include', '-I', 'libs/3ds_sdk/include',
-                                          '-c', cand, '-o', out]
-            r = subprocess.run(cmd, cwd=repo, capture_output=True, text=True)
-            if r.returncode != 0:
-                continue
-            t = subprocess.run([objdump, '-t', out], capture_output=True, text=True).stdout
-            # the scatter pins the whole SECTION, so its size (not the symbol
-            # size) is what occupies the retail address range
-            secsize = {}
-            for h in subprocess.run([objdump, '-h', '-w', out], capture_output=True,
-                                    text=True).stdout.splitlines():
-                f = h.split()
-                if len(f) >= 3 and f[0].isdigit() and f[1].startswith('i.'):
-                    secsize[f[1]] = int(f[2], 16)
-            for line in t.splitlines():
-                p = line.split()
-                if len(p) >= 6 and p[1] in ('g', 'w') and p[2] == 'F' and p[-1] == sym:
-                    sizes[sym] = max(int(p[4], 16), secsize.get(p[3], 0))
-                    found = True
-                    break
-            if found:
+    compiled = {}
+
+    def compile_one(tu):
+        cand = os.path.join(repo, tu)
+        if not os.path.isfile(cand):
+            return tu, None
+        out = os.path.join(tdir, 'sem_' + re.sub(r'[^A-Za-z0-9]+', '_', tu) + '.o')
+        return tu, compile_tu(cand, out, objdump)
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, _args.jobs)) as pool:
+        for tu, defs in pool.map(compile_one, groups):
+            compiled[tu] = defs
+
+    # A symbol whose first candidate did not define it gets the remaining
+    # candidates, compiled on demand (rare: only when grep guessed a header or a
+    # same-named file).
+    for sym, cands in chosen.items():
+        if sym not in sizes:
+            tried = set(cands)
+            for extra in candidate_tus(sym, None, None):
+                if extra not in tried:
+                    cands.append(extra)
+        defs = None
+        for tu in cands:
+            defs = compiled.get(tu)
+            if defs is None and tu not in compiled:
+                cand = os.path.join(repo, tu)
+                out = os.path.join(tdir, 'sem_' + re.sub(r'[^A-Za-z0-9]+', '_', tu) + '.o')
+                defs = compile_tu(cand, out, objdump) if os.path.isfile(cand) else None
+                compiled[tu] = defs
+            if defs and sym in defs:
+                sizes[sym] = defs[sym]
+                cache[sym] = {'tu': tu, 'mtime': _stat_key(os.path.join(repo, tu))[0],
+                              'size_of_tu': _stat_key(os.path.join(repo, tu))[1],
+                              'size': defs[sym]}
                 break
-        if not found:
+        else:
             print(f'warning: no source defines {sym}; semantic port ignored',
                   file=sys.stderr)
+
+    for sym in list(todo):
+        if sym not in sizes:
+            cache.pop(sym, None)
+    if json.dumps(cache, sort_keys=True) != old_cache:
+        save_semantic_cache(cache_path, cache, inputs)
     return sizes
 
 
@@ -430,16 +638,39 @@ def referenced_data_symbols():
     Exporting all ~138k declarations makes armasm hit its per-assembly symbol
     limit (it starts mis-parsing every line around 84k labels), and none of the
     unreferenced ones can appear in the image. Scanning the tree keeps the
-    assemble/link cost proportional to what the ports actually use; rerun this
-    generator after adding a reference, like any other stub change.
+    assemble/link cost proportional to what the ports actually use.
+
+    grep does the scan in C: opening ~10k files from Python was the dominant
+    cost of a warm run after the hex emission itself.
     """
-    pat = re.compile(r'\b((?:var|str|rod)_[0-9a-f]{8})\b')
-    generated = {'static_variables.h', 'static_variables.cpp',
-                 'strings_table.h', 'strings_table.cpp',
-                 'rodata_table.h', 'rodata_table.cpp'}
+    # POSIX ERE: no non-capturing groups (grep -E rejects `(?:...)`)
+    pat = r'\b(var|str|rod)_[0-9a-f]{8}\b'
     roots = [os.path.join(repo, 'src'), os.path.join(repo, 'include'),
              os.path.join(repo, 'libs', '3ds_sdk', 'src'),
              os.path.join(repo, 'libs', '3ds_sdk', 'include')]
+    roots = [r for r in roots if os.path.isdir(r)]
+    if not roots:
+        return set()
+    cmd = ['grep', '-rhoE', pat,
+           '--include=*.c', '--include=*.cc', '--include=*.cpp',
+           '--include=*.h', '--include=*.hpp', '--include=*.inl', '--include=*.inc',
+           '--exclude-dir=stubs', '--exclude-dir=build', '--exclude-dir=disassembly',
+           # the declaration tables themselves name every symbol
+           '--exclude=static_variables.h', '--exclude=static_variables.cpp',
+           '--exclude=strings_table.h', '--exclude=strings_table.cpp',
+           '--exclude=rodata_table.h', '--exclude=rodata_table.cpp',
+           *roots]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        if result.returncode in (0, 1):
+            return set(result.stdout.split())
+    except OSError:
+        pass
+    # grep unavailable: same scan in Python (slower, only used off Linux)
+    name = re.compile(pat)
+    generated = {'static_variables.h', 'static_variables.cpp',
+                 'strings_table.h', 'strings_table.cpp',
+                 'rodata_table.h', 'rodata_table.cpp'}
     refs = set()
     for root in roots:
         for dirpath, dirnames, filenames in os.walk(root):
@@ -451,7 +682,7 @@ def referenced_data_symbols():
                     continue
                 try:
                     with open(os.path.join(dirpath, fn), errors='ignore') as f:
-                        refs.update(pat.findall(f.read()))
+                        refs.update(m.group(0) for m in name.finditer(f.read()))
                 except OSError:
                     pass
     return refs

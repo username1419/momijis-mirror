@@ -59,6 +59,7 @@ import subprocess
 import sys
 
 from itanium_mangle import MangleError, mangle_signature
+import symbol_search
 
 # retail symbol -> address (stub AREA host lookup for bootstrap-named stubs)
 BOOTSTRAP = {
@@ -156,6 +157,40 @@ def mangle_fn(qualified):
     return f'_ZN{inner}Ev'
 
 
+_RETAIL_INDEX = None
+
+
+def retail_index():
+    """The cached retail name index, or None when the modules are unavailable."""
+    global _RETAIL_INDEX
+    if _RETAIL_INDEX is None:
+        try:
+            _RETAIL_INDEX = symbol_search.load_index()
+        except (SystemExit, OSError, ValueError):
+            _RETAIL_INDEX = False
+    return _RETAIL_INDEX or None
+
+
+def index_canonical(sym):
+    """Pin `sym` to the image's exact spelling when the image carries it.
+
+    A symbol the image does not contain is free to be spelled however the source
+    compiles it, so it is returned unchanged (notes/source_style.md 6).
+    """
+    index = retail_index()
+    if index is None:
+        return sym
+    raws = index.raws(sym)
+    if not raws or sym in raws:
+        return sym
+    if len(raws) == 1:
+        print(f'note: the retail image spells {sym} as {raws[0]}; '
+              'using the exact name', file=sys.stderr)
+        return raws[0]
+    sys.exit('error: ' + sym + ' is ambiguous in the retail image; candidates:\n  '
+             + '\n  '.join(raws))
+
+
 def resolve_symbol(pos_sym, ns, fn):
     """Resolve the image symbol from positional/--fn/--ns inputs.
 
@@ -163,19 +198,22 @@ def resolve_symbol(pos_sym, ns, fn):
     mangled from the signature (return type, name, parameter types); a
     positional containing '::' without parens is auto-mangled as a
     no-argument function; '_Z...' and plain C names are used verbatim;
-    --fn/--ns are auto-mangled. Returns (symbol, auto_mangled).
+    --fn/--ns are auto-mangled. In every case the result is checked against the
+    retail name index, so an indexed symbol ends up with its exact mangled
+    spelling even if the local mangler disagrees. Returns (symbol, auto_mangled).
     """
     if pos_sym:
         if '(' in pos_sym:
             try:
-                return mangle_signature(pos_sym), True
+                sym = mangle_signature(pos_sym)
             except MangleError as e:
                 sys.exit(f'error: cannot auto-mangle {pos_sym!r}: {e}')
+            return index_canonical(sym), True
         if '::' in pos_sym:
-            return mangle_fn(pos_sym), True
-        return pos_sym, False
+            return index_canonical(mangle_fn(pos_sym)), True
+        return index_canonical(pos_sym), False
     if fn:
-        return mangle_fn(f'{ns}::{fn}' if ns else fn), True
+        return index_canonical(mangle_fn(f'{ns}::{fn}' if ns else fn)), True
     return None, False
 
 
@@ -340,6 +378,16 @@ def offset_label_port(asm_file, host, offset, sym, target, ld_path, keep_path, d
           'cmake --build build/release --target check')
 
 
+def run_regen(repo):
+    """Refresh the stub files/scatter/keep list for the new port."""
+    script = os.path.join(repo, 'build_tools', 'regen.py')
+    if not os.path.isfile(script):
+        return
+    if subprocess.run([sys.executable, script, '--quick'], cwd=repo).returncode:
+        print('warning: regen.py failed - run it before the next build',
+              file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('func', help='stub function name, func_XXXXXXXX, or 0xADDR')
@@ -415,6 +463,7 @@ def main():
                      'data/decompiled_functions.txt or data/semantic_functions.txt')
         standalone_port(asm_file, func, sym, record_path, ld_path, keep_path,
                         'semantic' if args.semantic else 'exact')
+        run_regen(args.repo)
         return
 
     if args.semantic:
@@ -439,6 +488,7 @@ def main():
         sys.exit(f'error: {rec} already recorded in {dec_path}')
     offset_label_port(os.path.join(asm_dir, host + '.s'), host, offset, sym,
                       target, ld_path, keep_path, dec_path)
+    run_regen(args.repo)
 
 
 if __name__ == '__main__':
