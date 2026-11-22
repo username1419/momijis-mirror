@@ -23,7 +23,7 @@
 //   +0x28 vfunc_10     0x00455acc  Attaches a second object at +0x20, arms its vtable slots +0x24/+0x1c and
 //   +0x2c PollRequest5 0x00455898  Polls request kind 5 and copies out the result byte at +0x1c.
 //   +0x30 vfunc_12     0x00455b60  Runs the notify helper, then commits and checks the `nn` result.
-//   +0x34 vfunc_13     0x00456244  Cancels a pending save: runs the request helper for kind 1, detaches the
+//   +0x34 vfunc_13     0x00456244  Cancels a pending save: runs request helper 1, then closes the backup
 //   +0x38 vfunc_14     0x0045596c  Enqueues control request (15, 6) with the caller's two words.
 //   +0x3c vfunc_15     0x004557a0  Polls request kind 6, runs the notify helper and copies out the result.
 //   +0x40 vfunc_16     0x00455c2c  Verifies the existing save: queries the media/backup state, then compares
@@ -78,7 +78,9 @@ public:
     virtual bool vfunc_10(u32 nArg, detail::SaveObserver* pObserver);
     virtual bool PollRequest5(u8* pResultOut);   // +0x2c
     virtual void vfunc_12();                     // +0x30
-    virtual void vfunc_13();                     // +0x34
+    // +0x34: retail's epilogue leaves this in r0 (`mov r0,r4` before the pop),
+    // so the slot returns the controller; the return type is not mangled.
+    virtual CTRSaveLoadControl* vfunc_13();
     virtual bool vfunc_14(u32 nArg0, u32 nArg1); // +0x38, the request's two words
     virtual void vfunc_15();                     // +0x3c
     virtual void vfunc_16();                     // +0x40
