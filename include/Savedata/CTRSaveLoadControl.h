@@ -82,7 +82,7 @@ public:
     // so the slot returns the controller; the return type is not mangled.
     virtual CTRSaveLoadControl* vfunc_13();
     virtual bool vfunc_14(u32 nArg0, u32 nArg1); // +0x38, the request's two words
-    virtual void vfunc_15();                     // +0x3c
+    virtual bool vfunc_15(u8* pResultOut);       // +0x3c
     virtual void vfunc_16();                     // +0x40
     virtual void vfunc_17();                     // +0x44
     virtual void vfunc_18();                     // +0x48
