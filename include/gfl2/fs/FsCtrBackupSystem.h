@@ -16,14 +16,16 @@ namespace fs
     public:
         virtual ~FsCtrBackupSystem(); // +0x00 0x00349be0 _ZN4gfl22fs17FsCtrBackupSystemD1Ev
 
-        // +0x3c: the last CTR result the slot open/close steps stored. A failed
-        // value is the err:f report an aborted save carries.
+        // +0x04, unrecovered.
+        u8 m_unk4[0x10a38];
+
+        // +0x10a3c: the last CTR result the slot open/close steps stored
+        // (0x003496b0, 0x00349950). A failed value is the err:f report an aborted
+        // save carries.
         nn::Result m_lastResult;
 
-    private:
-        // vptr at +0x0
-        u8 m_unk4[0x34];     // 0x4, unrecovered
-        u8 m_unk40[0x10a08]; // 0x40, the region func_003496b0 drives at +0x10a38..0x10a40
+        // +0x10a40: the "slot open" byte the close step clears, then unrecovered.
+        u8 m_unk10a40[4];
     };
 
     typedef char __size_check_FsCtrBackupSystem[(sizeof(FsCtrBackupSystem) == 0x10a44) ? 1 : -1];
