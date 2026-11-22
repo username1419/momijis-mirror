@@ -24,7 +24,7 @@
 //   +0x2c PollRequest5 0x00455898  Polls request kind 5 and copies out the result byte at +0x1c.
 //   +0x30 vfunc_12     0x00455b60  Runs the notify helper, then commits and checks the `nn` result.
 //   +0x34 vfunc_13     0x00456244  Cancels a pending save: runs the request helper for kind 1, detaches the
-//   +0x38 vfunc_14     0x0045596c  Enqueues control request (15, 6).
+//   +0x38 vfunc_14     0x0045596c  Enqueues control request (15, 6) with the caller's two words.
 //   +0x3c vfunc_15     0x004557a0  Polls request kind 6, runs the notify helper and copies out the result.
 //   +0x40 vfunc_16     0x00455c2c  Verifies the existing save: queries the media/backup state, then compares
 //   +0x44 vfunc_17     0x00455e4c  Sums the padded sizes of all entries of a save-data interface
@@ -71,19 +71,19 @@ public:
     // so the declaration names both argument types and mangles
     // ...7vfunc_8EjPNS_6detail12SaveObserverE.
     virtual void vfunc_8(u32 nArg, detail::SaveObserver* pObserver);
-    virtual bool vfunc_9(u8* pResultOut);             // +0x24
+    virtual bool vfunc_9(u8* pResultOut); // +0x24
     // +0x28: the +0x20 sibling with control-request sub-kind 5, so it takes the
     // same two arguments retail reads (r1 data word, r2 observer) and mangles
     // ...8vfunc_10EjPNS_6detail12SaveObserverE.
     virtual bool vfunc_10(u32 nArg, detail::SaveObserver* pObserver);
-    virtual bool PollRequest5(u8* pResultOut);        // +0x2c
-    virtual void vfunc_12();                          // +0x30
-    virtual void vfunc_13();                          // +0x34
-    virtual void vfunc_14();                          // +0x38
-    virtual void vfunc_15();                          // +0x3c
-    virtual void vfunc_16();                          // +0x40
-    virtual void vfunc_17();                          // +0x44
-    virtual void vfunc_18();                          // +0x48
+    virtual bool PollRequest5(u8* pResultOut);   // +0x2c
+    virtual void vfunc_12();                     // +0x30
+    virtual void vfunc_13();                     // +0x34
+    virtual bool vfunc_14(u32 nArg0, u32 nArg1); // +0x38, the request's two words
+    virtual void vfunc_15();                     // +0x3c
+    virtual void vfunc_16();                     // +0x40
+    virtual void vfunc_17();                     // +0x44
+    virtual void vfunc_18();                     // +0x48
 
     // One 48-byte directory entry: the registered save container at +0x00,
     // its summed size at +0x08 (stored as a u64, high word zero) and the
