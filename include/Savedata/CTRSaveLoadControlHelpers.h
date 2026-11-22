@@ -19,18 +19,19 @@ namespace fs
     class FsCtrBackupFile
     {
     public:
-        // Declared in the order retail's vtable has them (destructor at +0x00).
-        // None of them is defined in this tree; the definition only has to be
-        // complete enough for the class to have a size and a vtable slot 1.
-        virtual ~FsCtrBackupFile(); // +0x00, 0x00346df4, never defined in this tree
-        virtual void Open(void);    // +0x08
-        virtual void Close(void);   // +0x0c
-        virtual void Read(void);    // +0x10
-        virtual void Write(void);   // +0x14
-        virtual void Seek(void);    // +0x18
-        virtual void GetSize(void); // +0x1c
-        virtual void vfunc_8(void); // +0x20
-        virtual bool IsOpen(void);  // +0x24, 0x004b2c90
+        // The constructor is out of line at 0x00346d1c (exported as
+        // _ZN4gfl22fs15FsCtrBackupFileC1Ev) because it also initialises the
+        // handle state; the implicit one would only zero the object.
+        FsCtrBackupFile();                                  // 0x00346d1c, initialises the handle state
+        virtual ~FsCtrBackupFile();                         // +0x00, 0x00346df4, never defined in this tree
+        virtual bool Open(const wchar_t* pName, u32 nFlag); // +0x08, the +0x40 slot passes flag 0
+        virtual void Close(void);                           // +0x0c
+        virtual void Read(void);                            // +0x10
+        virtual void Write(void);                           // +0x14
+        virtual void Seek(void);                            // +0x18
+        virtual u64 GetSize(void);                          // +0x1c, compared against the entry's u64 size
+        virtual void vfunc_8(void);                         // +0x20
+        virtual bool IsOpen(void);                          // +0x24, 0x004b2c90
         virtual void vfunc_10(void);
         virtual void vfunc_11(void);
         virtual void vfunc_12(void);
