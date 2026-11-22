@@ -21,7 +21,7 @@
 //   +0x20 vfunc_8      0x004563b4  Attaches the caller object at +0x20, arms its vtable slots +0x24/+0x1c and
 //   +0x24 vfunc_9      0x00456360  Polls request kind 4, runs the notify helper and copies out the result.
 //   +0x28 vfunc_10     0x00455acc  Attaches a second object at +0x20, arms its vtable slots +0x24/+0x1c and
-//   +0x2c vfunc_11     0x00455898  Polls request kind 5 and copies out the result byte at +0x1c.
+//   +0x2c PollRequest5 0x00455898  Polls request kind 5 and copies out the result byte at +0x1c.
 //   +0x30 vfunc_12     0x00455b60  Runs the notify helper, then commits and checks the `nn` result.
 //   +0x34 vfunc_13     0x00456244  Cancels a pending save: runs the request helper for kind 1, detaches the
 //   +0x38 vfunc_14     0x0045596c  Enqueues control request (15, 6).
@@ -76,7 +76,7 @@ public:
     // same two arguments retail reads (r1 data word, r2 observer) and mangles
     // ...8vfunc_10EjPNS_6detail12SaveObserverE.
     virtual bool vfunc_10(u32 nArg, detail::SaveObserver* pObserver);
-    virtual void vfunc_11();                          // +0x2c
+    virtual bool PollRequest5(u8* pResultOut);        // +0x2c
     virtual void vfunc_12();                          // +0x30
     virtual void vfunc_13();                          // +0x34
     virtual void vfunc_14();                          // +0x38
@@ -107,9 +107,9 @@ public:
     u8 m_bLastResult;                         // +0x1c, result byte of the polled request
     u8 m_bBeginSave;                          // +0x1d, set while a save is being started
     // +0x1e and +0x24 are unnamed; +0x20 holds the observer vfunc_8 attaches.
-    u16 m_unk1e;                          // +0x1e, unnamed
-    detail::SaveObserver* m_pObserver20;  // +0x20, attached observer
-    u32 m_unk24;                          // +0x24, unnamed
+    u16 m_unk1e;                         // +0x1e, unnamed
+    detail::SaveObserver* m_pObserver20; // +0x20, attached observer
+    u32 m_unk24;                         // +0x24, unnamed
 };
 } // namespace Savedata
 
