@@ -72,7 +72,10 @@ public:
     // ...7vfunc_8EjPNS_6detail12SaveObserverE.
     virtual void vfunc_8(u32 nArg, detail::SaveObserver* pObserver);
     virtual bool vfunc_9(u8* pResultOut);             // +0x24
-    virtual void vfunc_10();                          // +0x28
+    // +0x28: the +0x20 sibling with control-request sub-kind 5, so it takes the
+    // same two arguments retail reads (r1 data word, r2 observer) and mangles
+    // ...8vfunc_10EjPNS_6detail12SaveObserverE.
+    virtual bool vfunc_10(u32 nArg, detail::SaveObserver* pObserver);
     virtual void vfunc_11();                          // +0x2c
     virtual void vfunc_12();                          // +0x30
     virtual void vfunc_13();                          // +0x34
