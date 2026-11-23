@@ -12,18 +12,41 @@
 //   +0x10 vfunc_4                        0x0044ffc0  clears the payload
 namespace Savedata
 {
-    class LiveMatchData
+// The live-match save block that vfunc_2 hands to the save interface. Only
+// the words vfunc_4 writes are named, and their offsets are relative to the
+// block (object +0x04): the reset clears the block and then sets the four
+// halfword counters, the state byte and the 0xffff id.
+struct LiveMatchDataBlock
+{
+    u16 m_nUnk000;                    // +0x00 counter cleared on reset
+    u16 m_nUnk002;                    // +0x02
+    u16 m_nUnk004;                    // +0x04
+    u16 m_nUnk006;                    // +0x06
+    u8 m_reserved008[0xa1];           // +0x08 .. +0xa8
+    u8 m_bUnk0a9;                     // +0xa9 state byte
+    u16 m_nUnk0aa;                    // +0xaa 0xffff id
+    u8 m_reserved0ac[0x10528 - 0xac]; // +0xac .. +0x10527
+};
+
+class LiveMatchData
+{
+public:
+    enum
     {
-    public:
-        enum { kPayloadSize = 0x10528 };
-
-        virtual ~LiveMatchData();                  // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();        // +0x08 payload pointer
-        virtual int   vfunc_3();        // +0x0c payload size
-        virtual void  vfunc_4();        // +0x10 reset to defaults
-
-        u8 m_payload04[kPayloadSize];  // +0x04
+        kPayloadSize = 0x10528
     };
-}
+
+    virtual ~LiveMatchData(); // +0x00 complete, +0x04 deleting
+    virtual void* vfunc_2();  // +0x08 payload pointer
+    virtual s32 vfunc_3();    // +0x0c payload size
+    virtual void vfunc_4();   // +0x10 reset to defaults
+
+    union
+    {
+        u8 m_payload04[kPayloadSize]; // +0x04 the block as bytes
+        LiveMatchDataBlock m_block;   // +0x04 the same block, typed
+    };
+};
+} // namespace Savedata
 
 #endif // MOMIJIS_SAVEDATA_LIVEMATCHDATA_H
