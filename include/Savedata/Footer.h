@@ -24,7 +24,7 @@ namespace Savedata
         virtual ~Footer();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
         virtual s32 vfunc_3();  // +0x0c
-        virtual void vfunc_4(void* pHeap);  // +0x10
+        virtual void vfunc_4();  // +0x10
         virtual void vfunc_5(void* pSrc);  // +0x14
 
         u32 m_unk04;                   // +0x04

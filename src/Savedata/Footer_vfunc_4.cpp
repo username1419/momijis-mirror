@@ -1,32 +1,26 @@
-// Savedata::Footer::vfunc_4 @ 0x004579f4 (retail span 0x004579f4..0x00457a24,
-// 48 bytes): clears the 0x150-byte footer payload and seeds its four leading
-// words, which every save written after this call starts from.
+// Savedata::Footer::vfunc_4 @ 0x004579f4 (48-byte retail span,
+// 0x004579f4..0x00457a24): clears the 0x150-byte footer payload and seeds the
+// two 64-bit words it starts with, which every save written after this call
+// starts from.
 //
 // Image symbol: _ZN8Savedata6Footer7vfunc_4Ev
-//
-// Lane: asm. Retail zeroes the payload and then seeds the four header words
-// with a single 16-byte aligned block store, `mov r2, r0`/`mov r3, r1` filling
-// the upper half of the register block before `stm r4, {r0, r1, r2, r3}`. Every
-// source shape tried (four u32 stores through the payload pointer, two reused
-// `one`/`zero` temporaries, a 16-byte aggregate assignment) makes armcc emit a
-// `str`/`strd`/`str` sequence instead, 40 or 44 bytes against retail's 48; the
-// duplicated-register block store is not reachable from source.
-extern "C"
+#include <string.h>
+
+#include <Savedata/Footer.h>
+
+namespace Savedata
 {
-__asm void _ZN8Savedata6Footer7vfunc_4Ev()
+// Resets the payload to the state a fresh save starts from. The pinned symbol
+// takes no parameters, so the slot is declared without one.
+void Footer::vfunc_4()
 {
-    IMPORT __aeabi_memclr4
-    push {r4, lr}
-    mov r4, r0
-    mov r1, #336
-    add r0, r0, #8
-    bl __aeabi_memclr4
-    mov r0, #1
-    mov r1, #0
-    add r4, r4, #8
-    mov r2, r0
-    mov r3, r1
-    stm r4, {r0, r1, r2, r3}
-    pop {r4, pc}
+    memset(m_payload08, 0, kPayloadSize);
+
+    // The payload is a savedata byte block that vfunc_5 mirrors whole, so its
+    // two header words are seeded through a 64-bit view of it. Retail stores the
+    // pair with one `stm`; only the direct member-array spelling reproduces that
+    // schedule, a `u64*` local moves the base out of r4.
+    *(u64*)&m_payload08[0] = 1;
+    *(u64*)&m_payload08[8] = 1;
 }
-}
+} // namespace Savedata
