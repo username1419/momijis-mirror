@@ -1,73 +1,50 @@
-// C++ equivalent:
-//   void CTRSaveLoadControl::vfunc_18(void *pDst, SaveDataInterface *pData, bool skip13)
-//   {
-//       int n     = pData->GetEntryCount();
-//       int align = pData->GetAlignment();
-//       for (int i = 0; i < n; i++) {
-//           if (skip13 && i == 13) continue;
-//           u32 sz = pData->GetEntrySize(i);
-//           memcpy(pDst, pData->GetEntryData(i), sz);
-//           pDst = (u8 *)pDst + ((sz + align - 1) & ~(align - 1));
-//       }
-//   }
+// Savedata::CTRSaveLoadControl::vfunc_18 @ 0x004557d4 (196-byte retail span,
+// 0x004557d4..0x00455898).
 //
-// Retail span 0x004557d4 (196 bytes).
-extern "C"
+// Primary vtable slot +0x48: copies every entry of a save-data interface into the
+// caller's destination buffer, each padded up to the interface's alignment. Entry
+// 13 is skipped unless the flag word is non-zero; the slot walks the same entries
+// the size sum at +0x44 measures.
+//
+// Image symbol: _ZN8Savedata18CTRSaveLoadControl8vfunc_18Ev
+//
+// The pin has no parameters, but retail reads r1 (destination), r2 (the
+// interface) and the flag as the first stack word, so the body is defined with C
+// linkage and retail's argument list; a C++ member definition would mangle
+// ...vfunc_18EPvPNS_6detail21SaveDataInterfaceViewEj. r3 is saved but never read,
+// so the declaration keeps an unnamed fourth word to put the flag on the stack
+// where retail loads it.
+
+#include <string.h>
+
+#include <nn/types.h>
+
+#include <Savedata/CTRSaveLoadControl.h>
+#include <Savedata/SaveDataInterfaceView.h>
+
+extern "C" void _ZN8Savedata18CTRSaveLoadControl8vfunc_18Ev(void* pThis, u8* pDst,
+                                                            Savedata::detail::SaveDataInterfaceView* pData, void*,
+                                                            u32 flag13)
 {
-__asm void _ZN8Savedata18CTRSaveLoadControl8vfunc_18Ev()
-{
-    IMPORT __aeabi_memcpy
-    push {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
-    mov r5, r1
-    mov r9, r2
-    ldr r0, [r2]
-    ldr r8, [sp, #40]
-    ldr r1, [r0, #8]
-    mov r0, r2
-    blx r1
-    mov r7, r0
-    ldr r0, [r9]
-    ldr r1, [r0, #16]
-    mov r0, r9
-    blx r1
-    cmp r7, #0
-    mov sl, r0
-    mov r4, #0
-    subgt fp, sl, #1
-    ble |L_00455894|
-|L_0045581c|
-    cmp r8, #0
-    cmpeq r4, #13
-    beq |L_00455888|
-    ldr r0, [r9]
-    mov r1, r4
-    ldr r2, [r0, #12]
-    mov r0, r9
-    blx r2
-    mov r6, r0
-    ldr r0, [r0]
-    ldr r1, [r0, #12]
-    mov r0, r6
-    blx r1
-    str r0, [sp]
-    ldr r0, [r6]
-    ldr r1, [r0, #8]
-    mov r0, r6
-    blx r1
-    mov r1, r0
-    ldr r2, [sp]
-    mov r0, r5
-    bl __aeabi_memcpy
-    ldr r0, [sp]
-    add r0, r0, sl
-    sub r0, r0, #1
-    bic r0, r0, fp
-    add r5, r5, r0
-|L_00455888|
-    add r4, r4, #1
-    cmp r4, r7
-    blt |L_0045581c|
-|L_00455894|
-    pop {r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
-}
+    s32 count = pData->vfunc_2();
+    u32 align = pData->vfunc_4();
+    s32 i = 0;
+
+    if (count > 0)
+    {
+        u32 mask = align - 1;
+        for (; i < count; i++)
+        {
+            if (flag13 == 0 && i == 13)
+            {
+                continue;
+            }
+
+            Savedata::detail::SaveDataEntry* pEntry = pData->vfunc_3(i);
+            u32 size = pEntry->vfunc_3();
+            void* pSrc = pEntry->vfunc_2();
+            memcpy(pDst, pSrc, size);
+            pDst += (size + align - 1) & ~mask;
+        }
+    }
 }

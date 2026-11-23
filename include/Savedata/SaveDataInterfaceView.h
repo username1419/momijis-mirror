@@ -12,18 +12,18 @@ namespace Savedata
 namespace detail
 {
 // The entries a container's slot +0x0c returns; the size sum reads only the entry's
-// own +0x0c slot.
+// own +0x0c slot, the copy reads its data pointer at +0x08 as well.
 class SaveDataEntry
 {
 public:
     virtual void vfunc_0();
     virtual void vfunc_1();
-    virtual void vfunc_2();
-    virtual u32 vfunc_3(); // +0x0c entry size
+    virtual void* vfunc_2(); // +0x08 entry data
+    virtual u32 vfunc_3();   // +0x0c entry size
 };
 
-// A container seen through the three slots the size sum calls: header size at +0x08,
-// descriptor by index at +0x0c and sector size at +0x10.
+// A container seen through the slots the size sum and the copy call: entry count at
+// +0x08, descriptor by index at +0x0c and alignment at +0x10.
 class SaveDataInterfaceView
 {
 public:
