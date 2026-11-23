@@ -1,20 +1,23 @@
-// Savedata::RandomGroup slot +0x14 (vfunc_5): copies 20 bytes of payload in
+// Savedata::RandomGroup::vfunc_5 @ 0x0044e0a4 (retail span 0x0044e0a4..0x0044e0d0,
+// 44 bytes).
 //
-// Retail span 0x0044e0a4 (44 bytes).
-extern "C"
+// Copy-in slot of the save interface, vtable entry +0x14 (table at 0x0064d070):
+// copies the 20-byte random-group payload from the caller's block over this
+// object's block at +0x4. Retail inlines the copy as five word moves rather than
+// branching to __aeabi_memcpy, which is what a constant-size memcpy lowers to.
+//
+// Image symbol: _ZN8Savedata11RandomGroup7vfunc_5EPKv (the port record spelled this
+// slot `...Ev` although retail reads the source pointer in r1; it is repinned to
+// the declaration the class header carries, the way
+// Savedata::CTRSaveLoadControl::vfunc_15 was).
+#include <string.h>
+
+#include <Savedata/RandomGroup.h>
+
+namespace Savedata
 {
-__asm void _ZN8Savedata11RandomGroup7vfunc_5Ev()
-{
-    ldr r2, [r1]
-    str r2, [r0, #4]
-    ldr r2, [r1, #4]
-    str r2, [r0, #8]
-    ldr r2, [r1, #8]
-    str r2, [r0, #12]
-    ldr r2, [r1, #12]
-    str r2, [r0, #16]
-    ldr r1, [r1, #16]
-    str r1, [r0, #20]
-    bx lr
-}
-}
+    void RandomGroup::vfunc_5(const void* pSrc)
+    {
+        memcpy(m_payload04, pSrc, kPayloadSize);
+    }
+} // namespace Savedata
