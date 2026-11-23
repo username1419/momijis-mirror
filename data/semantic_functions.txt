@@ -204,3 +204,4 @@ func_0044e1d0 _ZN8Savedata11WeatherSave7vfunc_4Ev src/Savedata/WeatherSave_vfunc
 func_00459524 _ZN8Savedata7GtsDataD1Ev src/Savedata/GtsData_Dtor.cpp
 func_00459504 _ZN8Savedata7GtsDataD0Ev src/Savedata/GtsData_Dtor.cpp
 func_00450a10 _ZN8Savedata14BattleInstSave7vfunc_4Ev src/Savedata/BattleInstSave_vfunc_4.cpp
+func_0044ffc0 _ZN8Savedata13LiveMatchData7vfunc_4Ev src/Savedata/LiveMatchData_vfunc_4.cpp
