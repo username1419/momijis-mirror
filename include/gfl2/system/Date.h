@@ -8,6 +8,16 @@ namespace gfl2
 {
 namespace system
 {
+    // The 0x20-byte block Date::GetParameters fills. Retail returns it by value:
+    // the hidden return pointer arrives in r0 and `this` in r1, and the caller
+    // copies the 8 words out with vldmia/vstmia (see
+    // src/Savedata/JoinFestaDataSave_vfunc_4.cpp). The image carries no C++ symbol
+    // for that function, so callers reach it through its label 0x004b7d50.
+    struct DateParameters
+    {
+        u32 value[8];
+    };
+
     class Date
     {
     public:
@@ -27,7 +37,7 @@ namespace system
         u32 GetMonth(void);                    // 0x00494974
         u16 GetMinute(void);                   // 0x004949d0
         u32 GetSecond(void);                   // 0x00494a40
-        void GetParameters(void);              // 0x004b7d50
+        DateParameters GetParameters(void);    // 0x004b7d50, see DateParameters
 
         // Calendar <-> raw-time helpers (all re-entrant, none of them touches `this`).
         static s32 CalcDaysFromDate(s32 year, s32 month, s32 day);                      // 0x00176db0

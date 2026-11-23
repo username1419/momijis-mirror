@@ -2,25 +2,29 @@
 // 0x0044e550..0x0044e594).
 //
 // Save interface slot +0x10: clears the 0x200-byte Game Sync payload, zeroes the
-// two words after it, ORs the flags bits 0x0c at +0x2a8 and fills the pair at
-// +0x210 with -1.
+// two words after it, ORs the block flag bits 0x0c into the halfword at +0x1a8
+// (inside the payload record) and fills the 8 bytes at +0x210 with -1.
 //
 // Image symbol: _ZN8Savedata12GameSyncSave7vfunc_4Ev
 //
-// Lane: asm. The C++ form reproduces the stores but not the schedule: retail
-// keeps the zero in r1 (the payload clear leaves r1 free) and bases the flags
-// halfword on this+0x100, while armcc picks r2 and this+0x200, and it folds the
-// two -1 stores into one `stm` where C++ emits two `str` (60 bytes against 64).
+// Lane: asm. Retail's schedule is out of reach in C++: it keeps the zero in r1
+// (the payload clear leaves r1 free), bases the flag halfword on this+0x100, and
+// stores the -1 pair as `add r4,r4,#0x210; stm r4,{r2,r3}`. Every spelling of the
+// 8-byte store either forms the pair in r0/r1, which pushes the zero and the base
+// into r2/r3, or lowers to two `str` off one register (60/64 bytes); the
+// two-element store loop reproduces retail's prefix exactly and still emits two
+// `str`. See "What blocks the rest" in notes/asm_to_cpp.md. The semantic lane is
+// closed here too: the stub is an offset label inside a host AREA, which
+// build_tools/replace_stub.py --semantic refuses.
 //
 // C++ equivalent:
 //   void GameSyncSave::vfunc_4()
 //   {
 //       memset(m_payload04, 0, kPayloadSize);
-//       m_dwUnk204 = 0;
-//       m_dwUnk208 = 0;
-//       m_nUnk2a8 |= 0x0c;
-//       m_dwUnk210 = -1;
-//       m_dwUnk214 = -1;
+//       m_unk204 = 0;
+//       m_unk208 = 0;
+//       m_payload.m_nFlags1a8 |= kBlockFlags;
+//       m_unk210 = -1;
 //   }
 extern "C"
 {
