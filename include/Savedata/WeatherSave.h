@@ -17,13 +17,30 @@ namespace Savedata
     public:
         enum { kPayloadSize = 0x120 };
 
+        // Field view of the bytes vfunc_2 publishes as an opaque payload.
+        // vfunc_4 resets the eight words at its head to -1 and clears the record
+        // block behind them. No caller names either region, so the vfunc_4
+        // stores and the payload size are the only evidence for the split.
+        struct Payload
+        {
+            u32 m_adwUnk04[8];  // +0x04 payload head, reset to -1
+            u8 m_unk024[0x100]; // +0x24 record block, cleared
+        };
+
         virtual ~WeatherSave();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
         virtual s32   vfunc_3();        // +0x0c payload size
         virtual void  vfunc_4();        // +0x10 reset to defaults
 
-        u8 m_payload04[kPayloadSize];  // +0x04
+        union
+        {
+            u8 m_payload04[kPayloadSize]; // +0x04 the block vfunc_2 returns
+            Payload m_defaults;           // the same bytes, field view
+        };
     };
+
+    typedef char __size_check_WeatherSavePayload[
+        (sizeof(WeatherSave::Payload) == WeatherSave::kPayloadSize) ? 1 : -1];
 }
 
 #endif // MOMIJIS_SAVEDATA_WEATHERSAVE_H
