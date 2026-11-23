@@ -3,8 +3,11 @@
 
 #include <nn/types.h>
 
-// Savedata::BattleFesSave (vtable 0x0064d0e8), a Savedata::SaveDataInterface.
-// the 0x39c-byte Battle Fes payload at +0x4.
+// Savedata::BattleFesSave (vtable group 0x0064d0e8, vptr 0x0064d0f0), a
+// Savedata::SaveDataInterface. Its payload is the 0x39c-byte Battle Fes block at
+// +0x04; +0xec of that block holds two 0x138-byte records that retail's
+// destructor tears down through __aeabi_vec_dtor with element destructor
+// 0x0044eb20, so the payload stays a byte block here.
 //   +0x00 ~BattleFesSave                 0x0044fea4  complete destructor
 //   +0x04 ~BattleFesSave                 0x0044fe60  deleting destructor
 //   +0x08 vfunc_2                        0x0044fe00  returns this + 4
