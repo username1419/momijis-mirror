@@ -1,20 +1,27 @@
-// Savedata::BattleInstSave::vfunc_5 @ 0x00450a88 (retail span 0x00450a88..0x00450a94, 12
-// bytes).
-// Vtable slot +0x14: copies the caller's 0x1fc-byte payload into the object at +0x4.
+// Savedata::BattleInstSave::vfunc_5 @ 0x00450a88 (12-byte retail span,
+// 0x00450a88..0x00450a94).
 //
-// Image symbol: _ZN8Savedata14BattleInstSave7vfunc_5Ev
+// Copy-in slot of the save interface, the last virtual in the class vtable at
+// 0x0064d164 (table entry +0x14): copies the 0x1fc-byte battle-institution
+// payload from pSrc over m_payload04. The tail branch survives the port because
+// memcpy's own body is out of line in retail too, and the byte count is the
+// class's kPayloadSize.
 //
-// Embedded asm: the copy is a frame-less leaf, `this` advanced to the payload and the byte
-// count staged in r2 before a tail branch into `__aeabi_memcpy`.
+// Image symbol: _ZN8Savedata14BattleInstSave7vfunc_5EPKv
+//
+// The slot was pinned as ...7vfunc_5Ev from a decompilation that ignored the
+// argument registers, while retail hands the copy source over in r1; the
+// parameter is what lets C++ spell the body (notes/asm_to_cpp.md, "arity pinned
+// as Ev"). Savedata::BattleFesSave::CopyFrom is the same slot on the sibling
+// save class.
+#include <string.h>
 
-extern "C"
+#include <Savedata/BattleInstSave.h>
+
+namespace Savedata
 {
-// C++ shape: memcpy(&m_payload04, pSrc, kPayloadSize);
-__asm void _ZN8Savedata14BattleInstSave7vfunc_5Ev()
+void BattleInstSave::vfunc_5(const void* pSrc)
 {
-    IMPORT __aeabi_memcpy
-    mov r2, #508
-    add r0, r0, #4
-    b __aeabi_memcpy
+    memcpy(&m_payload04, pSrc, kPayloadSize);
 }
-}
+} // namespace Savedata
