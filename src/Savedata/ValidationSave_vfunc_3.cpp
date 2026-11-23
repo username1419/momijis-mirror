@@ -1,12 +1,15 @@
-// Savedata::ValidationSave slot +0x0c (vfunc_3): returns the payload size 0x728
+// Savedata::ValidationSave::vfunc_3 @ 0x00450f14 (12-byte retail span,
+// 0x00450f14..0x00450f20).
+// Save interface slot +0x0c: answers the size of the validation payload the
+// object carries at +0x04, so every reader of that payload sizes its buffer from
+// the one constant the class declares for it.
 //
-// Retail span 0x00450f14 (12 bytes).
-extern "C"
+// Image symbol: _ZN8Savedata14ValidationSave7vfunc_3Ev
+#include <nn/types.h>
+
+#include <Savedata/ValidationSave.h>
+
+s32 Savedata::ValidationSave::vfunc_3()
 {
-__asm void _ZN8Savedata14ValidationSave7vfunc_3Ev()
-{
-    ldr r0, [pc]
-    bx lr
-    DCD 0x00000728
-}
+    return kPayloadSize;
 }

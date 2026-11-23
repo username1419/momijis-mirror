@@ -20,7 +20,7 @@ namespace Savedata
 
         virtual ~ValidationSave();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
-        virtual int   vfunc_3();        // +0x0c payload size
+        virtual s32   vfunc_3();        // +0x0c payload size
         virtual void  vfunc_4();        // +0x10 reset to defaults
         virtual void  vfunc_5(const void* pSrc);  // +0x14 copy payload in
 
