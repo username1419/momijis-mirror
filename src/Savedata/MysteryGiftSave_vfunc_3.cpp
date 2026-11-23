@@ -1,12 +1,13 @@
-// Returns the payload size (0x3f50).
+// Savedata::MysteryGiftSave::vfunc_3 @ 0x004510ec (12-byte retail span,
+// 0x004510ec..0x004510f8: 8 bytes of code plus the literal pool word).
+// Vtable slot +0x0c of the wonder-card save block: reports the 0x3f50-byte
+// payload size that vfunc_2 hands out a pointer to.
 //
-// Retail span 0x004510ec (12 bytes).
-extern "C"
+// Image symbol: _ZN8Savedata15MysteryGiftSave7vfunc_3Ev
+#include <nn/types.h>
+#include <Savedata/MysteryGiftSave.h>
+
+s32 Savedata::MysteryGiftSave::vfunc_3()
 {
-__asm void _ZN8Savedata15MysteryGiftSave7vfunc_3Ev()
-{
-    ldr r0, [pc]
-    bx lr
-    DCD 0x00003f50
-}
+    return kPayloadSize;
 }
