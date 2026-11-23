@@ -3,7 +3,7 @@
 
 #include <nn/types.h>
 
-// Savedata::Situation (typeinfo 0x00627b3c, vtable 0x0064d4cc), the game
+// Savedata::Situation (typeinfo 0x00627cb0, vtable 0x0064d4e8), the game
 // situation block: 0x7c-byte payload at +0x4 holding three 0x24-byte
 // sub-records (at +0x4, +0x28, +0x4c) and the last entry ids at +0x78.
 //   +0x00 ~Situation complete  0x0045c100  empty
