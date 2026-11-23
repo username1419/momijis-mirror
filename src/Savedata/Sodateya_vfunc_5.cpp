@@ -1,28 +1,20 @@
 // Savedata::Sodateya::vfunc_5 @ 0x0045ac54 (12-byte retail span,
 // 0x0045ac54..0x0045ac60).
 // Copy-in slot (+0x14) of the daycare save block: overwrites the 0x200-byte
-// payload at +0x8 with the caller's block through a tail call to
-// __aeabi_memcpy.
+// payload at +0x8 with the caller's block, tail-branching into
+// __aeabi_memcpy with the byte count staged in r2.
 //
 // Image symbol: _ZN8Savedata8Sodateya7vfunc_5Ev
 //
-// Lane: asm. Retail copies from the pointer in r1, but the scatter pin spells the
-// slot `...vfunc_5Ev`, so a C++ definition cannot declare the source parameter
-// (the class header already declares `vfunc_5(void* pSrc)`). Respelling the pin to
-// `...vfunc_5EPv` is the only thing in the way.
-//
-// C++ equivalent (blocked on the pin, not on codegen):
-//   void Sodateya::vfunc_5(void* pSrc)
-//   {
-//       memcpy(m_payload08, pSrc, kPayloadSize);
-//   }
-extern "C"
+// The pin spells the slot with no argument, but retail copies from the pointer
+// in r1, so the body is defined with C linkage and retail's argument list
+// instead of the header's `vfunc_5(void* pSrc)` member declaration, which would
+// mangle ...vfunc_5EPv.
+#include <string.h>
+
+#include <Savedata/Sodateya.h>
+
+extern "C" void _ZN8Savedata8Sodateya7vfunc_5Ev(Savedata::Sodateya* pThis, void* pSrc)
 {
-__asm void _ZN8Savedata8Sodateya7vfunc_5Ev()
-{
-    IMPORT __aeabi_memcpy
-    mov r2, #0x200
-    add r0, r0, #8
-    b __aeabi_memcpy
-}
+    memcpy(pThis->m_payload08, pSrc, Savedata::Sodateya::kPayloadSize);
 }
