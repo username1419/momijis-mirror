@@ -5,7 +5,7 @@
 
 // Savedata::ZukanData (typeinfo 0x00627b48, vtable 0x0064d4e0), the Pokedex
 // save block: a 0xf78-byte payload at +0x4 (seen/owned bitfields, form and
-// language flags, a 0x37c-byte tail cleared on reset).
+// language flags) and a 0x44-byte tail at +0xf7c that the reset clears.
 //   +0x00 ~ZukanData complete  0x0045d130  empty
 //   +0x04 ~ZukanData deleting  0x0045d12c
 //   +0x08 vfunc_2              0x0045ce9c  returns this + 4
@@ -14,19 +14,41 @@
 //   +0x14 vfunc_5              0x0045cea4  copy 0xf78 bytes in
 namespace Savedata
 {
-    class ZukanData
+class ZukanData
+{
+public:
+    enum
     {
-    public:
-        enum { kPayloadSize = 0xf78 };
-
-        virtual ~ZukanData();    // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2(); // +0x08
-        virtual int vfunc_3();   // +0x0c
-        virtual void vfunc_4();  // +0x10
-        virtual void vfunc_5(void* pSrc);  // +0x14
-
-        u8 m_payload04[kPayloadSize];  // +0x04
+        kPayloadSize = 0xf78,
+        kPayloadTailSize = 0x44
     };
-}
+
+    virtual ~ZukanData();             // +0x00 complete, +0x04 deleting
+    virtual void* vfunc_2();          // +0x08
+    virtual int vfunc_3();            // +0x0c
+    virtual void vfunc_4();           // +0x10
+    virtual void vfunc_5(void* pSrc); // +0x14
+
+    // The payload stays one 0xf78-byte block because vfunc_2 hands out its
+    // base address and vfunc_5 copies all of it; the words vfunc_4 re-seeds are
+    // this aliasing view, whose offsets come from 0x0045ce34's disassembly.
+    struct PayloadHeader
+    {
+        u32 dwUnk04;        // +0x04, stamped 0x2f120f17 on reset
+        u32 dwFlags08;      // +0x08, bits 1|2 set on reset
+        u8 m_unk0c[0x8e0];  // +0x0c, seen/owned bitfields
+        u32 adwUnk8ec[4];   // +0x8ec, four 0x3a7a6678 words
+        u8 m_unk8fc[0x680]; // +0x8fc
+    };
+
+    union
+    {
+        u8 m_payload04[kPayloadSize];
+        PayloadHeader header;
+    };
+
+    u8 m_unkF7c[kPayloadTailSize]; // +0xf7c, cleared on reset
+};
+} // namespace Savedata
 
 #endif // MOMIJIS_SAVEDATA_ZUKANDATA_H
