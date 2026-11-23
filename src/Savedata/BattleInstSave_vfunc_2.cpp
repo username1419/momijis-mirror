@@ -6,5 +6,5 @@
 
 void* Savedata::BattleInstSave::vfunc_2()
 {
-    return m_payload04;
+    return &m_payload04;
 }
