@@ -3,11 +3,12 @@
 
 #include <nn/types.h>
 
-// Savedata::BattleFesSave (vtable group 0x0064d0e8, vptr 0x0064d0f0), a
-// Savedata::SaveDataInterface. Its payload is the 0x39c-byte Battle Fes block at
-// +0x04; +0xec of that block holds two 0x138-byte records that retail's
-// destructor tears down through __aeabi_vec_dtor with element destructor
-// 0x0044eb20, so the payload stays a byte block here.
+// Savedata::BattleFesSave (vtable group 0x0064d0e8, the object's vptr is
+// 0x0064d0f0), a Savedata::SaveDataInterface. Its payload is the 0x39c-byte
+// Battle Fes block at +0x04; +0xec of that block holds two 0x138-byte records
+// that retail's destructor tears down through __aeabi_vec_dtor with element
+// destructor 0x0044eb20, so the block is declared as its head, those records
+// and its tail.
 //   +0x00 ~BattleFesSave                 0x0044fea4  complete destructor
 //   +0x04 ~BattleFesSave                 0x0044fe60  deleting destructor
 //   +0x08 vfunc_2                        0x0044fe00  returns this + 4
@@ -16,19 +17,47 @@
 //   +0x14 CopyFrom                       0x0044fe08  copies 0x39c bytes in
 namespace Savedata
 {
-    class BattleFesSave
+// The two 0x138-byte records at +0xec. The destructor tears them down with
+// __aeabi_vec_dtor and the element destructor 0x0044eb20, whose only work is
+// destroying the System::DressUpParamSaveData subobject at +0x114 (0x0044eb0c
+// is the constructor counterpart). Nothing proves the record's own type, so
+// it is named for its offset and declared only to its extent.
+class UnkEC
+{
+public:
+    ~UnkEC();          // 0x0044eb20, the array-element destructor
+    u8 m_unk00[0x138]; // +0x00
+};
+
+class BattleFesSave
+{
+public:
+    // Never defined or called. It is declared first so the destructor below
+    // is not the class's key function: retail keeps the vtable in the raw
+    // data tail, so no TU in this tree may emit _ZTV<BattleFesSave>
+    // (notes/asm_to_cpp.md).
+    virtual void vfunc_0();
+
+    virtual ~BattleFesSave();                // +0x00 complete, +0x04 deleting
+    virtual void* vfunc_2();                 // +0x08 payload pointer
+    virtual u32 GetSize();                   // +0x0c payload size
+    virtual void vfunc_4();                  // +0x10 reset to defaults
+    virtual void CopyFrom(const void* pSrc); // +0x14 copy payload in
+
+    enum
     {
-    public:
-        enum { kPayloadSize = 0x39c };
-
-        virtual ~BattleFesSave();                  // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();        // +0x08 payload pointer
-        virtual u32   GetSize();        // +0x0c payload size
-        virtual void  vfunc_4();        // +0x10 reset to defaults
-        virtual void  CopyFrom(const void* pSrc);  // +0x14 copy payload in
-
-        u8 m_payload04[kPayloadSize];  // +0x04
+        kPayloadSize = 0x39c
     };
-}
+
+    // The 0x39c-byte save block at +0x04. The destructor clears all of it in
+    // one memclr, and the two records above sit inside it at +0xec, so the
+    // block is declared as its head, those records and its tail.
+    u8 m_payload04[0xe8];   // +0x04
+    UnkEC aElem[2];         // +0xec
+    u8 m_payloadTail[0x44]; // +0x35c
+};
+
+typedef char __size_check_BattleFesSave[(sizeof(BattleFesSave) == 0x3a0) ? 1 : -1];
+} // namespace Savedata
 
 #endif // MOMIJIS_SAVEDATA_BATTLEFESSAVE_H

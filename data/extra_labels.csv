@@ -275,3 +275,15 @@ address,symbol
 0x00346d1c,_ZN4gfl22fs15FsCtrBackupFileC1Ev
 0x0064d250,_ZTVN8Savedata17JoinFestaDataSaveE
 0x00462260,_ZN8Savedata23JoinFestaDataSaveRecordD1Ev
+# Savedata::BattleFesSave's vtable group at 0x0064d0e8 ({offset_to_top, typeinfo};
+# the object's vptr is 0x0064d0f0), referenced by the `_ZTV+8` store of its
+# destructor (src/Savedata/BattleFesSave_Dtor.cpp). A placeholder virtual is
+# declared first in the class so the destructor is not the key function and no TU
+# emits a second table.
+0x0064d0e8,_ZTVN8Savedata13BattleFesSaveE
+# The array-element destructor thunk at 0x0044eb20 that the BattleFesSave records
+# at +0xec use: it only destroys the DressUpParamSaveData subobject at +0x114 of
+# each 0x138-byte record, and 0x0044eb0c is its constructor counterpart.
+# _ZN8Savedata5UnkECD1Ev is free spelling - the image carries no name for it -
+# and the raw func_0044eb20 stub keeps the bytes.
+0x0044eb20,_ZN8Savedata5UnkECD1Ev
