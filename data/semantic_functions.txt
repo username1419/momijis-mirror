@@ -201,3 +201,5 @@ func_00455374 _ZN8Savedata17JoinFestaDataSaveD1Ev src/Savedata/JoinFestaDataSave
 func_00455328 _ZN8Savedata17JoinFestaDataSaveD0Ev src/Savedata/JoinFestaDataSave_Dtor.cpp
 func_0045a890 _ZN8Savedata8SaveDataD1Ev src/Savedata/SaveData_D1.cpp
 func_0044e1d0 _ZN8Savedata11WeatherSave7vfunc_4Ev src/Savedata/WeatherSave_vfunc_4.cpp
+func_00459524 _ZN8Savedata7GtsDataD1Ev src/Savedata/GtsData_Dtor.cpp
+func_00459504 _ZN8Savedata7GtsDataD0Ev src/Savedata/GtsData_Dtor.cpp
