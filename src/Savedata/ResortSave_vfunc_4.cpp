@@ -10,7 +10,7 @@
 // last act releases the temporary created by func_00326044 through its vtable slot
 // +0x8 if it exists.
 //
-// Image symbol: _ZN8Savedata10ResortSave5ResetEv
+// Image symbol: _ZN8Savedata10ResortSave5ResetEPv
 //
 // Lane: asm. The body keeps a 20-byte literal pool it reaches with a
 // `ldr r1, [pc, #832]` issued before the stack frame exists, calls the compiler
@@ -22,7 +22,7 @@
 // serialised sub-records has a declared member to be written through.
 //
 // C++ equivalent:
-//   void ResortSave::Reset()
+//   void ResortSave::Reset(void* pHeap)
 //   {
 //       __aeabi_memclr4(&m_payload04, 0x572c);
 //       seed = func_00361730();                    // CreateGeneralSeed
@@ -52,7 +52,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata10ResortSave5ResetEv()
+__asm void _ZN8Savedata10ResortSave5ResetEPv()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_00361730

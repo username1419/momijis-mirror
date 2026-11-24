@@ -5,7 +5,7 @@
 // three stored dress-up slots, resets the photo slot and marks the usable-photo
 // and unlocked-slot tables as free. The slot runs when a save block is reset.
 //
-// Image symbol: _ZN8Savedata16FinderStudioSave5ResetEPv
+// Image symbol: _ZN8Savedata16FinderStudioSave5ResetEv
 //
 // Lane: asm, register allocation. Retail keeps a dead block in front of the slot
 // assign loop (`mov r3,#0; mov r2,r3; mov r1,r3; mov r0,r3; mov r0,r0`) whose
@@ -37,7 +37,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata16FinderStudioSave5ResetEPv()
+__asm void _ZN8Savedata16FinderStudioSave5ResetEv()
 {
     IMPORT __aeabi_memset
     IMPORT func_003ffa54

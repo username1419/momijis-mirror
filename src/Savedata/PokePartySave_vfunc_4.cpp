@@ -2,17 +2,17 @@
 // 0x004505ac..0x00450610).
 //
 // Save interface slot +0x10: builds a 28-byte party through the heap-by-id
-// operator new and 0x003274ac, hands it the caller's party object, reads the party
+// operator new and 0x003274ac, constructs it on the caller's heap, reads the party
 // into the payload at +0x4 with 0x004afab8, then releases it through 0x00327534
 // and 0x00301810.
 //
-// Image symbol: _ZN8Savedata13PokePartySave5ResetEv
+// Image symbol: _ZN8Savedata13PokePartySave5ResetEPv
 //
-// Lane: asm. The pin now carries the party object retail reads in r1; retail also
+// Lane: asm. The pin now carries the heap object retail reads in r1; retail also
 // keeps `nop` padding before the release branch, which no source form emits.
 //
 // C++ equivalent:
-//   void PokePartySave::Reset(void* pParty)
+//   void PokePartySave::Reset(void* pHeap)
 //   {
 //       Party* pBuilt = new (pHeap) Party();
 //       if (pBuilt != NULL) pBuilt = func_003274ac(pBuilt, pParty);
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata13PokePartySave5ResetEv()
+__asm void _ZN8Savedata13PokePartySave5ResetEPv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_003274ac

@@ -31,7 +31,7 @@ namespace Savedata
         virtual s32 vfunc_4();   // +0x10
         virtual void BroadcastToSectors(void* pArg);  // +0x14
         virtual int GetStatus();   // +0x18
-        virtual void ChecksumSectors(void* pArg, int n);  // +0x1c
+        virtual void ChecksumSectors();  // +0x1c
         virtual void vfunc_8();  // +0x20
         virtual void SetDirtyFlag();  // +0x24
         virtual void ClearDirtyFlag(); // +0x28

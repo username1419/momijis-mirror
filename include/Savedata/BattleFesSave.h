@@ -41,7 +41,7 @@ public:
     virtual ~BattleFesSave();                // +0x00 complete, +0x04 deleting
     virtual void* vfunc_2();                 // +0x08 payload pointer
     virtual u32 GetSize();                   // +0x0c payload size
-    virtual void Reset();                  // +0x10 reset to defaults
+    virtual void Reset(void* pSrc);        // +0x10 reset to defaults
     virtual void CopyFrom(const void* pSrc); // +0x14 copy payload in
 
     enum

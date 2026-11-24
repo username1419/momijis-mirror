@@ -1,22 +1,22 @@
 // Savedata::UnionPokemon::Reset @ 0x0044e840 (144-byte retail span,
 // 0x0044e840..0x0044e8d0).
 // Reset slot (+0x10) of the union-Pokemon block: allocates a 16-byte arena
-// through the heap operator new at 0x004d1b9c, constructs a PokemonParam
-// (0x0031ffe8) in it from the caller's record, feeds the three 0x104-byte-stride
+// on the caller's heap through the heap operator new at 0x004d1b9c, constructs a
+// PokemonParam (0x0031ffe8) in it, feeds the three 0x104-byte-stride
 // records at +0x4 through 0x004abd98, and finally releases the arena through its
 // vtable slot +0x8.
 //
-// Image symbol: _ZN8Savedata12UnionPokemon5ResetEv
+// Image symbol: _ZN8Savedata12UnionPokemon5ResetEPv
 //
-// Lane: asm. The pin now carries the caller's record pointer retail reads in r1;
+// Lane: asm. The pin now carries the heap object retail reads in r1;
 // the body stays a transcription because the arena's release goes through the
 // constructor's vtable slot, which the C++ form would have to type.
 //
 // C++ equivalent:
-//   void UnionPokemon::Reset(void* pSrc)
+//   void UnionPokemon::Reset(void* pHeap)
 //   {
-//       void* pArena = operator new(16);  // 0x004d1b9c
-//       PokemonParam* pParam = (pArena != NULL) ? new (pArena) PokemonParam(pSrc, 0, 0) : NULL;
+//       void* pArena = operator new(16, pHeap);  // 0x004d1b9c
+//       PokemonParam* pParam = (pArena != NULL) ? new (pArena) PokemonParam(pHeap, 0, 0) : NULL;
 //       for (u32 i = 0; i < 3; i++)
 //           func_004abd98(pParam, m_payload04 + i * 0x104);
 //       if (pParam != NULL)
@@ -24,7 +24,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata12UnionPokemon5ResetEv()
+__asm void _ZN8Savedata12UnionPokemon5ResetEPv()
 {
     IMPORT func_004d1b9c
     IMPORT func_0031ffe8
