@@ -1,28 +1,39 @@
-// Savedata::PokeFinderSave::Reset @ 0x00450e80 (retail span
-// 0x00450e80..0x00450f04, 132 bytes).
+// Savedata::PokeFinderSave::Reset @ 0x00450e80 (132-byte retail span,
+// 0x00450e80..0x00450f04).
 //
 // Vtable slot +0x10: writes the default Poke Finder record state. The header is
-// stamped first (u16 0 at +0x4, u16 1 at +0x6, four u32 at +0x8..+0x14, six u16 zeros
-// up to +0x22), then 60 entries of twelve u32 each are cleared from +0x24 on, one
-// entry per loop iteration.
+// stamped first (u16 0 at +0x4, u16 1 at +0x6, four u32 at +0x8..+0x14, six u16
+// zeros up to +0x22), then 60 records of twelve u32 each are cleared from +0x24,
+// one record per iteration. The payload is the block vfunc_2 publishes and
+// vfunc_3 sizes; no caller names a field of it, so these stores are the only
+// evidence for the layout.
 //
 // Image symbol: _ZN8Savedata14PokeFinderSave5ResetEv
 //
-// Lane: asm. PokeFinderSave.h exposes only `u8 m_payload04[0xb60]`, and the body
-// writes a field layout (u16 at +0x4/+0x6, u32 at +0x8..+0x14, u16 to +0x22)
-// plus a 60-entry record stride of 0x30 that no declared member or struct carries;
-// the stores are also interleaved between the compare and the `blt`, which is armcc's
-// schedule for the loop, not a source statement.
+// Lane: asm. It stays asm on one count only: the register allocation. Every
+// explicit-statement spelling of the body below compiles to retail's 33
+// instructions and 132 bytes, but armcc 4.1.894 puts the shared zero constant in
+// r1 and the record index and record base in r2/r3, while retail keeps the zero
+// in r3 with the index in r1 and the base in r2. A struct field view of the payload, a u16* view of the two
+// leading halfwords, a Payload* local, a PokeFinderSave* self alias, an inline
+// header helper and a hand-unrolled record loop all reproduce the same
+// allocation, and notes/asm_to_cpp.md lists the register-allocation divergence
+// under "What blocks the rest". The semantic lane is closed too:
+// replace_stub.py --semantic refuses func_00450e80 because it is an offset label
+// inside a host AREA.
 //
-// C++ equivalent:
+// C++ equivalent, over a field view of the payload (u16 at +0x4, u16 at +0x6,
+// u32[4] at +0x8, u16[6] at +0x18, 60 records of twelve u32 from +0x24).
+// PokeFinderSave.h does not declare that view while the body stays asm, because
+// nothing would read it:
 //   void PokeFinderSave::Reset()
 //   {
-//       // Header: u16 0 at +0x4, u16 1 at +0x6, four u32 0 at +0x8..+0x14,
-//       // six u16 0 at +0x18..+0x22.
+//       m_defaults.m_nUnk04 = 0;
+//       m_defaults.m_nUnk06 = 1;
+//       for (s32 i = 0; i < 4; i++) m_defaults.m_adwUnk08[i] = 0;
+//       for (s32 i = 0; i < 6; i++) m_defaults.m_anUnk18[i] = 0;
 //       for (s32 i = 0; i < 60; i++)
-//       {
-//           // entry i at +0x24 + i * 0x30: twelve u32 = 0
-//       }
+//           for (s32 j = 0; j < 12; j++) m_defaults.m_aRecords[i].m_adwUnk00[j] = 0;
 //   }
 extern "C"
 {
