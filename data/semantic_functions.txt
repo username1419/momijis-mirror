@@ -207,3 +207,4 @@ func_00450a10 _ZN8Savedata14BattleInstSave5ResetEv src/Savedata/BattleInstSave_v
 func_0044ffc0 _ZN8Savedata13LiveMatchData5ResetEv src/Savedata/LiveMatchData_vfunc_4.cpp
 func_00456dbc _ZN8Savedata3BOX3PadEv src/Savedata/BOX_vfunc_4.cpp
 func_00459540 _ZN8Savedata8GameTime3PadEv src/Savedata/GameTime_vfunc_4.cpp
+func_0045af24 _ZN8Savedata9BerrySpot5ResetEv src/Savedata/BerrySpot_vfunc_4.cpp

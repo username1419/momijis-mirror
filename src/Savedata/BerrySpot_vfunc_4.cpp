@@ -1,43 +1,42 @@
-// Savedata::BerrySpot slot +0x10: clear the 0x100-byte plot array and give
-// every plot a random yield count (0..99) in its last three bytes.
+// Savedata::BerrySpot::Reset @ 0x0045af24 (116-byte retail span,
+// 0x0045af24..0x0045af98; the compiled section is zero-padded to fit).
 //
-// Retail span 0x0045af24 (116 bytes).
-extern "C"
+// Save interface slot +0x10: clears the 0x100-byte plot array at +4 and rebuilds
+// every plot from scratch, marking it grown and filling its three remaining
+// bytes with fresh values below 100 from the public generator. The payload is
+// the block vfunc_2 hands out, so it stays an opaque byte array with a field
+// view onto the records.
+//
+// Image symbol: _ZN8Savedata9BerrySpot5ResetEv
+//
+// Lane: semantic. Retail carries the release build's compiled-out bounds assert
+// inside the loop: the four `mov r0..r3,#0` argument words of a
+// `GFL_ASSERT(index < kPlotCount)` followed by a `mov r0,r0` barrier where the
+// call belongs, so the argument setup survives without its call and 28 of the
+// 116 bytes are that block. No source form emits one without the other, and
+// gfl2::debug::GFLassert is no substitute: the image spells its symbol
+// _ZN4gfl25debug9GFLassertEPKcjiS2_ (const strings) while
+// include/gfl2/debug/Debug.h declares `char*` ones. Savedata::WeatherSave::Reset
+// (src/Savedata/WeatherSave_vfunc_4.cpp) is the same shape on the same lane and
+// notes/asm_to_cpp.md lists it under "What blocks the rest".
+#include <Savedata/BerrySpot.h>
+
+#include <string.h>
+
+extern "C" u32 func_003fbf64(u32 nRange); // System::GflUse::GetPublicRand
+
+namespace Savedata
 {
-__asm void _ZN8Savedata9BerrySpot5ResetEv()
+void BerrySpot::Reset()
 {
-    IMPORT __aeabi_memclr4
-    IMPORT func_003fbf64
-    push {r4, r5, r6, r7, r8, lr}
-    mov r6, r0
-    mov r1, #0x100
-    add r0, r0, #4
-    bl __aeabi_memclr4
-    mov r4, #0
-    mov r7, #1
-|L45af40|
-    cmp r4, #0x40
-    bcc |L45af5c|
-    mov r3, #0
-    mov r2, r3
-    mov r1, r3
-    mov r0, r3
-    mov r0, r0
-|L45af5c|
-    add r5, r6, r4, lsl #2
-    mov r0, #100
-    strb r7, [r5, #4]
-    bl func_003fbf64
-    strb r0, [r5, #6]
-    mov r0, #100
-    bl func_003fbf64
-    strb r0, [r5, #5]
-    mov r0, #100
-    bl func_003fbf64
-    add r4, r4, #1
-    cmp r4, #0x40
-    strb r0, [r5, #7]
-    blt |L45af40|
-    pop {r4, r5, r6, r7, r8, pc}
+    memset(m_payload04, 0, kPayloadSize);
+    for (s32 i = 0; i < kPlotCount; i++)
+    {
+        Plot& plot = m_aPlots[i];
+        plot.bGrown = 1;
+        plot.bUnk6 = func_003fbf64(100);
+        plot.bUnk5 = func_003fbf64(100);
+        plot.bUnk7 = func_003fbf64(100);
+    }
 }
-}
+} // namespace Savedata
