@@ -24,7 +24,7 @@ namespace Savedata
         virtual ~PlayTime();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
         virtual s32 vfunc_3();  // +0x0c
-        virtual void Reset(void* pHeap);  // +0x10
+        virtual void Reset();  // +0x10
         virtual void vfunc_5(void* pSrc);  // +0x14
 
         u8 m_payload04[kPayloadSize];  // +0x04
