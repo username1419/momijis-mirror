@@ -3,7 +3,7 @@
 // Retail span 0x00459810 (12 bytes).
 extern "C"
 {
-__asm void _ZN8Savedata8GameTime7vfunc_5Ev()
+__asm void _ZN8Savedata8GameTime11CopyPayloadEPv()
 {
     IMPORT __aeabi_memcpy
     mov r2, #88

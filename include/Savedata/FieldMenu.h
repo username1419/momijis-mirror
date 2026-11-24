@@ -10,8 +10,8 @@
 //   +0x04 ~FieldMenu deleting  0x0045bae8
 //   +0x08 vfunc_2              0x0045baac  returns this + 4
 //   +0x0c vfunc_3              0x0045afa8  returns 0x4c
-//   +0x10 vfunc_4              0x0045b9b8  reset the menu to defaults
-//   +0x14 vfunc_5              0x0045bab4  copy 0x4c bytes in
+//   +0x10 Reset              0x0045b9b8  reset the menu to defaults
+//   +0x14 CopyPayload              0x0045bab4  copy 0x4c bytes in
 namespace Savedata
 {
     class FieldMenu
@@ -22,8 +22,8 @@ namespace Savedata
         virtual ~FieldMenu();    // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2(); // +0x08
         virtual s32 vfunc_3();   // +0x0c
-        virtual void vfunc_4();  // +0x10
-        virtual void vfunc_5(void* pSrc);  // +0x14
+        virtual void Reset();  // +0x10
+        virtual void CopyPayload(void* pSrc);  // +0x14
 
         // The 0x4c-byte payload at +0x04. `Reset` walks it as: +0x04 reserved (8),
         // +0x0c/+0x12 the two rows of six entry ids, +0x18 the ride shortcut,

@@ -1,11 +1,11 @@
-// Savedata::LiveMatchData::vfunc_4 @ 0x0044ffc0 (64-byte retail span,
+// Savedata::LiveMatchData::Reset @ 0x0044ffc0 (64-byte retail span,
 // 0x0044ffc0..0x00450000; the compiled section is zero-padded to fit).
 // Resets the live-match save block to its default state: it clears the whole
 // 0x10528-byte payload, then rewrites the state byte at +0xa9, the 0xffff id at
 // +0xaa and the four leading halfword counters. The save interface runs this
 // slot when a live-match block is reset.
 //
-// Image symbol: _ZN8Savedata13LiveMatchData7vfunc_4Ev
+// Image symbol: _ZN8Savedata13LiveMatchData5ResetEv
 //
 // Lane: semantic. Retail materialises the zero twice, `mov r0,#0; strb` before
 // the `mvn r0,#0` that builds the id and a second `mov r0,#0` after it; armcc
@@ -18,7 +18,7 @@
 #include <Savedata/LiveMatchData.h>
 #include <string.h>
 
-void Savedata::LiveMatchData::vfunc_4()
+void Savedata::LiveMatchData::Reset()
 {
     memset(m_payload04, 0, kPayloadSize);
     m_block.m_bUnk0a9 = 0;

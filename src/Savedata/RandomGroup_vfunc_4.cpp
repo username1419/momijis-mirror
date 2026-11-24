@@ -1,9 +1,9 @@
-// Savedata::RandomGroup::vfunc_4 @ 0x0044e04c (retail span
+// Savedata::RandomGroup::Reset @ 0x0044e04c (retail span
 // 0x0044e04c..0x0044e09c, 80 bytes): resets the group at +0x4 to the default
 // 20 bytes. It asks the generator for the default parameters, fills a scratch
 // 20-byte block and copies it over the payload.
 //
-// Image symbol: _ZN8Savedata11RandomGroup7vfunc_4Ev
+// Image symbol: _ZN8Savedata11RandomGroup5ResetEv
 //
 // Lane: asm. Two constructs have no source form: the body carries the
 // interworking `mov r0, r0` barrier in front of the zero fill (retail emits it
@@ -12,7 +12,7 @@
 // frame that armcc only builds for the hand-written sequence.
 extern "C"
 {
-__asm void _ZN8Savedata11RandomGroup7vfunc_4Ev()
+__asm void _ZN8Savedata11RandomGroup5ResetEv()
 {
     IMPORT func_003616f4
     IMPORT func_003618c8

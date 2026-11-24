@@ -1,4 +1,4 @@
-// Savedata::BattleFesSave::vfunc_4 @ 0x0044fc98 (240-byte retail span,
+// Savedata::BattleFesSave::Reset @ 0x0044fc98 (240-byte retail span,
 // 0x0044fc98..0x0044fd88).
 //
 // Save interface slot +0x10: clears the 0x39c-byte payload, rebuilds the two
@@ -6,14 +6,14 @@
 // call, copies them into the payload and resets the payload's flag word at +0x360
 // before the two copy passes.
 //
-// Image symbol: _ZN8Savedata13BattleFesSave7vfunc_4Ev
+// Image symbol: _ZN8Savedata13BattleFesSave5ResetEv
 //
-// Lane: asm. The pinned symbol takes no parameters while the body reads the
-// source object from r1, so a C++ definition cannot keep the mangled name; the
-// body also tail-branches into 0x0044f644 with the frame already unwound.
+// Lane: asm. The pin now carries the source object retail reads in r1; the body
+// tail-branches into 0x0044f644 with the frame already unwound, which keeps it a
+// transcription.
 //
 // C++ equivalent:
-//   void BattleFesSave::vfunc_4(BattleFesSave* pSrc)
+//   void BattleFesSave::Reset(BattleFesSave* pSrc)
 //   {
 //       memset(m_payload04, 0, kPayloadSize);
 //       u32 size = pSrc->vfunc_3();
@@ -28,7 +28,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata13BattleFesSave7vfunc_4Ev()
+__asm void _ZN8Savedata13BattleFesSave5ResetEv()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_004d1b9c

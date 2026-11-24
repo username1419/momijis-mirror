@@ -9,8 +9,8 @@
 //   +0x04 ~ConfigSave                    0x0044bc3c  deleting destructor
 //   +0x08 vfunc_2                        0x0044bb98  returns this + 4
 //   +0x0c vfunc_3                        0x0044ba60  returns 4
-//   +0x10 vfunc_4                        0x0044bb14  clears the word, writes language/region
-//   +0x14 vfunc_5                        0x0044bba0  copies the word in
+//   +0x10 Reset                        0x0044bb14  clears the word, writes language/region
+//   +0x14 CopyPayload                        0x0044bba0  copies the word in
 namespace Savedata
 {
     class ConfigSave
@@ -21,8 +21,8 @@ namespace Savedata
         virtual ~ConfigSave();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
         virtual s32   vfunc_3();        // +0x0c payload size
-        virtual void  vfunc_4();        // +0x10 reset to defaults
-        virtual void  vfunc_5(const void* pSrc);  // +0x14 copy payload in
+        virtual void  Reset();        // +0x10 reset to defaults
+        virtual void  CopyPayload(const void* pSrc);  // +0x14 copy payload in
 
         u8 m_payload04[kPayloadSize];  // +0x04
     };

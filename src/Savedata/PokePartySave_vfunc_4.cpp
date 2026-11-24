@@ -1,4 +1,4 @@
-// Savedata::PokePartySave::vfunc_4 @ 0x004505ac (100-byte retail span,
+// Savedata::PokePartySave::Reset @ 0x004505ac (100-byte retail span,
 // 0x004505ac..0x00450610).
 //
 // Save interface slot +0x10: builds a 28-byte party through the heap-by-id
@@ -6,14 +6,13 @@
 // into the payload at +0x4 with 0x004afab8, then releases it through 0x00327534
 // and 0x00301810.
 //
-// Image symbol: _ZN8Savedata13PokePartySave7vfunc_4Ev
+// Image symbol: _ZN8Savedata13PokePartySave5ResetEv
 //
-// Lane: asm. The pinned symbol takes no parameters while the body reads the party
-// object from r1, so a C++ definition cannot keep the mangled name; retail also
+// Lane: asm. The pin now carries the party object retail reads in r1; retail also
 // keeps `nop` padding before the release branch, which no source form emits.
 //
 // C++ equivalent:
-//   void PokePartySave::vfunc_4(void* pParty)
+//   void PokePartySave::Reset(void* pParty)
 //   {
 //       Party* pBuilt = new (pHeap) Party();
 //       if (pBuilt != NULL) pBuilt = func_003274ac(pBuilt, pParty);
@@ -22,19 +21,19 @@
 //       if (pBuilt != NULL)
 //       {
 //           func_00327534(pBuilt);
-//           return func_00301810(pBuilt);
+//           return _ZdlPv(pBuilt);
 //       }
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata13PokePartySave7vfunc_4Ev()
+__asm void _ZN8Savedata13PokePartySave5ResetEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_003274ac
     IMPORT func_00327338
     IMPORT func_004afab8
     IMPORT func_00327534
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, r5, r6, lr}
     mov r5, r0
     mov r4, r1
@@ -59,7 +58,7 @@ L_004505d8
     bl func_00327534
     pop {r4, r5, r6, lr}
     nop
-    b func_00301810
+    b _ZdlPv
 L_0045060c
     pop {r4, r5, r6, pc}
 }

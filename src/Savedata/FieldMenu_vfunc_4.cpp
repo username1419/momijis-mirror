@@ -1,10 +1,10 @@
-// Savedata::FieldMenu::vfunc_4 @ 0x0045b9b8 (retail span 0x0045b9b8..0x0045baac,
+// Savedata::FieldMenu::Reset @ 0x0045b9b8 (retail span 0x0045b9b8..0x0045baac,
 // 244 bytes): resets the field menu to its default configuration. It clears the
 // payload, numbers the two rows of six entry ids 0..11, rebuilds the 32-bit
 // selection mask from the default entry's bit, and clears the ride shortcut,
 // the ride-new flags and the nickname buffer.
 //
-// Image symbol: _ZN8Savedata9FieldMenu7vfunc_4Ev
+// Image symbol: _ZN8Savedata9FieldMenu5ResetEv
 //
 // Lane: asm. Retail keeps both six-iteration loops rolled (`cmp r0, #6` /
 // `blt`, with the counter increment scheduled ahead of the entry store and the
@@ -14,7 +14,7 @@
 // written `(1 << i) << 3` or `((1 << i) & 0xfff) << 3`.
 extern "C"
 {
-__asm void _ZN8Savedata9FieldMenu7vfunc_4Ev()
+__asm void _ZN8Savedata9FieldMenu5ResetEv()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_0045b2e8

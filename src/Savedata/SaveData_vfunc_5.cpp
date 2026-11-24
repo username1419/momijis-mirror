@@ -4,7 +4,7 @@
 // Retail span 0x0045a240 (84 bytes).
 extern "C"
 {
-__asm void _ZN8Savedata8SaveData7vfunc_5Ev()
+__asm void _ZN8Savedata8SaveData18BroadcastToSectorsEPv()
 {
     push {r4, r5, r6, r7, r8, lr}
     mov r5, r0

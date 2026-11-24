@@ -8,9 +8,9 @@
 //   +0x00 ~ValidationSave                0x004510d0  complete destructor, empty
 //   +0x04 ~ValidationSave                0x004510cc  deleting destructor
 //   +0x08 vfunc_2                        0x00451028  returns this + 4
-//   +0x0c vfunc_3                        0x00450f14  returns 0x728
+//   +0x0c GetPayloadSize                        0x00450f14  returns 0x728
 //   +0x10 vfunc_4                        0x00450fc4  fills from the validation singleton
-//   +0x14 vfunc_5                        0x00451030  copies the payload in
+//   +0x14 CopyPayload                        0x00451030  copies the payload in
 namespace Savedata
 {
     class ValidationSave
@@ -20,9 +20,9 @@ namespace Savedata
 
         virtual ~ValidationSave();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
-        virtual s32   vfunc_3();        // +0x0c payload size
+        virtual s32   GetPayloadSize();        // +0x0c payload size
         virtual void  vfunc_4();        // +0x10 reset to defaults
-        virtual void  vfunc_5(const void* pSrc);  // +0x14 copy payload in
+        virtual void  CopyPayload(const void* pSrc);  // +0x14 copy payload in
 
         u8 m_payload04[kPayloadSize];  // +0x04
     };

@@ -1,11 +1,11 @@
-// Savedata::FinderStudioSave::vfunc_4 @ 0x0045364c (308-byte retail span,
+// Savedata::FinderStudioSave::Reset @ 0x0045364c (308-byte retail span,
 // 0x0045364c..0x00453780).
 // Resets the photo-studio save block: clears the 0x80-byte studio flags at +0x40,
 // builds the default heroine dress-up parameter on the stack, assigns it to the
 // three stored dress-up slots, resets the photo slot and marks the usable-photo
 // and unlocked-slot tables as free. The slot runs when a save block is reset.
 //
-// Image symbol: _ZN8Savedata16FinderStudioSave7vfunc_4Ev
+// Image symbol: _ZN8Savedata16FinderStudioSave5ResetEPv
 //
 // Lane: asm, register allocation. Retail keeps a dead block in front of the slot
 // assign loop (`mov r3,#0; mov r2,r3; mov r1,r3; mov r0,r3; mov r0,r0`) whose
@@ -14,7 +14,7 @@
 // array write. Both are shapes notes/asm_to_cpp.md lists as unreachable.
 //
 // C++ equivalent (payload-relative offsets; the block starts at object +0x04):
-//   void FinderStudioSave::vfunc_4()
+//   void FinderStudioSave::Reset()
 //   {
 //       memset(m_payload04 + 0x3c, 1, 0x80);      // object +0x40
 //       m_dwUnk04 = 0;
@@ -37,7 +37,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata16FinderStudioSave7vfunc_4Ev()
+__asm void _ZN8Savedata16FinderStudioSave5ResetEPv()
 {
     IMPORT __aeabi_memset
     IMPORT func_003ffa54

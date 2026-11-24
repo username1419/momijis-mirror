@@ -1,4 +1,4 @@
-// Savedata::WeatherSave::vfunc_4 @ 0x0044e1d0 (80-byte retail span,
+// Savedata::WeatherSave::Reset @ 0x0044e1d0 (80-byte retail span,
 // 0x0044e1d0..0x0044e220).
 //
 // Save interface slot +0x10: resets the payload to its defaults, filling the
@@ -6,7 +6,7 @@
 // behind them. The payload is the block vfunc_2 hands out, so it stays an opaque
 // byte array with a field view onto these two regions.
 //
-// Image symbol: _ZN8Savedata11WeatherSave7vfunc_4Ev
+// Image symbol: _ZN8Savedata11WeatherSave5ResetEv
 //
 // Lane: semantic (the compiled section is zero-padded to the 80-byte span).
 // Retail carries the release build's compiled-out assert inside the loop: four
@@ -23,7 +23,7 @@
 
 namespace Savedata
 {
-void WeatherSave::vfunc_4()
+void WeatherSave::Reset()
 {
     for (s32 i = 0; i < 8; i++)
     {

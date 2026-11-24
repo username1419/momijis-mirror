@@ -1,4 +1,4 @@
-// Savedata::BattleInstSave::vfunc_4 @ 0x00450a10 (retail span
+// Savedata::BattleInstSave::Reset @ 0x00450a10 (retail span
 // 0x00450a10..0x00450a78, 104 bytes; the word at 0x00450a74 is the 0xffff fill
 // value in the literal pool).
 // Primary vtable slot +0x10: resets the battle-institution payload. It asks the
@@ -7,7 +7,7 @@
 // trainer tables at +0x28/+0x8c/+0xf0 (u16, 0xffff) and +0x158/+0x18a (u8, 0),
 // so a reused save record starts from the empty state.
 //
-// Image symbol: _ZN8Savedata14BattleInstSave7vfunc_4Ev
+// Image symbol: _ZN8Savedata14BattleInstSave5ResetEv
 //
 // Lane: semantic. Same trip count in the same order, but armcc gives the loop a
 // down-counted induction variable (`mov r2,#50; ... subs r2,r2,#1; bne`) where
@@ -24,7 +24,7 @@
 
 namespace Savedata
 {
-void BattleInstSave::vfunc_4()
+void BattleInstSave::Reset()
 {
     s32 payloadSize = vfunc_3();
     memset(&m_payload04, 0, payloadSize);

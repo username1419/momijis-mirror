@@ -1,4 +1,4 @@
-// Savedata::JoinFestaDataSave::vfunc_4 @ 0x00454fe8 (464-byte retail span,
+// Savedata::JoinFestaDataSave::Reset @ 0x00454fe8 (464-byte retail span,
 // 0x00454fe8..0x004551b8; the compiled section is zero-padded to fit).
 // Save interface slot +0x10, the Festival Plaza reset: it clears the 0x3998-byte
 // payload, stamps the rank, stores the system clock's date parameters into the
@@ -7,7 +7,7 @@
 // message data, copies the three summary strings out of it and releases it. Runs
 // before anything reads the block, so the clear and the stamp come first.
 //
-// Image symbol: _ZN8Savedata17JoinFestaDataSave7vfunc_4EPN4gfl24heap11CtrHeapBaseE
+// Image symbol: _ZN8Savedata17JoinFestaDataSave5ResetEPN4gfl24heap11CtrHeapBaseE
 //
 // Lane: semantic. The section compiles to 432 of retail's 464 bytes and differs
 // in the words the source cannot dictate. Retail keeps a `mov r0, r0` barrier
@@ -61,7 +61,7 @@ extern "C" void func_004b68fc(gfl2::str::StrBuf* pBuf, u16* pStr, u32 count);
 
 namespace Savedata
 {
-void JoinFestaDataSave::vfunc_4(gfl2::heap::CtrHeapBase* pHeap)
+void JoinFestaDataSave::Reset(gfl2::heap::CtrHeapBase* pHeap)
 {
     memset(m_payload08, 0, kPayloadSize);
     payload.rank53a = 1;

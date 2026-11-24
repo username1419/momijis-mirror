@@ -13,6 +13,6 @@ namespace Savedata
 {
 void PokeDiarySave::vfunc_4()
 {
-    memset(m_payload04, 0, vfunc_3());
+    memset(m_payload04, 0, GetPayloadSize());
 }
 } // namespace Savedata

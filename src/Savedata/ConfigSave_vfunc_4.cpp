@@ -1,4 +1,4 @@
-// Savedata::ConfigSave::vfunc_4 @ 0x0044bb14 (retail span 0x0044bb14..0x0044bb98,
+// Savedata::ConfigSave::Reset @ 0x0044bb14 (retail span 0x0044bb14..0x0044bb98,
 // 132 bytes).
 //
 // Vtable slot +0x10, the reset-to-defaults step of the config interface: it asks
@@ -7,7 +7,7 @@
 // the current text-language index (bits 4..7) and the 0x20000 region flag. It
 // runs when a ConfigSave is created, before vfunc_5 copies a stored word in.
 //
-// Image symbol: _ZN8Savedata10ConfigSave7vfunc_4Ev
+// Image symbol: _ZN8Savedata10ConfigSave5ResetEv
 #include <nn/types.h>
 #include <string.h>
 
@@ -31,7 +31,7 @@ enum
 extern "C" u8 func_003ffbd0();
 extern "C" u8 func_003ffd14(u8 nLanguage, s32 nEnglishVariant);
 
-void Savedata::ConfigSave::vfunc_4()
+void Savedata::ConfigSave::Reset()
 {
     // The header declares every Savedata payload as bytes, since vfunc_2 hands
     // out its address; the config word is the one place it is read and written

@@ -1,4 +1,4 @@
-// Savedata::MyStatus::vfunc_4 @ 0x00459a8c (464-byte retail span,
+// Savedata::MyStatus::Reset @ 0x00459a8c (464-byte retail span,
 // 0x00459a8c..0x00459c5c).
 //
 // Save interface slot +0x10: initialises the trainer card. It clears the 0xc0
@@ -7,15 +7,14 @@
 // and language codes, writes the default trainer icon and outfit parameter, and
 // publishes the "new outfit" flag.
 //
-// Image symbol: _ZN8Savedata8MyStatus7vfunc_4Ev
+// Image symbol: _ZN8Savedata8MyStatus5ResetEPv
 //
-// Lane: asm. The pinned symbol takes no parameters while the body reads the heap
-// from r1 (the header declares `vfunc_4(void*)`), so a C++ definition cannot keep
-// the mangled name; retail also keeps `nop` markers before the region code and the
-// outfit-flag helpers, which no source form emits.
+// Lane: asm. The pin now carries the heap retail reads in r1; retail also keeps
+// `nop` markers before the region code and the outfit-flag helpers, which no source
+// form emits.
 //
 // C++ equivalent:
-//   void MyStatus::vfunc_4(void* pHeap)
+//   void MyStatus::Reset(void* pHeap)
 //   {
 //       memset(m_payload08, 0, kPayloadSize);
 //       u64 id = func_00174210(0x1b50);
@@ -57,7 +56,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata8MyStatus7vfunc_4Ev()
+__asm void _ZN8Savedata8MyStatus5ResetEPv()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_00174210

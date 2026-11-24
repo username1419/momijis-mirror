@@ -1,11 +1,11 @@
-// Savedata::Sodateya::vfunc_4 @ 0x0045abe8 (100-byte retail span,
+// Savedata::Sodateya::Reset @ 0x0045abe8 (100-byte retail span,
 // 0x0045abe8..0x0045ac4c).
 // Reset slot (+0x10) of the daycare save block: clears the 0x200-byte payload at
 // +8, rebuilds the block's RNG state at +0x1e4 through `Initialize` (0x003616f4)
 // and two `SaveState` (0x003618c8) calls over a 48-byte stack frame, and stores
 // the resulting four words there.
 //
-// Image symbol: _ZN8Savedata8Sodateya7vfunc_4Ev
+// Image symbol: _ZN8Savedata8Sodateya5ResetEv
 //
 // Lane: asm. The 16 bytes at 0x0045ac3c that follow the `pop` are a second
 // function Ghidra never split out, the shared set-slot-flag tail
@@ -14,7 +14,7 @@
 // one pinned region.
 //
 // C++ equivalent:
-//   void Sodateya::vfunc_4()
+//   void Sodateya::Reset()
 //   {
 //       memset(m_payload08, 0, kPayloadSize);
 //       func_003616f4(&rand);          // Initialize, on the frame's rand object
@@ -24,7 +24,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata8Sodateya7vfunc_4Ev()
+__asm void _ZN8Savedata8Sodateya5ResetEv()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_003616f4

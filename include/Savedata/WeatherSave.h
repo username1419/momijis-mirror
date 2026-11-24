@@ -9,7 +9,7 @@
 //   +0x04 ~WeatherSave                   0x0044e228  deleting destructor
 //   +0x08 vfunc_2                        0x0044e220  returns this + 4
 //   +0x0c vfunc_3                        0x0044e19c  returns 0x120
-//   +0x10 vfunc_4                        0x0044e1d0  clears the payload
+//   +0x10 Reset                        0x0044e1d0  clears the payload
 namespace Savedata
 {
     class WeatherSave
@@ -18,8 +18,8 @@ namespace Savedata
         enum { kPayloadSize = 0x120 };
 
         // Field view of the bytes vfunc_2 publishes as an opaque payload.
-        // vfunc_4 resets the eight words at its head to -1 and clears the record
-        // block behind them. No caller names either region, so the vfunc_4
+        // Reset resets the eight words at its head to -1 and clears the record
+        // block behind them. No caller names either region, so the Reset
         // stores and the payload size are the only evidence for the split.
         struct Payload
         {
@@ -30,7 +30,7 @@ namespace Savedata
         virtual ~WeatherSave();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
         virtual s32   vfunc_3();        // +0x0c payload size
-        virtual void  vfunc_4();        // +0x10 reset to defaults
+        virtual void  Reset();        // +0x10 reset to defaults
 
         union
         {

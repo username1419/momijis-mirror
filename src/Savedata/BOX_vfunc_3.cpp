@@ -3,7 +3,7 @@
 // Retail span 0x00456db0 (12 bytes).
 extern "C"
 {
-__asm void _ZN8Savedata3BOX7vfunc_3Ev()
+__asm void _ZN8Savedata3BOX14GetPayloadSizeEv()
 {
     ldr r0, [pc]
     bx lr

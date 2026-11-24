@@ -1,4 +1,4 @@
-// Savedata::BattleInstSave::vfunc_5 @ 0x00450a88 (12-byte retail span,
+// Savedata::BattleInstSave::CopyPayload @ 0x00450a88 (12-byte retail span,
 // 0x00450a88..0x00450a94).
 //
 // Copy-in slot of the save interface, the last virtual in the class vtable at
@@ -7,7 +7,7 @@
 // memcpy's own body is out of line in retail too, and the byte count is the
 // class's kPayloadSize.
 //
-// Image symbol: _ZN8Savedata14BattleInstSave7vfunc_5EPKv
+// Image symbol: _ZN8Savedata14BattleInstSave11CopyPayloadEPKv
 //
 // The slot was pinned as ...7vfunc_5Ev from a decompilation that ignored the
 // argument registers, while retail hands the copy source over in r1; the
@@ -20,7 +20,7 @@
 
 namespace Savedata
 {
-void BattleInstSave::vfunc_5(const void* pSrc)
+void BattleInstSave::CopyPayload(const void* pSrc)
 {
     memcpy(&m_payload04, pSrc, kPayloadSize);
 }
