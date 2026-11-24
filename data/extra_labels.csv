@@ -287,3 +287,4 @@ address,symbol
 # _ZN8Savedata5UnkECD1Ev is free spelling - the image carries no name for it -
 # and the raw func_0044eb20 stub keeps the bytes.
 0x0044eb20,_ZN8Savedata5UnkECD1Ev
+0x00649068,_ZTVN4gfl23str6StrBufE
