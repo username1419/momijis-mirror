@@ -1,10 +1,10 @@
-// Savedata::CTRSaveLoadControlThread::vfunc_2 @ 0x00456b9c (retail span
+// Savedata::CTRSaveLoadControlThread::ReleaseThread @ 0x00456b9c (retail span
 // 0x00456b9c..0x00456bc0, 36 bytes).
 // Vtable slot +0x08: releases the worker thread's argument triple at +0x4/+0x8/
 // +0xc and kills the thread handle at +0x10. It runs when the controller detaches
 // the save-load worker.
 //
-// Image symbol: _ZN8Savedata24CTRSaveLoadControlThread7vfunc_2Ev
+// Image symbol: _ZN8Savedata24CTRSaveLoadControlThread13ReleaseThreadEv
 //
 // Lane: asm. Three spellings (word array, offset loads, TU-local view struct) all
 // reproduce the body from `mov r4, r0` on, but armcc bases the pair load on a
@@ -13,14 +13,14 @@
 // +0x4 of the section.
 //
 // C++ equivalent:
-//   void CTRSaveLoadControlThread::vfunc_2()
+//   void CTRSaveLoadControlThread::ReleaseThread()
 //   {
 //       ReleaseThreadArgs(m_dw04, m_dw0c, m_dw08);
 //       gfl2::thread::Thread::Kill(m_pThread10);
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata24CTRSaveLoadControlThread7vfunc_2Ev()
+__asm void _ZN8Savedata24CTRSaveLoadControlThread13ReleaseThreadEv()
 {
     IMPORT func_00105754
     IMPORT func_00367acc

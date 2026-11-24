@@ -1,18 +1,18 @@
-// Savedata::FishingSpot::vfunc_4 @ 0x0044df48 (36-byte retail span,
+// Savedata::FishingSpot::Reset @ 0x0044df48 (36-byte retail span,
 // 0x0044df48..0x0044df6c).
 //
 // Save interface slot +0x10, the record reset: it clears the 0x100-byte
 // fishing-spot payload at +0x4, then stores zero over the payload's first two
 // words, which the clear has already covered.
 //
-// Image symbol: _ZN8Savedata11FishingSpot7vfunc_4Ev
+// Image symbol: _ZN8Savedata11FishingSpot5ResetEv
 #include <Savedata/FishingSpot.h>
 
 #include <string.h>
 
 namespace Savedata
 {
-void FishingSpot::vfunc_4()
+void FishingSpot::Reset()
 {
     // The alias is what reproduces retail's schedule: written straight through
     // `this`, armcc keeps the shared zero of the two stores below in r0 instead

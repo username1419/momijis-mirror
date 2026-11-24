@@ -11,7 +11,7 @@
 //
 //   +0x00 ~CTRSaveLoadControlThread 0x00456c04  Complete destructor: stores the vtable, then deletes the owned
 //   +0x04 ~CTRSaveLoadControlThread 0x00456bc0  Deleting destructor: same, then `operator delete`.
-//   +0x08 vfunc_2      0x00456b9c  Stops the worker thread: releases the thread argument triple and
+//   +0x08 ReleaseThread      0x00456b9c  Stops the worker thread: releases the thread argument triple and
 
 namespace Savedata
 {
@@ -30,7 +30,7 @@ public:
                           gfl2::fs::FsCtrBackupFile* pBackupFile, SaveData* pSaveData, u32 nKind);
 
     virtual ~CTRSaveLoadControlThread(); // +0x00 complete, +0x04 deleting
-    virtual void* vfunc_2();             // +0x08
+    virtual void* ReleaseThread();             // +0x08
 };
 } // namespace Savedata
 

@@ -1,11 +1,11 @@
-// Savedata::GameSyncSave::vfunc_4 @ 0x0044e550 (68-byte retail span,
+// Savedata::GameSyncSave::Reset @ 0x0044e550 (68-byte retail span,
 // 0x0044e550..0x0044e594).
 //
 // Save interface slot +0x10: clears the 0x200-byte Game Sync payload, zeroes the
 // two words after it, ORs the block flag bits 0x0c into the halfword at +0x1a8
 // (inside the payload record) and fills the 8 bytes at +0x210 with -1.
 //
-// Image symbol: _ZN8Savedata12GameSyncSave7vfunc_4Ev
+// Image symbol: _ZN8Savedata12GameSyncSave5ResetEv
 //
 // Lane: asm. Retail's schedule is out of reach in C++: it keeps the zero in r1
 // (the payload clear leaves r1 free), bases the flag halfword on this+0x100, and
@@ -18,7 +18,7 @@
 // build_tools/replace_stub.py --semantic refuses.
 //
 // C++ equivalent:
-//   void GameSyncSave::vfunc_4()
+//   void GameSyncSave::Reset()
 //   {
 //       memset(m_payload04, 0, kPayloadSize);
 //       m_unk204 = 0;
@@ -28,7 +28,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata12GameSyncSave7vfunc_4Ev()
+__asm void _ZN8Savedata12GameSyncSave5ResetEv()
 {
     IMPORT __aeabi_memclr4
     push {r4, lr}

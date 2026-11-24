@@ -6,14 +6,13 @@
 // sector tag, 0x0006a618 the sector object table offset).
 //
 // Lane: asm. SaveData.h declares no data members at all (header, sector table and
-// checksum block are all raw offsets), the pinned slot takes no parameter while the
-// header declares `vfunc_7(void*, int)`, and the 0x20-byte checksum block is copied
+// checksum block are all raw offsets), and the 0x20-byte checksum block is copied
 // with `ldm`/`stm` from a stack temporary, a shape armcc only emits for a declared
 // aggregate. Its two unnamed callees (func_00361534, func_003dea3c) would also have
 // to be declared with guessed prototypes, so the call sequence is not steerable.
 extern "C"
 {
-__asm void _ZN8Savedata8SaveData7vfunc_7Ev()
+__asm void _ZN8Savedata8SaveData15ChecksumSectorsEPvi()
 {
     IMPORT __aeabi_memclr4
     IMPORT __aeabi_memclr

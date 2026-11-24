@@ -4,18 +4,15 @@
 // 0xf78-byte dex payload at +0x4 with the caller's block. The loader calls it
 // after the block has been read back from the cartridge.
 //
-// Image symbol: _ZN8Savedata9ZukanData7vfunc_5Ev
+// Image symbol: _ZN8Savedata9ZukanData11CopyPayloadEPv
 //
-// The pin spells the slot `Ev`, but retail copies from the pointer the caller
-// leaves in r1, and include/Savedata/ZukanData.h spells the slot
-// `vfunc_5(void*)` (`Pv`). The C-linkage definition below carries the source
-// pointer in front of the pinned name, which notes/source_style.md §6 allows for
-// an ABI disagreement.
+// The pin now carries the source pointer retail reads in r1, so the body is the
+// class member the header declares.
 #include <string.h>
 
 #include <Savedata/ZukanData.h>
 
-extern "C" void _ZN8Savedata9ZukanData7vfunc_5Ev(Savedata::ZukanData* pZukan, void* pSrc)
+void Savedata::ZukanData::CopyPayload(void* pSrc)
 {
-    memcpy(pZukan->m_payload04, pSrc, Savedata::ZukanData::kPayloadSize);
+    memcpy(m_payload04, pSrc, kPayloadSize);
 }

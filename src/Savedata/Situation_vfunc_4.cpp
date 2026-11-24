@@ -1,4 +1,4 @@
-// Savedata::Situation::vfunc_4 @ 0x0045bfc0 (84-byte retail span,
+// Savedata::Situation::Reset @ 0x0045bfc0 (84-byte retail span,
 // 0x0045bfc0..0x0045c014).
 //
 // Save interface slot +0x10: resets the situation block. It clears the 0x7c-byte
@@ -7,7 +7,7 @@
 // reads half-reset. The constructor at 0x0045c094 repeats this body after
 // storing its vptr.
 //
-// Image symbol: _ZN8Savedata9Situation7vfunc_4Ev
+// Image symbol: _ZN8Savedata9Situation5ResetEv
 #include <string.h>
 
 #include <Field/Location.h>
@@ -22,7 +22,7 @@ extern "C" void func_004baf94(const Field::Location* pLocation, void* pRecord);
 
 namespace Savedata
 {
-void Situation::vfunc_4()
+void Situation::Reset()
 {
     u8* pPayload = m_payload04;
 

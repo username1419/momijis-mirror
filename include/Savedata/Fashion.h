@@ -11,8 +11,8 @@
 //   +0x04 ~Fashion     0x004593c4  Deleting destructor: tail call to `operator delete` only.
 //   +0x08 vfunc_2      0x00459368  Returns the payload pointer (this + 8).
 //   +0x0c vfunc_3      0x00458c3c  Returns the payload size (0x1a08).
-//   +0x10 vfunc_4      0x00459338  Clears the 0x1a08-byte fashion payload.
-//   +0x14 vfunc_5      0x00459388  Copies 0x1a08 payload bytes in from the caller.
+//   +0x10 Reset      0x00459338  Clears the 0x1a08-byte fashion payload.
+//   +0x14 CopyPayload      0x00459388  Copies 0x1a08 payload bytes in from the caller.
 
 namespace Savedata
 {
@@ -24,8 +24,8 @@ namespace Savedata
         virtual ~Fashion();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
         virtual int vfunc_3();  // +0x0c
-        virtual void vfunc_4(void* pHeap);  // +0x10
-        virtual void vfunc_5(void* pSrc);  // +0x14
+        virtual void Reset(void* pHeap);  // +0x10
+        virtual void CopyPayload(void* pSrc);  // +0x14
 
         u8 m_payload04[kPayloadSize];  // +0x04
     };

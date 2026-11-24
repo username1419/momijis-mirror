@@ -1,18 +1,18 @@
-// Savedata::QRReaderSaveData::vfunc_4 @ 0x00453e24 (128-byte retail span,
+// Savedata::QRReaderSaveData::Reset @ 0x00453e24 (128-byte retail span,
 // 0x00453e24..0x00453ea4).
 //
 // Save interface slot +0x10: clears the 0x1c8-byte payload, seeds the scan quota
 // and the two 3600-second timers, clears the second block at +0x18 and the island
 // scan counters that follow it. The heap argument a caller passes is not read.
 //
-// Image symbol: _ZN8Savedata16QRReaderSaveData7vfunc_4Ev
+// Image symbol: _ZN8Savedata16QRReaderSaveData5ResetEPv
 //
-// Lane: asm. The pinned symbol takes no parameters while the header declares
-// `vfunc_4(void* pHeap)`, so the C++ definition would mangle to ...EPv and lose the
-// pin; the body itself is plain payload initialisation.
+// Lane: asm. The pin now carries the heap argument the header declares and retail
+// does not read; the body seeds payload words the header exposes only as the
+// `u8 m_payload08[0x1c8]` array, so the names in the shape below are not declared.
 //
 // C++ equivalent:
-//   void QRReaderSaveData::vfunc_4(void* pHeap)
+//   void QRReaderSaveData::Reset(void* pHeap)
 //   {
 //       memset(m_payload08, 0, kPayloadSize);
 //       m_payload08[0x00] = 0;
@@ -31,7 +31,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata16QRReaderSaveData7vfunc_4Ev()
+__asm void _ZN8Savedata16QRReaderSaveData5ResetEPv()
 {
     IMPORT __aeabi_memclr4
     push {r4, r5, r6, lr}

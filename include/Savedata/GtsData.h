@@ -12,7 +12,7 @@
 //   +0x08 vfunc_2      0x004594b0  Returns the payload pointer (this + 8).
 //   +0x0c vfunc_3      0x004593cc  Returns the payload size (0x228).
 //   +0x10 vfunc_4      0x00459484  Clears the 0x228-byte GTS payload.
-//   +0x14 vfunc_5      0x004594b8  Copies 0x228 payload bytes in from the caller.
+//   +0x14 CopyPayload      0x004594b8  Copies 0x228 payload bytes in from the caller.
 
 namespace Savedata
 {
@@ -25,7 +25,7 @@ namespace Savedata
         virtual void* vfunc_2();  // +0x08
         virtual s32 vfunc_3();  // +0x0c
         virtual void vfunc_4(void* pHeap);  // +0x10
-        virtual void vfunc_5(void* pSrc);  // +0x14
+        virtual void CopyPayload(void* pSrc);  // +0x14
 
         u32 m_unk04;                   // +0x04
         u8 m_payload08[kPayloadSize];  // +0x08

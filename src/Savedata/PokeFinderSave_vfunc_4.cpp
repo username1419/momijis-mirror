@@ -1,4 +1,4 @@
-// Savedata::PokeFinderSave::vfunc_4 @ 0x00450e80 (retail span
+// Savedata::PokeFinderSave::Reset @ 0x00450e80 (retail span
 // 0x00450e80..0x00450f04, 132 bytes).
 //
 // Vtable slot +0x10: writes the default Poke Finder record state. The header is
@@ -6,7 +6,7 @@
 // up to +0x22), then 60 entries of twelve u32 each are cleared from +0x24 on, one
 // entry per loop iteration.
 //
-// Image symbol: _ZN8Savedata14PokeFinderSave7vfunc_4Ev
+// Image symbol: _ZN8Savedata14PokeFinderSave5ResetEv
 //
 // Lane: asm. PokeFinderSave.h exposes only `u8 m_payload04[0xb60]`, and the body
 // writes a field layout (u16 at +0x4/+0x6, u32 at +0x8..+0x14, u16 to +0x22)
@@ -15,7 +15,7 @@
 // schedule for the loop, not a source statement.
 //
 // C++ equivalent:
-//   void PokeFinderSave::vfunc_4()
+//   void PokeFinderSave::Reset()
 //   {
 //       // Header: u16 0 at +0x4, u16 1 at +0x6, four u32 0 at +0x8..+0x14,
 //       // six u16 0 at +0x18..+0x22.
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata14PokeFinderSave7vfunc_4Ev()
+__asm void _ZN8Savedata14PokeFinderSave5ResetEv()
 {
     mov r3, #0
     mov r1, #1

@@ -6,7 +6,7 @@
 // reproduced verbatim to fill the span.
 extern "C"
 {
-__asm void _ZN8Savedata8Sodateya7vfunc_3Ev()
+__asm void _ZN8Savedata8Sodateya14GetPayloadSizeEv()
 {
     IMPORT func_004ae798
     mov r0, #0x200

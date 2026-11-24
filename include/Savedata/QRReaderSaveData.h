@@ -11,7 +11,7 @@
 //   +0x04 ~QRReaderSaveData 0x00453f4c  Deleting destructor: tail call to `operator delete` only.
 //   +0x08 vfunc_2      0x00453ea4  Returns the payload pointer (this + 8).
 //   +0x0c vfunc_3      0x00453858  Returns the payload size (0x1c8).
-//   +0x10 vfunc_4      0x00453e24  Clears the 0x1c8-byte payload and seeds the QR counters.
+//   +0x10 Reset      0x00453e24  Clears the 0x1c8-byte payload and seeds the QR counters.
 
 namespace Savedata
 {
@@ -23,7 +23,7 @@ namespace Savedata
         virtual ~QRReaderSaveData();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
         virtual s32 vfunc_3();  // +0x0c
-        virtual void vfunc_4(void* pHeap);  // +0x10
+        virtual void Reset(void* pHeap);  // +0x10
 
         u32 m_unk04;                   // +0x04
         u8 m_payload08[kPayloadSize];  // +0x08

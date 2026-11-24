@@ -5,7 +5,7 @@
 // Retail span 0x004c5764 (136 bytes).
 extern "C"
 {
-__asm void _ZN8Savedata8SaveData7vfunc_6Ev()
+__asm void _ZN8Savedata8SaveData9GetStatusEv()
 {
     IMPORT func_004c5514
     push {r4, lr}

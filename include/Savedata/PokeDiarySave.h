@@ -8,7 +8,7 @@
 //   +0x00 ~PokeDiarySave                 0x0045058c  complete destructor, empty
 //   +0x04 ~PokeDiarySave                 0x00450588  deleting destructor
 //   +0x08 vfunc_2                        0x0045053c  returns this + 4
-//   +0x0c vfunc_3                        0x00450070  returns 0x718
+//   +0x0c GetPayloadSize                        0x00450070  returns 0x718
 //   +0x10 vfunc_4                        0x00450514  clears the payload
 //   +0x14 vfunc_5                        0x00450544  copies 0x718 bytes in
 namespace Savedata
@@ -20,7 +20,7 @@ namespace Savedata
 
         virtual ~PokeDiarySave();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
-        virtual int   vfunc_3();        // +0x0c payload size
+        virtual int   GetPayloadSize();        // +0x0c payload size
         virtual void  vfunc_4();        // +0x10 reset to defaults
         virtual void  vfunc_5(const void* pSrc);  // +0x14 copy payload in
 

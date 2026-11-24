@@ -11,9 +11,9 @@
 //   +0x04 ~GameTime    0x004598a4  Deleting destructor: tail call to `operator delete` only.
 //   +0x08 vfunc_2      0x00459808  Returns the payload pointer (this + 8).
 //   +0x0c vfunc_3      0x00459640  Returns the payload size (0x58).
-//   +0x10 vfunc_4      0x00459540  4-byte `mov r0,r0` pad; falls through into the clock
+//   +0x10 Pad      0x00459540  4-byte `mov r0,r0` pad; falls through into the clock
 //                                  initialiser body at 0x00459544.
-//   +0x14 vfunc_5      0x00459810  Copies 0x58 payload bytes in from the caller.
+//   +0x14 CopyPayload      0x00459810  Copies 0x58 payload bytes in from the caller.
 
 namespace Savedata
 {
@@ -25,8 +25,8 @@ namespace Savedata
         virtual ~GameTime();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
         virtual s32 vfunc_3();  // +0x0c
-        virtual void vfunc_4();  // +0x10 pad, falls through into the initialiser body
-        virtual void vfunc_5(void* pSrc);  // +0x14
+        virtual void Pad();  // +0x10 pad, falls through into the initialiser body
+        virtual void CopyPayload(void* pSrc);  // +0x14
 
         u32 m_unk04;                   // +0x04
         u8 m_payload08[kPayloadSize];  // +0x08

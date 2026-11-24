@@ -9,11 +9,11 @@
 //   +0x04 ~LiveMatchData                 0x00450068  deleting destructor
 //   +0x08 vfunc_2                        0x00450000  returns this + 4
 //   +0x0c vfunc_3                        0x0044fee4  returns 0x10528
-//   +0x10 vfunc_4                        0x0044ffc0  clears the payload
+//   +0x10 Reset                        0x0044ffc0  clears the payload
 namespace Savedata
 {
 // The live-match save block that vfunc_2 hands to the save interface. Only
-// the words vfunc_4 writes are named, and their offsets are relative to the
+// the words Reset writes are named, and their offsets are relative to the
 // block (object +0x04): the reset clears the block and then sets the four
 // halfword counters, the state byte and the 0xffff id.
 struct LiveMatchDataBlock
@@ -39,7 +39,7 @@ public:
     virtual ~LiveMatchData(); // +0x00 complete, +0x04 deleting
     virtual void* vfunc_2();  // +0x08 payload pointer
     virtual s32 vfunc_3();    // +0x0c payload size
-    virtual void vfunc_4();   // +0x10 reset to defaults
+    virtual void Reset();   // +0x10 reset to defaults
 
     union
     {

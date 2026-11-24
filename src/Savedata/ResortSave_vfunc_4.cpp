@@ -1,4 +1,4 @@
-// Savedata::ResortSave::vfunc_4 @ 0x0044d980 (retail span
+// Savedata::ResortSave::Reset @ 0x0044d980 (retail span
 // 0x0044d980..0x0044dce8, 872 bytes, plus the 20 bytes of literal pool at
 // 0x0044dcd4 holding 0x572c, 0x24f8, 0x3590, 0x56eb and 0x5677).
 //
@@ -10,7 +10,7 @@
 // last act releases the temporary created by func_00326044 through its vtable slot
 // +0x8 if it exists.
 //
-// Image symbol: _ZN8Savedata10ResortSave7vfunc_4Ev
+// Image symbol: _ZN8Savedata10ResortSave5ResetEv
 //
 // Lane: asm. The body keeps a 20-byte literal pool it reaches with a
 // `ldr r1, [pc, #832]` issued before the stack frame exists, calls the compiler
@@ -22,7 +22,7 @@
 // serialised sub-records has a declared member to be written through.
 //
 // C++ equivalent:
-//   void ResortSave::vfunc_4()
+//   void ResortSave::Reset()
 //   {
 //       __aeabi_memclr4(&m_payload04, 0x572c);
 //       seed = func_00361730();                    // CreateGeneralSeed
@@ -52,7 +52,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata10ResortSave7vfunc_4Ev()
+__asm void _ZN8Savedata10ResortSave5ResetEv()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_00361730

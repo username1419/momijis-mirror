@@ -9,7 +9,7 @@
 //   +0x04 ~BerrySpot deleting  0x0045afa0
 //   +0x08 vfunc_2              0x0045af98  returns this + 4
 //   +0x0c vfunc_3              0x0045ae88  returns 0x100
-//   +0x10 vfunc_4              0x0045af24  reset all plots
+//   +0x10 Reset              0x0045af24  reset all plots
 namespace Savedata
 {
     class BerrySpot
@@ -20,7 +20,7 @@ namespace Savedata
         virtual ~BerrySpot();    // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2(); // +0x08
         virtual s32 vfunc_3();   // +0x0c
-        virtual void vfunc_4();  // +0x10
+        virtual void Reset();  // +0x10
 
         u8 m_payload04[kPayloadSize];  // +0x04
     };

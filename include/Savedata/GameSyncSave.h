@@ -10,7 +10,7 @@
 //   +0x04 ~GameSyncSave                  0x0044e5f0  deleting destructor
 //   +0x08 vfunc_2                        0x0044e594  returns this + 4
 //   +0x0c vfunc_3                        0x0044e230  returns 0x200
-//   +0x10 vfunc_4                        0x0044e550  clears the payload
+//   +0x10 Reset                        0x0044e550  clears the payload
 namespace Savedata
 {
     class GameSyncSave
@@ -20,13 +20,13 @@ namespace Savedata
         {
             kPayloadSize = 0x200,
 
-            // Block flags: vfunc_4 sets both bits on reset (retail ORs 0x0c into
+            // Block flags: Reset sets both bits on reset (retail ORs 0x0c into
             // the halfword at +0x1a8).
             kBlockFlags = 0x0c,
         };
 
         // The payload is a serialised record, so the class keeps it addressable
-        // as bytes; vfunc_4 is the only site that names a field inside it.
+        // as bytes; Reset is the only site that names a field inside it.
         struct Payload
         {
             u8  m_unk000[0x1a4];
@@ -37,7 +37,7 @@ namespace Savedata
         virtual ~GameSyncSave();                  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();        // +0x08 payload pointer
         virtual s32   vfunc_3();        // +0x0c payload size
-        virtual void  vfunc_4();        // +0x10 reset to defaults
+        virtual void  Reset();        // +0x10 reset to defaults
 
         union
         {

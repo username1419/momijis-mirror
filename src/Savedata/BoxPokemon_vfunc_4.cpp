@@ -1,4 +1,4 @@
-// Savedata::BoxPokemon::vfunc_4 @ 0x0044b968 (180-byte retail span,
+// Savedata::BoxPokemon::Reset @ 0x0044b968 (180-byte retail span,
 // 0x0044b968..0x0044ba1c; the stride constant ends the span).
 // Slot +0x10, the save writer: builds a temporary record serialiser through
 // func_004d1b9c / func_00326044, walks the 32 boxes of 30 records (box base at
@@ -6,18 +6,16 @@
 // and serialises each one through func_004ae79c, then releases the serialiser
 // through its slot +0x8.
 //
-// Image symbol: _ZN8Savedata10BoxPokemon7vfunc_4Ev
+// Image symbol: _ZN8Savedata10BoxPokemon5ResetEPv
 //
-// Embedded asm: the pin spells the slot with no parameter list
-// (`...vfunc_4Ev`) while retail reads r1 as the heap the serialiser is created
-// on. A C++ definition needs `vfunc_4(void*)` - the declaration the class header
-// already carries - which mangles as `...vfunc_4EPv` and would break the scatter
-// pin. The C++ shape is above the signature.
+// Embedded asm: the pin now carries the heap retail reads in r1; the body stays a
+// transcription because the serialiser calls and the 6960-byte box stride have not
+// been reproduced from a source form yet. The C++ shape is in the body comment.
 extern "C"
 {
 // C++ shape: create the serialiser on pHeap, serialise every record of every
 // box into the payload, then run the serialiser's slot +0x8.
-__asm void _ZN8Savedata10BoxPokemon7vfunc_4Ev()
+__asm void _ZN8Savedata10BoxPokemon5ResetEPv()
 {
     IMPORT func_00326044
     IMPORT func_004ae79c

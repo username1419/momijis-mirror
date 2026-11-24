@@ -1,11 +1,11 @@
-// Savedata::ZukanData::vfunc_4 @ 0x0045ce34 (104-byte retail span,
+// Savedata::ZukanData::Reset @ 0x0045ce34 (104-byte retail span,
 // 0x0045ce34..0x0045ce9c).
 // Reset slot (+0x10) of the Pokedex save block: clears the payload that
 // vfunc_3 sizes, re-seeds the header word at +0x4, sets flags 1|2 at +0x8,
 // writes four 0x3a7a6678 words at +0x8ec and clears the 0x44-byte tail at
 // +0xf7c.
 //
-// Image symbol: _ZN8Savedata9ZukanData7vfunc_4Ev
+// Image symbol: _ZN8Savedata9ZukanData5ResetEv
 //
 // The four version words are written by a loop rather than as four stores:
 // armcc unrolls it and reproduces retail's schedule, where the 0x3a7a6678
@@ -18,9 +18,9 @@
 
 namespace Savedata
 {
-void ZukanData::vfunc_4()
+void ZukanData::Reset()
 {
-    u32 payloadSize = vfunc_3();
+    u32 payloadSize = GetPayloadSize();
     memset(m_payload04, 0, payloadSize);
 
     header.dwUnk04 = 0x2f120f17;

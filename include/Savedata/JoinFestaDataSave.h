@@ -13,7 +13,7 @@
 //   +0x04 ~JoinFestaDataSave 0x00455328  Deleting destructor: same, then `operator delete`.
 //   +0x08 vfunc_2      0x0045521c  Returns the payload pointer (this + 8).
 //   +0x0c vfunc_3      0x00454010  Returns the payload size (0x3998).
-//   +0x10 vfunc_4      0x00454fe8  Initialises the festival data: clears the payload, stamps the tag, seeds
+//   +0x10 Reset      0x00454fe8  Initialises the festival data: clears the payload, stamps the tag, seeds
 //                                  the ten join records, stores the clock's date parameters and copies the
 //                                  three summary strings out of the message archive.
 
@@ -27,7 +27,7 @@ public:
         kPayloadSize = 0x3998
     };
 
-    // One 0x18-byte join record, offsets from the record itself. vfunc_4
+    // One 0x18-byte join record, offsets from the record itself. Reset
     // clears these four fields of all ten.
     struct Entry
     {
@@ -63,7 +63,7 @@ public:
     virtual ~JoinFestaDataSave();                         // +0x00 complete, +0x04 deleting
     virtual void* vfunc_2();                              // +0x08
     virtual int vfunc_3();                                // +0x0c
-    virtual void vfunc_4(gfl2::heap::CtrHeapBase* pHeap); // +0x10
+    virtual void Reset(gfl2::heap::CtrHeapBase* pHeap); // +0x10
 
     u32 m_unk04; // +0x04
     // One buffer, two views: the save interface reads the payload as bytes

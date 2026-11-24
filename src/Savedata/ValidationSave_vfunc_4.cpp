@@ -18,7 +18,7 @@ extern "C" s32 func_00279454(void* pSource, void* pDst, u32 size, void* pData);
 
 void Savedata::ValidationSave::vfunc_4()
 {
-    s32 size = vfunc_3();
+    s32 size = GetPayloadSize();
 
     memset(m_payload04, 0, size);
     // 0x00691528 holds the pointer to the validation source singleton.

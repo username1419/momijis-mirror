@@ -1,4 +1,4 @@
-// Savedata::UnionPokemon::vfunc_4 @ 0x0044e840 (144-byte retail span,
+// Savedata::UnionPokemon::Reset @ 0x0044e840 (144-byte retail span,
 // 0x0044e840..0x0044e8d0).
 // Reset slot (+0x10) of the union-Pokemon block: allocates a 16-byte arena
 // through the heap operator new at 0x004d1b9c, constructs a PokemonParam
@@ -6,16 +6,14 @@
 // records at +0x4 through 0x004abd98, and finally releases the arena through its
 // vtable slot +0x8.
 //
-// Image symbol: _ZN8Savedata12UnionPokemon7vfunc_4Ev
+// Image symbol: _ZN8Savedata12UnionPokemon5ResetEv
 //
-// Lane: asm. Retail reads the caller's record pointer from r1 (`mov r4, r1`,
-// passed on to the PokemonParam constructor), but the scatter pin spells the slot
-// `...vfunc_4Ev`, so a C++ definition cannot declare that parameter; the header
-// already declares `vfunc_4()` with none. The arena's release also goes through
-// the constructor's vtable slot, which the C++ form would have to type.
+// Lane: asm. The pin now carries the caller's record pointer retail reads in r1;
+// the body stays a transcription because the arena's release goes through the
+// constructor's vtable slot, which the C++ form would have to type.
 //
-// C++ equivalent (blocked on the pin):
-//   void UnionPokemon::vfunc_4(void* pSrc)
+// C++ equivalent:
+//   void UnionPokemon::Reset(void* pSrc)
 //   {
 //       void* pArena = operator new(16);  // 0x004d1b9c
 //       PokemonParam* pParam = (pArena != NULL) ? new (pArena) PokemonParam(pSrc, 0, 0) : NULL;
@@ -26,7 +24,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata12UnionPokemon7vfunc_4Ev()
+__asm void _ZN8Savedata12UnionPokemon5ResetEv()
 {
     IMPORT func_004d1b9c
     IMPORT func_0031ffe8
