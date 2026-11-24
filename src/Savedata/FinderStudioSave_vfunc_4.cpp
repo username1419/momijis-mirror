@@ -1,127 +1,93 @@
 // Savedata::FinderStudioSave::Reset @ 0x0045364c (308-byte retail span,
-// 0x0045364c..0x00453780).
-// Resets the photo-studio save block: clears the 0x80-byte studio flags at +0x40,
-// builds the default heroine dress-up parameter on the stack, assigns it to the
-// three stored dress-up slots, resets the photo slot and marks the usable-photo
-// and unlocked-slot tables as free. The slot runs when a save block is reset.
+// 0x0045364c..0x00453780; the compiled section is zero-padded to fit).
+//
+// Save interface slot +0x10: initialises the Poke Finder studio album. It fills
+// the 0x80-byte studio flag block at +0x40 with 1, clears the leading payload
+// word, builds the default heroine dress-up parameter on the stack and assigns
+// it to the three 0x10-byte icon records at +0x08, clears the photo-studio slot
+// record at +0x34 and marks the usable-photo pages and the unlocked-slot table
+// as free. The save interface runs this slot when a studio block is created or
+// reset, before anything reads the album.
 //
 // Image symbol: _ZN8Savedata16FinderStudioSave5ResetEv
 //
-// Lane: asm, register allocation. Retail keeps a dead block in front of the slot
-// assign loop (`mov r3,#0; mov r2,r3; mov r1,r3; mov r0,r3; mov r0,r0`) whose
-// `mov r0, r0` interworking barrier no source form reproduces, and it counts the
-// 12-parameter fill with a two-increment loop armcc does not rebuild from the
-// array write. Both are shapes notes/asm_to_cpp.md lists as unreachable.
-//
-// C++ equivalent (payload-relative offsets; the block starts at object +0x04):
-//   void FinderStudioSave::Reset()
-//   {
-//       memset(m_payload04 + 0x3c, 1, 0x80);      // object +0x40
-//       m_dwUnk04 = 0;
-//       u8 param[0x28];                           // stack dress-up parameter
-//       for (u32 i = 0; i < 12; i++) *(u16*)(param + i * 2) = 0xffff;
-//       param[0x26] = 0;
-//       param[0x27] = 0;
-//       func_003ffa54(param);                     // default heroine parameter
-//       for (u32 i = 0; i < 3; i++)
-//           func_003f87d0(m_payload04 + i * 0x10, param);  // dress-up slot assign
-//       func_004d1c50(m_payload04 + 0x34);        // photo-studio slot reset
-//       m_payload04[0x38] = 1;
-//       m_payload04[0x39] = 1;
-//       m_payload04[0x3a] = 1;
-//       memset(m_payload04 + 0xbc, 1, 0x40);      // four usable-photo pages
-//       memset(m_payload04 + 0xfc, 1, 0x40);
-//       memset(m_payload04 + 0x13c, 1, 0x40);
-//       memset(m_payload04 + 0x17c, 1, 0x40);
-//       memset(m_payload04 + 0x1bc, 1, 0x20);     // unlocked slots
-//   }
-extern "C"
+// Lane: semantic. Retail carries a `mov r0, r0` interworking barrier in front of
+// the icon-record loop (0x004536dc..0x004536ec: four `mov r0..r3,#0` argument
+// setup words with no call behind them, then the barrier, i.e. a compiled-out
+// assert), which no source form emits - notes/asm_to_cpp.md lists the barrier
+// under "What blocks the rest", and src/Savedata/WeatherSave_vfunc_4.cpp is the
+// same dead block on the semantic lane. The dress-up fill is the second
+// deviation: retail peels five halfword stores and unrolls the remaining
+// fourteen with recomputed addresses, while armcc emits one pre-store and a
+// nine-iteration loop that writes back through its address register. Splitting
+// the source into five stores plus a fourteen-iteration loop reproduces the
+// peeled stores and still not the loop, so the body writes the fill as one loop.
+#include <string.h>
+
+#include <nn/types.h>
+
+#include <Savedata/FinderStudioSave.h>
+
+// Callees and types the image carries without a C++ symbol. The two dress-up
+// helpers work on classes that are not ported, so they take the storage
+// generically.
+extern "C" void func_003ffa54(void* pParam);                // System::DressUp::GetDressUpParamDefaultHeroine
+extern "C" void func_003f87d0(void* pRecord, void* pParam); // Savedata::MyStatus::ICON_DATA::SetDressUpParam
+extern "C" void func_004d1c50(void* pSlot);                 // clears the 7-byte record at +0x34: u32, u16, u8
+
+namespace
 {
-__asm void _ZN8Savedata16FinderStudioSave5ResetEv()
+enum
 {
-    IMPORT __aeabi_memset
-    IMPORT func_003ffa54
-    IMPORT func_003f87d0
-    IMPORT func_004d1c50
-    push {r4, r5, r6, r7, lr}
-    mov r6, r0
-    sub sp, sp, #44
-    mov r2, #1
-    mov r1, #128
-    add r0, r0, #64
-    bl __aeabi_memset
-    mov ip, #0
-    mvn r0, #0
-    str ip, [r6, #4]
-    strh r0, [sp]
-    strh r0, [sp, #4]
-    mov r1, sp
-    mov r3, ip
-    mov r2, ip
-    strh r0, [sp, #2]
-    strh r0, [sp, #6]
-    strh r0, [sp, #8]
-|L_00453694|
-    add r4, r1, r3, lsl #1
-    add r3, r3, #1
-    add r2, r2, #2
-    add r5, r1, r3, lsl #1
-    strh r0, [r4, #10]
-    cmp r2, #14
-    add r3, r3, #1
-    strh r0, [r5, #10]
-    bcc |L_00453694|
-    strb ip, [r1, #38]
-    mov r0, r1
-    strb ip, [r1, #39]
-    bl func_003ffa54
-    mov r7, sp
-    mov r5, r6
-    mov r4, #0
-|L_004536d4|
-    cmp r4, #3
-    bcc |L_004536f0|
-    mov r3, #0
-    mov r2, r3
-    mov r1, r3
-    mov r0, r3
-    mov r0, r0
-|L_004536f0|
-    add r0, r5, r4, lsl #4
-    add r0, r0, #8
-    mov r1, r7
-    bl func_003f87d0
-    add r0, r4, #1
-    and r4, r0, #255
-    cmp r4, #3
-    bcc |L_004536d4|
-    add r0, r6, #56
-    bl func_004d1c50
-    mov r0, #1
-    strb r0, [r6, #60]
-    strb r0, [r6, #61]
-    mov r2, r0
-    strb r0, [r6, #62]
-    mov r1, #64
-    add r0, r6, #192
-    bl __aeabi_memset
-    mov r2, #1
-    mov r1, #64
-    add r0, r6, #256
-    bl __aeabi_memset
-    mov r2, #1
-    mov r1, #64
-    add r0, r6, #320
-    bl __aeabi_memset
-    mov r2, #1
-    mov r1, #64
-    add r0, r6, #384
-    bl __aeabi_memset
-    mov r2, #1
-    mov r1, #32
-    add r0, r6, #448
-    bl __aeabi_memset
-    add sp, sp, #44
-    pop {r4, r5, r6, r7, pc}
-}
+    // System::DressUp::GetDressUpParamDefaultHeroine writes the nineteen halfword
+    // fields of poke_3d::model::DressUpParam (0x26 bytes, one field per halfword
+    // at +0x00..+0x24). The class itself is not ported, so the stack form is
+    // declared here together with the two flag bytes
+    // Savedata::MyStatus::ICON_DATA::SetDressUpParam reads at +0x26/+0x27.
+    DRESSUP_PARAM_FIELD_COUNT = 19,
+    ICON_RECORD_COUNT = 3,
+};
+
+struct DressUpParamBuffer
+{
+    s16 aField[DRESSUP_PARAM_FIELD_COUNT]; // +0x00
+    u8 bUnk26;                             // +0x26
+    u8 bUnk27;                             // +0x27
+};
+} // namespace
+
+void Savedata::FinderStudioSave::Reset()
+{
+    memset(m_block.m_aUnk03c, 1, sizeof(m_block.m_aUnk03c));
+    m_block.m_dwUnk000 = 0;
+
+    // ---- default heroine dress-up parameter: every field starts as "no
+    // override", the two flag bytes start clear ----
+    DressUpParamBuffer param;
+    for (u32 i = 0; i < DRESSUP_PARAM_FIELD_COUNT; i++)
+    {
+        param.aField[i] = -1;
+    }
+    param.bUnk26 = 0;
+    param.bUnk27 = 0;
+    func_003ffa54(&param);
+
+    // ---- the three icon records at +0x08, in retail's order ----
+    for (u8 i = 0; i < ICON_RECORD_COUNT; i++)
+    {
+        func_003f87d0(m_block.m_aIcon004[i], &param);
+    }
+
+    // ---- photo-studio slot record, then its three flags ----
+    func_004d1c50(m_block.m_aUnk034);
+    m_block.m_aUnk034[4] = 1; // +0x38
+    m_block.m_aUnk034[5] = 1; // +0x39
+    m_block.m_aUnk034[6] = 1; // +0x3a
+
+    // ---- the four usable-photo pages and the unlocked-slot table ----
+    memset(m_block.m_aPages0bc[0], 1, 0x40);
+    memset(m_block.m_aPages0bc[1], 1, 0x40);
+    memset(m_block.m_aPages0bc[2], 1, 0x40);
+    memset(m_block.m_aPages0bc[3], 1, 0x40);
+    memset(m_block.m_aUnk1bc, 1, sizeof(m_block.m_aUnk1bc));
 }
