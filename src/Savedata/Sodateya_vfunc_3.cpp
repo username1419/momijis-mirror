@@ -1,26 +1,17 @@
-// Savedata::Sodateya slot +0x0c: payload size 0x200.
+// Savedata::Sodateya::GetPayloadSize @ 0x0045aaf0 (8-byte retail span,
+// 0x0045aaf0..0x0045aaf8).
+// Payload-size slot (+0x0c) of the daycare save block: reports the 0x200-byte
+// serialized payload that Reset clears and CopyPayload copies.
 //
-// Retail span 0x0045aaf0 (52 bytes). Only 8 bytes belong to this virtual; the
-// 44 bytes at 0x0045aaf8 are a Ghidra-un-split neighbour (the inline
-// "set daycare slot flag" helper) that the csv has no row for, so they are
-// reproduced verbatim to fill the span.
-extern "C"
+// Image symbol: _ZN8Savedata8Sodateya14GetPayloadSizeEv
+//
+// The 44-byte helper retail places at 0x0045aaf8 is a separate function, now
+// its own raw stub; it used to fill out this row's span.
+#include <nn/types.h>
+
+#include <Savedata/Sodateya.h>
+
+s32 Savedata::Sodateya::GetPayloadSize()
 {
-__asm void _ZN8Savedata8Sodateya14GetPayloadSizeEv()
-{
-    IMPORT func_004ae798
-    mov r0, #0x200
-    bx lr
-    mov ip, #0xe9
-    add r0, r0, r1, lsl #9
-    push {r4, lr}
-    mla r4, r2, ip, r0
-    mov r0, r3
-    add r4, r4, #8
-    add r1, r4, #1
-    bl func_004ae798
-    mov r0, #1
-    strb r0, [r4]
-    pop {r4, pc}
-}
+    return kPayloadSize;
 }
