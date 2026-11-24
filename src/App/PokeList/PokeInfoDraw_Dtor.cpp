@@ -14,6 +14,7 @@ namespace App
         class PokeInfoDraw
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~PokeInfoDraw();
             void* m_04;
             D* m_p08;
@@ -23,7 +24,6 @@ namespace App
 
 App::PokeList::PokeInfoDraw::~PokeInfoDraw()
 {
-    *(void**)this = (void*)0x00645f90;
     if (m_p08 != 0)
     {
         delete m_p08;

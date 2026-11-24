@@ -19,6 +19,7 @@ namespace NetAppLib
         class InformationMessageData
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~InformationMessageData();
         private:
             unsigned char m_pad[4];
@@ -29,5 +30,4 @@ namespace NetAppLib
 
 NetAppLib::JoinFesta::InformationMessageData::~InformationMessageData()
 {
-    *(void**)this = (void*)0x0064e53c;
 }

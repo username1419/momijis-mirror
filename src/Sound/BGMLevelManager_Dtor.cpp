@@ -3,13 +3,13 @@ namespace Sound
     class BGMLevelManager
     {
     public:
+        virtual void KeyFunctionAnchor();
         virtual ~BGMLevelManager();
     };
 }
 
 Sound::BGMLevelManager::~BGMLevelManager()
 {
-    *(void**)this = (void*)0x0064abb0;
     delete[] (char*)*(void**)((char*)this + 12);
 }
 

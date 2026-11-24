@@ -12,6 +12,7 @@ namespace ExtSavedata
     class ExtSaveLoadControlThread
     {
     public:
+        virtual void KeyFunctionAnchor();
         virtual ~ExtSaveLoadControlThread();
         void* m_04;
         void* m_08;
@@ -22,7 +23,6 @@ namespace ExtSavedata
 
 ExtSavedata::ExtSaveLoadControlThread::~ExtSaveLoadControlThread()
 {
-    *(void**)this = (void*)0x0063da54;
     if (m_p10 != 0)
     {
         delete m_p10;

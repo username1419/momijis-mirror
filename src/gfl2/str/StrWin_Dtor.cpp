@@ -10,6 +10,7 @@ public:
 class StrWin
 {
 public:
+    virtual void KeyFunctionAnchor();
     virtual ~StrWin();
     void* m_p04;
     D* m_p08;
@@ -18,7 +19,6 @@ public:
 
 gfl2::str::StrWin::~StrWin()
 {
-    *(void**)this = (void*)0x00649080;
     if (m_p08 != 0)
     {
         delete m_p08;

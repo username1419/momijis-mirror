@@ -12,6 +12,7 @@ namespace GameSys
     class DllReadThread
     {
     public:
+        virtual void KeyFunctionAnchor();
         virtual ~DllReadThread();
         void* m_04;
         void* m_08;
@@ -40,7 +41,6 @@ namespace GameSys
 
 GameSys::DllReadThread::~DllReadThread()
 {
-    *(void**)this = (void*)0x0064bb5c;
     if (m_p58 != 0)
     {
         delete m_p58;

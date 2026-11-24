@@ -14,6 +14,7 @@ namespace app
         class CursorController
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~CursorController();
             void* m_04;
             void* m_08;
@@ -42,7 +43,6 @@ namespace app
 
 app::tool::CursorController::~CursorController()
 {
-    *(void**)this = (void*)0x00646bd8;
     if (m_p54 != 0)
     {
         delete m_p54;

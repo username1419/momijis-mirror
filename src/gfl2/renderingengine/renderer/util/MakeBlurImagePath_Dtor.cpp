@@ -18,6 +18,7 @@ namespace gfl2
                 class MakeBlurImagePath
                 {
                 public:
+                    virtual void KeyFunctionAnchor();
                     virtual ~MakeBlurImagePath();
                     void* m_04;
                     void* m_08;
@@ -116,7 +117,6 @@ namespace gfl2
 
 gfl2::renderingengine::renderer::util::MakeBlurImagePath::~MakeBlurImagePath()
 {
-    *(void**)this = (void*)0x00648464;
     if (m_p160 != 0)
     {
         delete m_p160;

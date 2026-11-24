@@ -9,12 +9,12 @@ public:
     class ResourceLoaderBase
     {
     public:
+        virtual void KeyFunctionAnchor();
         virtual ~ResourceLoaderBase();
     };
 }; } }
 
 app::tool::TwoButtonsView::ResourceLoaderBase::~ResourceLoaderBase()
 {
-    *(void**)this = (void*)0x00646a88;
     gfl2::heap::GflHeapFreeMemoryBlock(*(void**)((char*)this + 8));
 }

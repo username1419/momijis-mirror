@@ -7,6 +7,7 @@ namespace AppLib
         class PokeCapAccesser
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~PokeCapAccesser();
             void* m_04;
             void* m_08;
@@ -17,7 +18,6 @@ namespace AppLib
 
 AppLib::Tool::PokeCapAccesser::~PokeCapAccesser()
 {
-    *(void**)this = (void*)0x0064afa8;
     if (m_pData != 0)
     {
         gfl2::heap::GflHeapFreeMemoryBlock(m_pData);

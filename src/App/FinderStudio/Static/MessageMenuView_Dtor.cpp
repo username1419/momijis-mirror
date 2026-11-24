@@ -16,6 +16,7 @@ namespace App
             class MessageMenuView
             {
             public:
+                virtual void KeyFunctionAnchor();
                 virtual ~MessageMenuView();
                 void* m_04;
                 void* m_08;
@@ -29,7 +30,6 @@ namespace App
 
 App::FinderStudio::Static::MessageMenuView::~MessageMenuView()
 {
-    *(void**)this = (void*)0x006457ac;
     if (m_p14 != 0)
     {
         delete m_p14;

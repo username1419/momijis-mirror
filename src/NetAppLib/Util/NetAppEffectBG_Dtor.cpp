@@ -19,6 +19,7 @@ namespace NetAppLib
         class NetAppEffectBG
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~NetAppEffectBG();
         private:
             unsigned char m_pad[4];
@@ -29,5 +30,4 @@ namespace NetAppLib
 
 NetAppLib::Util::NetAppEffectBG::~NetAppEffectBG()
 {
-    *(void**)this = (void*)0x0064e050;
 }
