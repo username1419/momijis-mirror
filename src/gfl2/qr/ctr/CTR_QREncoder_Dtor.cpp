@@ -10,6 +10,7 @@ public:
 class CTR_QREncoder
 {
 public:
+    virtual void KeyFunctionAnchor();
     virtual ~CTR_QREncoder();
     void* m_04;
     void* m_08;
@@ -23,7 +24,6 @@ public:
 
 gfl2::qr::ctr::CTR_QREncoder::~CTR_QREncoder()
 {
-    *(void**)this = (void*)0x00648804;
     if (m_p28 != 0)
     {
         gfl2::heap::GflHeapFreeMemoryBlock(m_p28);

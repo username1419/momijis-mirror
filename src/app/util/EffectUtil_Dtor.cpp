@@ -9,6 +9,7 @@ namespace app
         class EffectUtil
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~EffectUtil();
         };
     }
@@ -16,6 +17,5 @@ namespace app
 
 app::util::EffectUtil::~EffectUtil()
 {
-    *(void**)this = (void*)0x00646f9c;
     func_0030d778(this);
 }

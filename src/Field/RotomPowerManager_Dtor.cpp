@@ -14,6 +14,7 @@ namespace Field
         class RotomPowerManager
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~RotomPowerManager();
             void* m_04;
             void* m_08;
@@ -30,7 +31,6 @@ namespace Field
 
 Field::RotomPower::RotomPowerManager::~RotomPowerManager()
 {
-    *(void**)this = (void*)0x00649bbc;
     if (m_p24 != 0)
     {
         delete m_p24;

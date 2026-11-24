@@ -14,6 +14,7 @@ namespace gfl2
         class SoundDataManagerThread
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~SoundDataManagerThread();
             void* m_04;
             void* m_08;
@@ -27,7 +28,6 @@ namespace gfl2
 
 gfl2::sound::SoundDataManagerThread::~SoundDataManagerThread()
 {
-    *(void**)this = (void*)0x006494a0;
     if (m_p18 != 0)
     {
         delete m_p18;

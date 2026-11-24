@@ -13,6 +13,7 @@ namespace NetAppLib
         class RegulationDrawInfo
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~RegulationDrawInfo();
         private:
             unsigned char m_pad[4];
@@ -23,5 +24,4 @@ namespace NetAppLib
 
 NetAppLib::UI::RegulationDrawInfo::~RegulationDrawInfo()
 {
-    *(void**)this = (void*)0x0064df70;
 }

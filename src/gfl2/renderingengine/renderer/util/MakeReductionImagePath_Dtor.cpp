@@ -18,6 +18,7 @@ namespace gfl2
                 class MakeReductionImagePath
                 {
                 public:
+                    virtual void KeyFunctionAnchor();
                     virtual ~MakeReductionImagePath();
                     void* m_04;
                     void* m_08;
@@ -105,7 +106,6 @@ namespace gfl2
 
 gfl2::renderingengine::renderer::util::MakeReductionImagePath::~MakeReductionImagePath()
 {
-    *(void**)this = (void*)0x00648480;
     if (m_p138 != 0)
     {
         delete m_p138;

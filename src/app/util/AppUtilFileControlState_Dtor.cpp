@@ -7,6 +7,7 @@ namespace app
         class AppUtilFileControlState
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~AppUtilFileControlState();
             void* m_04;
             void* m_08;
@@ -18,7 +19,6 @@ namespace app
 
 app::util::AppUtilFileControlState::~AppUtilFileControlState()
 {
-    *(void**)this = (void*)0x0064703c;
     if (m_pData != 0)
     {
         gfl2::heap::GflHeapFreeMemoryBlock(m_pData);

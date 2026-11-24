@@ -14,6 +14,7 @@ namespace gflnet2
         class NetThread
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~NetThread();
             void* m_04;
             D* m_p08;
@@ -23,7 +24,6 @@ namespace gflnet2
 
 gflnet2::base::NetThread::~NetThread()
 {
-    *(void**)this = (void*)0x0064c1b0;
     if (m_p08 != 0)
     {
         delete m_p08;

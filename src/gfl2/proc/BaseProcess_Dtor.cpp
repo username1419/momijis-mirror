@@ -7,6 +7,7 @@ namespace gfl2
         class BaseProcess
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~BaseProcess();
             void* m_04;
             void* m_08;
@@ -19,7 +20,6 @@ namespace gfl2
 
 gfl2::proc::BaseProcess::~BaseProcess()
 {
-    *(void**)this = (void*)0x00649304;
     if (m_pData != 0)
     {
         gfl2::heap::GflHeapFreeMemoryBlock(m_pData);

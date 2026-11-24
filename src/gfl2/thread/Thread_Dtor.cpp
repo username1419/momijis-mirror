@@ -14,6 +14,7 @@ namespace gfl2
         class Thread
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~Thread();
             D* m_p04;
         };
@@ -22,7 +23,6 @@ namespace gfl2
 
 gfl2::thread::Thread::~Thread()
 {
-    *(void**)this = (void*)0x006495e0;
     if (m_p04 != 0)
     {
         delete m_p04;

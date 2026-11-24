@@ -9,6 +9,7 @@ namespace gfl2
             class ArcFileNameTableInfo
             {
             public:
+                virtual void KeyFunctionAnchor();
                 virtual ~ArcFileNameTableInfo();
                 void* m_04;
                 void* m_08;
@@ -21,7 +22,6 @@ namespace gfl2
 
 gfl2::fs::AsyncFileManager::ArcFileNameTableInfo::~ArcFileNameTableInfo()
 {
-    *(void**)this = (void*)0x0064867c;
     if (m_pData != 0)
     {
         gfl2::heap::GflHeapFreeMemoryBlock(m_pData);

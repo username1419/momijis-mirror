@@ -14,6 +14,7 @@ namespace gfl2
         class ExtSaveThread
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~ExtSaveThread();
             void* m_04;
             D* m_p08;
@@ -23,7 +24,6 @@ namespace gfl2
 
 gfl2::fs::ExtSaveThread::~ExtSaveThread()
 {
-    *(void**)this = (void*)0x006485b0;
     if (m_p08 != 0)
     {
         delete m_p08;

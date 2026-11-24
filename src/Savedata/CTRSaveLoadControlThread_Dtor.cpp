@@ -12,6 +12,7 @@ namespace Savedata
     class CTRSaveLoadControlThread
     {
     public:
+        virtual void KeyFunctionAnchor();
         virtual ~CTRSaveLoadControlThread();
         void* m_04;
         void* m_08;
@@ -22,7 +23,6 @@ namespace Savedata
 
 Savedata::CTRSaveLoadControlThread::~CTRSaveLoadControlThread()
 {
-    *(void**)this = (void*)0x0064d308;
     if (m_p10 != 0)
     {
         delete m_p10;

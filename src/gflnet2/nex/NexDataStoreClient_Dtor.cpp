@@ -10,6 +10,7 @@ namespace gflnet2
         class NexDataStoreClient
         {
         public:
+            virtual void KeyFunctionAnchor();
             virtual ~NexDataStoreClient();
             static void operator delete(void* p) { func_0017b9ec(p); }
         };
@@ -18,6 +19,5 @@ namespace gflnet2
 
 gflnet2::nex::NexDataStoreClient::~NexDataStoreClient()
 {
-    *(void**)this = (void*)0x0064bd10;
     func_0040e8c0(this);
 }
