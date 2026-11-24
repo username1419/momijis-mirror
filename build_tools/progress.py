@@ -525,9 +525,10 @@ def write_svg(path, stats, banks):
 
     desc = (f'Of {num(total)} functions in code.bin, {num(exact_n)} are ported '
             f'to C++ byte-exact and {num(semantic_n)} are functionally matched; '
-            f'{num(stub_n)} are not yet ported to C++, {num(asm_n)} of them '
-            f'assembly transcriptions. C++ coverage by 1 MB address bank ranges '
-            f'from {min(bank_pcts):.1f}% to {max(bank_pcts):.1f}%.')
+            f'{num(stub_n)} are not yet ported to C++. Of the ported ones, '
+            f'{num(asm_n)} are assembly transcriptions. C++ coverage by 1 MB '
+            f'address bank ranges from {min(bank_pcts):.1f}% to '
+            f'{max(bank_pcts):.1f}%.')
 
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="860" '
