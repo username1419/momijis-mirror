@@ -210,3 +210,4 @@ func_00459540 _ZN8Savedata8GameTime3PadEv src/Savedata/GameTime_vfunc_4.cpp
 func_0045af24 _ZN8Savedata9BerrySpot5ResetEv src/Savedata/BerrySpot_vfunc_4.cpp
 func_0045364c _ZN8Savedata16FinderStudioSave5ResetEv src/Savedata/FinderStudioSave_vfunc_4.cpp
 func_0044e550 _ZN8Savedata12GameSyncSave5ResetEv src/Savedata/GameSyncSave_vfunc_4.cpp
+func_0045b9b8 _ZN8Savedata9FieldMenu5ResetEv src/Savedata/FieldMenu_vfunc_4.cpp
