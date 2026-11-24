@@ -1,86 +1,69 @@
 // Savedata::FieldMenu::Reset @ 0x0045b9b8 (retail span 0x0045b9b8..0x0045baac,
-// 244 bytes): resets the field menu to its default configuration. It clears the
-// payload, numbers the two rows of six entry ids 0..11, rebuilds the 32-bit
-// selection mask from the default entry's bit, and clears the ride shortcut,
-// the ride-new flags and the nickname buffer.
+// 244 bytes, which the compiled section fills exactly): resets the field menu to
+// its default configuration. It clears the payload, numbers the two rows of six
+// entry ids 0..11, rebuilds the 12-bit selection field from the default entry's
+// bit, and clears the ride shortcut, the ride-new flags and the nickname buffer.
 //
 // Image symbol: _ZN8Savedata9FieldMenu5ResetEv
 //
-// Lane: asm. Retail keeps both six-iteration loops rolled (`cmp r0, #6` /
-// `blt`, with the counter increment scheduled ahead of the entry store and the
-// mask word reloaded between the two stores); armcc at -O3 -Otime unrolls the
-// same two loops by two and the section comes out at 308 bytes against retail's
-// 244, whether the counter is signed or unsigned and whether the mask bit is
-// written `(1 << i) << 3` or `((1 << i) & 0xfff) << 3`.
-extern "C"
+// Lane: semantic. Every word up to +0x84 is retail's, including both rolled
+// six-iteration loops (the `#pragma unroll (1)` below is what keeps them rolled
+// inside the span: unrolled, the section is 272 bytes). The closing block differs
+// only in register naming: armcc materialises -1 and 0xff in r1/r0 and schedules
+// the memclr address after the second store, retail uses r2/r1 with the address
+// between the two stores. No ordering of the two stores, no local for either
+// constant and neither the `^=` nor the read-modify-write spelling moves the
+// pair; `notes/asm_to_cpp.md` lists this register-allocation divergence as
+// unreachable from source.
+#include <string.h>
+
+#include <Savedata/FieldMenu.h>
+
+// The rodata block at 0x005d4228 is exported untyped (rod_005d4228 is an
+// UNK_TYPE word); Reset reads its first byte as the entry id the menu starts on
+// (`s_defaultMenuEntryId` in the image, 11 here).
+extern const u8 rod_005d4228[];
+
+// Savedata::FieldMenu::MoveEntry at 0x0045b2e8, still a raw stub: moves
+// `entryId` to (row, col) of the two six-entry rows and updates the selection
+// field.
+extern "C" void func_0045b2e8(Savedata::FieldMenu* pMenu, u32 row, u32 col, u32 entryId);
+
+// Rebuilds the menu's default configuration: payload cleared, both rows of entry
+// ids numbered in order, and the selection field rebuilt around the default
+// entry.
+void Savedata::FieldMenu::Reset()
 {
-__asm void _ZN8Savedata9FieldMenu5ResetEv()
-{
-    IMPORT __aeabi_memclr4
-    IMPORT func_0045b2e8
-    push {r4, r5, r6, lr}
-    mov r4, r0
-    mov r1, #0x4c
-    add r0, r0, #4
-    bl __aeabi_memclr4
-    ldr r0, [r4, #0x30]
-    mov r5, #1
-    bic r0, r0, #6
-    orr r0, r0, #2
-    str r0, [r4, #0x30]
-    mov r0, #0
-|L45b9e4|
-    add r2, r4, r0
-    mov r1, r0
-    add r0, r0, #1
-    cmp r0, #6
-    strb r1, [r2, #0xc]
-    lsl r1, r5, r1
-    lsl r1, r1, #20
-    ldr r2, [r4, #0x30]
-    lsr r1, r1, #20
-    orr r1, r2, r1, lsl #3
-    str r1, [r4, #0x30]
-    blt |L45b9e4|
-    mov r0, #0
-|L45ba18|
-    add r2, r4, r0
-    add r1, r0, #6
-    strb r1, [r2, #0x12]
-    lsl r1, r5, r1
-    lsl r1, r1, #20
-    ldr r2, [r4, #0x30]
-    lsr r1, r1, #20
-    add r0, r0, #1
-    orr r1, r2, r1, lsl #3
-    cmp r0, #6
-    str r1, [r4, #0x30]
-    blt |L45ba18|
-    ldr r6, [pc, #88]
-    mov r2, #0
-    mov r1, r2
-    mov r0, r4
-    ldrb r3, [r6]
-    bl func_0045b2e8
-    ldrb r0, [r6]
-    ldr r1, [r4, #0x30]
-    lsl r0, r5, r0
-    lsl r2, r1, #17
-    tst r0, r2, lsr #20
-    beq |L45ba88|
-    lsl r0, r0, #20
-    lsr r0, r0, #20
-    eor r0, r1, r0, lsl #3
-    str r0, [r4, #0x30]
-|L45ba88|
-    mvn r2, #0
-    mov r1, #0xff
-    str r2, [r4, #0x18]
-    add r0, r4, #0x34
-    strb r1, [r4, #0x1c]
-    pop {r4, r5, r6, lr}
-    mov r1, #26
-    b __aeabi_memclr4
-    DCD 0x005d4228
-}
+    memset(m_payload04, 0, kPayloadSize);
+
+    // The cursor opens on row 0.
+    payload.flags.cursor = 1;
+
+    // Row 0 is numbered 0..5 and row 1 6..11, and every id selects its own bit.
+#pragma unroll(1)
+    for (s32 i = 0; i < 6; i++)
+    {
+        payload.abEntryIdRow0[i] = i;
+        payload.flags.selected |= 1u << i;
+    }
+
+#pragma unroll(1)
+    for (s32 i = 0; i < 6; i++)
+    {
+        s32 entryId = i + 6;
+        payload.abEntryIdRow1[i] = entryId;
+        payload.flags.selected |= 1u << entryId;
+    }
+
+    // Put the default entry where the menu opens, then toggle its selected bit.
+    func_0045b2e8(this, 0, 0, rod_005d4228[0]);
+    u32 entryBit = 1u << rod_005d4228[0];
+    if (payload.flags.selected & entryBit)
+    {
+        payload.flags.selected ^= entryBit;
+    }
+
+    payload.rideShortcut = -1;
+    payload.rideNewFlags = 0xff;
+    memset(payload.abNickname, 0, 0x1a);
 }
