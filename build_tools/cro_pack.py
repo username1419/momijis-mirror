@@ -118,17 +118,34 @@ def iter_relocations(data, manifest):
             yield i, type_, tag
 
 
-def zero_relocation_sites(dst, retail, manifest):
+def zero_relocation_sites(dst, retail, manifest, relocs=None):
     """Zero the words the CRO loader writes on rebase/link.
 
     Retail keeps AbsoluteAddress sites at zero and carries the value in the
     relocation table, so compiled code has to be zeroed the same way for the
     exact lane.  Relative branches keep their file word and are not touched.
+    With `--relocs` the generated records replace the retail ones, so their
+    sites are zeroed instead (the retail tables are only the template then).
     """
     header = manifest["header"]
     segments = manifest["segments"]
     zeroed = 0
     rebuilt = {r["segment"] for r in manifest["regions"]}
+    if relocs is not None:
+        sites = [entry["target"] for entry in relocs["internal"]]
+        sites += [entry["target"] for entry in relocs["external"]]
+        for tag in sites:
+            seg_index = tag & 0xF
+            off = tag >> 4
+            if seg_index >= len(segments) or seg_index not in rebuilt:
+                continue
+            seg = segments[seg_index]
+            site = seg["offset"] + off
+            if site + 4 > len(dst):
+                continue
+            dst[site : site + 4] = b"\x00\x00\x00\x00"
+            zeroed += 1
+        return zeroed
     for _i, type_, tag in iter_relocations(retail, manifest):
         if type_ not in ABS_RELOC_TYPES:
             continue
@@ -143,6 +160,50 @@ def zero_relocation_sites(dst, retail, manifest):
         dst[site : site + 4] = b"\x00\x00\x00\x00"
         zeroed += 1
     return zeroed
+
+
+def write_relocation_tables(dst, manifest, relocs):
+    """Overlay the relocation tables recovered from the link.
+
+    The container layout is fixed by the retail manifest, so a generated table
+    whose record count differs from retail's cannot be placed without shifting
+    everything after it: that is a hard error, not a silent fallback.
+    """
+    header = manifest["header"]
+    for kind, table_field, count_field in (
+        ("external", "external_relocation_table_offset", "external_relocation_num"),
+        ("internal", "internal_relocation_table_offset", "internal_relocation_num"),
+    ):
+        records = relocs.get(kind, [])
+        expected = header[count_field]
+        if len(records) != expected:
+            raise SystemExit(
+                "error: %s generated %d relocation records, retail layout has %d; "
+                "the table cannot be placed without shifting the container"
+                % (kind, len(records), expected)
+            )
+        base = header[table_field]
+        for i, entry in enumerate(records):
+            if kind == "external":
+                blob = struct.pack(
+                    "<IBBBBI",
+                    entry["target"],
+                    entry["type"],
+                    1 if entry.get("is_batch_end") else 0,
+                    0,
+                    0,
+                    entry["addend"] & 0xFFFFFFFF,
+                )
+            else:
+                blob = struct.pack(
+                    "<IBBHI",
+                    entry["target"],
+                    entry["type"],
+                    entry["symbol_segment"],
+                    0,
+                    entry["addend"] & 0xFFFFFFFF,
+                )
+            dst[base + i * 12 : base + (i + 1) * 12] = blob
 
 
 def write_hashes(dst, manifest):
@@ -198,11 +259,17 @@ def main():
         help="keep the linker's relocation site words (not the exact lane)",
     )
     ap.add_argument("--check", help="compare the finished container with this file")
+    ap.add_argument(
+        "--relocs",
+        help="JSON records from cro_relocs.py; writes the relocation tables from "
+        "the link instead of copying the retail ones",
+    )
     args = ap.parse_args()
 
     manifest = load_manifest(args.manifest)
     retail = open(args.retail, "rb").read()
     dst = bytearray(retail)
+    relocs = json.load(open(args.relocs)) if args.relocs else None
 
     if args.repack:
         if args.axf or args.output:
@@ -220,8 +287,10 @@ def main():
         ap.error("--axf and --output are required unless --repack is used")
 
     overlay_segments(dst, read_elf_sections(args.axf), manifest)
+    if relocs is not None:
+        write_relocation_tables(dst, manifest, relocs)
     if not args.no_zero_relocs:
-        zero_relocation_sites(dst, retail, manifest)
+        zero_relocation_sites(dst, retail, manifest, relocs)
     write_hashes(dst, manifest)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)

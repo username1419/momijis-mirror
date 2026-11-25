@@ -20,6 +20,8 @@ set(MOMIJIS_CRO_MODULES
 set(MOMIJIS_CRO_DATA_DIR
     "${CMAKE_SOURCE_DIR}/data/cro"
     CACHE PATH "Per-module manifests, function tables and port lists")
+option(MOMIJIS_CRO_GENERATED_RELOCS
+    "Write relocation tables from the link instead of copying the retail ones" OFF)
 
 set(CRO_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}")
 set(CRO_COMMON_SRC "${CMAKE_CURRENT_SOURCE_DIR}/common")
@@ -66,11 +68,14 @@ set(CRO_INCLUDE_FLAGS
 # by packing its contents, so they say nothing about where a region sits in the
 # module; cro_pack.py reads the ELF section headers instead.  That packing is
 # what L6221E warns about, hence the suppression.
+# --emit-relocs keeps the relocation records armlink applied in the image, which
+# cro_relocs.py turns back into the module's internal/external relocation tables
+# (the CRO container stores patch sites instead of resolved addresses).
 set(CRO_LINK_FLAGS
     --cpu=MPCore --entry=__ctr_start
     --library_type=standardlib --scanlib --legacyalign --tailreorder
     --datacompressor=off --mangled --symbols --vfemode=force
-    --diag_suppress=6221,6238,6306 --no_remove)
+    --emit-relocs --diag_suppress=6221,6238,6306 --no_remove)
 
 # crt0.o must keep its basename: the Nintendo armlink refuses to create an
 # image unless this input exists and the link defines the CTR startup symbols
@@ -183,15 +188,38 @@ foreach(name ${CRO_MODULE_NAMES})
         DEPENDS ${link_objects} "${scatter}"
         COMMENT "Linking ${name}.axf")
 
+    # The link's relocation records are the source of the container's internal /
+    # external patch tables (the retail tables stay the oracle for the diff).
+    set(relocs_json "${module_build}/${name}.relocs.json")
+    add_custom_command(
+        OUTPUT "${relocs_json}"
+        COMMAND ${PYTHON} "${CMAKE_SOURCE_DIR}/build_tools/cro_relocs.py"
+                --axf "${axf}" --manifest "${manifest}" --retail "${retail}"
+                --json "${relocs_json}"
+        DEPENDS "${axf}" "${manifest}" "${retail}"
+                "${CMAKE_SOURCE_DIR}/build_tools/cro_relocs.py"
+        COMMENT "Extracting ${name} relocation records")
+    add_custom_target(cro-relocs-${name} DEPENDS "${relocs_json}")
+
+    if(MOMIJIS_CRO_GENERATED_RELOCS)
+        set(pack_relocs_args --relocs "${relocs_json}")
+        set(pack_relocs_deps "${relocs_json}")
+    else()
+        set(pack_relocs_args "")
+        set(pack_relocs_deps "")
+    endif()
+
     add_custom_command(
         OUTPUT "${cro_out}"
         COMMAND ${PYTHON} "${CMAKE_SOURCE_DIR}/build_tools/cro_pack.py"
                 --manifest "${manifest}" --retail "${retail}"
                 --axf "${axf}" --output "${cro_out}"
-        DEPENDS "${axf}" "${manifest}" "${retail}"
+                ${pack_relocs_args}
+        DEPENDS "${axf}" "${manifest}" "${retail}" ${pack_relocs_deps}
+                "${CMAKE_SOURCE_DIR}/build_tools/cro_pack.py"
         COMMENT "Packing ${name}.cro")
 
-    add_custom_target(cro-${name} DEPENDS "${cro_out}")
+    add_custom_target(cro-${name} DEPENDS "${cro_out}" "${relocs_json}")
     if(NOT WIN32)
         add_dependencies(cro-${name} wine_init)
     endif()
@@ -213,6 +241,52 @@ add_custom_target(check-cro
     DEPENDS cro
     USES_TERMINAL
     COMMENT "Checking built CRO0 modules against retail")
+
+# Regression test for the relocation extractor: link a TU with one pointer into
+# .data and one into .text, then require cro_relocs.py to recover both records.
+add_custom_command(
+    OUTPUT "${CRO_COMMON_BUILD}/relocs_selftest.o"
+    COMMAND ${ARM_CC_CMD} ${CRO_CXX_FLAGS_LIST} ${CRO_INCLUDE_FLAGS}
+            -c "${CRO_COMMON_SRC}/relocs_selftest.cpp"
+            -o "${CRO_COMMON_BUILD}/relocs_selftest.o"
+    DEPENDS "${CRO_COMMON_SRC}/relocs_selftest.cpp"
+    COMMENT "Compiling the relocation self-test")
+add_custom_command(
+    OUTPUT "${CRO_COMMON_BUILD}/relocs_selftest.axf"
+    # No --entry: the fixed test layout has no root region, and the entry point
+    # is irrelevant to the relocation records this link exists to produce.
+    COMMAND ${ARM_LINK_CMD}
+            --cpu=MPCore --library_type=standardlib --scanlib --legacyalign
+            --datacompressor=off --mangled --symbols --vfemode=force
+            --emit-relocs --no_remove
+            --scatter="${CRO_COMMON_SRC}/relocs_selftest.ld"
+            "${CRO_COMMON_BUILD}/relocs_selftest.o"
+            "${CRO_COMMON_BUILD}/crt0.o"
+            -o "${CRO_COMMON_BUILD}/relocs_selftest.axf"
+    DEPENDS "${CRO_COMMON_BUILD}/relocs_selftest.o"
+            "${CRO_COMMON_BUILD}/crt0.o"
+            "${CRO_COMMON_SRC}/relocs_selftest.ld"
+    COMMENT "Linking the relocation self-test")
+add_custom_target(cro-relocs-selftest
+    COMMAND ${PYTHON} "${CMAKE_SOURCE_DIR}/build_tools/cro_relocs.py"
+            --selftest --axf "${CRO_COMMON_BUILD}/relocs_selftest.axf"
+    DEPENDS "${CRO_COMMON_BUILD}/relocs_selftest.axf"
+    USES_TERMINAL
+    COMMENT "Checking relocation extraction on a known link")
+if(NOT WIN32)
+    add_dependencies(cro-relocs-selftest wine_init)
+endif()
+
+add_custom_target(cro-relocs
+    COMMAND ${PYTHON} "${CMAKE_SOURCE_DIR}/build_tools/cro_relocs.py"
+            --romfs-dir "${MOMIJIS_ROMFS_DIR}"
+            --build-dir "${CRO_BUILD_DIR}"
+            --data-dir "${MOMIJIS_CRO_DATA_DIR}"
+            --modules ${CRO_MODULE_NAMES}
+            --keep-going
+    DEPENDS cro
+    USES_TERMINAL
+    COMMENT "Diffing link relocations against the retail CRO tables")
 
 add_custom_target(cro-repack
     COMMAND ${PYTHON} "${CMAKE_SOURCE_DIR}/build_tools/check_cro.py"
