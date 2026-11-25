@@ -1,40 +1,38 @@
 // Savedata::RandomGroup::Reset @ 0x0044e04c (retail span
-// 0x0044e04c..0x0044e09c, 80 bytes): resets the group at +0x4 to the default
-// 20 bytes. It asks the generator for the default parameters, fills a scratch
-// 20-byte block and copies it over the payload.
+// 0x0044e04c..0x0044e09c, 80 bytes): resets the 20-byte payload at +0x4 to the
+// default. It seeds a scratch generator, keeps the four-word state it publishes
+// and copies that over the payload; the payload's last four bytes stay zero.
 //
 // Image symbol: _ZN8Savedata11RandomGroup5ResetEv
 //
-// Lane: asm. Two constructs have no source form: the body carries the
-// interworking `mov r0, r0` barrier in front of the zero fill (retail emits it
-// where C++ would keep a plain fall-through), and the 20-byte block is copied
-// with a single `ldm sp, {r0-r3}` / `stm r4, {r0-r3}` pair over a 0x30-byte
-// frame that armcc only builds for the hand-written sequence.
-extern "C"
+// Lane: semantic. Retail opens the payload clear with a dead `add r0, sp, #0x14`
+// plus the interworking `mov r0, r0` barrier at 0x0044e05c - the placeholder
+// armcc leaves for a call it removed, which no C++ spelling emits
+// (notes/asm_to_cpp.md, "What blocks the rest"). It also places the generator at
+// sp+0x14 and copies the state with `ldm sp` / `stm r4`; the C++ form puts the
+// generator at sp+0 whatever the declaration order and needs a second register
+// for the copy.
+#include <string.h>
+
+#include <gfl2/math/Random.h>
+#include <Savedata/RandomGroup.h>
+
+extern "C" void func_003616f4(gfl2::math::Random* pRandom); // gfl2::math::Random::Initialize
+// The image spells this `_ZN4gfl24math6Random9SaveStateEv`, i.e. no parameters,
+// but retail copies four words from the object in r1 into the block in r0, so the
+// declaration carries the two arguments retail really uses.
+extern "C" void func_003618c8(void* pDst, const void* pSrc); // gfl2::math::Random::SaveState
+
+namespace Savedata
 {
-__asm void _ZN8Savedata11RandomGroup5ResetEv()
+void RandomGroup::Reset()
 {
-    IMPORT func_003616f4
-    IMPORT func_003618c8
-    push {r4, lr}
-    sub sp, sp, #48
-    add r4, r0, #4
-    add r0, sp, #20
-    mov r0, r0
-    mov r0, #0
-    str r0, [r4, #0]
-    str r0, [r4, #4]
-    str r0, [r4, #8]
-    str r0, [r4, #12]
-    str r0, [r4, #16]
-    add r0, sp, #20
-    bl func_003616f4
-    add r1, sp, #20
-    mov r0, sp
-    bl func_003618c8
-    ldm sp, {r0, r1, r2, r3}
-    stm r4, {r0, r1, r2, r3}
-    add sp, sp, #48
-    pop {r4, pc}
+    u32 aState[4]; // the generator's four state words
+    gfl2::math::Random random;
+
+    memset(m_payload04, 0, kPayloadSize);
+    func_003616f4(&random);
+    func_003618c8(aState, &random);
+    memcpy(m_payload04, aState, sizeof(aState));
 }
-}
+} // namespace Savedata
