@@ -340,3 +340,4 @@ func_0010fda4 func_0010fda4
 func_0010fdac func_0010fdac
 func_0010fdb4 func_0010fdb4
 func_0010fdbc func_0010fdbc
+func_00107590 _ZN2nn2os10LightEvent6SignalEv libs/3ds_sdk/src/nn/os/LightEvent.cpp
