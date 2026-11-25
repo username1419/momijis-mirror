@@ -367,3 +367,9 @@ address,symbol
 0x0064b3b4,_ZTVN6NetLib24BattleSpotNetworkMonitorE
 0x00647074,_ZTVN3app4util25AppQRTextureCreateUtilityE
 0x0064950c,_ZTVN4gfl26Effect6SystemE
+# Shared pane-lookup body at +0xc0 of the unported GetPartsPane/GetPicturePane/
+# GetTextBoxPane stubs: the 8-byte forwarders at 0x004b56b0/0x004b56f0/0x004b5730
+# tail-branch here (ldr r0,[r0,#4]; b <target>).
+0x004b5c60,func_004b5c60
+0x004b5ef8,func_004b5ef8
+0x004b6004,func_004b6004

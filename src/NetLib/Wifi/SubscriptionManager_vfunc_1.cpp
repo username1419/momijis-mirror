@@ -30,7 +30,7 @@ __asm void _ZN6NetLib4Wifi19SubscriptionManager9OnMessageEPNS1_7MessageE()
     IMPORT func_002384c0
     IMPORT func_001d1f38
     IMPORT _ZN2nn3nex6StringD1Ev
-    IMPORT func_0017ba10
+    IMPORT _ZN2nn3nex13MemoryManager8AllocateEj
     IMPORT func_005a7b60
     IMPORT func_00412598
     IMPORT func_003f0cbc
@@ -202,7 +202,7 @@ L_notify
     beq     L_job_fail
     mov     r0, #0x14
     str     r5, [r4, #0x390]
-    bl      func_0017ba10
+    bl      _ZN2nn3nex13MemoryManager8AllocateEj
     cmp     r0, #0
     beq     L_job_ret
     ldr     r1, [pc, #136]
