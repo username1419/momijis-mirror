@@ -1,0 +1,15 @@
+code_offset,name,thumb,size,kind
+0x0,gfl2::debug::GFLassert,0,8,veneer
+0x8,strcmp,0,8,veneer
+0x10,__cxa_guard_acquire,0,8,veneer
+0x18,__cxa_guard_release,0,8,veneer
+0x20,gfl2::renderingengine::scenegraph::Inheritance::Generate,0,8,veneer
+0x28,FUN_000001a8,0,520,body
+0x238,FUN_000003b8,0,152,body
+0x2d4,FUN_00000454,0,132,body
+0x35c,FUN_000004dc,0,56,body
+0x398,FUN_00000518,0,68,body
+0x3e0,FUN_00000560,0,56,body
+0x41c,FUN_0000059c,0,48,body
+0x450,FUN_000005d0,0,212,body
+0x7d4,nnroControlObject_,0,48,body
