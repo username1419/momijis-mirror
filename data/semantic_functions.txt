@@ -215,3 +215,4 @@ func_00459a8c _ZN8Savedata8MyStatus5ResetEPv src/Savedata/MyStatus_vfunc_4.cpp
 func_00457740 _ZN8Savedata4Misc5ResetEPv src/Savedata/Misc_vfunc_4.cpp
 func_004505ac _ZN8Savedata13PokePartySave5ResetEPv src/Savedata/PokePartySave_vfunc_4.cpp
 func_0044e04c _ZN8Savedata11RandomGroup5ResetEv src/Savedata/RandomGroup_vfunc_4.cpp
+func_00459f2c _ZN8Savedata8SaveData19GetSectorDescriptorEi src/Savedata/SaveData_vfunc_3.cpp
