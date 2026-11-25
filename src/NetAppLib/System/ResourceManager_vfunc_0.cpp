@@ -5,7 +5,7 @@
 // returned the object pointer in r0 the way a complete-object destructor does.
 // Slots 0x00 and 0x04 of the ResourceManager table both land here.
 //
-// Image symbol: _ZN9NetAppLib6System15ResourceManager7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib6System15ResourceManagerD1Ev
 //
 // Lane: asm, destructor pair. The shipped spelling is `vfunc_0`, but the body is
 // a complete-object destructor: fixed vptr literal 0x0064e150, member teardown,
@@ -22,9 +22,9 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib6System15ResourceManager7vfunc_0Ev()
+__asm void _ZN9NetAppLib6System15ResourceManagerD1Ev()
 {
-    IMPORT _ZN9NetAppLib6System19FontResourceManager7vfunc_0Ev
+    IMPORT _ZN9NetAppLib6System19FontResourceManagerD1Ev
     IMPORT _ZdlPv
     IMPORT _ZdaPv
     IMPORT func_0047a59c
@@ -35,7 +35,7 @@ __asm void _ZN9NetAppLib6System15ResourceManager7vfunc_0Ev()
     mov r0, r4
     bl func_0047a59c
     add r0, r4, #56
-    bl _ZN9NetAppLib6System19FontResourceManager7vfunc_0Ev
+    bl _ZN9NetAppLib6System19FontResourceManagerD1Ev
     sub r4, r0, #28
     ldr r0, [r0, #-24]
     mov r5, #0

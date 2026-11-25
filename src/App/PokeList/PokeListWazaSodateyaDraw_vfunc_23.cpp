@@ -5,7 +5,7 @@
 // and moves to 3, state 4 advances to 5, and state 5 releases the object at +0x88 through vtable
 // slot 0 and moves to 6.
 //
-// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_23Ev
+// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw11UpdateStateEv
 //
 // Embedded asm: three of the states end in a tail branch or a slot call through a loaded vtable, and
 // the exit paths share one `pop`, a schedule the C++ switch does not keep.
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_23Ev()
+__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw11UpdateStateEv()
 {
     IMPORT func_002e7ec4
     IMPORT func_002e5b80

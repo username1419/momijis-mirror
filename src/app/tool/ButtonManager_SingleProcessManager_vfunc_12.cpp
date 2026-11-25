@@ -5,7 +5,7 @@
 // +0x10 and marks the manager busy (+0xc). A manager that is already busy (+0xc != 0) skips
 // every candidate, so nothing starts twice.
 //
-// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager8vfunc_12Ev
+// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager6SelectEj
 //
 // Embedded asm: the five conditions fold into one chain that shares a single mismatch target
 // and the success block writes four fields before returning; the C++ form splits the chain
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: for each widget i: if (id == nRequestId && !bBusy && Accepts(pWidget) &&
 //            pWidget->bEnabled39 && pWidget->bState4b == 0) { start it; nIndex = i; ... }
-__asm void _ZN3app4tool13ButtonManager20SingleProcessManager8vfunc_12Ev()
+__asm void _ZN3app4tool13ButtonManager20SingleProcessManager6SelectEj()
 {
     IMPORT func_004a9d40
     push {r4, r5, r6, r7, r8, lr}

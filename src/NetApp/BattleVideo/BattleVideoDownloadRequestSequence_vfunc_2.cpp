@@ -13,7 +13,7 @@
 // cancels the listener through its slot 0. Returns 0 while the sequence waits
 // and 1 once it is finished.
 //
-// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence7vfunc_2Ev
+// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence6UpdateEv
 //
 // Lane: asm. The body keeps a 208-byte frame holding a Savedata::MyStatus
 // temporary whose constructor and parse helpers (func_00459ca0, func_003e264c)
@@ -70,7 +70,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence7vfunc_2Ev()
+__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence6UpdateEv()
 {
     IMPORT __aeabi_memclr4
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex10NexManagerEE11GetInstanceEv

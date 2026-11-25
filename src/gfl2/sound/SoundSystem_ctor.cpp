@@ -45,7 +45,7 @@ __asm SoundSystem::SoundSystem(void* pConfig)
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT _ZN2nw3snd14Sound3DManager5SetupEPNS0_12SoundArchiveEPvj
     IMPORT _ZN2nw3snd14Sound3DManager18GetRequiredMemSizeEPNS0_12SoundArchiveE
-    IMPORT _ZN4gfl25sound9SoundHeapC1EPNS_4heap11CtrHeapBaseEi
+    IMPORT _ZN4gfl25sound9SoundHeapC1EjPNS_4heap11CtrHeapBaseEi
     IMPORT _ZnajPN4gfl24heap11CtrHeapBaseE
     push	{r4, r5, r6, r7, r8, r9, lr}
     mov	r5, r0
@@ -266,7 +266,7 @@ L_003657c8
     add	r1, r5, #4
     ldr	r3, [r4, #8]
     ldm	r1, {r1, r2}
-    bl _ZN4gfl25sound9SoundHeapC1EPNS_4heap11CtrHeapBaseEi
+    bl _ZN4gfl25sound9SoundHeapC1EjPNS_4heap11CtrHeapBaseEi
 L_0036583c
     str	r0, [r5, #1620]
 L_00365840

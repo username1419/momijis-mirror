@@ -5,7 +5,8 @@
 // draw block it receives, and fills this driver's per-node edge-map draw blocks
 // for the edge-map and normal passes.
 //
-// Image symbol: _ZN7poke_3d8renderer22EdgeMapSceneRenderPath19EdgeMapShaderDriver7vfunc_2Ev
+// Image symbol:
+// _ZN7poke_3d8renderer22EdgeMapSceneRenderPath19EdgeMapShaderDriver5SetupEPvS3_
 //
 // Lane: asm. The pinned symbol takes no parameters while the body reads the draw
 // context from r1 and the draw block from r2, so a C++ definition cannot keep the
@@ -16,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath19EdgeMapShaderDriver7vfunc_2Ev()
+__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath19EdgeMapShaderDriver5SetupEPvS3_()
 {
     push {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
     mov r5, r0

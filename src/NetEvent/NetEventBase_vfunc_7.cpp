@@ -4,7 +4,7 @@
 // computes the process-wide GameSys::GameManager instance; the rest of the body
 // is the separate retail function at 0x00434694.
 //
-// Image symbol: _ZN8NetEvent12NetEventBase7vfunc_7Ev
+// Image symbol: _ZN8NetEvent12NetEventBase6VFunc7Ev
 //
 // Lane: exact bytes only reachable from asm. The retail span is a function that
 // Ghidra never split, so no C++ definition can fill it: a port would emit the
@@ -12,7 +12,7 @@
 // (notes/asm_to_cpp.md, "Un-split neighbouring functions").
 extern "C"
 {
-__asm void _ZN8NetEvent12NetEventBase7vfunc_7Ev()
+__asm void _ZN8NetEvent12NetEventBase6VFunc7Ev()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     push {r4, lr}

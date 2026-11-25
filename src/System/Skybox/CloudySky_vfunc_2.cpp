@@ -9,7 +9,7 @@
 // fade state: mode +0x26 = 0, factor +0x28 = 1.0f, the shared reset helper
 // func_003fec30, and the step pair +0x2c/+0x30 = 1/0.
 //
-// Image symbol: _ZN6System6Skybox9CloudySky7vfunc_2EPv
+// Image symbol: _ZN6System6Skybox9CloudySky6CreateEPv
 //
 // Lane: asm. The two builder stubs have no declaration in the tree, so their
 // prototypes are only the registers the body uses, and the 1.0f constant lives in
@@ -31,7 +31,7 @@
 
 extern "C"
 {
-__asm void _ZN6System6Skybox9CloudySky7vfunc_2EPv()
+__asm void _ZN6System6Skybox9CloudySky6CreateEPv()
 {
     IMPORT func_003fec30
     IMPORT func_003feed0

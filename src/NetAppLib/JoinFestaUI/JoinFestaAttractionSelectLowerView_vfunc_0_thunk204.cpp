@@ -9,7 +9,7 @@
 // publishes the row that func_0046c5a8 selects into the cursor record at +0xec,
 // with state 8 and the commit flag at +0x10 set.
 //
-// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_0Ev
+// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView26PaneListItemSelectListenerEj
 //
 // Lane: asm. The symbol is the compiler's thunk spelling (`_ZThn204_`) and the
 // body re-adjusts `this` with `sub r4, r0, #0xcc`; the fixed offsets +0xf0, +0xfc,
@@ -42,7 +42,7 @@
 
 extern "C"
 {
-__asm void _ZThn204_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_0Ev()
+__asm void _ZThn204_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView26PaneListItemSelectListenerEj()
 {
     IMPORT func_004aa4f4 // GetCursorData
     IMPORT func_0046c5a8

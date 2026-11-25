@@ -3,7 +3,7 @@
 // With a resource present at +0x2c, it invalidates the cached key frame index at +0x3c (-1) and
 // tail-calls the key-frame updater at 0x00369830; a slot with no resource returns unchanged.
 //
-// Image symbol: _ZN4gfl29animation16KeyAnimationSlot7vfunc_5Ev
+// Image symbol: _ZN4gfl29animation16KeyAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE
 //
 // Embedded asm: the call into the updater is a `b` tail call after the -1 store, so the updater
 // returns through vfunc_5's caller.
@@ -12,7 +12,7 @@ extern "C"
 {
 // C++ shape: return when +0x2c is null; otherwise store -1 at +0x3c and hand the slot to the
 // updater at 0x00369830.
-__asm void _ZN4gfl29animation16KeyAnimationSlot7vfunc_5Ev()
+__asm void _ZN4gfl29animation16KeyAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT func_00369830
     ldr r1, [r0, #44]

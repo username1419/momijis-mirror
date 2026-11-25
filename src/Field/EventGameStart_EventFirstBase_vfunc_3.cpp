@@ -3,7 +3,7 @@
 // Takes heap id 3 into the event work slot at +0x18 and then forwards to the class's vfunc_8, which
 // the derived class provides, with the argument untouched.
 //
-// Image symbol: _ZN5Field14EventGameStart14EventFirstBase7vfunc_3Ev
+// Image symbol: _ZN5Field14EventGameStart14EventFirstBase5StartEPv
 //
 // Embedded asm: the virtual slot is fetched by hand out of the vtable (`ldr r2, [vptr, #32]`) and
 // branched to after `pop {r4, r5, r6, lr}`, so vfunc_8 runs as a tail call with r1 still set.
@@ -13,7 +13,7 @@
 extern "C"
 {
 // C++ shape: m_pWork18 = gfl2::heap::Manager::GetHeapByHeapId(3); vfunc_8(pArg);
-__asm void _ZN5Field14EventGameStart14EventFirstBase7vfunc_3Ev()
+__asm void _ZN5Field14EventGameStart14EventFirstBase5StartEPv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     push	{r4, r5, r6, lr}

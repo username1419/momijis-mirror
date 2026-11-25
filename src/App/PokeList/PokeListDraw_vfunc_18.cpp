@@ -4,7 +4,7 @@
 // Draw slot 0x48: creates the number fonts through the layout system and marks
 // the draw ready at +0x98.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc_18Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw13CreateNumFontEv
 //
 // Lane: asm. The class header declares `vfunc_18(int)` while the pin has no
 // parameter, so a C++ definition would mangle as ...8vfunc_18Ei; the body also
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_18Ev()
+__asm void _ZN3App8PokeList12PokeListDraw13CreateNumFontEv()
 {
     IMPORT func_003d1938
     IMPORT func_003d1f84

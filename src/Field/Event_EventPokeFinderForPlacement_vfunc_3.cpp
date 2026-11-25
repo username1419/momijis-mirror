@@ -5,7 +5,7 @@
 // (+0x2c) into +0x24, resolves the target through func_0010f93c and stores its
 // +0x28 word at +0x78. A null resolution goes to GFLassert with no arguments.
 //
-// Image symbol: _ZN5Field5Event27EventPokeFinderForPlacement7vfunc_3Ev
+// Image symbol: _ZN5Field5Event27EventPokeFinderForPlacement5StartEPv
 //
 // Lane: asm. The body reads the owner and the placement data from r1 while the
 // pin spells `Ev`, so C++ has to declare the parameters and the symbol becomes
@@ -17,7 +17,7 @@ extern "C"
 {
 // C++ equivalent: void Field::Event::EventPokeFinderForPlacement::vfunc_3(void* pOwner)
 // { m_unk24 = pOwner->m_unk2c; m_unk78 = Lookup(pOwner->m_pArg30->m_unk7c)->m_unk28; }
-__asm void _ZN5Field5Event27EventPokeFinderForPlacement7vfunc_3Ev()
+__asm void _ZN5Field5Event27EventPokeFinderForPlacement5StartEPv()
 {
     IMPORT func_0010f93c
     IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_

@@ -11,7 +11,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel33FieldMoveCodeGimmickEncountPatrol7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel33FieldMoveCodeGimmickEncountPatrol17ResetMoveCodeWorkEPv()
 {
     IMPORT func_003aea3c          // FieldMoveCodeManager::GetMoveCodeWork
 	mov	r0, r1

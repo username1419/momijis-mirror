@@ -7,7 +7,7 @@
 // the panel before resetting the trainer focus to mode 10. Every path bumps the
 // state word.
 //
-// Image symbol: _ZN5Field18EventFieldmapClose7vfunc_4Ev
+// Image symbol: _ZN5Field18EventFieldmapClose6UpdateEPv
 //
 // Lane: asm. The pin spells `Ev` while retail reads the event argument from r1,
 // which the C-linkage spelling reaches; both jump tables, the three interworking
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field18EventFieldmapClose7vfunc_4Ev()
+__asm void _ZN5Field18EventFieldmapClose6UpdateEPv()
 {
     IMPORT func_0010f7bc
     IMPORT func_0010f7c4

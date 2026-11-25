@@ -5,7 +5,7 @@
 // child that owns an animation controller, through two fixed vtable slots taken
 // from the table at 0x005bb438. Slot +0x40 of the vtable at 0x0064c34c.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_16Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel16SetAnimationLoopEijj
 //
 // Lane: asm. The pinned symbol spells no parameters while the body reads r1..r3,
 // and the dispatch is an adjustor pair (code word plus offset) read from
@@ -25,9 +25,9 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_16Ev()
+__asm void _ZN7poke_3d5model12DressUpModel16SetAnimationLoopEijj()
 {
-    IMPORT _ZN7poke_3d5model9BaseModel16SetAnimationLoopEv
+    IMPORT _ZN7poke_3d5model9BaseModel16SetAnimationLoopEj
     IMPORT func_004c203c
     IMPORT func_004c239c
     push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr}
@@ -35,7 +35,7 @@ __asm void _ZN7poke_3d5model12DressUpModel8vfunc_16Ev()
     mov r4, r1
     mov r5, r2
     mov r7, r3
-    bl _ZN7poke_3d5model9BaseModel16SetAnimationLoopEv
+    bl _ZN7poke_3d5model9BaseModel16SetAnimationLoopEj
     ldr r0, [pc, #132]
     mov r9, r7
     mov fp, r4

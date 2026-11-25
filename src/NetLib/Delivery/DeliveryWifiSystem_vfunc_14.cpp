@@ -6,7 +6,7 @@
 // body tail-calls that object's vtable slot 0x0c; with no download object it
 // returns at once.
 //
-// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem8vfunc_14Ev
+// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem11ReportValueEjPv
 //
 // Lane: asm. The mangled name carries an empty parameter list while the body
 // consumes r1 and r2 (the header declares `vfunc_14(u32 a, u32 b)`), and the
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem8vfunc_14Ev()
+__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem11ReportValueEjPv()
 {
     ldr r0, [r0, #24]
     mov r1, r2

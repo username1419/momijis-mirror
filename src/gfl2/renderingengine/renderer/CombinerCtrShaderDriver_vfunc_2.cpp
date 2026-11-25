@@ -4,7 +4,7 @@
 // palette, material and mesh state, and the per-pass combiner commands, selected by the flag word
 // at context+0xbc. The body is long, so the equivalent below is a sketch.
 //
-// Image symbol: _ZN4gfl215renderingengine8renderer23CombinerCtrShaderDriver7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine8renderer23CombinerCtrShaderDriver4DrawEPvS3_
 //
 // Embedded asm: retail keeps an interleaved store schedule across the command buffer, the
 // material state and the mesh state words; no source form reproduces that order.
@@ -13,7 +13,7 @@
 // palette and the material/mesh commands, then dispatches the command list.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer23CombinerCtrShaderDriver7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine8renderer23CombinerCtrShaderDriver4DrawEPvS3_()
 {
     IMPORT func_00109328
     IMPORT func_0035287c

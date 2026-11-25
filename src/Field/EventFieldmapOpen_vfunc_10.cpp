@@ -4,7 +4,7 @@
 // word, stores `this + 0x24` at +0x20, the two byte arguments at +0x24/+0x25, then zeroes six floats
 // at +0x28..+0x3c, writes the colour pair (0.0f, 255.0f) at +0x40 and the word argument at +0x48.
 //
-// Image symbol: _ZN5Field17EventFieldmapOpen8vfunc_10Ev
+// Image symbol: _ZN5Field17EventFieldmapOpen9SetFadeInEhhf
 //
 // Embedded asm: the two vptr-setup words are fixed pool literals (0x003a2cb0, 0x003a2c40) with no
 // relocatable `_ZTV`, and the zeros are one `vstr` chain closed by a `vstmia` pair.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: install the panel vptr and its second word, then the argument bytes, six zero floats,
 // the colour pair at +0x40 and the trailing argument word.
-__asm void _ZN5Field17EventFieldmapOpen8vfunc_10Ev()
+__asm void _ZN5Field17EventFieldmapOpen9SetFadeInEhhf()
 {
     push	{r4}
     ldr	r4, [pc, #76]

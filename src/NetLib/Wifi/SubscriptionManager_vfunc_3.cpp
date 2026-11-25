@@ -2,7 +2,7 @@
 // Error-report callback: it builds a NijiNetworkError on the stack from this
 // slot's error code and hands it to the network error manager singleton.
 //
-// Image symbol: _ZN6NetLib4Wifi19SubscriptionManager7vfunc_3Ev (retail reads
+// Image symbol: _ZN6NetLib4Wifi19SubscriptionManager15ReportErrorCodeEPvj (retail reads
 // r1/r2 as (unused, error code); see the lane note).
 //
 // Lane: asm. The plain C++ body (stack NijiNetworkError, SetResultErrorCode,
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib4Wifi19SubscriptionManager7vfunc_3Ev()
+__asm void _ZN6NetLib4Wifi19SubscriptionManager15ReportErrorCodeEPvj()
 {
     IMPORT func_003f0cbc
     IMPORT func_003f07f8

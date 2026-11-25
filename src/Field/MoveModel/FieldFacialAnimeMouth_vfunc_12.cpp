@@ -5,7 +5,7 @@
 // expression byte to the talk model stored at +0x114 and moves the animation state
 // at +0x04 to 2.
 //
-// Image symbol: _ZN5Field9MoveModel21FieldFacialAnimeMouth8vfunc_12Ev
+// Image symbol: _ZN5Field9MoveModel21FieldFacialAnimeMouth13SetExpressionEh
 //
 // Lane: assembly. The not-playing path is armcc's four-zero-argument assert stub:
 // `mov r3,#0` followed by `mov r2,r3` / `mov r1,r3` / `mov r0,r3` and a tail branch
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth8vfunc_12Ev()
+__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth13SetExpressionEh()
 {
     IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
     push {r4, r5, r6, lr}

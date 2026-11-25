@@ -3,14 +3,14 @@
 // Reports that the slot owns no animation resource of its own: the override is a hard
 // `return false`, unlike the slots that bind a resource at +0x2c.
 //
-// Image symbol: _ZN4gfl29animation23BlendShapeAnimationSlot7vfunc_2Ev
+// Image symbol: _ZN4gfl29animation23BlendShapeAnimationSlot15IsResourceValidEv
 //
 // Embedded asm: the class vtable in the data tail pins this address.
 
 extern "C"
 {
 // C++: bool gfl2::animation::BlendShapeAnimationSlot::vfunc_2() { return false; }
-__asm void _ZN4gfl29animation23BlendShapeAnimationSlot7vfunc_2Ev()
+__asm void _ZN4gfl29animation23BlendShapeAnimationSlot15IsResourceValidEv()
 {
     mov r0, #0
     bx lr

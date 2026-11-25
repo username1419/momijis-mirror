@@ -1,11 +1,12 @@
 // gfl2::renderingengine::scenegraph::resource::TextureResourceNodeFactory::vfunc_6
 //
-// C++: Node *vfunc_6(Heap *pHeap, const char *pName, const void *pReq, u32 arg);
+// C++: TextureResourceNode *CreateResourceNodeFromTexture(IGLAllocator *pAllocator,
+//      char *pName, void *pTexture, u32 arg);
 // second texture factory entry point (extra ctor argument).
 // Retail span 0x0033a5b8..0x0033a734 (380 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory7vfunc_6Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory29CreateResourceNodeFromTextureEPNS_3gfx12IGLAllocatorEPcPvj()
 {
     IMPORT func_00301b50
     IMPORT func_0032c0a0

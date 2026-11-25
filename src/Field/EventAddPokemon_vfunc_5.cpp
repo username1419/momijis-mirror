@@ -5,7 +5,7 @@
 // the slot. Runs when the event has finished with the pokemon it granted; the
 // slot is the one vfunc_4 fills while the choice is on screen.
 //
-// Image symbol: _ZN5Field15EventAddPokemon7vfunc_5Ev
+// Image symbol: _ZN5Field15EventAddPokemon6FinishEv
 //
 // Lane: asm. The header keeps the released object as `void*` and nothing in the
 // image (caller, RTTI entry, assert string) names its class, so the +8 dispatch
@@ -17,7 +17,7 @@ extern "C"
 {
 // C++ equivalent: Field::EventAddPokemon::vfunc_5(): if (m_pObject74 != NULL)
 // { m_pObject74->Release(); m_pObject74 = NULL; }
-__asm void _ZN5Field15EventAddPokemon7vfunc_5Ev()
+__asm void _ZN5Field15EventAddPokemon6FinishEv()
 {
     push	{r4, lr}
     mov	r4, r0

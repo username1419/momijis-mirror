@@ -3,7 +3,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System19FontResourceManager7vfunc_1Ev()
+__asm void _ZN9NetAppLib6System19FontResourceManagerD0Ev()
 {
     IMPORT _ZdlPv
     push {r4, r5, r6, r7, r8, lr}

@@ -14,7 +14,7 @@
 // Retail span 0x00365cf4..0x00365d24 (48 bytes).
 extern "C"
 {
-__asm void _ZN4gfl25sound22SoundDataManagerThread7vfunc_2Ev()
+__asm void _ZN4gfl25sound22SoundDataManagerThread3RunEv()
 {
     IMPORT _ZN4gfl25sound11SoundSystem13LoadSoundDataEPNS0_9SoundHeapEjj
     IMPORT func_00367acc

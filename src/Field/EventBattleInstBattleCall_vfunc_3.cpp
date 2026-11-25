@@ -5,7 +5,7 @@
 // +0x28 byte, starts it, then passes the owner description to the battle setup
 // on heap 9.
 //
-// Image symbol: _ZN5Field25EventBattleInstBattleCall7vfunc_3Ev
+// Image symbol: _ZN5Field25EventBattleInstBattleCall5StartEPv
 //
 // Lane: asm. Arity: the slot reads its second register throughout (the event
 // owner record at [r1,#0x24], its description at [r1,#0xd8]), while the pin
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field25EventBattleInstBattleCall7vfunc_3Ev()
+__asm void _ZN5Field25EventBattleInstBattleCall5StartEPv()
 {
     IMPORT func_003a5808
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

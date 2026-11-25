@@ -5,7 +5,7 @@
 // argument is forwarded to that object's vtable slot 0x04; when it is clear the
 // body zeroes r0..r3, retests +0x84 and returns without a call.
 //
-// Image symbol: _ZN6NetLib3P2P20P2pConnectionManager8vfunc_13Ev
+// Image symbol: _ZN6NetLib3P2P20P2pConnectionManager8vfunc_13EPvS2_
 //
 // Lane: asm. Dispatch is hand-rolled (`ldr r1, [r0]; ldr r2, [r1, #4]; bx r2`),
 // the null arm is the zeroed-argument fill with its `mov r0, r0` barrier before
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib3P2P20P2pConnectionManager8vfunc_13Ev()
+__asm void _ZN6NetLib3P2P20P2pConnectionManager8vfunc_13EPvS2_()
 {
     push    {r4, r5, r6, lr}
     mov     r4, r0

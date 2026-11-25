@@ -5,7 +5,7 @@
 // with the caller's display number, no pane offset and layer 0x80. Slot +0x38,
 // so it runs from the view's draw pass.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView8vfunc_14Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView4DrawEi
 //
 // Lane: asm. Retail loads the G2DUtil receiver into r0 first, which forces the
 // view pointer into r4 (hence `push {r4, r5, lr}` and `mov r5, r1` for display)
@@ -18,7 +18,7 @@
 // "What blocks the rest" - register-allocation mismatches).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView8vfunc_14Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView4DrawEi()
 {
     IMPORT func_00318c54
     push {r4, r5, lr}

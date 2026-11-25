@@ -5,7 +5,7 @@
 // pointer at +0xec is set, it stores the entry at record+0xc and marks the record as
 // committed (+0x10 = 1). Otherwise the frame returns untouched.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_24Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView19CallBack_CursorMoveEPvPKvjj
 //
 // Embedded asm: the pin spells the slot with no parameters (`...8vfunc_24Ev`) while the
 // body forwards the caller's first stacked argument (loaded from [sp,#8] after
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_24Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView19CallBack_CursorMoveEPvPKvjj()
 {
     IMPORT func_0046c5a8
     push {r4, lr}

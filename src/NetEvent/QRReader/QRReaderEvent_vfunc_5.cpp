@@ -4,7 +4,7 @@
 // NijiNetworkErrorListener sub-object and falls through into the function that
 // follows at 0x00479264 instead of returning. Nothing in the image calls it.
 //
-// Image symbol: _ZN8NetEvent8QRReader13QRReaderEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent8QRReader13QRReaderEvent6FinishEv
 //
 // Lane: asm. The span is `add r0, r0, #0x18` plus the `mov r0, r0` interworking
 // pad (0xe1a00000), and the function has no epilogue at all: it falls through into
@@ -14,7 +14,7 @@
 // C++ equivalent: NetEvent::QRReader::QRReaderEvent::vfunc_5() { }   // +0x14, falls into the next function
 extern "C"
 {
-__asm void _ZN8NetEvent8QRReader13QRReaderEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent8QRReader13QRReaderEvent6FinishEv()
 {
     add r0, r0, #24
     mov r0, r0

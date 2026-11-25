@@ -3,7 +3,7 @@
 // Retail span 0x00350b28..0x00350b30 (8 bytes).
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr15CTRVertexBuffer7vfunc_2Ev()
+__asm void _ZN4gfl23gfx3ctr15CTRVertexBuffer4LockEv()
 {
     ldr r0, [r0, #0x79c]
     bx lr

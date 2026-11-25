@@ -5,7 +5,7 @@
 // event with func_004baf94 and sets the state byte at +0x40 to 2 or 1 depending on that test, clearing
 // the block's byte at +0x72 in the 1 case.
 //
-// Image symbol: _ZN5Field14EventGameStart17EventContinueBase7vfunc_8Ev
+// Image symbol: _ZN5Field14EventGameStart17EventContinueBase13SetupLocationEPv
 //
 // Embedded asm: the block base is re-selected four times through the same compare, each arm computing
 // `base + 5120 + 328` or `[base + 4] + 3664` by hand, which armcc emits once from a C++ select.
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: read the pending-warp record into the event, set m_state40 to 2 or 1 from the test,
 // then pass the staged record on through func_003a8324.
-__asm void _ZN5Field14EventGameStart17EventContinueBase7vfunc_8Ev()
+__asm void _ZN5Field14EventGameStart17EventContinueBase13SetupLocationEPv()
 {
     IMPORT func_003a8324
     IMPORT func_004baf94

@@ -6,7 +6,7 @@
 // then runs the pending callback at +0x5c and lets the state at +0x2c count the
 // remaining frames before it returns 1.
 //
-// Image symbol: _ZN5Field16EventFieldReport7vfunc_4Ev
+// Image symbol: _ZN5Field16EventFieldReport6UpdateEPv
 //
 // Lane: asm. The body interleaves the state switch with DCD-encoded code and
 // literal words, and it reads the game manager from r1, which the `Ev` pin
@@ -18,7 +18,7 @@ extern "C"
 {
 // C++ equivalent: switch on m_state2c; case 0 polls the report through
 // m_pArg24 and case 1 calls m_pCallback5c and counts the frames.
-__asm void _ZN5Field16EventFieldReport7vfunc_4Ev()
+__asm void _ZN5Field16EventFieldReport6UpdateEPv()
 {
     IMPORT func_0010f1fc
     push	{r4, r5, r6, lr}

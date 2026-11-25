@@ -5,7 +5,7 @@
 // unchanged. The caller decides what the value means; the vtable slot tests
 // nothing, so an unparsed container still hands its field back.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData7vfunc_8Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData17GetDataHeaderWordEv
 //
 // Lane: asm. One load and a return, kept asm because GfBinaryMdlData has no
 // header in this tree: the word at +8 has no declared member and no proven type,
@@ -16,7 +16,7 @@
 //   u32 GfBinaryMdlData::vfunc_8() const { return m_unk08; }   // +0x8, one word
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData7vfunc_8Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData17GetDataHeaderWordEv()
 {
     ldr r0, [r0, #8]
     bx lr

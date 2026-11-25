@@ -6,7 +6,7 @@
 // at +0x18 (stride 0x140, count at +0x44). The argument is retail's display
 // number, forwarded unchanged to each callee.
 //
-// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase4DrawEv
+// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase4DrawE12CtrDisplayNo
 //
 // Lane: asm. Retail forwards r1 into the virtual OnDraw slot at +0x50, so the
 // source form needs `OnDraw(u32)` and `Draw(u32)`; the image pins both with no
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System21ApplicationSystemBase4DrawEv()
+__asm void _ZN9NetAppLib6System21ApplicationSystemBase4DrawE12CtrDisplayNo()
 {
     IMPORT func_003124cc
     IMPORT func_003ffffc

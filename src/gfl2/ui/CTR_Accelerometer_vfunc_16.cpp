@@ -6,7 +6,7 @@
 // Retail span 0x0034e9c0..0x0034e9c8 (8 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_16Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer15EnableTransformEv()
 {
     IMPORT func_00179358
     ldr r0, [r0, #4]

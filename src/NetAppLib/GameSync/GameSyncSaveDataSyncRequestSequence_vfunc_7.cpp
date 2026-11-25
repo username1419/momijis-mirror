@@ -7,7 +7,7 @@
 // vtable slot 0x04; with the flag set it notifies the same object through slot
 // 0x08 and a zero status instead. Either path marks +0x10 and answers 1.
 //
-// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_7Ev
+// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence14OnPgl5xxResultEjj
 //
 // Lane: asm. Two different vtable slots (+0x08 with a pre-set zero third argument,
 // +0x04 with the raw value) are reached through the object kept in r0 across the
@@ -36,7 +36,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_7Ev()
+__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence14OnPgl5xxResultEjj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f04f4 // SetResultPGL5xx

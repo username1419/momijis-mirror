@@ -5,7 +5,7 @@
 // +0x340, +0x388 and +0x470 are destroyed and nulled, and the state words, floats and flags
 // at +0x138..+0x15c and +0xe8..+0xf4 are reset.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_18Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel16ReleaseResourcesEv
 //
 // Embedded asm: the eighteen unrolled `ldrne`/`cmpne` handle guards are retail's own
 // schedule, and one failed lookup keeps its assert barrier as a `DCD` `mov r0, r0` word.
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: unlink each handle pair the model holds, destroy the owned subobjects at the
 // three fixed slots, then clear the state words, floats and flags.
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_18Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel16ReleaseResourcesEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_0010f2d4

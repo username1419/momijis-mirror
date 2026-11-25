@@ -6,7 +6,7 @@
 // join view through its slot 0x10 and moves to 3, or tears the sub views down and
 // moves to 2; phases 2 and 3 repeat the park and move to 4.
 //
-// Image symbol: _ZN3App8PokeList17PokeListJoinFrame8vfunc_10Ev
+// Image symbol: _ZN3App8PokeList17PokeListJoinFrame11UpdateDrawsEv
 //
 // Lane: assembly. Retail carries five ARM nops (0xe320f000) inside the body, at
 // 0x002e9e2c, 0x002e9e4c, 0x002e9e60, 0x002e9e74 and 0x002e9e90, which armcc emits
@@ -54,7 +54,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListJoinFrame8vfunc_10Ev()
+__asm void _ZN3App8PokeList17PokeListJoinFrame11UpdateDrawsEv()
 {
     IMPORT func_002ee27c
     IMPORT func_002e0d50

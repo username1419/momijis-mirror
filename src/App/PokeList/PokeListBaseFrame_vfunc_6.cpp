@@ -3,7 +3,7 @@
 //
 // Frame slot 0x18: returns the signed byte state at +0x66.
 //
-// Image symbol: _ZN3App8PokeList17PokeListBaseFrame7vfunc_6Ev
+// Image symbol: _ZN3App8PokeList17PokeListBaseFrame6VFunc6Ev
 //
 // Lane: asm. The result is a sign-extended byte load from +0x66, while the class
 // header and every derived header that repeats the slot declare it `void`;
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListBaseFrame7vfunc_6Ev()
+__asm void _ZN3App8PokeList17PokeListBaseFrame6VFunc6Ev()
 {
     ldrsb r0, [r0, #102]
     bx lr

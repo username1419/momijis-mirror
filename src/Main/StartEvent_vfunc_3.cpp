@@ -2,7 +2,7 @@
 // Vtable slot 3. Snapshots the current system language into the byte at +0x1e, then sets
 // the config-loaded and save-data-present flags at +0x1f and +0x20 and clears +0x23.
 //
-// Image symbol: _ZN4Main10StartEvent7vfunc_3Ev
+// Image symbol: _ZN4Main10StartEvent5StartEv
 //
 // Embedded asm: the four byte stores keep retail's order and share the one r0 = 1 constant
 // across two of them, which the C++ member writes do not pin.
@@ -13,7 +13,7 @@ extern "C"
 {
 // C++ shape: this->language1e = System::GetLang(); this->flag1f = 1; this->flag23 = 0;
 // this->flag20 = 1;
-__asm void _ZN4Main10StartEvent7vfunc_3Ev()
+__asm void _ZN4Main10StartEvent5StartEv()
 {
     IMPORT func_003ffbd0
     push {r4, lr}

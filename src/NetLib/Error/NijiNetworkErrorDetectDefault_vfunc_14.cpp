@@ -3,7 +3,7 @@
 // Sets result 2 on the error object at +0x18 and tail-calls
 // NetLib::Error::NijiNetworkErrorManager::SetNetworkError (0x003f1398) with it.
 //
-// Image symbol: _ZN6NetLib5Error29NijiNetworkErrorDetectDefault8vfunc_14Ev
+// Image symbol: _ZN6NetLib5Error29NijiNetworkErrorDetectDefault13ReportResult2Ev
 //
 // Embedded asm: the setter takes the literal 2 in r1 and the second call is a `b` that keeps
 // the first call's frame, with the error object still addressed as `r4 + 0x18`.
@@ -11,7 +11,7 @@
 extern "C"
 {
 // C++ shape: m_err18.SetResult(2); m_pManager24->SetNetworkError(&m_err18);
-__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault8vfunc_14Ev()
+__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault13ReportResult2Ev()
 {
     IMPORT func_003f0bf0
     IMPORT func_003f1398

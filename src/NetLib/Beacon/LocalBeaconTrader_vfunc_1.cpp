@@ -4,7 +4,7 @@
 // manager's slot 0x10, with the 32-bit value and the float the callback received on the stack.
 // Nothing happens while no manager is bound.
 //
-// Image symbol: _ZN6NetLib6Beacon17LocalBeaconTrader7vfunc_1Ev
+// Image symbol: _ZN6NetLib6Beacon17LocalBeaconTrader7vfunc_1Ejjjjf
 //
 // Embedded asm: the two trailing arguments arrive on the stack and retail re-stages them in
 // the outgoing frame with `str` plus `vstr` around the guarded `blx` through slot 0x10.
@@ -14,7 +14,7 @@
 extern "C"
 {
 // C++ shape: if (m_pManager5978 != NULL) m_pManager5978->vfunc_4(nValue, fValue);
-__asm void _ZN6NetLib6Beacon17LocalBeaconTrader7vfunc_1Ev()
+__asm void _ZN6NetLib6Beacon17LocalBeaconTrader7vfunc_1Ejjjjf()
 {
     add r0, r0, #22528
     add r0, r0, #376

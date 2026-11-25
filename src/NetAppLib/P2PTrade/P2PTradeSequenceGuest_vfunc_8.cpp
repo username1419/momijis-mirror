@@ -7,7 +7,7 @@
 // argument block between them runs, and it is taken when the sequence sits at
 // step 10.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest7vfunc_8Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest17AdvanceToSyncStepEv
 //
 // Lane: asm. The step test arms a call block whose four register arguments are
 // zeroed and whose call is compiled out (the `mov r0, r0` barrier is what is left),
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest7vfunc_8Ev()
+__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest17AdvanceToSyncStepEv()
 {
     IMPORT func_0047ed44
     IMPORT func_0047ed88

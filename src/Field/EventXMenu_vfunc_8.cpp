@@ -5,7 +5,7 @@
 // the field menu reads back when it rebuilds a choice. vfunc_1_1 stores the same
 // kind of byte at +0x19 for the listener half of the object.
 //
-// Image symbol: _ZN5Field10EventXMenu7vfunc_8Ev
+// Image symbol: _ZN5Field10EventXMenu15SetEventCommandEh
 //
 // Lane: asm. The pinned symbol declares no parameter, so the C++ definition that
 // binds it cannot name the byte it stores: `vfunc_8(u8)` mangles to ...7vfunc_8Eh.
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field10EventXMenu7vfunc_8Ev()
+__asm void _ZN5Field10EventXMenu15SetEventCommandEh()
 {
     strb r1, [r0, #49]
     bx lr

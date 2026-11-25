@@ -5,7 +5,7 @@
 // point only performs the first half of that routine. 0x003a6640 is a second entry point of the same code, which
 // other callers branch to directly.
 //
-// Image symbol: _ZN5Field7Encount18EventSymbolEncount7vfunc_3Ev
+// Image symbol: _ZN5Field7Encount18EventSymbolEncount5StartEPv
 //
 // Lane: asm. Three separate blockers. The pinned symbol is `...vfunc_3Ev`, no parameters, while the body saves
 // r1 and hands it on, so a C++ declaration that takes that argument would rename the symbol. The body does not
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field7Encount18EventSymbolEncount7vfunc_3Ev()
+__asm void _ZN5Field7Encount18EventSymbolEncount5StartEPv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     push {r4, r5, r6, lr}

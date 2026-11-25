@@ -6,7 +6,7 @@
 // from the saved value and s0 left as the call returned it, so the epilogue
 // writes {result, argument} to +0x868 of the source record at +0x04.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_36Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope21SetCorrectionDeadZoneEf
 //
 // Embedded asm: the pin spells the argument list `Ev`, but the forwarded f32
 // arrives in s0, so a C++ declaration takes a `f32` parameter and that changes
@@ -18,7 +18,7 @@
 //   void vfunc_36(f32 value);  // slot 0x84(this, value), then the 0x00177a40 store
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_36Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope21SetCorrectionDeadZoneEf()
 {
     IMPORT func_00177a40
     push {r4, lr}

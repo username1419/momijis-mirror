@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::AnimationResourceNodeFactory::vfunc_2
+// gfl2::renderingengine::scenegraph::resource::AnimationResourceNodeFactory::CreateResourceNode
 // @ 0x0033b77c (348-byte retail span, 0x0033b77c..0x0033b8d8; the 5-word pool that
 // follows the epilogue ends it).
 // Slot 2 of the factory's table: CreateResourceNode. It takes 92 bytes (the
@@ -10,10 +10,10 @@
 // the first nested call remembers the caller's name pointer at 0x0066ed3c and the
 // counter's return to zero clears it.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory18CreateResourceNodeEP12IGLAllocatorPvi
 //
 // C++ equivalent:
-//   ResourceNode* AnimationResourceNodeFactory::vfunc_2(void* pArg1, void* pArg2, u32 arg3)
+//   ResourceNode* AnimationResourceNodeFactory::CreateResourceNode(IGLAllocator* pArg1, void* pArg2, s32 arg3)
 //   {
 //       if (pArg2 == NULL) GFL_ASSERT(0);                 // compiled out
 //       if (var_0066ed40 == 0)
@@ -41,7 +41,7 @@
 // top of it.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory18CreateResourceNodeEP12IGLAllocatorPvi()
 {
     IMPORT func_0032c0a0
     IMPORT func_00338c18

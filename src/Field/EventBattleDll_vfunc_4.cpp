@@ -1,12 +1,12 @@
 // Field::EventBattleDll vtable slot 0x10: event state machine: takes the battle-dll parameter struct at +0x18, starts the
 // battle and waits for it through the GameEventManager.
-// C++ equivalent: void Field::EventBattleDll::vfunc_4()
+// C++ equivalent: void Field::EventBattleDll::Update(void* pManager)
 
 #include <Field/EventBattleDll.h>
 
 extern "C"
 {
-__asm void _ZN5Field14EventBattleDll7vfunc_4Ev()
+__asm void _ZN5Field14EventBattleDll6UpdateEPv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_00367b24

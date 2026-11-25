@@ -4,7 +4,7 @@
 // extended work block and copies the 32 rotation quaternions of the player model (virtual
 // slot +0xf8) into it, then marks the move code as 0xf at work+0x04.
 //
-// Image symbol: _ZN5Field9MoveModel24FieldMoveCodeRideLaplace7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel24FieldMoveCodeRideLaplace17ResetMoveCodeWorkEPv
 //
 // Embedded asm: the failed block reservation survives as a four-register clear plus a
 // `mov r0, r0` barrier ahead of the copy loop, which no source form reproduces.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: FieldMoveCodePlayer::vfunc_2(pWork); copy 32 quaternions from the player
 // model into the 0x200-byte extended block; then pWork->moveCode = 0xf;
-__asm void _ZN5Field9MoveModel24FieldMoveCodeRideLaplace7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel24FieldMoveCodeRideLaplace17ResetMoveCodeWorkEPv()
 {
     IMPORT func_003aea68
     IMPORT _ZN5Field9MoveModel19FieldMoveCodePlayer7vfunc_2Ev

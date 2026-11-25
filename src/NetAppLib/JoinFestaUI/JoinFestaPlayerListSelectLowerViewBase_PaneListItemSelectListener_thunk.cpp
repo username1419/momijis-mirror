@@ -10,7 +10,7 @@
 // func_0046b508 then gets the flag byte at +0x129 combined with the data's +0x2c9
 // bit.
 //
-// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI38JoinFestaPlayerListSelectLowerViewBase26PaneListItemSelectListenerEj
+// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI38JoinFestaPlayerListSelectLowerViewBase31PaneListItemSelectListenerThunkEj
 //
 // Lane: asm. The symbol is the compiler's thunk spelling (`_ZThn204_`), the body
 // re-adjusts `this` with `sub r5, r0, #0xcc` and reaches the +0x129 flag through
@@ -47,7 +47,7 @@
 
 extern "C"
 {
-__asm void _ZThn204_N9NetAppLib11JoinFestaUI38JoinFestaPlayerListSelectLowerViewBase26PaneListItemSelectListenerEj()
+__asm void _ZThn204_N9NetAppLib11JoinFestaUI38JoinFestaPlayerListSelectLowerViewBase31PaneListItemSelectListenerThunkEj()
 {
     IMPORT func_0046eb3c
     IMPORT func_0046ea84 // getJoinFestaPlayerData

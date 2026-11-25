@@ -3,7 +3,7 @@
 // stores the file id at +0xc and the destination at +0x10, sets the armed flag at +0x14 and
 // returns true; a later call sees the flag and returns false without touching the fields.
 //
-// Image symbol: _ZN3app4tool14TwoButtonsView21DefaultResourceLoader7vfunc_2Ejj
+// Image symbol: _ZN3app4tool14TwoButtonsView21DefaultResourceLoader11RequestLoadEjj
 //
 // Embedded asm: the three stores sit between the flag test and the true return, with the result
 // register reused as the stored flag value; the C++ form sets the flag last and returns a
@@ -12,7 +12,7 @@
 extern "C"
 {
 // C++ shape: if (bArmed) return false; nFileId = fileId; nDst = dst; bArmed = true; return true;
-__asm void _ZN3app4tool14TwoButtonsView21DefaultResourceLoader7vfunc_2Ejj()
+__asm void _ZN3app4tool14TwoButtonsView21DefaultResourceLoader11RequestLoadEjj()
 {
     ldrb r3, [r0, #0x14]
     cmp r3, #0

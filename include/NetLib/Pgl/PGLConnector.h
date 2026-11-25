@@ -17,11 +17,11 @@ namespace Pgl
 class PGLConnector
 {
 public:
-    virtual ~PGLConnector();                     // +0x00 0x003eace8 _ZN6NetLib3Pgl12PGLConnector7vfunc_0Ev
+    virtual ~PGLConnector();                     // +0x00 0x003eace8 _ZN6NetLib3Pgl12PGLConnector14OnHttpResponseEPv
     virtual void vfunc_2(void);                  // +0x08 0x003eae68 _ZN6NetLib3Pgl12PGLConnector7vfunc_2Ev
-    virtual void vfunc_3(void);                  // +0x0c 0x003eb5ac _ZN6NetLib3Pgl12PGLConnector7vfunc_3Ev
-    virtual void vfunc_4(void);                  // +0x10 0x003eb530 _ZN6NetLib3Pgl12PGLConnector7vfunc_4Ev
-    virtual void vfunc_5(void);                  // +0x14 0x003eae90 _ZN6NetLib3Pgl12PGLConnector7vfunc_5Ev
+    virtual void vfunc_3(void);                  // +0x0c 0x003eb5ac _ZN6NetLib3Pgl12PGLConnectorD1Ev
+    virtual void vfunc_4(void);                  // +0x10 0x003eb530 _ZN6NetLib3Pgl12PGLConnectorD0Ev
+    virtual void vfunc_5(void);                  // +0x14 0x003eae90 _ZN6NetLib3Pgl12PGLConnector17WaitForCompletionEv
     void Initialize(CtrHeapBase * param_1, u64 param_2, s8 * param_3, u8); // 0x003e965c
     void AuthSerialCode(SimpleAddressId * param_1, s8 * param_2); // 0x003e9e08
     void UploadBattleBox(s8 * param_1, u32 param_2, u32 param_3); // 0x003ea048

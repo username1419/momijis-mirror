@@ -8,7 +8,7 @@
 // Retail span 0x004c9c74..0x004c9da8 (308 bytes, the last 8 the two literals).
 extern "C"
 {
-__asm void _ZThn128_N3app4tool16GeneralLowerView8vfunc_23EPvS2_S2_()
+__asm void _ZThn128_N3app4tool16GeneralLowerView11OnKeyActionEPvS2_S2_()
 {
     IMPORT _ZN3app4tool16CursorController11OnKeyActionEPvS2_S2_
     IMPORT func_004b5064

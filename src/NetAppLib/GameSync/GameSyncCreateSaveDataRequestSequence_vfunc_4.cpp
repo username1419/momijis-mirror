@@ -3,7 +3,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_4Ev()
+__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence13ClearListenerEv()
 {
     mov r1, #0
     str r1, [r0, #32]

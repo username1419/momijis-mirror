@@ -6,7 +6,7 @@
 // display number to the embedded cursor controller. The cursor call is a tail
 // branch, so it runs after the stack frame is released.
 //
-// Image symbol: _ZN3app4tool16GeneralLowerView8vfunc_14Ei
+// Image symbol: _ZN3app4tool16GeneralLowerView4DrawEi
 //
 // Lane: asm. The six-argument call materialises its two stack words in r1/r2 with
 // `stm sp, {r1, r2}` and loads the 2D utility through r0 in two steps; armcc
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool16GeneralLowerView8vfunc_14Ei()
+__asm void _ZN3app4tool16GeneralLowerView4DrawEi()
 {
     IMPORT func_00318c54
     IMPORT _ZN3app4tool16CursorController6OnDrawEi

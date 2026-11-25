@@ -6,7 +6,7 @@
 // Retail span 0x0033a354..0x0033a504 (432 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26LocatorResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26LocatorResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_0032c0a0
     IMPORT func_00337e2c

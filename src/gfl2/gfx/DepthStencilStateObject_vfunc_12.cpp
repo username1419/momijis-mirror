@@ -4,7 +4,7 @@
 // aStencilZFailOp (+0x26) and aStencilZPassOp (+0x28) that receives r2, r3 and
 // the stack argument. No bounds check, so the caller owns the face value.
 //
-// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject8vfunc_12Ev
+// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject12SetStencilOpEjhhh
 //
 // Lane: asm. Four arguments arrive in r1/r2/r3 and on the stack while the pin
 // spells none; include/gfl2/gfx/DepthStencilStateObject.h names the slot
@@ -21,7 +21,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx23DepthStencilStateObject8vfunc_12Ev()
+__asm void _ZN4gfl23gfx23DepthStencilStateObject12SetStencilOpEjhhh()
 {
     push {r4, r5, r6}
     add r6, r0, #36

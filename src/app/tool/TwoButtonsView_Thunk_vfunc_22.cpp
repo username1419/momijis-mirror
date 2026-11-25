@@ -5,7 +5,7 @@
 // clears it, kind 1 sets it, and both go through vtable slot 2 of the object at
 // +0x9c; anything else returns 1 unhandled.
 //
-// Image symbol: _ZThn128_N3app4tool14TwoButtonsView8vfunc_22Ei
+// Image symbol: _ZThn128_N3app4tool14TwoButtonsView24NotifyCursorIndexChangedEi
 //
 // Lane: asm. retail duplicated the body of _ZN3app4tool14TwoButtonsView8vfunc_22Ei
 // (0x002f771c) into this adjustor thunk instead of branching to it, so the thunk is
@@ -13,7 +13,7 @@
 // C++ definition with the UIInputListener base would emit.
 extern "C"
 {
-__asm void _ZThn128_N3app4tool14TwoButtonsView8vfunc_22Ei()
+__asm void _ZThn128_N3app4tool14TwoButtonsView24NotifyCursorIndexChangedEi()
 {
     sub r2, r0, #0x80
     cmp r1, #0

@@ -6,7 +6,7 @@
 // either advance, fall back to state 3 or 5, or report the failure through the error
 // virtuals at +0x00 and +0x10.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_2Ev
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence6UpdateEv
 //
 // Embedded asm: the state dispatch is a `ldrcc pc` jump table emitted inside the span next
 // to the allocation size literal, which a C++ switch does not place the same way.
@@ -18,7 +18,7 @@ extern "C"
 // C++ shape: switch on the state word at +0x14. State 0 fills the save record and starts
 // the upload; the later states poll the validation and request results, then advance or
 // report the error.
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_2Ev()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence6UpdateEv()
 {
     IMPORT _ZdlPv
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

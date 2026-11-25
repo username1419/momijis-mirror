@@ -5,7 +5,7 @@
 // words, then hand any failing nn::Result to
 // nn::os::CTR::detail::HandleInternalError. Runs once per thread start.
 //
-// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds7vfunc_5Ev
+// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds5StartEj
 //
 // Lane: asm, arity. Retail reads the requested stack size from r1, but the pin is
 // the no-parameter spelling `...7vfunc_5Ev`, and
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl26thread16ThreadAdapter3ds7vfunc_5Ev()
+__asm void _ZN4gfl26thread16ThreadAdapter3ds5StartEj()
 {
     IMPORT _ZN4gfl26thread5Event10InitializeEv
     IMPORT _ZN2nn2os6Thread25TryInitializeAndStartImplERKNS0_8TypeInfoEPFvjEPKvjiib

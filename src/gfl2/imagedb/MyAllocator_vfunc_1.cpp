@@ -4,7 +4,7 @@
 // Free slot: biases `this` onto the heap sub-object at +0x4 and continues into the
 // free routine that starts at 0x00175ff8, the very next function in retail.
 //
-// Image symbol: _ZN4gfl27imagedb11MyAllocator7vfunc_1Ev
+// Image symbol: _ZN4gfl27imagedb11MyAllocator7vfunc_1EPv
 //
 // Lane: asm. The tail branch to 0x00175ff8 was relaxed by armlink into the NOP
 // encoding 0xe1a00000 (`mov r0, r0`), so the two words are the whole body and the
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl27imagedb11MyAllocator7vfunc_1Ev()
+__asm void _ZN4gfl27imagedb11MyAllocator7vfunc_1EPv()
 {
     add r0, r0, #4
     mov r0, r0

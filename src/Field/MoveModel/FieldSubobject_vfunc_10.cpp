@@ -6,7 +6,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldSubobject8vfunc_10Ev()
+__asm void _ZN5Field9MoveModel14FieldSubobject9IsVisibleEv()
 {
     push {r4, lr}
     ldr r0, [r0, #160]

@@ -12,7 +12,7 @@
 // FieldMoveModelPlayer overrides this slot with its own animation bookkeeping
 // (src/Field/MoveModel/FieldMoveModelPlayer_vfunc_20.cpp).
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_20Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel15UpdateAnimationEv
 //
 // Embedded asm: the pin spells the slot with no arguments (`...8vfunc_20Ev`) while
 // retail reads r1 into r7 on entry and passes it to func_004c0af0/func_004c09e0
@@ -43,7 +43,7 @@ extern "C"
 //   func_00420220(m_pCharaModelF8);
 //   tick m_countdown148 at +0x148, clearing +0x138/+0x14c when it reaches zero
 //   ...
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_20Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel15UpdateAnimationEv()
 {
     IMPORT func_00420220
     IMPORT func_0042a378

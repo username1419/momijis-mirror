@@ -6,7 +6,7 @@
 // Retail span 0x0033524c..0x0033526c (32 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMotData7vfunc_7Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMotData7HasDataEv()
 {
     push {r4, lr}
     ldr r1, [r0]

@@ -5,7 +5,7 @@
 // +0x14 and keeps the index when every slot reports true. The matches are appended after the
 // count at ExtendData+0x18.
 //
-// Image symbol: _ZN8PokeTool11PokemonSort7vfunc_3Ev
+// Image symbol: _ZN8PokeTool11PokemonSort17FilterByLocalAreaEj
 //
 // Lane: asm. The body reads r1 (the per-call context passed to func_004c2fa0 /
 // func_004c30e0) while the pin spells no parameters, and the span also holds a second function
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8PokeTool11PokemonSort7vfunc_3Ev()
+__asm void _ZN8PokeTool11PokemonSort17FilterByLocalAreaEj()
 {
     IMPORT func_004c2fa0
     IMPORT func_004c30e0

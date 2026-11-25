@@ -7,7 +7,7 @@
 // unless argument 2 is 0 and the call is only a range probe; a granted request
 // stores the serial id at +0x2c.
 //
-// Image symbol: _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence7vfunc_2Ev
+// Image symbol: _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence15RequestDataBodyEji
 //
 // Embedded asm: the two range bounds are tested with a `cmp`/`cmpcs` pair and the
 // failure store at +0x1c is shared by three branches, the condition-code schedule
@@ -23,7 +23,7 @@
 //   else m_state = 4;
 extern "C"
 {
-__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence7vfunc_2Ev()
+__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence15RequestDataBodyEji()
 {
     IMPORT func_00476484
     IMPORT func_004764ac

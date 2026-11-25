@@ -5,7 +5,7 @@
 // NexMatchmakeListener subobject at +0xc of the primary, so the load from -12 recovers
 // the primary object before the tail call to func_004125f8.
 //
-// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_5Ev
+// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi19NotifyConnectFailedEPv
 //
 // Embedded asm: adjustor thunk; the `ldr r0,[r0,#-12]` step moves `this` back to the
 // primary object, and a C++ member call would name the primary's symbol instead.
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_5Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi19NotifyConnectFailedEPv()
 {
     IMPORT func_004125f8
     ldr	r0, [r0, #-12]

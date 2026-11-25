@@ -5,7 +5,7 @@
 // blend value to 0.0f, then enables the layer by tail-calling the shared helper at 0x003ff384
 // with 1.
 //
-// Image symbol: _ZN6System6Skybox5Cloud7vfunc_2EPv
+// Image symbol: _ZN6System6Skybox5Cloud6CreateEPv
 //
 // Embedded asm: each command-list call re-stages its two extra arguments on the stack with
 // `stm sp, {..}`, and the enable call is a tail branch after the frame is popped.
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: build the vertex and index buffers from the descriptor, set the command-list
 // argument and blend value, then enable the layer through 0x003ff384.
-__asm void _ZN6System6Skybox5Cloud7vfunc_2EPv()
+__asm void _ZN6System6Skybox5Cloud6CreateEPv()
 {
     IMPORT func_003feed0
     IMPORT func_003fef2c

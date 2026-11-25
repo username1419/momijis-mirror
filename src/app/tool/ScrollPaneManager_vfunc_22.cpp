@@ -15,7 +15,7 @@
 // Retail span 0x002fb704..0x002fb71c (24 bytes).
 extern "C"
 {
-__asm void _ZN3app4tool17ScrollPaneManager8vfunc_22Ev()
+__asm void _ZN3app4tool17ScrollPaneManager17SetCursorPositionEii()
 {
     ldrb r3, [r0, #308]
     cmp r3, #0

@@ -4,7 +4,7 @@
 // Draw slot 0x74: button handler for the cursor device. Trigger 0x10 starts the
 // selected action when the cursor is below six, trigger 0x20 starts action 7.
 //
-// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_29Ev
+// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw15OnButtonTriggerEPN4gfl22ui6ButtonE
 //
 // Lane: asm. The pin declares no parameter while r1 is the button object the
 // body tests, and the bounded cursor compare folds into `movls`/`blls`.
@@ -30,7 +30,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_29Ev()
+__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw15OnButtonTriggerEPN4gfl22ui6ButtonE()
 {
     IMPORT func_002df484
     IMPORT func_004a8b9c

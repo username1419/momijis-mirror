@@ -7,7 +7,7 @@
 // the listener and the app heap; it returns 1 once that teardown is complete and 0
 // while a step is still pending.
 //
-// Image symbol: _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence8vfunc_10Ev
+// Image symbol: _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence12UpdateCancelEv
 //
 // Embedded asm: adjustor thunk; the body is the +8-adjusted copy and cannot be
 // written in C++ without emitting the primary object's symbol.
@@ -15,7 +15,7 @@
 // C++ shape: same body as vfunc_10 with every member offset shifted by 8.
 extern "C"
 {
-__asm void _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence8vfunc_10Ev()
+__asm void _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence12UpdateCancelEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet24boss11BossManagerEE11GetInstanceEv
     IMPORT func_0041bf9c

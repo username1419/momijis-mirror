@@ -6,7 +6,7 @@
 // to NetLib::Error::NijiNetworkErrorManager, then notifies the response listener at
 // +0x20 through its slot +0x4. Either way it marks the request cancelled (+0x10).
 //
-// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence14OnPgl5xxResultEjj
 //
 // Embedded asm: the pin spells the slot with no parameters (`...7vfunc_6Ev`) while
 // the body consumes the third argument in r2 (the PGL result word, moved to r5 and
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_6Ev()
+__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence14OnPgl5xxResultEjj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f04f4

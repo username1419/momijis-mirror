@@ -1,11 +1,11 @@
 // vtable slot 0x2c: resets +0x20 and installs the panel vptr + id at +0x18
-// C++ equivalent: void Field::EventFieldmapOpen::vfunc_11(u32 id)
+// C++ equivalent: void Field::EventFieldmapOpen::SetWaitAsyncProcess()
 
 #include <Field/EventFieldmapOpen.h>
 
 extern "C"
 {
-__asm void _ZN5Field17EventFieldmapOpen8vfunc_11Ev()
+__asm void _ZN5Field17EventFieldmapOpen19SetWaitAsyncProcessEv()
 {
     ldr	r2, [pc, #20]
     mov	r1, #0

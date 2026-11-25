@@ -177,7 +177,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent6UpdateEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT __aeabi_memcpy4

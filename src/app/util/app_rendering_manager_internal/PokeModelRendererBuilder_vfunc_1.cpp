@@ -8,7 +8,7 @@
 // with operator delete. It runs when the rendering manager replaces the model
 // renderer it registered.
 //
-// Image symbol: _ZN3app4util30app_rendering_manager_internal24PokeModelRendererBuilder7vfunc_1Ev
+// Image symbol: _ZN3app4util30app_rendering_manager_internal24PokeModelRendererBuilder7ReleaseEv
 //
 // Embedded asm: destructor slot with two shapes C++ cannot reproduce. Retail
 // stores a fixed vptr pool literal (no `_ZTV` region exists), and the
@@ -19,7 +19,7 @@ extern "C"
 {
 // C++ shape: store the vptr 0x006470dc, free the model and the work block at
 // +0x04/+0x08, then operator delete(this).
-__asm void _ZN3app4util30app_rendering_manager_internal24PokeModelRendererBuilder7vfunc_1Ev()
+__asm void _ZN3app4util30app_rendering_manager_internal24PokeModelRendererBuilder7ReleaseEv()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     IMPORT _ZdlPv

@@ -5,7 +5,7 @@
 // and starts that page's animation, reporting 0 when a page was selected and 1
 // when the press matched nothing (or the view was already busy).
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_23Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView11OnKeyActionEPN4gfl22ui6ButtonEPvS6_
 //
 // Lane: asm. Both the pressed mask and the second key object arrive in r1/r2
 // (`mov r6, r1`, `mov r7, r2`, then func_004b5064 / func_004b47e0) while the
@@ -38,7 +38,7 @@
 //     }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_23Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView11OnKeyActionEPN4gfl22ui6ButtonEPvS6_()
 {
     IMPORT func_004b5064
     IMPORT func_002f326c

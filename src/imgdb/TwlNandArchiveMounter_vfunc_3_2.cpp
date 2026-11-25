@@ -5,7 +5,7 @@
 // of the global block at 0x0069ce54, turns a negative nn::Result into
 // nn::err::CTR::ThrowFatalErrAll, and clears the flag.
 //
-// Image symbol: _ZN5imgdb21TwlNandArchiveMounter9vfunc_3_2Ev
+// Image symbol: _ZN5imgdb21TwlNandArchiveMounter9Unmount_2Ev
 //
 // Embedded asm: adjustor thunk over the +0x4 base view, plus the `mov r1, pc`
 // that passes a return address to the fatal-error call.
@@ -16,7 +16,7 @@
 // checked and thrown as a fatal error.
 extern "C"
 {
-__asm void _ZN5imgdb21TwlNandArchiveMounter9vfunc_3_2Ev()
+__asm void _ZN5imgdb21TwlNandArchiveMounter9Unmount_2Ev()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT func_0016d03c

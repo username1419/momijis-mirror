@@ -2,7 +2,7 @@
 // 0x00432954..0x0043295c, 8 bytes), vtable slot 0x10.
 // Constant override: clears r0 and returns, so the slot answers false.
 //
-// Image symbol: _ZN8NetEvent10FatalError15FatalErrorEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent10FatalError15FatalErrorEvent6UpdateEv
 //
 // Embedded asm: the 8-byte span holds exactly the zero load and the return, the whole
 // body, with no frame around it.
@@ -11,7 +11,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10FatalError15FatalErrorEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent10FatalError15FatalErrorEvent6UpdateEv()
 {
     mov r0, #0
     bx lr

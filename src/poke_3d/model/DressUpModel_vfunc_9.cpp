@@ -6,13 +6,13 @@
 // 2 for the caller's sixth argument on the first child only, and then runs the
 // same update on itself through BaseModel::vfunc_9.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel7vfunc_9Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel35ChangeAnimationSmoothByResourceNodeEPvjS2_jj
 //
 // Lane: asm. The float argument stays live in s16 across the whole body
 // (`vpush {d8}`, `vldr s16, [sp, #56]`) and is re-spilled into [sp] before each
 // call, and both null tests carry retail's `nop` filler between `cmp` and
 // `beq`, which a source-level `if` does not emit. The final call is written as
-// `bl _ZN7poke_3d5model9BaseModel7vfunc_9Ev` with the caller's frame already
+// `bl _ZN7poke_3d5model9BaseModel35ChangeAnimationSmoothByResourceNodeEPvjS2_jj` with the caller's frame already
 // rebuilt, so the argument marshal order is retail's.
 //
 // C++ equivalent:
@@ -33,9 +33,9 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel7vfunc_9Ev()
+__asm void _ZN7poke_3d5model12DressUpModel35ChangeAnimationSmoothByResourceNodeEPvjS2_jj()
 {
-    IMPORT _ZN7poke_3d5model9BaseModel7vfunc_9Ev
+    IMPORT _ZN7poke_3d5model9BaseModel35ChangeAnimationSmoothByResourceNodeEPvjS2_jj
     IMPORT func_004c203c
     IMPORT func_004c239c
     push {r4, r5, r6, r7, r8, r9, sl, fp, lr}
@@ -85,7 +85,7 @@ L_00421580
     mov r1, r9
     mov r0, r8
     str r7, [sp, #4]
-    bl _ZN7poke_3d5model9BaseModel7vfunc_9Ev
+    bl _ZN7poke_3d5model9BaseModel35ChangeAnimationSmoothByResourceNodeEPvjS2_jj
     add sp, sp, #12
     vpop {d8}
     pop {r4, r5, r6, r7, r8, r9, sl, fp, pc}

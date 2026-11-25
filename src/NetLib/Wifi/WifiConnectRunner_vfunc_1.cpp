@@ -4,7 +4,7 @@
 // it), shuts the connection objects at +0x44 and +0x38 down through their helpers, clears the
 // word at +0x1b8 of the object at +0x3c, sets the result word at +0x34 to -1 and returns this.
 //
-// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunner7vfunc_1Ev
+// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunnerD1Ev
 //
 // Embedded asm: the three vptrs are fixed pool literals with no relocatable _ZTV, and the
 // `stm r3, {r0, r2}` pair writes the +0x4 and +0x8 slots from one base.
@@ -13,7 +13,7 @@ extern "C"
 {
 // C++ shape: install the group's vptrs, tear the connection handles down, zero the timer word,
 // set the result to -1 and return this.
-__asm void _ZN6NetLib4Wifi17WifiConnectRunner7vfunc_1Ev()
+__asm void _ZN6NetLib4Wifi17WifiConnectRunnerD1Ev()
 {
     IMPORT func_0041dfdc
     IMPORT func_0041eb30

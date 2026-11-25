@@ -3,7 +3,7 @@
 // Starts the field helper at +0x18 (0x00403234), clears the state word at +0x8 and stores the
 // timer word the helper returns at +0x1c.
 //
-// Image symbol: _ZN8NetEvent9PhotoView14PhotoViewEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent9PhotoView14PhotoViewEvent5StartEv
 //
 // Embedded asm: the clear and the timer store share the pre-indexed `str r1, [r4, #8]!`, so
 // both go through one advanced base register after the call.
@@ -11,7 +11,7 @@
 extern "C"
 {
 // C++ shape: u32 timer = m_p18.Start(); m_state08 = 0; m_timer1c = timer;
-__asm void _ZN8NetEvent9PhotoView14PhotoViewEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent9PhotoView14PhotoViewEvent5StartEv()
 {
     IMPORT func_00403234
     push {r4, lr}

@@ -18,7 +18,7 @@ class FileThread
 {
 public:
     virtual ~FileThread();                       // +0x00 0x0034336c _ZN4gfl22fs10FileThreadD1Ev
-    virtual void vfunc_2(void);                  // +0x08 0x00342b40 _ZN4gfl22fs10FileThread7vfunc_2Ev
+    virtual void vfunc_2(void);                  // +0x08 0x00342b40 _ZN4gfl22fs10FileThread3RunEv
     void HandleArcFileOpen(FileThread * fileThread, u8); // 0x00342374
     void HandleArcFileClose(u8, u8);             // 0x0034252c
     void HandleElemType1(FileThread * param_1, u8); // 0x00342730

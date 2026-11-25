@@ -4,7 +4,7 @@
 // vtable slot +0x8: constant true. No state is read, no call is made and the
 // argument registers are left alone.
 //
-// Image symbol: _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent7vfunc_2Ev
+// Image symbol: _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent7IsReadyEv
 //
 // Lane: asm. The bytes are the plain leaf (`mov r0, #1` / `bx lr`) that
 // `return true;` gives, so what blocks a conversion is only that the class has no
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent7vfunc_2Ev()
+__asm void _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent7IsReadyEv()
 {
     mov r0, #1
     bx lr

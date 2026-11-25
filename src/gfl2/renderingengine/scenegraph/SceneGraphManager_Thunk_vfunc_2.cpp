@@ -4,7 +4,7 @@
 // sub-object at +8, so the flag word sits at this+0x7c: it toggles bit 0, then releases every
 // entry of the release bucket the singleton at 0x0066efcc selects and clears the bucket count.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph17SceneGraphManager7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph17SceneGraphManager18ReleaseDisplayListEv
 //
 // Embedded asm: pointer-adjustor thunk; the body is the +8-adjusted copy, reads the singleton
 // through a literal pool word and cannot be written in C++ without the primary object's symbol.
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph17SceneGraphManager7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph17SceneGraphManager18ReleaseDisplayListEv()
 {
     IMPORT func_003327dc
     push {r4, r5, r6, lr}

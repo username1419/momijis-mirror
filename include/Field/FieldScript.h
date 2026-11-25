@@ -33,7 +33,7 @@ namespace Field
         {
         public:
             virtual ~ScriptObject();
-            virtual void vfunc_6();   // 0x0015ae78, PawnBase's step slot for every script pawn
+            virtual void Setup(void* pSource, int size);   // 0x0015ae78, PawnBase's step slot for every script pawn
 
         protected:
             u8 m_unk4[0x44];        // 0x4
@@ -55,7 +55,7 @@ namespace Field
         {
         public:
             virtual ~RegularObject();
-            virtual void vfunc_6();   // 0x00382f98, the object's script step
+            virtual void Setup(void* pSource, int size);   // 0x00382f98, the object's script step
 
         private:
             u8 m_unkA0[0x10];       // 0xa0

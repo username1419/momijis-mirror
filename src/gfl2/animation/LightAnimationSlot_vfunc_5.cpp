@@ -7,7 +7,7 @@
 // fills that set's eleven tracks from the entry's quantised SRT channels. The channel count selects
 // the handler through a jump table.
 //
-// Image symbol: _ZN4gfl29animation18LightAnimationSlot7vfunc_5Ev
+// Image symbol: _ZN4gfl29animation18LightAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE
 //
 // Embedded asm: the quantised-channel switch is a jump table of absolute targets and the SRT maths
 // keeps retail's VFP register schedule.
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: clear the 32 set counts, match each light entry's name against the model's light
 // sets, then fill the eleven tracks of the matched record from the entry's channel block.
-__asm void _ZN4gfl29animation18LightAnimationSlot7vfunc_5Ev()
+__asm void _ZN4gfl29animation18LightAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT func_00100c78
     IMPORT func_00117514

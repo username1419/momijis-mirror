@@ -36,7 +36,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent30JoinFestaAttractionRetireEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent30JoinFestaAttractionRetireEvent6UpdateEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta26JoinFestaAttractionManagerEE11GetInstanceEv
     IMPORT func_0039a044

@@ -5,7 +5,7 @@
 // r0..r3, the flag byte at +0x19, the size at +0x14 and the tag at +0x18 in the stack frame, then
 // returns 1. Any other state returns 0 without touching the buffer.
 //
-// Image symbol: _ZN3app4util23AppUtilFileControlState7vfunc_5Ev
+// Image symbol: _ZN3app4util23AppUtilFileControlState8FileLoadEv
 //
 // Embedded asm: the six-argument call builds its stack frame by hand, and the closed path ends in
 // a zero-register barrier no source form reproduces.
@@ -14,7 +14,7 @@ extern "C"
 {
 // C++ shape: guard on the load id and the sub-state, free the old buffer, issue the file load,
 // then report success.
-__asm void _ZN3app4util23AppUtilFileControlState7vfunc_5Ev()
+__asm void _ZN3app4util23AppUtilFileControlState8FileLoadEv()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     IMPORT func_0030e440

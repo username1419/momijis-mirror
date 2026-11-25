@@ -7,7 +7,7 @@
 // word; the answer is the first byte after the last header, sixteen bytes on
 // from the header base.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData7GetDataEj
 //
 // Lane: asm. Same counted walk as GfBinaryTexData::vfunc_3 (0x00335510), where
 // every source form was tried: armcc schedules `add r0,r0,#8` before
@@ -16,7 +16,7 @@
 // `cmp r1,r2; bhi`.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData7GetDataEj()
 {
     ldr r2, [r0, #12]
     cmp r2, r1

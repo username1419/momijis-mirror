@@ -7,7 +7,7 @@
 // frames 0, speed 1) once the factor leaves its range or the frame counter reaches
 // the speed. Other modes only run the update.
 //
-// Image symbol: _ZN6System6Skybox9CloudySky7vfunc_4EPv
+// Image symbol: _ZN6System6Skybox9CloudySky6UpdateEPv
 //
 // Lane: asm. Retail tests the mode-2 factor through its bit pattern, comparing the
 // integer in r2 against 0x3f800000, and hoists both reset constants (mode and
@@ -54,7 +54,7 @@ namespace System
 {
 namespace Skybox
 {
-__asm void CloudySky::vfunc_4(void* pDrawContext)
+__asm void CloudySky::Update(void* pDrawContext)
 {
     IMPORT func_003fec30
     IMPORT func_00429c50

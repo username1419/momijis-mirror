@@ -7,7 +7,7 @@
 // reported through NijiNetworkErrorManager and passed to slot +0x4. Either way
 // the done flag at +0x10 is set last.
 //
-// Image symbol: _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence14OnPgl5xxResultEjj
 //
 // Lane: asm. The error path carries two `nop` pairs and a `mov r0, r0` where
 // retail's inlined assert/get-instance sequence was compiled out, pads armcc
@@ -32,7 +32,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_6Ev()
+__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence14OnPgl5xxResultEjj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f04f4

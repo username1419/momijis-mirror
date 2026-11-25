@@ -6,7 +6,7 @@
 // into poke_3d::model::BaseModel::vfunc_22 at 0x004c2170, which returns true when
 // the animation controller at +0x20 is NULL and bit 0 of its +0x81 byte otherwise.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_22Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel16IsUpdateEnabledAEv
 //
 // Embedded asm: the 0xd8-stride address arithmetic is an `add`/`lsl` chain that ends
 // in a fall-through, not a branch, into the base implementation.
@@ -20,7 +20,7 @@
 // }
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_22Ev()
+__asm void _ZN7poke_3d5model12DressUpModel16IsUpdateEnabledAEv()
 {
     IMPORT func_004c239c
     push {r4, r5, r6, lr}

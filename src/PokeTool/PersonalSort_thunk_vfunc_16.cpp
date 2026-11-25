@@ -6,7 +6,7 @@
 // slot, then reapplies the base conversion to the result of func_004ab044 and returns only its
 // low byte.
 //
-// Image symbol: _ZThn4292_N8PokeTool12PersonalSort8vfunc_16Ev
+// Image symbol: _ZThn4292_N8PokeTool12PersonalSort16GetParam20_ThunkEj
 //
 // Lane: asm. The body is the compiler's own virtual thunk form: a `this` adjustment, a
 // vtable-base test (`tst r3, #1` / `ldr r2, [r2, #224]`) and an indirect branch through the
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn4292_N8PokeTool12PersonalSort8vfunc_16Ev()
+__asm void _ZThn4292_N8PokeTool12PersonalSort16GetParam20_ThunkEj()
 {
     IMPORT func_004ab044
     sub r0, r0, #4096

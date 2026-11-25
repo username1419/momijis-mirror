@@ -6,7 +6,7 @@
 // records the outcome at +0x2c. On success it stores the mode at +0x24, sets +0x20 and returns
 // true; otherwise it returns false.
 //
-// Image symbol: _ZN4gfl22fs11ExtSaveFile7vfunc_2Ev
+// Image symbol: _ZN4gfl22fs11ExtSaveFile4OpenEv
 //
 // Embedded asm: two arguments arrive in r1/r2 on top of `this`, and the mode mapping is a
 // `cmp`/`moveq` chain whose unmatched case is a zero-register barrier.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: close any open file, map the mode to the CTR mode, clear the four fields, open the
 // file and store the mode on success.
-__asm void _ZN4gfl22fs11ExtSaveFile7vfunc_2Ev()
+__asm void _ZN4gfl22fs11ExtSaveFile4OpenEv()
 {
     IMPORT _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem11TryOpenFileEPPvPKwj
     IMPORT func_003434f8

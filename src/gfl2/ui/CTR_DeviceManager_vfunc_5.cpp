@@ -9,7 +9,7 @@
 // CTR_Gyroscope is constructed from the two blocks and func_0034de28 adds it to
 // the device manager.
 //
-// Image symbol: _ZN4gfl22ui17CTR_DeviceManager7vfunc_5Ev
+// Image symbol: _ZN4gfl22ui17CTR_DeviceManager15CreateGyroscopeEPvi
 //
 // Embedded asm: the pin spells the argument list `Ev`, but retail keeps the heap
 // in r1 and the index in r2, so a C++ declaration needs both parameters and that
@@ -21,7 +21,7 @@
 //                                                       // then func_0034de28
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_DeviceManager7vfunc_5Ev()
+__asm void _ZN4gfl22ui17CTR_DeviceManager15CreateGyroscopeEPvi()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_00177764

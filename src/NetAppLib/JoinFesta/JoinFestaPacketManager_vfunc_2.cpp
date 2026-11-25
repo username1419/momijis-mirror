@@ -8,7 +8,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_2Ev()
+__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager17NotifyNetworkModeEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_003e3660

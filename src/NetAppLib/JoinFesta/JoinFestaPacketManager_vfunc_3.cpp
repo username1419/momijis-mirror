@@ -6,7 +6,7 @@
 // with the two id words the caller passes, and then handed to the personal-data
 // store, which may forward it on (0x0048ea78).
 //
-// Image symbol: _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_3Ev
+// Image symbol: _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager20OnPersonalDataPacketEPNS0_19JoinFestaPacketDataEjj
 //
 // Lane: asm. Both of the body's calls build their arguments in one 20-byte
 // stack block that is written twice with different field subsets (`stm sp,{r1,
@@ -29,7 +29,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_3Ev()
+__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager20OnPersonalDataPacketEPNS0_19JoinFestaPacketDataEjj()
 {
     IMPORT _ZN7gflnet27friends13FriendManager11GetInstanceEv
     IMPORT func_0041eb80

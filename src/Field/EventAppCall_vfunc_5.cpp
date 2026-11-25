@@ -4,7 +4,7 @@
 // set (pointer and flag both cleared), and the one at +0xa0 when it is non-null. Both go back through
 // gfl2::heap::GflHeapFreeMemoryBlock.
 //
-// Image symbol: _ZN5Field12EventAppCall7vfunc_5Ev
+// Image symbol: _ZN5Field12EventAppCall6FinishEv
 //
 // Embedded asm: both releases rejoin at one epilogue and share a single zero register for the cleared
 // pointer, the flag byte and the slot at +0xa0, which a C++ body keeps in separate stores.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: if (m_flag24 != 0) { FreeBlock(m_pBuffer20); m_pBuffer20 = NULL; m_flag24 = 0; }
 //            if (m_pBufferA0 != NULL) { FreeBlock(m_pBufferA0); m_pBufferA0 = NULL; }
-__asm void _ZN5Field12EventAppCall7vfunc_5Ev()
+__asm void _ZN5Field12EventAppCall6FinishEv()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     push	{r4, r5, r6, lr}

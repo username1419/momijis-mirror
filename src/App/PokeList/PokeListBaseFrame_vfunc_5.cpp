@@ -2,7 +2,7 @@
 // loader, allocations) once vfunc_9 reports done.
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListBaseFrame7vfunc_5Ev()
+__asm void _ZN3App8PokeList17PokeListBaseFrame7EndFuncEv()
 {
     IMPORT func_002e9f0c
     IMPORT func_002ee5a8

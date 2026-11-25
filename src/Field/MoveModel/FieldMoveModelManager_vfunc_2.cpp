@@ -5,7 +5,7 @@
 // attached (chosen by +0x490 and +0x494, both gated on the CharaModel factory having that
 // model loaded) or slot 1 is cleared when neither flag is set.
 //
-// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager10UpdateWalkEv
 //
 // Embedded asm: the two factory checks keep their assert barrier as `DCD`-encoded `mov r0,
 // r0` words, and the two subobject ids stay in registers across the whole loop.
@@ -17,7 +17,7 @@ extern "C"
 // C++ shape: for each of the 0x23 slots, skip models without a loaded base, call slot
 // +0x4c, then attach subobject 0x87 or 0x79 when the factory has it loaded, or clear
 // subobject 1 otherwise.
-__asm void _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel21FieldMoveModelManager10UpdateWalkEv()
 {
     IMPORT func_003aa164
     IMPORT func_003b3b28

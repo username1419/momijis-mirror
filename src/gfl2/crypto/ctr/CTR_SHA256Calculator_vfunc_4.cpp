@@ -14,7 +14,7 @@
 // Retail span 0x00366dd8..0x00366e14 (60 bytes).
 extern "C"
 {
-__asm void _ZN4gfl26crypto3ctr20CTR_SHA256Calculator7vfunc_4Ev()
+__asm void _ZN4gfl26crypto3ctr20CTR_SHA256Calculator10BeginAsyncEPvS3_j()
 {
     IMPORT func_00366d7c
     IMPORT func_00366c90

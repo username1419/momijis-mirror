@@ -5,7 +5,7 @@
 // primary object's slot +0x20 whether input is blocked, tests the byte at +0xe4
 // and, when both allow it, resets the animation object at +0xd0 to state 0.
 //
-// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_28Ev
+// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView31PaneListItemSelectListenerThunkEj
 //
 // Lane: asm. Non-virtual thunk: the `_ZThn204_` prefix, the `sub r4, r0, #204`
 // adjust, the `ldr r0,[r0,#-204]` reload of the primary object, the `cmn r0,#1`
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn204_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_28Ev()
+__asm void _ZThn204_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView31PaneListItemSelectListenerThunkEj()
 {
     push {r4, r5, r6, lr}
     sub r4, r0, #204

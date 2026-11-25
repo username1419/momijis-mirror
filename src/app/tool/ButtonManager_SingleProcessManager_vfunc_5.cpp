@@ -3,7 +3,7 @@
 // query at the given vtable slot reports the current widget, else -1.
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager20SingleProcessManager7vfunc_5Ev()
+__asm void _ZN3app4tool13ButtonManager20SingleProcessManager19GetSelectedButtonIdEv()
 {
     push {r4, lr}
     mov r4, r0

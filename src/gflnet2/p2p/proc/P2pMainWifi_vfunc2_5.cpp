@@ -6,7 +6,7 @@
 // matched flag at 0x0066ecf6, then the call is tail-branched to slot 3 of the object at
 // primary +0x20.
 //
-// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi8vfunc2_5Ev
+// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi21NotifyMatchmakeResultEPvi
 //
 // Embedded asm: adjustor thunk; the `sub r5,r0,#0x24` step and the `ldr`/`bx` tail call
 // through table slot +0xc cannot be written in C++ without emitting the primary
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc11P2pMainWifi8vfunc2_5Ev()
+__asm void _ZN7gflnet23p2p4proc11P2pMainWifi21NotifyMatchmakeResultEPvi()
 {
     IMPORT func_00288464
     push    {r4, r5, r6, lr}

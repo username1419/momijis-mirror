@@ -6,7 +6,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_26Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel18CopyPositionToNodeEi()
 {
     IMPORT func_0010f9f4
     IMPORT func_004c1acc

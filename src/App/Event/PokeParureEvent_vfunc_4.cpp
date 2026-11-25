@@ -9,7 +9,7 @@
 // binds the party member index at +0x34 and restarts the machine; state 4 stamps
 // the mode into the party block's byte at +0x19 and reports done.
 //
-// Image symbol: _ZN3App5Event15PokeParureEvent7vfunc_4Ev
+// Image symbol: _ZN3App5Event15PokeParureEvent6UpdateEPv
 //
 // Lane: asm, repin-needed. The pin spells no parameters while the body passes the
 // caller's r1 to func_004bf518 as its game manager and forwards the caller's r2
@@ -87,7 +87,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event15PokeParureEvent7vfunc_4Ev()
+__asm void _ZN3App5Event15PokeParureEvent6UpdateEPv()
 {
     IMPORT func_004aedd8 // CoreParam::IsEgg
     IMPORT func_00403108

@@ -9,7 +9,7 @@
 // call's arguments before the descriptor stores, so the clear is the last thing
 // that happens.
 //
-// Image symbol: _ZN4gfl23gfx16BlendStateObject7vfunc_2Ev
+// Image symbol: _ZN4gfl23gfx16BlendStateObject10InitializeEv
 //
 // Lane: asm. The 0.0f reaches +0x10 through the literal pool (`vldr s0,
 // [pc, #56]`, the DCD at 0x0034fc78), and the descriptor clear is a tail branch
@@ -36,7 +36,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx16BlendStateObject7vfunc_2Ev()
+__asm void _ZN4gfl23gfx16BlendStateObject10InitializeEv()
 {
     IMPORT func_004d1cfc
     mov r1, #0

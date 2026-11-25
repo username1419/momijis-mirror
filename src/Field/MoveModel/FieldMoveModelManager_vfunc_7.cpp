@@ -4,7 +4,7 @@
 // slots at +0x0c whose model object exists and is set up, through the model's
 // slot 0x68.
 //
-// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_7Ev
+// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager18CopyPositionToNodeEi
 //
 // Lane: assembly, arity. The image symbol is pinned with no parameters (`Ev`)
 // while retail reads the forwarded argument from r1 and the class header declares
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_7Ev()
+__asm void _ZN5Field9MoveModel21FieldMoveModelManager18CopyPositionToNodeEi()
 {
     push {r4, r5, r6, lr}
     mov r5, r0

@@ -5,7 +5,7 @@
 // gives every selectable plate the select sound effect (0x00050019) read from
 // the per-plate table at 0x005e6e60.
 //
-// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw8vfunc_26Ev
+// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw12SetupButtonsEPN3app4tool13ButtonManagerE
 //
 // Lane: the mode-4 arm first copies two blocks onto the stack - eight words out
 // of the select-SE table (rodata 0x005e6e60, carried only as the untyped
@@ -18,7 +18,7 @@
 // read the flags from their source instead of from the copy.
 extern "C"
 {
-__asm void _ZN3App8PokeList18PokeListSimpleDraw8vfunc_26Ev()
+__asm void _ZN3App8PokeList18PokeListSimpleDraw12SetupButtonsEPN3app4tool13ButtonManagerE()
 {
     IMPORT func_002f3468
     IMPORT func_002f3288

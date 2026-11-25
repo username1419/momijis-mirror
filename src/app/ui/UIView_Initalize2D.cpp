@@ -10,7 +10,7 @@
 // SetLayoutWork. The frame pair at +0x50/+0x54, the float at +0x74 and the
 // trailing arguments travel on the stack.
 //
-// Image symbol: _ZN3app2ui6UIView11Initalize2DEv
+// Image symbol: _ZN3app2ui6UIView11Initalize2DEPvS2_jS2_jS2_jii
 //
 // Lane: asm. UIView.h declares the slot but models no data members, so +0x60,
 // +0x69, +0x6a, +0x50/+0x54 and +0x74 have no field names, and
@@ -47,7 +47,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app2ui6UIView11Initalize2DEv()
+__asm void _ZN3app2ui6UIView11Initalize2DEPvS2_jS2_jS2_jii()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_003191ec // G2DUtil ctor

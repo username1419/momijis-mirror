@@ -4,7 +4,7 @@
 // bits 0 and 1 into the work block's flag word at +0x00, mirroring the result
 // into the copy at +0x2c. This is the "walk back to the post" code's start-up.
 //
-// Image symbol: _ZN5Field9MoveModel22FieldMoveCodeNpcReturn7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel22FieldMoveCodeNpcReturn17SetupMoveCodeWorkEPv
 //
 // Embedded asm: the pin spells the slot with no arguments (`...7vfunc_2Ev`)
 // while retail reads the caller's work record from r1; declaring the parameter
@@ -22,7 +22,7 @@ extern "C"
 //   u32 flags = *pWorkBlock | 3;
 //   *pWorkBlock = flags;
 //   pWorkBlock[0xb] = flags;
-__asm void _ZN5Field9MoveModel22FieldMoveCodeNpcReturn7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel22FieldMoveCodeNpcReturn17SetupMoveCodeWorkEPv()
 {
     IMPORT func_003aea3c
     IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev

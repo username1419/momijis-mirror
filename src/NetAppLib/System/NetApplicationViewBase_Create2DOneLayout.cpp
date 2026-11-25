@@ -6,7 +6,7 @@
 // and submits the pane through the scene graph with the two accessor structs the
 // body builds on the stack.
 //
-// Image symbol: _ZN9NetAppLib6System22NetApplicationViewBase17Create2DOneLayoutEv
+// Image symbol: _ZN9NetAppLib6System22NetApplicationViewBase17Create2DOneLayoutEP19ApplicationWorkBaseijfhPNS_7Message14MessageUtilityEj
 //
 // Lane: asm. The pin is arity-less (`...Create2DOneLayoutEv`) but retail reads
 // r1, r2 and r3 and four more arguments from the caller's stack frame at
@@ -14,7 +14,7 @@
 // so the conversion is blocked (notes/asm_to_cpp.md, "Arity pinned as Ev").
 extern "C"
 {
-__asm void _ZN9NetAppLib6System22NetApplicationViewBase17Create2DOneLayoutEv()
+__asm void _ZN9NetAppLib6System22NetApplicationViewBase17Create2DOneLayoutEP19ApplicationWorkBaseijfhPNS_7Message14MessageUtilityEj()
 {
     IMPORT func_0047a3b4
     IMPORT func_002ee62c

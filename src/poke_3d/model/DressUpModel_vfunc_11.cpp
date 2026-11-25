@@ -6,7 +6,7 @@
 // the first child, the caller's blend for the rest), then the base vfunc_13 runs
 // for the dress-up model itself. Slot +0x2c of the vtable at 0x0064c34c.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_11Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel14SetAnimationIdEjjj
 //
 // Lane: asm. The pinned symbol spells no parameters while the body reads r1..r3
 // and the stacked fifth argument; only the slot's own mangling would name them.
@@ -27,9 +27,9 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_11Ev()
+__asm void _ZN7poke_3d5model12DressUpModel14SetAnimationIdEjjj()
 {
-    IMPORT _ZN7poke_3d5model9BaseModel8vfunc_13Ev
+    IMPORT _ZN7poke_3d5model9BaseModel19ChangeAnimationByIdEjjjj
     IMPORT func_004c203c
     IMPORT func_004c224c
     IMPORT func_004c239c
@@ -76,7 +76,7 @@ L_00420c88
     mov r1, sl
     mov r0, r8
     str r7, [sp]
-    bl _ZN7poke_3d5model9BaseModel8vfunc_13Ev
+    bl _ZN7poke_3d5model9BaseModel19ChangeAnimationByIdEjjjj
     pop {r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
 }
 }

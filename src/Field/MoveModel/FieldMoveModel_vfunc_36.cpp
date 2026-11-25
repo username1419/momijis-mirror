@@ -5,7 +5,7 @@
 // the manager the 0x168-based word pair, stores the new move-code object at
 // +0x168 and tail-calls its slot 0x08 with the move-code work area at +0x16c.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_36Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel14SwitchMoveCodeEj
 //
 // Lane: asm. The pin spells no parameters while the body takes the kind from r1
 // and the header declares `void vfunc_36(u32 kind)`; the matching C++ name
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_36Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel14SwitchMoveCodeEj()
 {
     IMPORT func_003ae978
     IMPORT func_003aea98

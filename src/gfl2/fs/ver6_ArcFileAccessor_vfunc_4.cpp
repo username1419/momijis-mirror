@@ -4,7 +4,7 @@
 // to 16 bits and resolved through the table object at +0x8, then the table object
 // at +0xc is asked twice for that entry, once for the offset and once for the end.
 //
-// Image symbol: _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_4Ev
+// Image symbol: _ZN4gfl22fs4ver615ArcFileAccessor11GetDataSizeEti
 //
 // Embedded asm: the three callees are still func_XXXXXXXX stubs, so the body runs
 // against their pinned addresses with no C++ declaration to call.
@@ -13,7 +13,7 @@
 // tablec.GetOffset(e, sub).
 extern "C"
 {
-__asm void _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_4Ev()
+__asm void _ZN4gfl22fs4ver615ArcFileAccessor11GetDataSizeEti()
 {
     IMPORT func_004b3b3c
     IMPORT func_004b3a64

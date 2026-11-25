@@ -4,7 +4,7 @@
 // Forwards to func_0034b580, the progress/notify helper, copying the two float
 // arguments the caller left on the stack into the outgoing argument slots.
 //
-// Image symbol: _ZN4gfl22fs4File7vfunc_3Ev
+// Image symbol: _ZN4gfl22fs4File4OpenEPvS2_Pci
 //
 // Lane: asm. The pinned symbol takes no parameters while the body reads the two
 // floats from the caller's stack; a C++ declaration that names them would pass
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22fs4File7vfunc_3Ev()
+__asm void _ZN4gfl22fs4File4OpenEPvS2_Pci()
 {
     IMPORT func_0034b580
     push {lr}

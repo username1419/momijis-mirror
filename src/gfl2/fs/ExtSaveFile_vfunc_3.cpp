@@ -12,7 +12,7 @@
 // Retail span 0x00343a20..0x00343a80 (96 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs11ExtSaveFile7vfunc_3Ev()
+__asm void _ZN4gfl22fs11ExtSaveFile5CloseEv()
 {
     IMPORT nndbgPanic
     IMPORT func_0016a9d4

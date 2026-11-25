@@ -5,7 +5,7 @@
 // 0x0016a994 with the caller's argument, and the sign of the status becomes the
 // answer (1 on failure, 0 on success). A closed file answers 0 without calling.
 //
-// Image symbol: _ZN4gfl22fs11ExtSaveFile8vfunc_12Ev
+// Image symbol: _ZN4gfl22fs11ExtSaveFile11SetPriorityEi
 //
 // Lane: asm. The pin has no parameter, but retail forwards r1 to
 // 0x0016a994 (`mov r5, r1` at +0x10); the C++ signature that matches the body is
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: if the open tag is clear answer 0, else forward the handle to
 // 0x0016a994 and return the sign bit plus one.
-__asm void _ZN4gfl22fs11ExtSaveFile8vfunc_12Ev()
+__asm void _ZN4gfl22fs11ExtSaveFile11SetPriorityEi()
 {
     IMPORT func_0016a994
     push {r4, r5, r6, lr}

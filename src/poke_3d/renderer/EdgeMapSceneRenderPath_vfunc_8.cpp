@@ -1,10 +1,13 @@
 // Update(): refreshes the view/projection matrices and the light state.
 // Body transcribed from the retail code at 0x0042f53c (236 bytes); embedded assembly because
 // the exact register allocation is not reproducible from C++.
+//
+// Image symbol:
+// _ZN7poke_3d8renderer22EdgeMapSceneRenderPath25ClearRenderTargetOverrideEv
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7vfunc_8Ev()
+__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath25ClearRenderTargetOverrideEv()
 {
     IMPORT func_00352e74
     IMPORT func_00353f18

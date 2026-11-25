@@ -8,7 +8,7 @@
 // at +0x90 is past 1 is detached from the manager's node at +0x08 and retired
 // through its slot 0x1c. Both walks cover the whole array before returning.
 //
-// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_3Ev
+// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager15UpdateAnimationEv
 //
 // Lane: asm. FieldMoveModelManager.h declares no data members, so the slot
 // arrays at +0x0c and +0x98 and the counters at +0xbc/+0xc0/+0x88/+0x90 exist
@@ -40,7 +40,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_3Ev()
+__asm void _ZN5Field9MoveModel21FieldMoveModelManager15UpdateAnimationEv()
 {
     IMPORT func_0032d1fc
     push {r4, r5, r6, lr}

@@ -4,7 +4,7 @@
 // The copy of the type-descriptor getter that LightNode's +8 sub-vtable holds:
 // it returns the class tag at 0x006a389c and never reads `this`.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance9LightNode7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance9LightNode14GetInheritanceEv
 //
 // Lane: asm. The `_ZThn8_` spelling is the compiler's thunk name for the +8 base
 // view, emitted only from a secondary vtable entry; this TU defines that entry at
@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance9LightNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance9LightNode14GetInheritanceEv()
 {
     ldr r0, [pc, #0]
     bx lr

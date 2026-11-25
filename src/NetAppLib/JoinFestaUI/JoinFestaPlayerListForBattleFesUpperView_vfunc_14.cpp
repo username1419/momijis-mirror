@@ -5,7 +5,7 @@
 // data" flag into bit 0 of the button picture's status byte. Slot +0x38, so the
 // view's draw pass reaches it every frame.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView8vfunc_14Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView4DrawEi
 //
 // Lane: asm. The draw submit takes four register arguments and two stacked ones:
 // retail materialises 0x80 and 0 in r2:r3 and stores the pair with
@@ -17,7 +17,7 @@
 // register-allocation mismatches).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView8vfunc_14Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView4DrawEi()
 {
     IMPORT func_004aac60
     IMPORT func_00318c54

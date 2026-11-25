@@ -8,7 +8,7 @@
 // GFL_ASSERT pair), then allocates the 12-byte shared object whose vtable is
 // 0x00646f40 and publishes it at +0xb8 and +0x14.
 //
-// Image symbol: _ZN3app4tool19InfoWindowSheetType8vfunc_30Ev
+// Image symbol: _ZN3app4tool19InfoWindowSheetType6CreateEv
 //
 // Lane: asm. app::tool::InfoWindowSheetType has no header in include/, so there
 // is no class to declare the slot in; the body stores the fixed vptr literal
@@ -36,7 +36,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool19InfoWindowSheetType8vfunc_30Ev()
+__asm void _ZN3app4tool19InfoWindowSheetType6CreateEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_002ee9e0        // Create2D

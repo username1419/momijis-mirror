@@ -5,7 +5,7 @@
 // func_00425330 applies that key to the pack at +0x104 of the model instance at
 // +0x4, using the node argument and animation bits passed in r1.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel29ChangeAnimationByResourceNodeEv
+// Image symbol: _ZN7poke_3d5model9BaseModel29ChangeAnimationByResourceNodeEj
 //
 // Embedded asm: the key lives in a 20-byte frame built by func_004255a0 that the
 // body keeps in place across the second call, a shape armcc does not reproduce
@@ -15,7 +15,7 @@
 // with func_00425330 against m_pModelNode04's pack at +0x104.
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel29ChangeAnimationByResourceNodeEv()
+__asm void _ZN7poke_3d5model9BaseModel29ChangeAnimationByResourceNodeEj()
 {
     IMPORT func_00425330
     IMPORT func_004255a0

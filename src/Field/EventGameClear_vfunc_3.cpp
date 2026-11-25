@@ -3,7 +3,7 @@
 // Installs the descriptor block at 0x005fc6c0 into the sub-object word +0x18.
 // The leading `ldrb r1,[r0,#32]` is retail's dead read of the step counter.
 //
-// Image symbol: _ZN5Field14EventGameClear7vfunc_3Ev
+// Image symbol: _ZN5Field14EventGameClear5StartEv
 //
 // Lane: asm. The installed word is a fixed address in the read-only data region
 // (0x005fc6c0) with no symbol and no data declaration in this tree, so a C++
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field14EventGameClear7vfunc_3Ev()
+__asm void _ZN5Field14EventGameClear5StartEv()
 {
     ldrb	r1, [r0, #32]
     ldr	r1, [pc, #4]

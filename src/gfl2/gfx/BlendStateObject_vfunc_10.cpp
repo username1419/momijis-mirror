@@ -4,7 +4,7 @@
 // second argument to +0x20 and the third to +0x1f, so the field order is not the
 // argument order.
 //
-// Image symbol: _ZN4gfl23gfx16BlendStateObject8vfunc_10Ev
+// Image symbol: _ZN4gfl23gfx16BlendStateObject20SetBlendFuncSeparateEhhhh
 //
 // Embedded asm: four byte stores at +0x1e, +0x1f, +0x20 and +0x21 in that order;
 // field-by-field C++ assignment emits a different schedule.
@@ -13,7 +13,7 @@
 // { bUnk1e = a; bUnk1f = c; bUnk20 = b; bUnk21 = d; }
 extern "C"
 {
-__asm void _ZN4gfl23gfx16BlendStateObject8vfunc_10Ev()
+__asm void _ZN4gfl23gfx16BlendStateObject20SetBlendFuncSeparateEhhhh()
 {
     ldr ip, [sp]
     strb r1, [r0, #30]

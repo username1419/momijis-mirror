@@ -6,7 +6,7 @@
 // a NetLib::Error::NijiNetworkError from the result code, hands it to the
 // NijiNetworkErrorManager singleton and stores state 3.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence7vfunc_6EPvj
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence11OnNexResultEPvj
 //
 // Lane: asm. Everything but the tail converts: retail closes the error path with
 // `mov r0, sp` followed by `mov r0, r0`, the address of the NijiNetworkError
@@ -21,7 +21,7 @@
 // state 3 otherwise.
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence7vfunc_6EPvj()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence11OnNexResultEPvj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f07f8

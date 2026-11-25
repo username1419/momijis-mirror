@@ -15,7 +15,7 @@
 // Retail span 0x003464c8..0x00346600 (312 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs14CtrRomFileCore7vfunc_2Ev()
+__asm void _ZN4gfl22fs14CtrRomFileCore4OpenEPci()
 {
     IMPORT mbsinit
     IMPORT mbrlen

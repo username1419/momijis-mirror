@@ -7,7 +7,7 @@
 // and starts it. Returns true while the sound still has to finish, false when the message may
 // advance. Same logic as vfunc_26, reached through the 0x84 sub-object.
 //
-// Image symbol: _ZN3App4Tool10TalkWindow8vfunc_27Ei
+// Image symbol: _ZN3App4Tool10TalkWindow27ProcessMessageSoundCallbackEi
 //
 // C++ equivalent:
 //   bool TalkWindow::vfunc_27(s32 mode)
@@ -40,7 +40,7 @@
 // C++ definition would need to reach those members.
 #include <App/Tool/TalkWindow.h>
 
-__asm bool App::Tool::TalkWindow::vfunc_27(int mode)
+__asm bool App::Tool::TalkWindow::ProcessMessageSoundCallback(int mode)
 {
     IMPORT func_003b9d84
     IMPORT func_003b9d18

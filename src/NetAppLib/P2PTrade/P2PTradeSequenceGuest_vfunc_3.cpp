@@ -6,7 +6,7 @@
 // The steps cover the offer, the confirm, the pokemon hand-over and the two
 // error exits. Runs once per frame while the guest side of the trade is open.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest7vfunc_3Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest6UpdateEP24P2PTradeResponseListener
 //
 // Lane: asm, pinned arity. The symbol ends in `Ev` but retail keeps the packet
 // argument in r5 (`mov r5, r1`) from the first instruction on and tests it in the
@@ -27,7 +27,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest7vfunc_3Ev()
+__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest6UpdateEP24P2PTradeResponseListener()
 {
     IMPORT _ZN3pml8pokepara12PokemonParam7vfunc_0EPv
     IMPORT _ZN3pml8pokepara12PokemonParamD1Ev

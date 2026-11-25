@@ -3,7 +3,7 @@
 // Retail span 0x004793bc (4 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util25NetAppClearSettingUtility7vfunc_0Ev()
+__asm void _ZN9NetAppLib4Util25NetAppClearSettingUtilityD1Ev()
 {
     bx lr
 }

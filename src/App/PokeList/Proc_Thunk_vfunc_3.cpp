@@ -6,7 +6,7 @@
 // `mov r0, r0` interworking pad runs straight into Proc::vfunc_3 at 0x002ec4b8,
 // whose AREA follows this one.
 //
-// Image symbol: _ZThn4_N3App8PokeList4Proc7vfunc_3Ev
+// Image symbol: _ZThn4_N3App8PokeList4Proc8InitFuncEv
 //
 // Lane: asm. The eight bytes are the adjustor plus the pad, and a compiler emits
 // that shape only as part of a class's vtable emission; Proc.h models no
@@ -17,7 +17,7 @@
 //   // vtable thunk: Proc::vfunc_3(this - 4)      // 0x002ec4b8
 extern "C"
 {
-__asm void _ZThn4_N3App8PokeList4Proc7vfunc_3Ev()
+__asm void _ZThn4_N3App8PokeList4Proc8InitFuncEv()
 {
     sub r0, r0, #4
     mov r0, r0

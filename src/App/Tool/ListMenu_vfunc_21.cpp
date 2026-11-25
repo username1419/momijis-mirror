@@ -6,7 +6,7 @@
 // trigger/repeat (4/8) moves the selection through FUN_002d7e48.
 extern "C"
 {
-__asm void _ZN3App4Tool8ListMenu8vfunc_21Ev()
+__asm void _ZN3App4Tool8ListMenu12ProcessInputEPN4gfl22ui6ButtonEPv()
 {
     IMPORT func_002d7e48
     IMPORT func_002d8840

@@ -8,7 +8,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest7vfunc_4Ev()
+__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest10BeginTradeEP9CoreParamij()
 {
     IMPORT func_0047ed44
     IMPORT func_0047ed88

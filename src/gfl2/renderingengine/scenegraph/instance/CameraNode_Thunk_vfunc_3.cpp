@@ -7,7 +7,7 @@
 // CullingObjectNode/NodeTrait sub-object. Returns the class descriptor at
 // 0x006a37f4 and ignores `this`.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance10CameraNode7vfunc_3Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance10CameraNode14GetInheritanceEv
 //
 // Lane: asm. A pointer-adjustor thunk whose body is a literal-pool load of the
 // descriptor address: `_ZThn8_` is a name only the compiler emits, as the extra
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance10CameraNode7vfunc_3Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance10CameraNode14GetInheritanceEv()
 {
     ldr r0, [pc]
     bx lr

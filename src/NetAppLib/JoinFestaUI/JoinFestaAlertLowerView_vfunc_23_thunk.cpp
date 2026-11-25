@@ -6,7 +6,7 @@
 // 1 and 2 through ButtonManager::StartSelectedAct at +0x10. Returns 1 while the event
 // is left for the next handler and 0 once a mode has been started.
 //
-// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView8vfunc_23Ev
+// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView11OnKeyActionEPvPvPv
 //
 // Embedded asm: adjustor thunk; the body runs on `this - 0xa0` and calls back into
 // the primary object's vtable, so it cannot be written in C++ without emitting the
@@ -15,7 +15,7 @@
 // C++ shape: vfunc_23 written against the enclosing object.
 extern "C"
 {
-__asm void _ZThn160_N9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView8vfunc_23Ev()
+__asm void _ZThn160_N9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView11OnKeyActionEPvPvPv()
 {
     IMPORT func_004b5064
     IMPORT func_002f326c

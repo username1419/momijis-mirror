@@ -8,7 +8,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceBase8vfunc_13Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceBase14ResetHandshakeEv()
 {
     ldr r3, [pc, #36]
     add r2, r0, #4096

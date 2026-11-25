@@ -5,7 +5,7 @@
 // Retail span 0x003409f4..0x00340f58 (1380 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer4util17MakeBlurImagePath7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine8renderer4util17MakeBlurImagePath8ExecuteEPv()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT __cxa_guard_acquire

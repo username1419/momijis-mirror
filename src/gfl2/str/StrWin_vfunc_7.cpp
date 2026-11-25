@@ -4,7 +4,7 @@
 // Retail span 0x0035d90c..0x0035d998 (140 bytes).
 extern "C"
 {
-__asm void _ZN4gfl23str6StrWin7vfunc_7Ev()
+__asm void _ZN4gfl23str6StrWin7AdvanceEv()
 {
     IMPORT func_0035dc1c
     push {r3, r4, r5, lr}

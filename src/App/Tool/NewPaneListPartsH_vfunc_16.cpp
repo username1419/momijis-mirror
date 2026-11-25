@@ -5,7 +5,7 @@
 // +0x44 byte, notifies the widget through its first virtual per row, then runs
 // the two helpers at func_002d626c and func_002d7264.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH8vfunc_16Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH20LayoutItemsFromOrderEv
 //
 // Lane: asm-regalloc. The two arms are the same sweep with `vadd.f32`/`vsub.f32`
 // swapped and the row compare inverted (`strbcc`/`strbgt`), and armcc keeps the
@@ -21,7 +21,7 @@
 //   then FUN_002d626c(this); tail-call FUN_002d7264(this).
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH8vfunc_16Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH20LayoutItemsFromOrderEv()
 {
     IMPORT func_002d626c
     IMPORT func_002d7264

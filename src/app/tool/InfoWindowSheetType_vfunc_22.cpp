@@ -5,7 +5,7 @@
 // implementation: it branches to 0x004a923c, the instruction after the leading
 // `nop` of the getter that starts at 0x004a9238.
 //
-// Image symbol: _ZN3app4tool19InfoWindowSheetType8vfunc_22Ev
+// Image symbol: _ZN3app4tool19InfoWindowSheetType8GetUnk6dEv
 //
 // Lane: asm. The whole body is the encoded branch word 0xeafffb9b, emitted as a
 // `DCD`: the target is inside another function's AREA and has no symbol of its
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool19InfoWindowSheetType8vfunc_22Ev()
+__asm void _ZN3app4tool19InfoWindowSheetType8GetUnk6dEv()
 {
     DCD 0xeafffb9b
 }

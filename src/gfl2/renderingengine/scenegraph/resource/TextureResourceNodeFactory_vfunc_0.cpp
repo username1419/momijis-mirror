@@ -4,7 +4,7 @@
 // Table slot 0: an empty override, so the factory inherits the base class's no-op
 // implementation of this hook.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory7vfunc_0Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactoryD1Ev
 //
 // Embedded asm: a single `bx lr` whose symbol is pinned by the factory's table in
 // the raw data tail, and the class has no header in this tree.
@@ -12,7 +12,7 @@
 // C++: void vfunc_0() { }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory7vfunc_0Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactoryD1Ev()
 {
     bx lr
 }

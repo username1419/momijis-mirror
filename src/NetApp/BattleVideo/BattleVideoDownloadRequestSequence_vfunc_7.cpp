@@ -4,7 +4,7 @@
 // result code (0x80690004) still matches the response the sequence keeps waiting;
 // otherwise it reports a NijiNetworkError and moves to state 2.
 //
-// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence7vfunc_7EPvi
+// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence11OnNexResultEPvj
 //
 // Lane: assembly. A C++ spelling of the whole body reaches the same statements but
 // retail closes with `mov r0, sp` / `mov r0,r0` before the epilogue (the
@@ -30,7 +30,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence7vfunc_7EPvi()
+__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence11OnNexResultEPvj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f07f8

@@ -5,7 +5,7 @@
 // the position word pair is only loaded on the open path, so a closed file
 // answers whatever the IsOpen call left in r0.
 //
-// Image symbol: _ZN4gfl22fs11ExtSaveFile7vfunc_8Ev
+// Image symbol: _ZN4gfl22fs11ExtSaveFile11GetPositionEv
 //
 // Lane: asm. The closed path never writes the return pair, which is not a shape
 // any `return 0` or `if (open) return ...; return 0;` produces (both need a
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs11ExtSaveFile7vfunc_8Ev()
+__asm void _ZN4gfl22fs11ExtSaveFile11GetPositionEv()
 {
     push {r4, lr}
     mov r4, r0

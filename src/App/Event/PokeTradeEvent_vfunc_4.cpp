@@ -50,7 +50,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event14PokeTradeEvent7vfunc_4Ev()
+__asm void _ZN3App5Event14PokeTradeEvent6UpdateEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_0044ab80

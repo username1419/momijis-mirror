@@ -6,7 +6,7 @@
 // job's constructor through the long-branch veneer at 0x0010fd94, and keeps the job at
 // +0x18 for the update slot to poll.
 //
-// Image symbol: _ZN8NetEvent20BattleVideoRecording5Event7vfunc_3Ev
+// Image symbol: _ZN8NetEvent20BattleVideoRecording5Event5StartEv
 //
 // Lane: assembly. The body ends with a four-zero-argument assert stub (`mov r3,#0; mov
 // r2,r3; mov r1,r3; mov r0,r3`) followed by the `mov r0, r0` interworking barrier - the
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent20BattleVideoRecording5Event7vfunc_3Ev()
+__asm void _ZN8NetEvent20BattleVideoRecording5Event5StartEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT _ZNK7GameSys11GameManager19GetAsyncFileManagerEv

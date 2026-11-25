@@ -4,7 +4,7 @@
 // onto the complete object and then falls into Update at 0x00470bcc, which
 // advances the request state machine.
 //
-// Image symbol: _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence7vfunc_9Ev
+// Image symbol: _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence6UpdateEv
 //
 // Lane: asm. The last word of the span is the `mov r0,r0` that pads the
 // fall-through into Update, a function Ghidra never split from this thunk; a
@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence7vfunc_9Ev()
+__asm void _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence6UpdateEv()
 {
     sub r0, r0, #8
     mov r0, r0

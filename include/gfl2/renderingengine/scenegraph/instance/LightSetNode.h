@@ -23,7 +23,7 @@ public:
     virtual void vfunc_2();                      // +0x08 0x004b003c _ZNK4gfl215renderingengine10scenegraph4Node15IsTransformTypeEv
     virtual void * vfunc_3(void);                // +0x0c 0x005ad7ac _ZN4gfl215renderingengine10scenegraph8instance12LightSetNode7vfunc_3Ev
     virtual void vfunc_4();                      // +0x10 0x0032fc3c _ZN4gfl215renderingengine10scenegraph8instance13TransformNode8AddChildEPNS_7DagNodeE
-    virtual void vfunc_5();                      // +0x14 0x0032fc14 _ZN4gfl215renderingengine10scenegraph8instance10CameraNode7vfunc_5Ev
+    virtual void vfunc_5();                      // +0x14 0x0032fc14 _ZN4gfl215renderingengine10scenegraph8instance10CameraNode22SetWorldTransformDirtyEi
     void GetLightNode(s32 param_1);                 // 0x0032f8a8
     void RemoveAllLight(void);                   // 0x0032f8fc
     void AddLight(LightNode * param_1);          // 0x0032f9c4

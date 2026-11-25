@@ -5,7 +5,7 @@
 // for the participant list, anything else goes to the packet manager. The event
 // then reports a zero argument back to that same packet manager.
 //
-// Image symbol: _ZN8NetEvent23JoinFestaEventLinkEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent23JoinFestaEventLinkEvent5StartEv
 //
 // Lane: asm, register allocation. The C++ body is a switch whose only early
 // statement is the +0x08 pointer of the personal-data manager; armcc schedules
@@ -31,7 +31,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent23JoinFestaEventLinkEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent23JoinFestaEventLinkEvent5StartEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta22JoinFestaPacketManagerEE11GetInstanceEv
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta28JoinFestaPersonalDataManagerEE11GetInstanceEv

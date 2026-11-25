@@ -4,7 +4,7 @@
 // vtable slot 0x8. It caches the two singletons this process drives, the NexManager
 // at +0x2c and the NexMatchMakingClient at +0x30, and reports success.
 //
-// Image symbol: _ZN7gflnet23p2p4proc26P2pSimpleDisconnectionWifi7vfunc_2Ev
+// Image symbol: _ZN7gflnet23p2p4proc26P2pSimpleDisconnectionWifi10InitializeEPN4gfl24proc7ManagerE
 //
 // Lane: asm. include/gflnet2/p2p/proc/P2pSimpleDisconnectionWifi.h declares no data
 // members at all (its layout lives in the comment block above the class), so a C++
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc26P2pSimpleDisconnectionWifi7vfunc_2Ev()
+__asm void _ZN7gflnet23p2p4proc26P2pSimpleDisconnectionWifi10InitializeEPN4gfl24proc7ManagerE()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex10NexManagerEE11GetInstanceEv
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex20NexMatchMakingClientEE11GetInstanceEv

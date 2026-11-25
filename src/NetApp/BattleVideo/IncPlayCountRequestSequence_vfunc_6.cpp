@@ -5,7 +5,7 @@
 // neither does it builds a NetLib::Error::NijiNetworkError from the result code,
 // hands it to the NijiNetworkErrorManager singleton and stores state 3.
 //
-// Image symbol: _ZN6NetApp11BattleVideo27IncPlayCountRequestSequence7vfunc_6EPvj
+// Image symbol: _ZN6NetApp11BattleVideo27IncPlayCountRequestSequence11OnNexResultEPvj
 //
 // Lane: asm. The body is one `if`/`else` away from C++ - that spelling
 // reproduces the frame, the four armcc `nop` pads and both 0x8069 id pool words -
@@ -17,7 +17,7 @@
 // NijiNetworkError and store state 3.
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo27IncPlayCountRequestSequence7vfunc_6EPvj()
+__asm void _ZN6NetApp11BattleVideo27IncPlayCountRequestSequence11OnNexResultEPvj()
 {
     IMPORT func_0049fcc4
     IMPORT func_003f0cbc

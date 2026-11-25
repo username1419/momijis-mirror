@@ -5,7 +5,7 @@
 // adjustment is dropped entirely: the span is the bare return, as is the
 // standalone slot at 0x002f2ca0.
 //
-// Image symbol: _ZThn128_N3app4tool12PaneListView8vfunc_26Ev
+// Image symbol: _ZThn128_N3app4tool12PaneListView11NoOp26ThunkEv
 //
 // Lane: asm. The `_ZThn128_` spelling is armcc's artifact of the secondary
 // app::ui::UIInputListener base at +0x80; no header declares
@@ -14,7 +14,7 @@
 // the thunk's mangled name, which notes/source_style.md section 6 forbids.
 extern "C"
 {
-__asm void _ZThn128_N3app4tool12PaneListView8vfunc_26Ev()
+__asm void _ZThn128_N3app4tool12PaneListView11NoOp26ThunkEv()
 {
     bx lr
 }

@@ -6,7 +6,7 @@
 // quads with the frame count's step, or sets up the per-channel step and vertex
 // colour of the destination pane.
 //
-// Image symbol: _ZN6AppLib4Fade10LayoutFade7vfunc_3Ev
+// Image symbol: _ZN6AppLib4Fade10LayoutFade10RequestOutEiPfS2_jb
 //
 // Lane: two inline `nop` words (`DCD 0xe320f000`) sit in the middle of the body -
 // one between the request call and its first test, two more on the path back to
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN6AppLib4Fade10LayoutFade7vfunc_3Ev()
+__asm void _ZN6AppLib4Fade10LayoutFade10RequestOutEiPfS2_jb()
 {
     IMPORT func_00316ec8
     IMPORT func_00317110

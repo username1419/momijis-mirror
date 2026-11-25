@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::DrawEnvResourceNodeFactory::vfunc_2
+// gfl2::renderingengine::scenegraph::resource::DrawEnvResourceNodeFactory::CreateResourceNode
 //
 // C++: Node *CreateResourceNode(Heap *pHeap, const char *pName, const void *pReq, u32 arg);
 // allocates through the IResourceNodeFactory allocator hook, constructs the node,
@@ -6,7 +6,7 @@
 // Retail span 0x00339a98..0x00339c0c (372 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26DrawEnvResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26DrawEnvResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_00301b50
     IMPORT func_0032c0a0

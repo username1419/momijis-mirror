@@ -4,7 +4,8 @@
 // Draw step of the edge-map pass: submits the draw blocks that vfunc_2 filled,
 // walking the draw context from r1 and its draw block from r2.
 //
-// Image symbol: _ZN7poke_3d8renderer22EdgeMapSceneRenderPath19EdgeMapShaderDriver7vfunc_3Ev
+// Image symbol:
+// _ZN7poke_3d8renderer22EdgeMapSceneRenderPath19EdgeMapShaderDriver4DrawEPvS3_
 //
 // Lane: asm. The pinned symbol takes no parameters while the body reads r1 and
 // r2, and the tail of the body is instruction words stored as DCD pool entries,
@@ -14,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath19EdgeMapShaderDriver7vfunc_3Ev()
+__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath19EdgeMapShaderDriver4DrawEPvS3_()
 {
     IMPORT func_00352850
     push {r4, r5, r6, r7, r8, r9, sl, fp, lr}

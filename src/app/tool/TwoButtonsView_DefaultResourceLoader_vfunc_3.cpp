@@ -30,7 +30,7 @@
 // Retail span 0x002f789c..0x002f79c4 (296 bytes).
 extern "C"
 {
-__asm void _ZN3app4tool14TwoButtonsView21DefaultResourceLoader7vfunc_3Ev()
+__asm void _ZN3app4tool14TwoButtonsView21DefaultResourceLoader14IsLoadFinishedEv()
 {
     IMPORT func_0030e528
     IMPORT func_0030e00c

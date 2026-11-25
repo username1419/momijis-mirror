@@ -6,7 +6,7 @@
 // clears state through func_00155298 / func_004ba758 or tail-calls func_003a5988 with the work and the
 // two heaps (ids 9 and 11).
 //
-// Image symbol: _ZN5Field15EventBattleCall7vfunc_3Ev
+// Image symbol: _ZN5Field15EventBattleCall5StartEPv
 //
 // Embedded asm: the final tail rebuilds r0..r2 inside the `pop {r4, r5, r6, lr}` before the branch,
 // and two of the arms are raw DCD words inside the span.
@@ -17,7 +17,7 @@ extern "C"
 {
 // C++ shape: latch the session and the encounter kind, hand the encounter work to the battle setup,
 // then choose between clearing the flags and starting the battle on the two heap ids.
-__asm void _ZN5Field15EventBattleCall7vfunc_3Ev()
+__asm void _ZN5Field15EventBattleCall5StartEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

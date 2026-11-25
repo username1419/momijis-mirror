@@ -6,16 +6,16 @@
 // idle (+0x4b == 0), after which its +0x63 flag is set and its input state moves
 // to 2. No index is remembered, so every widget with that id is considered.
 //
-// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager8vfunc_12Ev
+// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager6SelectEj
 //
-// Lane: asm. The header declares vfunc_12(u8) but the image symbol is
-// zero-parameter (`...8vfunc_12Ev`), so the id the body reads from r1 cannot be
-// written without respelling the symbol. The widget fields it touches
+// Lane: asm. The body reads the widget id from r1 (`mov r7, r1`, compared with
+// each widget's +0x4 word), so the slot is Select(u32 buttonId). The widget
+// fields it touches
 // (+0x4/+0x39/+0x4b/+0x63) are also only reachable through `void*
 // pButtonArray`, which needs a cast or a member retype the lane forbids.
 //
 // C++ equivalent:
-//   void app::tool::ButtonManager::MultipleProcessManager::vfunc_12(u8 buttonId)
+//   void app::tool::ButtonManager::MultipleProcessManager::Select(u32 buttonId)
 //   {
 //       for (u32 i = 0; i < *pButtonCount; i++)        // +0x8
 //       {
@@ -35,7 +35,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager8vfunc_12Ev()
+__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager6SelectEj()
 {
     IMPORT func_004a9d40
     push {r4, r5, r6, r7, r8, lr}

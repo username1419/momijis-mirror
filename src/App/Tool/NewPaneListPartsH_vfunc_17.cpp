@@ -2,7 +2,7 @@
 // Second item-pane refresh path (FUN_002d626c / FUN_002d7264).
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH8vfunc_17Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH21LayoutItemsFromRowMapEv()
 {
     IMPORT func_002d626c
     IMPORT func_002d7264

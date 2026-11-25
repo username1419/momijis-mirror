@@ -6,7 +6,7 @@
 // Retail span 0x00470bcc (316 bytes; the switch table at +0x20).
 extern "C"
 {
-__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence7vfunc_9Ev()
+__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence6UpdateEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet24boss11BossManagerEE11GetInstanceEv
     IMPORT func_0041bc84

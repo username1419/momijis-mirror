@@ -5,7 +5,7 @@
 // nothing. Nothing in the view runs through this slot, so the adjusted thunk
 // reduces to a return.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_3Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView24CallBack_ItemChangeThunkEPvS2_jj
 //
 // Lane: asm. Non-virtual adjustor thunk: `this` arrives as the sub-object at
 // +0xc8 (200), which the C++ body of the real override never spells, so the
@@ -16,7 +16,7 @@
 //   void vfunc_3() {}   // slot +0x0c of the base at +0xc8
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_3Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView24CallBack_ItemChangeThunkEPvS2_jj()
 {
     bx lr
 }

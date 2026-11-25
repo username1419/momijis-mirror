@@ -4,7 +4,7 @@
 // holds: it runs the NetApplicationViewBase complete destructor on the subobject
 // and frees it through _ZdlPv.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerViewD0Ev
 //
 // Embedded asm: the deleting form is a fixed `b _ZdlPv` tail call after the base
 // destructor, which armcc does not lay out from a C++ destructor body.
@@ -12,7 +12,7 @@
 // C++ shape: `~JoinFestaAlertLowerView() { }` for the second base plus delete.
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView7vfunc_6Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerViewD0Ev()
 {
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev
     IMPORT _ZdlPv

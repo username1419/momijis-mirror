@@ -10,7 +10,7 @@
 // ends in operator delete on `this`. Each block pointer is cleared after its
 // release.
 //
-// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_1Ev
+// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequenceD0Ev
 //
 // Lane: asm. The body stores the fixed vptr literal 0x0064e2fc and a second vptr
 // derived from it, the five release callees have no identity, and there is no
@@ -41,7 +41,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_1Ev()
+__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequenceD0Ev()
 {
     IMPORT _ZdlPv
     IMPORT func_003058d0

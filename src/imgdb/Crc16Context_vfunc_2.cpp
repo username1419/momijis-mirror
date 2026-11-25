@@ -5,12 +5,11 @@
 // at 0x006bf54c, two bytes per iteration, and the result goes back to +0x6. Slot
 // +0x8 of the vtable at 0x0064ac28.
 //
-// Image symbol: _ZN5imgdb12Crc16Context7vfunc_2Ev
+// Image symbol: _ZN5imgdb12Crc16Context6UpdateEPKhj
 //
-// Lane: asm. The pinned symbol spells no parameters while the body reads the
-// buffer in r1 and the size in r2, which imgdb::Crc16Context.h already declares
-// as vfunc_2(const u8*, u32); a C++ definition would carry
-// _ZN5imgdb12Crc16Context7vfunc_2EPKhj instead of the pinned name.
+// Lane: asm. The body reads the buffer in r1 and the size in r2, so the pin
+// carries the parameters imgdb::Crc16Context.h already declares for the slot
+// (const u8*, u32); the const is kept because Ghidra cannot encode constness.
 
 #include <imgdb/Crc16Context.h>
 
@@ -27,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb12Crc16Context7vfunc_2Ev()
+__asm void _ZN5imgdb12Crc16Context6UpdateEPKhj()
 {
     push {r4, r5}
     ldr ip, [pc, #120]

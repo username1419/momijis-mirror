@@ -1,7 +1,7 @@
 // slot 4: pipeline state query.
 extern "C"
 {
-__asm void _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7vfunc_4Ev()
+__asm void _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine6IsBusyEv()
 {
     push {r4, lr}
     mov r4, r0

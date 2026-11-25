@@ -4,7 +4,7 @@
 // fade state machine in the byte at +0x8c one step per frame. The two fade
 // states wait on FadeManager progress; every other state returns untouched.
 //
-// Image symbol: _ZN3App8PokeList17PokeListUpperDraw8vfunc_13Ev
+// Image symbol: _ZN3App8PokeList17PokeListUpperDraw6UpdateEv
 //
 // Lane: asm-regalloc. Three source forms (if/else chain, switch with a `next`
 // temporary, switch with per-case stores) all give the same 120 bytes but a
@@ -20,7 +20,7 @@
 //   else if (state == 5) m_bUnk8C = 6;
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListUpperDraw8vfunc_13Ev()
+__asm void _ZN3App8PokeList17PokeListUpperDraw6UpdateEv()
 {
     IMPORT _ZN3app2ui6UIView6UpdateEv
     IMPORT func_0035f81c

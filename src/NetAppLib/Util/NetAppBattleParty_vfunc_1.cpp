@@ -4,7 +4,7 @@
 // destroys the sub-object at +0x04 through func_0043e9e8 and then frees the
 // primary object address, which the base pointer adjustor recovers.
 //
-// Image symbol: _ZN9NetAppLib4Util17NetAppBattleParty7vfunc_1Ev
+// Image symbol: _ZN9NetAppLib4Util17NetAppBattlePartyD0Ev
 //
 // Lane: asm, pointer-adjustor thunk. The body starts with `add r0, r0, #4` and
 // undoes it before the operator delete, the shape armcc emits for a deleting
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util17NetAppBattleParty7vfunc_1Ev()
+__asm void _ZN9NetAppLib4Util17NetAppBattlePartyD0Ev()
 {
     IMPORT func_0043e9e8
     IMPORT _ZdlPv

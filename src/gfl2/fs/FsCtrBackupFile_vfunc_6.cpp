@@ -4,7 +4,7 @@
 // Retail span 0x00346bf8..0x00346c70 (120 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs15FsCtrBackupFile7vfunc_6Ev()
+__asm void _ZN4gfl22fs15FsCtrBackupFile4SeekEv()
 {
     IMPORT _ZN2nn2fs6detail8FileBase7TrySeekExNS0_9PositionBaseE
     IMPORT func_00346918

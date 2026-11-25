@@ -5,7 +5,7 @@
 // with a destructor and stores no vptr of its own, so the whole body is the tail
 // branch into operator delete.
 //
-// Image symbol: _ZN3app4tool13ButtonManager6Button7vfunc_1Ev
+// Image symbol: _ZN3app4tool13ButtonManager6ButtonD0Ev
 //
 // Lane: asm. The 4-byte body is one `b _ZdlPv`; a source destructor is the
 // class's key function (slot 0x0 is declared first), so a C++ definition would
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager6Button7vfunc_1Ev()
+__asm void _ZN3app4tool13ButtonManager6ButtonD0Ev()
 {
     IMPORT _ZdlPv
     b _ZdlPv

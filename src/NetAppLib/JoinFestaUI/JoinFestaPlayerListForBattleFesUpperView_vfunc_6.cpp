@@ -7,7 +7,7 @@
 // from the top (+0x2b8 manipulator, +0x2a0 StrBuf, +0xa4 PokeparaUtility, the
 // view base at +0) and hands the block to _ZdlPv.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperViewD0Ev
 //
 // Lane: asm. A deleting destructor, so it stays out of the C++ lane, and it
 // stores the fixed vptr literal 0x0064dd28, walks the subobject destructors by
@@ -30,12 +30,12 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView7vfunc_6Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperViewD0Ev()
 {
     IMPORT func_004755ac
     IMPORT _ZN9NetAppLib2UI36NetAppCommonMessageWindowManipulatorD1Ev
     IMPORT _ZN4gfl23str6StrBufD1Ev
-    IMPORT _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_0Ev
+    IMPORT _ZN9NetAppLib2UI21NetAppPokeparaUtilityD1Ev
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev
     IMPORT _ZdlPv
     push {r4, lr}
@@ -60,7 +60,7 @@ __asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView7
     bl _ZN4gfl23str6StrBufD1Ev
     sub r0, r0, #0x1fc
     nop
-    bl _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_0Ev
+    bl _ZN9NetAppLib2UI21NetAppPokeparaUtilityD1Ev
     sub r0, r0, #0xa4
     nop
     bl _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev

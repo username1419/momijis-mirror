@@ -9,7 +9,7 @@
 // restores the CTRGL state and hands the caller's target to the depth setter at
 // 0x00352b44.
 //
-// Image symbol: _ZNpoke_3d8renderer25FrameBufferClearAlphaPath7vfunc_3Ev
+// Image symbol: _ZN7poke_3d8renderer25FrameBufferClearAlphaPath7ExecuteEPv
 //
 // Lane: asm. Two inlined GFL_ASSERT sites are compiled out and survive as bare
 // zero argument setups, `mov r3, #0` / `mov r2, r3` / `mov r1, r3` / `mov r0, r3`
@@ -20,7 +20,7 @@
 // which C++ would place in `.constdata`.
 //
 // C++ equivalent:
-//   void FrameBufferClearAlphaPath::vfunc_3(void* pContext, void* pTarget)   // slot +0xc
+//   void FrameBufferClearAlphaPath::Execute(void* pContext)   // slot +0xc
 //   {
 //       // ---- target, depth and scissor ----
 //       func_00352b50(CTRGL, 0, pContext->m_pUnk70->m_pUnk28);   // 0x00352b50
@@ -33,12 +33,12 @@
 //       m_pUnk08->m_pUnk108->vfunc_2(&aBlock);                  // this +0x8, vtable +0x8
 //       func_00354554(CTRGL);                                   // 0x00354554
 //       CTRGL->m_unk0C = 0;
-//       func_00352b44(CTRGL, pTarget);                          // 0x00352b44
+//       func_00352b44(CTRGL, pContext->m_pUnk74);               // 0x00352b44
 //   }
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer25FrameBufferClearAlphaPath7vfunc_3Ev()
+__asm void _ZN7poke_3d8renderer25FrameBufferClearAlphaPath7ExecuteEPv()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_003522dc

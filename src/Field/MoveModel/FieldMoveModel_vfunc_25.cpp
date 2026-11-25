@@ -7,7 +7,7 @@
 // 0x18 (FieldMoveModelManager::vfunc_6) and slot 0x1c drive this over all loaded
 // models.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_25Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel19CopyTransformToNodeEi
 //
 // Embedded asm: the pin spells the slot with no arguments (`...8vfunc_25Ev`) while
 // retail indexes the 0x340 array with r1, so the C++ spelling
@@ -25,7 +25,7 @@ extern "C"
 //       memcpy(pObject + 0x3c, func_004c1c8c(m_pModel), 16);  // rotation
 //       func_0010f9f4(pObject);
 //   }
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_25Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel19CopyTransformToNodeEi()
 {
     IMPORT func_0010f9f4
     IMPORT func_004c1acc

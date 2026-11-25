@@ -5,7 +5,7 @@
 // finishes by falling through into the GameManager singleton accessor that retail
 // keeps as the very next function.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_23Ev
+// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer6UpdateEv
 //
 // Lane: assembly. The body has no epilogue of its own: after the frame restore it
 // ends in a `mov r0,r0` that is the entry padding of the neighbouring
@@ -17,14 +17,14 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_23Ev()
+__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer6UpdateEv()
 {
-    IMPORT _ZN5Field9MoveModel14FieldMoveModel8vfunc_23Ev
+    IMPORT _ZN5Field9MoveModel14FieldMoveModel6UpdateEv
     IMPORT func_003b0618
     IMPORT func_003af5b0
     push {r4, lr}
     mov r4, r0
-    bl _ZN5Field9MoveModel14FieldMoveModel8vfunc_23Ev
+    bl _ZN5Field9MoveModel14FieldMoveModel6UpdateEv
     mov r0, r4
     bl func_003b0618
     mov r0, r4

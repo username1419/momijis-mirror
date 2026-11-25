@@ -5,7 +5,7 @@
 // func_00420790 and mirrors the result in the state byte at +0x04. Asserts when the
 // channel is already running.
 //
-// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye8vfunc_11Ev
+// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye16SetAutoBlinkModeEb
 //
 // Embedded asm: the assert failure is a bare register clear plus a `b
 // _ZN4gfl25debug9GFLassertEPcjiS1_` tail branch, and the two barrier nops are `DCD` words
@@ -17,7 +17,7 @@ extern "C"
 {
 // C++ shape: assert while the model's blink channel is running, then call
 // func_00420790(this->m_pCharaModel, mode) and store the mode at +0x04.
-__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye8vfunc_11Ev()
+__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye16SetAutoBlinkModeEb()
 {
     IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
     IMPORT func_00420790

@@ -4,7 +4,7 @@
 // 0x006a3958 currently holds, runs the three renderer flushes when it reports
 // outstanding work, and hands the frame on to the swap routine.
 //
-// Image symbol: _ZN4gfl215renderingengine8renderer17RenderingPipeLine11PresentPath7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine8renderer17RenderingPipeLine11PresentPath7ExecuteEv
 //
 // Lane: exact-lane impossible. Retail opens by loading the singleton twice with
 // armcc's `mov r0,r0` interworking barrier between the two loads (0x0033e720 to
@@ -15,7 +15,7 @@
 // it.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer17RenderingPipeLine11PresentPath7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine8renderer17RenderingPipeLine11PresentPath7ExecuteEv()
 {
     IMPORT func_00353588
     IMPORT func_00353aa8

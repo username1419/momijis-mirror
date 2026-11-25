@@ -5,7 +5,7 @@
 // words at +0x8 that interpolates the position at +0x18, spawns the sparkle
 // particles and advances the effect state. Runs from the field event update.
 //
-// Image symbol: _ZN5Field15EventBerryPoint7vfunc_4Ev
+// Image symbol: _ZN5Field15EventBerryPoint6UpdateEPv
 //
 // Lane: asm. The span is retail's words verbatim: 320 DCD entries carry the
 // state jump table, the single-precision constants and parts of the state
@@ -18,7 +18,7 @@ extern "C"
 {
 // C++ equivalent: switch on m_state8; each arm drives the effect through the
 // particle manager and the position at m_pPosition18, then advances m_state8.
-__asm void _ZN5Field15EventBerryPoint7vfunc_4Ev()
+__asm void _ZN5Field15EventBerryPoint6UpdateEPv()
 {
     push	{r4, r5, r6, r7, r8, lr}
     mov	r4, r0

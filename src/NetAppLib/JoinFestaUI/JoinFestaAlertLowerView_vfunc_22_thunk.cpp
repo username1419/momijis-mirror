@@ -7,7 +7,7 @@
 // into the cursor's word at +4; step 0 also copies the view's float at +0xac into
 // the cursor's +8. An unknown state leaves the cursor alone and reports 1.
 //
-// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView7vfunc_2Ev
+// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView17OnLayoutPaneEventEi
 //
 // Lane: asm. The pinned name is a pointer-adjustor thunk, which armcc emits only
 // beside a secondary base's vtable, and the arms keep the `sub r2, r0, #0xa0`
@@ -43,7 +43,7 @@
 //     }
 extern "C"
 {
-__asm void _ZThn160_N9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView7vfunc_2Ev()
+__asm void _ZThn160_N9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView17OnLayoutPaneEventEi()
 {
     push {r4, r5, r6, lr}
     sub r2, r0, #0xa0

@@ -5,7 +5,7 @@
 // Retail span 0x00462b2c (204 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_26Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView18CallBack_ListWriteEPvP9PANE_DATAjj()
 {
     IMPORT func_0047c770
     IMPORT func_003188d0

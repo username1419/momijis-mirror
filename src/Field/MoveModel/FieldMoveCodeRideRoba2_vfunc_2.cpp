@@ -5,7 +5,7 @@
 // the span sit after the `pop {r4, lr}`: `mov r1, #0x58` (the work-block size the
 // shared start-up asks for) and a `mov r0, r0` interworking pad.
 //
-// Image symbol: _ZN5Field9MoveModel22FieldMoveCodeRideRoba27vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel22FieldMoveCodeRideRoba217ResetMoveCodeWorkEPv
 //
 // Embedded asm: the span's last two words are dead argument setup plus an
 // interworking pad, which no C++ body emits, and the pin spells the slot with no
@@ -18,7 +18,7 @@ extern "C"
 // C++ shape (with the pin respelled to ...EPv):
 //   FieldMoveCodePlayer::vfunc_2(pWork);
 //   *(u32*)((u8*)pWork + 4) = 0xd;
-__asm void _ZN5Field9MoveModel22FieldMoveCodeRideRoba27vfunc_2Ev()
+__asm void _ZN5Field9MoveModel22FieldMoveCodeRideRoba217ResetMoveCodeWorkEPv()
 {
     IMPORT _ZN5Field9MoveModel19FieldMoveCodePlayer7vfunc_2Ev
     push {r4, lr}

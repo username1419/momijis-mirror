@@ -4,7 +4,7 @@
 // current Y, row pitch and the two row bounds at +0x28/+0x2a into a Y band and
 // clears the low flag bit of every item pane whose Y falls outside it.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH8vfunc_15Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH17HideInvisibleRowsEv
 //
 // Lane: asm. The body is straight-line C++ apart from armcc's vector register
 // allocation: retail keeps the list Y in s0 and folds both band edges into s2
@@ -14,7 +14,7 @@
 // reaches the list at +0x4 through a TU-local view.
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH8vfunc_15Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH17HideInvisibleRowsEv()
 {
     ldr r1, [r0, #4]
     ldrsh r2, [r1, #40]

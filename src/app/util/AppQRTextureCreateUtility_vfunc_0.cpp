@@ -5,7 +5,7 @@
 // power-of-two size masks derived from both dimensions and the physical address
 // nngxGetPhysicalAddr returns. Clears +0x38 and sets +0x39 on the way out.
 //
-// Image symbol: _ZN3app4util25AppQRTextureCreateUtility7vfunc_0Ev
+// Image symbol: _ZN3app4util25AppQRTextureCreateUtility5SetupEv
 //
 // Embedded asm: the description is assembled by a fixed schedule of halfword and byte stores into
 // +0x24, and the size masks come from a clz/lsr pair rather than from source arithmetic.
@@ -14,7 +14,7 @@ extern "C"
 {
 // C++ shape: resolve the image data address, fill the description words at +0x24, then set the
 // two ready bytes at +0x38/+0x39.
-__asm void _ZN3app4util25AppQRTextureCreateUtility7vfunc_0Ev()
+__asm void _ZN3app4util25AppQRTextureCreateUtility5SetupEv()
 {
     IMPORT func_00318db8
     IMPORT nngxGetPhysicalAddr

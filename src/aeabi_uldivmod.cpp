@@ -14,7 +14,7 @@
 //     }
 extern "C"
 {
-__asm void __aeabi_uldivmod()
+__asm void __aeabi_uldivmod(unsigned long long numerator, unsigned long long denominator)
 {
     IMPORT thunk_FUN_00108f1c
 

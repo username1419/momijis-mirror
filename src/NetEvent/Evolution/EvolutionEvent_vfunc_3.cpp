@@ -5,7 +5,7 @@
 // +0xcc..+0xe0, pushes the evolution BGM when one is playing, starts BGM 0x10000 and
 // restarts the field helper at +0xcc.
 //
-// Image symbol: _ZN8NetEvent9Evolution14EvolutionEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent9Evolution14EvolutionEvent5StartEv
 //
 // Lane: assembly, register allocation. Four floats move through s1-s3 with a `vldmia` /
 // `vstmia` pair and the 0.0 argument is reloaded from a pool word inside the span
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent9Evolution14EvolutionEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent9Evolution14EvolutionEvent5StartEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

@@ -7,7 +7,7 @@
 // it releases the three window objects at +0x100, +0xfc and +0xf8, gated on
 // func_002e04a0 for the first, and answers 1 once all of that is done.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc_22Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw7EndFuncEv
 //
 // Lane: asm. The pinned symbol takes no argument (8vfunc_22Ev) while
 // PokeListDraw.h declares vfunc_22(int nArg), and that header declares no data
@@ -52,7 +52,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_22Ev()
+__asm void _ZN3App8PokeList12PokeListDraw7EndFuncEv()
 {
     IMPORT func_002f6e10 // EndFunc, app::tool::PokeIconToolEx
     IMPORT func_002f6218 // EndFunc, app::tool::ItemIconToolEx

@@ -5,7 +5,7 @@
 // resource: the pointer at +0x2c must exist and its light table pointer at +0x4c
 // must be non-NULL.
 //
-// Image symbol: _ZN4gfl29animation18LightAnimationSlot7vfunc_2Ev
+// Image symbol: _ZN4gfl29animation18LightAnimationSlot15IsResourceValidEv
 //
 // Lane: asm. The closing `beq L_004b8058` targets the very next instruction and
 // is encoded with a -1 branch offset instead of 0, a padding shape no source form
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl29animation18LightAnimationSlot7vfunc_2Ev()
+__asm void _ZN4gfl29animation18LightAnimationSlot15IsResourceValidEv()
 {
     ldr r0, [r0, #44]
     cmp r0, #0

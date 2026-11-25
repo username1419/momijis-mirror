@@ -3,7 +3,7 @@
 // Slot 5 refreshes the 200-byte snapshot at +0x24 from the current transport
 // block, under the cycle critical section at +0x1034.
 //
-// Image symbol: _ZN7gflnet222NetWirelessCycleThread7vfunc_5Ev
+// Image symbol: _ZN7gflnet222NetWirelessCycleThread13CaptureReportEv
 //
 // Lane: asm. NetWirelessCycleThread is not declared anywhere in this tree, so
 // neither the critical section at +0x1034 nor the snapshot word at +0x24 can be
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet222NetWirelessCycleThread7vfunc_5Ev()
+__asm void _ZN7gflnet222NetWirelessCycleThread13CaptureReportEv()
 {
     IMPORT _ZN2nn2os15CriticalSection5EnterEv
     IMPORT _ZN2nn2os15CriticalSection5LeaveEv

@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel7vfunc_3Ev()
+__asm void _ZN7poke_3d5model9BaseModel14IsUnreferencedEv()
 {
     IMPORT func_004b0138
     push {r4, lr}

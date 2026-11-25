@@ -6,7 +6,7 @@
 // m_pAnimationPackList24 + 0x4 and the node index is below the count func_004b7f38
 // reports for that pack.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_12Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel18IsAnimationIdValidEj
 //
 // Embedded asm: the packed 16:16 id is split with `lsr`/`uxth` around a single
 // call and the result is set with `movcc` on the second comparison.
@@ -18,7 +18,7 @@
 // }
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_12Ev()
+__asm void _ZN7poke_3d5model9BaseModel18IsAnimationIdValidEj()
 {
     IMPORT func_004b7f38
     push {r4, lr}

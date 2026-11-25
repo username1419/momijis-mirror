@@ -8,7 +8,7 @@
 // 1 the hold/repeat path (with the differing repeat handler at +0x60) and 2 the
 // other press path.
 //
-// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager7vfunc_2Ev
+// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager7ProcessEPN4gfl22ui10TouchPanelEPvb
 //
 // C++ equivalent: the two state arms are ordinary if/else chains over
 // `*(u8*)((u8*)this + 0xc)`, with the widget walk over
@@ -26,7 +26,7 @@
 // GameSys::InitializeGlobalModules).
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager20SingleProcessManager7vfunc_2Ev()
+__asm void _ZN3app4tool13ButtonManager20SingleProcessManager7ProcessEPN4gfl22ui10TouchPanelEPvb()
 {
     IMPORT func_002f4128
     IMPORT func_002f4294

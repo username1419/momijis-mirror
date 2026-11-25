@@ -3,7 +3,7 @@
 // Finish slot: releases the party list at +0x194 through the +0x4 vtable slot and clears
 // the field, then frees the list object at +0x190 and clears that field too.
 //
-// Image symbol: _ZN8NetEvent12PokeListJoin17PokeListJoinEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent12PokeListJoin17PokeListJoinEvent6FinishEv
 //
 // Lane: assembly, register allocation. The +0x194 release is retail's explicit vtable
 // call (`ldr r1,[r0]; ldr r1,[r1,#4]; blx r1`) rather than an inline free, and both
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent12PokeListJoin17PokeListJoinEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent12PokeListJoin17PokeListJoinEvent6FinishEv()
 {
     IMPORT func_0041a430
     IMPORT _ZdlPv

@@ -5,7 +5,7 @@
 // sender is not this console and hands the buffer to the listener. A transfer
 // that matches neither ring ends in the caller's assertion.
 //
-// Image symbol: _ZN6NetApp4Live7LiveNet7vfunc_0EPvS2_
+// Image symbol: _ZN6NetApp4Live7LiveNet7vfunc_0EPN6NetLib3P2P17P2pPacketTransferE
 //
 // Lane: asm. The ring index is a loop variable, yet retail carries two fully
 // specialised straight-line arms, each with its own unrolled packet loop, its
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp4Live7LiveNet7vfunc_0EPvS2_()
+__asm void _ZN6NetApp4Live7LiveNet7vfunc_0EPN6NetLib3P2P17P2pPacketTransferE()
 {
     IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
     IMPORT __aeabi_memclr4

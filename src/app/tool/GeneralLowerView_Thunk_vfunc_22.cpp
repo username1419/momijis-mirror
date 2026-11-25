@@ -5,7 +5,7 @@
 // `this` down to the primary GeneralLowerView and falls into vfunc_22 at
 // 0x002faa5c, which is the next AREA in the image.
 //
-// Image symbol: _ZThn128_N3app4tool16GeneralLowerView8vfunc_22Ei
+// Image symbol: _ZThn128_N3app4tool16GeneralLowerView24NotifyCursorIndexChangedEi
 //
 // Lane: asm. Two instructions, the second of which is the `mov r0,r0` barrier,
 // and the body has no return at all: it falls through into the following AREA.
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn128_N3app4tool16GeneralLowerView8vfunc_22Ei()
+__asm void _ZThn128_N3app4tool16GeneralLowerView24NotifyCursorIndexChangedEi()
 {
     sub r0, r0, #0x80
     mov r0, r0

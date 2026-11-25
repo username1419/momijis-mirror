@@ -5,7 +5,7 @@
 // vfunc_21 body at 0x002fcde4, so the caller's event is dispatched with the
 // primary object.
 //
-// Image symbol: _ZThn128_N3app4tool17ScrollPaneManager8vfunc_21Ev
+// Image symbol: _ZThn128_N3app4tool17ScrollPaneManager10SelectItemEi
 //
 // Embedded asm: adjustor thunk. The body is the `sub r0, r0, #128` the compiler
 // emits for a non-virtual thunk plus the 4-byte `mov r0, r0` interworking pad
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: step this back by 0x80, then tail-call ScrollPaneManager::vfunc_21
 // on the primary object.
-__asm void _ZThn128_N3app4tool17ScrollPaneManager8vfunc_21Ev()
+__asm void _ZThn128_N3app4tool17ScrollPaneManager10SelectItemEi()
 {
     sub r0, r0, #128
     mov r0, r0

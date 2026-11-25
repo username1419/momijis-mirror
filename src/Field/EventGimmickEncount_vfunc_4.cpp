@@ -4,7 +4,7 @@
 // created in vfunc_3, starts the wild battle through the encounter system and
 // keeps the reported result in the step word at +0x08.
 //
-// Image symbol: _ZN5Field19EventGimmickEncount7vfunc_4Ev
+// Image symbol: _ZN5Field19EventGimmickEncount6UpdateEPv
 //
 // Lane: asm. The pinned symbol declares no parameter while the body reads r1 as
 // the GameManager* it forwards to every step, so a matching C++ declaration
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field19EventGimmickEncount7vfunc_4Ev()
+__asm void _ZN5Field19EventGimmickEncount6UpdateEPv()
 {
     IMPORT func_0010f904
     IMPORT func_00398e7c

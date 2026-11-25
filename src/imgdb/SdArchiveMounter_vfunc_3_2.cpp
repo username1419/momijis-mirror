@@ -5,7 +5,7 @@
 // set, func_0016d03c unmounts through the handle at 0x0069ce54 and the flag is
 // cleared.
 //
-// Image symbol: _ZN5imgdb16SdArchiveMounter9vfunc_3_2Ev
+// Image symbol: _ZN5imgdb16SdArchiveMounter9Unmount_2Ev
 //
 // Embedded asm: adjustor thunk over the +0x4 base view; a C++ member body would
 // name the primary object's flag instead of the +4-shifted one.
@@ -15,7 +15,7 @@
 // C++ shape: void vfunc_3_2() { if (m_mounted08) { func_0016d03c(pArchive); m_mounted08 = 0; } }
 extern "C"
 {
-__asm void _ZN5imgdb16SdArchiveMounter9vfunc_3_2Ev()
+__asm void _ZN5imgdb16SdArchiveMounter9Unmount_2Ev()
 {
     IMPORT func_0016d03c
     push     {r4, lr}

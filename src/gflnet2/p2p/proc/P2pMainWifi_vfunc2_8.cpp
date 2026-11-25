@@ -5,7 +5,7 @@
 // primary object is `this - 0x24`, and the call is forwarded to func_00412c78 with the
 // object at primary +0x20 and three zero arguments.
 //
-// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi8vfunc2_8Ev
+// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi21NotifySessionFinishedEPv
 //
 // Embedded asm: adjustor thunk; the `sub r4,r0,#0x24` step, the `mov r0,r0` barrier and
 // the `pop`-then-`b` tail call are retail's own schedule.
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc11P2pMainWifi8vfunc2_8Ev()
+__asm void _ZN7gflnet23p2p4proc11P2pMainWifi21NotifySessionFinishedEPv()
 {
     IMPORT func_00412c78
     mov     r3, #0

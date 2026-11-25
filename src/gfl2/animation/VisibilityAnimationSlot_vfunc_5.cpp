@@ -12,7 +12,7 @@
 // the +0xec table) publishes its bit vector in that target's slot. Records that
 // match no target are skipped, so those slots keep NULL.
 //
-// Image symbol: _ZN4gfl29animation23VisibilityAnimationSlot7vfunc_5Ev
+// Image symbol: _ZN4gfl29animation23VisibilityAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE
 //
 // The class has no header in include/, and another batch owns its stem
 // (src/gfl2/animation/VisibilityAnimationSlot_D0.cpp is in batch_31), so no
@@ -50,7 +50,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl29animation23VisibilityAnimationSlot7vfunc_5Ev()
+__asm void _ZN4gfl29animation23VisibilityAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT func_00100c78
     IMPORT strlen

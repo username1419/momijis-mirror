@@ -8,7 +8,7 @@
 // +0x90, runs the five StrBuf destructors from +0x108 down to +0xc8, then the view
 // base at +0, and hands the block to _ZdlPv.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD0Ev
 //
 // Lane: asm. A deleting destructor with three fixed vptr literal stores, one of
 // them a two-word `stm ip, {r1, r2}` into +0xa0, and a teardown chain that follows
@@ -32,7 +32,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_6Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD0Ev()
 {
     IMPORT func_002ee5a8 // RemoveFromSuperView
     IMPORT _ZN4gfl23str6StrBufD1Ev

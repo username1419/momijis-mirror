@@ -3,7 +3,7 @@
 // Returns byte 7 of the personal data record behind the accessor pair at +0x10e0, that is the
 // type-2 id, through pml::personal::PersonalData::GetParam (0x004ab044).
 //
-// Image symbol: _ZN8PokeTool12PersonalSort8vfunc_14Ev
+// Image symbol: _ZN8PokeTool12PersonalSort8GetType2Ej
 //
 // Embedded asm: the accessor is a function-pointer/offset pair whose ARM interworking bit is
 // resolved with `tst r3, #1` and a shifted read, a dispatch no source form emits.
@@ -12,7 +12,7 @@ extern "C"
 {
 // C++ shape: the record comes from the accessor pair at +0x10e0, then GetParam(record, 7) &
 // 0xff.
-__asm void _ZN8PokeTool12PersonalSort8vfunc_14Ev()
+__asm void _ZN8PokeTool12PersonalSort8GetType2Ej()
 {
     IMPORT func_004ab044
     add r2, r0, #4096

@@ -5,7 +5,7 @@
 // the first element whose +0x4c flag is set, and -1 when the array has no such
 // element or is empty. The array length is read from *pButtonCount on entry.
 //
-// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager7vfunc_5Ev
+// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager19GetSelectedButtonIdEv
 //
 // Lane: asm. The declared return type matches the image symbol, but the per
 // widget flag at +0x4c belongs to app::tool::ButtonManager::Button, and this
@@ -27,7 +27,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager7vfunc_5Ev()
+__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager19GetSelectedButtonIdEv()
 {
     ldr r1, [r0, #8]
     ldr r2, [r1]

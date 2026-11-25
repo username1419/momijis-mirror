@@ -3,7 +3,7 @@
 // +0x0c, then clears dwStateIsDefault at +0x54 so the back end rebuilds its
 // cached register words on the next flush.
 //
-// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_5Ev
+// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject16SetAlphaTestFuncEh
 //
 // Lane: asm. The body consumes r1 while the pin spells no parameters, and
 // include/gfl2/gfx/ctr/CTRBlendStateObject.h does not declare the slot, so a
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_5Ev()
+__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject16SetAlphaTestFuncEh()
 {
     strb r1, [r0, #12]
     mov r1, #0

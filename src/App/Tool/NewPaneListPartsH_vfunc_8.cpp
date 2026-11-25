@@ -3,7 +3,7 @@
 // Row position query: with a laid-out table at +0x38 it defers to the table's
 // own slot 9 (+0x24), and without one it answers zero.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH7vfunc_8Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH18GetRepeatDirectionEv
 //
 // Lane: the zero-return path is armcc's four-zero-argument epilogue shape - the
 // r0..r3 clear, then two `mov r0, r0` interworking barriers before the final
@@ -12,7 +12,7 @@
 // also returns a constant.
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH7vfunc_8Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH18GetRepeatDirectionEv()
 {
     push {r4, lr}
     ldr r1, [r0, #56]

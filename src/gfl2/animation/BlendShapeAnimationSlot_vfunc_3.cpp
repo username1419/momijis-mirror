@@ -8,7 +8,7 @@
 // heap, default-constructs the pointers through
 // __aeabi_vec_ctor_nocookie_nodtor and publishes the table at +0x34.
 //
-// Image symbol: _ZN4gfl29animation23BlendShapeAnimationSlot7vfunc_3Ev
+// Image symbol: _ZN4gfl29animation23BlendShapeAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE
 //
 // Embedded asm: the body carries two interworking shapes with no source form -
 // the compiled-out GFL_ASSERT in front of the `new[]` keeps its `mov r0..r3,#0`
@@ -26,7 +26,7 @@ extern "C"
 //       if (count == 0) return;
 //       pBlendShape = new (pHeap) void*[count];
 //   }
-__asm void _ZN4gfl29animation23BlendShapeAnimationSlot7vfunc_3Ev()
+__asm void _ZN4gfl29animation23BlendShapeAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT _ZnajPN4gfl24heap11CtrHeapBaseE

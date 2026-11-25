@@ -67,7 +67,7 @@
 // }
 extern "C"
 {
-__asm void _ZN7gflnet23nex34NexMatchMakingNotificationListener7vfunc_2Ev()
+__asm void _ZN7gflnet23nex34NexMatchMakingNotificationListener19OnNotificationEventEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex20NexMatchMakingClientEE11GetInstanceEv
     push {r4, r5, r6, lr}

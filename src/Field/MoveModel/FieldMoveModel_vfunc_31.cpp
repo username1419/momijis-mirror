@@ -3,7 +3,7 @@
 // Primary vtable slot 0x7c: clears the mask bits in the state word at +0xc8
 // (`bic r1, r2, r1` on the word loaded from [r0, #200]).
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_31Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel10ClearFlagsEj
 //
 // Lane: assembly, arity. The header declares `vfunc_31(u32 mask)` and retail reads
 // the mask from r1, but the image symbol is pinned `Ev`. Defining it in C++
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_31Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel10ClearFlagsEj()
 {
     ldr r2, [r0, #200]
     bic r1, r2, r1

@@ -4,7 +4,7 @@
 // 0x34 first, then stores the argument into the +0x20 word of the object held at
 // +0x18.
 //
-// Image symbol: _ZN9NetAppLib6System15NetAppFrameBase9exitFrameEv
+// Image symbol: _ZN9NetAppLib6System15NetAppFrameBase9exitFrameEi
 //
 // Embedded asm: the callee comes from this object's own table (`ldr r0, [r0]`,
 // `ldr r1, [r0, #52]`, `blx r1`), and the store that follows reloads +0x18 instead
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System15NetAppFrameBase9exitFrameEv()
+__asm void _ZN9NetAppLib6System15NetAppFrameBase9exitFrameEi()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

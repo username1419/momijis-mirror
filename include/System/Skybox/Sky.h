@@ -21,9 +21,9 @@ namespace System
         {
         public:
             virtual ~Sky();                       // +0x00 complete, +0x04 deleting
-            virtual void vfunc_2(void* pParam);   // +0x08
+            virtual void Create(void* pParam);   // +0x08
             virtual void vfunc_3();               // +0x0c
-            virtual void vfunc_4(void* pDrawContext);  // +0x10
+            virtual void Update(void* pDrawContext);  // +0x10
 
         private:
             u8 m_unk04[8];          // 0x04

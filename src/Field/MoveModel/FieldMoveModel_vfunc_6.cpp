@@ -3,7 +3,7 @@
 // Primary vtable slot 0x18: forwards to the model's slot 6 when the model instance
 // node exists and normalises the answer to 0/1.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel7vfunc_6Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel9IsVisibleEv
 //
 // Lane: assembly, arity. The header declares `vfunc_6(void* pArg)` and retail
 // forwards r1, but the image symbol is pinned `Ev`: the C++ definition mangles as
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel7vfunc_6Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel9IsVisibleEv()
 {
     push {r4, lr}
     ldr r0, [r0, #248]

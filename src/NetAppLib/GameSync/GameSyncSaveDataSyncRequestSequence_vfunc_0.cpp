@@ -9,7 +9,7 @@
 // returns the +0x28, +0x2c and +0x40 blocks to the gfl2 heap. Like every
 // destructor it returns `this`.
 //
-// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequenceD1Ev
 //
 // Lane: asm. Two fixed vptr literals are stored (0x0064e288 and 0x0064e2b8), the
 // release path dispatches a virtual slot through `blx`, and the destructor group
@@ -53,7 +53,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_0Ev()
+__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequenceD1Ev()
 {
     IMPORT _ZdlPv
     IMPORT func_003058d0

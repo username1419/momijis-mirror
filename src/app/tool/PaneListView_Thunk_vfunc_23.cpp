@@ -6,7 +6,7 @@
 // overwritten before any load, and the standalone slot at 0x002f2c88 is the same
 // two instructions.
 //
-// Image symbol: _ZThn128_N3app4tool12PaneListView8vfunc_23Ev
+// Image symbol: _ZThn128_N3app4tool12PaneListView17ReturnTrue23ThunkEv
 //
 // Lane: asm. The `_ZThn128_` spelling is armcc's artifact of the secondary
 // app::ui::UIInputListener base at +0x80; no header declares
@@ -15,7 +15,7 @@
 // the thunk's mangled name, which notes/source_style.md section 6 forbids.
 extern "C"
 {
-__asm void _ZThn128_N3app4tool12PaneListView8vfunc_23Ev()
+__asm void _ZThn128_N3app4tool12PaneListView17ReturnTrue23ThunkEv()
 {
     mov r0, #1
     bx lr

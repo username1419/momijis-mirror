@@ -6,7 +6,7 @@
 // NijiNetworkErrorManager singleton through func_003f1398 and stores state 5 in
 // dwState (+0x14).
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_9Ei
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence24SetResultValidationErrorEj
 //
 // Lane: asm. The 12-byte NijiNetworkError local is built and parsed by two
 // callees with no identity, and the frame teardown is preceded by a
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_9Ei()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence24SetResultValidationErrorEj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f0aa0

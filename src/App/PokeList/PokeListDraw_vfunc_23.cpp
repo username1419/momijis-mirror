@@ -108,7 +108,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_23Ev()
+__asm void _ZN3App8PokeList12PokeListDraw11UpdateStateEv()
 {
     IMPORT func_002e3690
     IMPORT func_002e24cc

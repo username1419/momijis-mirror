@@ -19,7 +19,7 @@
 // notes/asm_to_cpp.md).
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject7vfunc_2Ev()
+__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject10InitializeEv()
 {
     mov r3, #0
     mov r2, #1

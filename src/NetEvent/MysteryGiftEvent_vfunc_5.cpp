@@ -3,7 +3,7 @@
 // Finish step: destroys the work object at +0x407c through vtable slot +0x8 and
 // clears the slot, then tail-calls 0x003f8c1c with 0x20 in r0.
 //
-// Image symbol: _ZN8NetEvent11MysteryGift16MysteryGiftEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent11MysteryGift16MysteryGiftEvent6FinishEv
 //
 // Lane: asm. The tail of the body leaves `mov r0, #32; mov r0, r0` and falls
 // through into the next function at the span end; a C++ body emits a branch to
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent11MysteryGift16MysteryGiftEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent11MysteryGift16MysteryGiftEvent6FinishEv()
 {
     push {r4, lr}
     add r4, r0, #16384

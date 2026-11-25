@@ -6,7 +6,7 @@
 // func_0019220c (a `nop` keeps the second call's site distinct) and clears the
 // list's pointers and count. Returns this.
 //
-// Image symbol: _ZN6NetLib4Wifi32SubscriptionNotificationListener7vfunc_0Ev
+// Image symbol: _ZN6NetLib4Wifi32SubscriptionNotificationListenerD1Ev
 //
 // Embedded asm: the vptr store is a fixed literal of the raw data tail and C++
 // would reference _ZTV<SubscriptionNotificationListener>, which has no scatter
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: store the class vptr, release the node pool at +0x4, then walk the
 // head list freeing each node and its payload and zero the pool pointers.
-__asm void _ZN6NetLib4Wifi32SubscriptionNotificationListener7vfunc_0Ev()
+__asm void _ZN6NetLib4Wifi32SubscriptionNotificationListenerD1Ev()
 {
     IMPORT func_005af31c
     IMPORT func_0019220c

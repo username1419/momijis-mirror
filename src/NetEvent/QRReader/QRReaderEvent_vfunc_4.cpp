@@ -6,7 +6,7 @@
 // Retail span 0x0043d408 (184 bytes).
 extern "C"
 {
-__asm void _ZN8NetEvent8QRReader13QRReaderEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent8QRReader13QRReaderEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     push {r4, r5, r6, lr}

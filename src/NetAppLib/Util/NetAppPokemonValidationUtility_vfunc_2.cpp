@@ -6,7 +6,7 @@
 // per-slot state at +0xc is then cleared through func_004d1c9c and the payload
 // flag byte at +0x18 is set to 2 so the next step knows the report was sent.
 //
-// Image symbol: _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_2Ev
+// Image symbol: _ZN9NetAppLib4Util30NetAppPokemonValidationUtility18SetResultErrorCodeEjj
 //
 // Lane: asm. The pin is arity-less (`...vfunc_2Ev`) but retail reads r2 and
 // passes it to func_003f07f8 as the result code, so a C++ spelling would have to
@@ -14,7 +14,7 @@
 // (notes/asm_to_cpp.md, "Arity pinned as Ev").
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_2Ev()
+__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtility18SetResultErrorCodeEjj()
 {
     IMPORT func_003f0cbc
     IMPORT func_003f07f8

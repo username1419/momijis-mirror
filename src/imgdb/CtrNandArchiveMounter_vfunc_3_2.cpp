@@ -6,7 +6,7 @@
 // *(0x0069ce54 + 4), reports a failed nn::Result through
 // nn::err::CTR::ThrowFatalErrAll, and clears the flag.
 //
-// Image symbol: _ZN5imgdb21CtrNandArchiveMounter9vfunc_3_2Ev
+// Image symbol: _ZN5imgdb21CtrNandArchiveMounter9Unmount_2Ev
 //
 // C++ equivalent:
 //   u8* pObject = (u8*)this - 4;          // primary object; this is object+4
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21CtrNandArchiveMounter9vfunc_3_2Ev()
+__asm void _ZN5imgdb21CtrNandArchiveMounter9Unmount_2Ev()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT func_0016d03c

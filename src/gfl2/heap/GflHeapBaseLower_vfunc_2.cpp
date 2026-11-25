@@ -5,7 +5,7 @@
 // slot loads the heap it wraps from +0x1c and tail-jumps into the same slot of
 // that heap's table, leaving the caller's argument registers untouched.
 //
-// Image symbol: _ZN4gfl24heap16GflHeapBaseLower7vfunc_2Ev
+// Image symbol: _ZN4gfl24heap16GflHeapBaseLower7vfunc_2EPvi
 //
 // Lane: asm. Retail dispatches through r3 (`ldr r3,[r0]`, `ldr r3,[r3,#8]`,
 // `bx r3`); armcc 4.1 compiles the same forwarding body
@@ -15,7 +15,7 @@
 // (the register-allocation class of notes/asm_to_cpp.md).
 extern "C"
 {
-__asm void _ZN4gfl24heap16GflHeapBaseLower7vfunc_2Ev()
+__asm void _ZN4gfl24heap16GflHeapBaseLower7vfunc_2EPvi()
 {
     ldr r0, [r0, #0x1c]
     ldr r3, [r0]

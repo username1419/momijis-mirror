@@ -8,7 +8,7 @@
 // finaliser and reports success. Both working states advance the state word at
 // +0x4 and return false.
 //
-// Image symbol: _ZN7gflnet23p2p4proc19P2pConnectionWireless7vfunc_2Ev
+// Image symbol: _ZN7gflnet23p2p4proc21P2pConnectionWireless10InitializeEPN4gfl24proc7ManagerE
 //
 // Embedded asm: state 0 stores the fixed vptr literal 0x0064c278 into the object
 // returned by the placement `operator new(4, heap)`. A C++ `new (heap) T` would
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc19P2pConnectionWireless7vfunc_2Ev()
+__asm void _ZN7gflnet23p2p4proc21P2pConnectionWireless10InitializeEPN4gfl24proc7ManagerE()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_0040a844

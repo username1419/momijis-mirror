@@ -20,7 +20,7 @@ class ArcFileLoadDataReqElem
 {
 public:
     virtual ~ArcFileLoadDataReqElem();           // +0x00 0x003485cc _ZN4gfl22fs16AsyncFileManager22ArcFileLoadDataReqElemD1Ev
-    virtual void vfunc_2(void);                  // +0x08 0x005ad8f0 _ZN4gfl22fs16AsyncFileManager22ArcFileLoadDataReqElem7vfunc_2Ev
+    virtual void getType();                      // +0x08 0x005ad8f0 _ZN4gfl22fs16AsyncFileManager22ArcFileLoadDataReqElem7getTypeEv
 
 private:
     // vptr at +0x0

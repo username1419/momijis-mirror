@@ -4,7 +4,7 @@
 // Retail span 0x00350108..0x00350124 (28 bytes).
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr10CTRTexture7vfunc_2Ev()
+__asm void _ZN4gfl23gfx3ctr10CTRTexture14SetDataAddressEPvj()
 {
     IMPORT nngxGetPhysicalAddr
     push {r4, lr}

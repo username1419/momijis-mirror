@@ -6,7 +6,7 @@
 // 0xa0-byte entry array is sized by the first header's count, and passes the first
 // header to 0x00404c30 for the +0x28 answer.
 //
-// Image symbol: _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent5StartEv
 //
 // Embedded asm: the entry arrays go through `_ZnajPN4gfl24heap11CtrHeapBaseE` and
 // `__aeabi_vec_ctor_nocookie_nodtor` with the literal element sizes held in the pool, and
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent5StartEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT __aeabi_vec_ctor_nocookie_nodtor

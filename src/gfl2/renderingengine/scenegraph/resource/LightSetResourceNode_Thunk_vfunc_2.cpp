@@ -4,7 +4,7 @@
 // that follows it and returns that, never touching this: the span is the leaf slot
 // that reports the node's dynamic type.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource20LightSetResourceNode7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource20LightSetResourceNode14GetInheritanceEv
 //
 // C++ equivalent: void *vfunc_2() const { return &mTypeDescriptor; }
 //
@@ -15,7 +15,7 @@
 // compiler-placed thunk.
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource20LightSetResourceNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource20LightSetResourceNode14GetInheritanceEv()
 {
     ldr r0, [pc]
     bx lr

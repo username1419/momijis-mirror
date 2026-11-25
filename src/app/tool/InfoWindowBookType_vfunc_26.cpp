@@ -7,7 +7,7 @@
 // selects 0x005bc888, any other value selects 0x0066f12c; the two table loops are
 // separate copies of the same body.
 //
-// Image symbol: _ZN3app4tool18InfoWindowBookType8vfunc_26Ev
+// Image symbol: _ZN3app4tool18InfoWindowBookType17SetButtonSelectSeEh
 //
 // Lane: asm. The pinned symbol takes no parameters while the body stores r1 into
 // +0x9d; a C++ declaration would rename the pin (repin-needed). The two table
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool18InfoWindowBookType8vfunc_26Ev()
+__asm void _ZN3app4tool18InfoWindowBookType17SetButtonSelectSeEh()
 {
     IMPORT func_002f3288
     push {r4, r5, r6, lr}

@@ -5,7 +5,7 @@
 // asks the move-code manager for the 0x38-byte work word and mirrors its first
 // word at +0x2c.
 //
-// Image symbol: _ZN5Field9MoveModel25FieldMoveCodeNpcAzukariya7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel25FieldMoveCodeNpcAzukariya17SetupMoveCodeWorkEPv
 //
 // Lane: asm. The pin spells no parameters while the body takes the work pointer
 // from r1 and the header declares `void vfunc_2(void* pWork)`; the matching C++
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel25FieldMoveCodeNpcAzukariya7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel25FieldMoveCodeNpcAzukariya17SetupMoveCodeWorkEPv()
 {
     IMPORT func_003aea3c
     IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev

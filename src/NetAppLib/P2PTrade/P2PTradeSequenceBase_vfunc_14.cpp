@@ -8,7 +8,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceBase8vfunc_14Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceBase14ClearStepFlagsEv()
 {
     add r2, r0, #4096
     mov r1, #0

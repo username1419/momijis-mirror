@@ -4,7 +4,7 @@
 // object, then stores the matchmaking client's status byte into the shared BOSS
 // word at 0x0066ecf6 and queries the client a second time.
 //
-// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi7vfunc_8Ev
+// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi17OnCommunityJoinedEv
 //
 // Lane: asm. Retail keeps the flag value in r0 and addresses the object through
 // r4 (`mov r4,r0` / `mov r0,#1` / `strb r0,[r4,#408]`, the first field load is
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi7vfunc_8Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi17OnCommunityJoinedEv()
 {
     IMPORT func_00412fc0
     IMPORT func_004bf868

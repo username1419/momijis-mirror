@@ -8,7 +8,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_4Ev()
+__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager15OnDressUpPacketEPNS0_19JoinFestaPacketDataEjjjj()
 {
     IMPORT _ZN7gflnet27friends13FriendManager11GetInstanceEv
     IMPORT func_0041eb80

@@ -4,7 +4,7 @@
 // `this` at the sub-object +0x1c. Builds a NijiNetworkError, reports it and sets
 // state 5.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence8vfunc3_1Ei
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence35SetResultValidationError_ValidationEj
 //
 // Lane: assembly. The body rebases with `sub r4, r0, #28` and builds a
 // NetLib::Error::NijiNetworkError on the stack through three unported func_* callees
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence8vfunc3_1Ei()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence35SetResultValidationError_ValidationEj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f0aa0

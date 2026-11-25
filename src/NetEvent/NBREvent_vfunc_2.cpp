@@ -13,7 +13,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent3NBR8NBREvent7vfunc_2Ev()
+__asm void _ZN8NetEvent3NBR8NBREvent7IsReadyEv()
 {
     mov r0, #1
     bx lr

@@ -3,7 +3,7 @@
 //
 // Complete-object destructor, slot 0 of the primary vtable. It clears the
 // NodeName member at +0x7c through
-// _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc (0x0032dbb8) and
+// _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev (0x0032dbb8) and
 // then hands the frame over to TransformNode::~TransformNode as a tail call, so
 // the base teardown runs with this destructor's frame already popped.
 //
@@ -24,11 +24,11 @@ extern "C"
 {
 __asm void _ZN4gfl215renderingengine10scenegraph8instance19LocatorInstanceNodeD1Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8instance13TransformNodeD1Ev
     add r0, r0, #0x7c
     push {r4, lr}
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     pop {r4, lr}
     sub r0, r0, #0x7c
     b _ZN4gfl215renderingengine10scenegraph8instance13TransformNodeD1Ev

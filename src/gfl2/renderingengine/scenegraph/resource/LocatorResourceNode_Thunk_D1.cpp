@@ -14,11 +14,11 @@ extern "C"
 // C++ shape: NodeName::vfunc_0((NodeName*)((u8*)this + 0x24)); ~ResourceNode() on the result - 0x2c.
 __asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource19LocatorResourceNodeD1Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev
     add r0, r0, #0x24
     push {r4, lr}
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     pop {r4, lr}
     sub r0, r0, #0x2c
     b _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev

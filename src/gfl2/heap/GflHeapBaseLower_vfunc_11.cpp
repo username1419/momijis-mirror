@@ -3,7 +3,7 @@
 // Forwards to the wrapped heap at +0x1c, vtable slot 11 (offset 0x2c), as a tail
 // call.
 //
-// Image symbol: _ZN4gfl24heap16GflHeapBaseLower8vfunc_11Ev
+// Image symbol: _ZN4gfl24heap16GflHeapBaseLower21GetMaxAllocatableSizeEv
 //
 // Embedded asm: a bare `bx` through the wrapped heap's slot, reusing the incoming
 // argument registers with no frame of its own.
@@ -11,7 +11,7 @@
 // C++: u32 GflHeapBaseLower::vfunc_11() { return pInner->vfunc_11(); }
 extern "C"
 {
-__asm void _ZN4gfl24heap16GflHeapBaseLower8vfunc_11Ev()
+__asm void _ZN4gfl24heap16GflHeapBaseLower21GetMaxAllocatableSizeEv()
 {
     ldr r0, [r0, #0x1c]
     ldr r1, [r0]

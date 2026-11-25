@@ -4,7 +4,7 @@
 // as x (s16), y (s16) and a normalised validity byte, so the record is the six
 // bytes vfunc_4 reports.
 //
-// Image symbol: _ZN4gfl22ui14CTR_TouchPanel7vfunc_3Ev
+// Image symbol: _ZN4gfl22ui14CTR_TouchPanel11GetRawStateEPNS0_15CTR_TouchSampleE
 //
 // Lane: asm. The pin spells no parameters although the body writes through r1
 // (the caller's buffer); declaring the parameter in C++ renames the symbol, so
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui14CTR_TouchPanel7vfunc_3Ev()
+__asm void _ZN4gfl22ui14CTR_TouchPanel11GetRawStateEPNS0_15CTR_TouchSampleE()
 {
     ldr r2, [r0, #8]
     ldrh r2, [r2]

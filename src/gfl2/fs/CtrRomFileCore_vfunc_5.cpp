@@ -5,7 +5,7 @@
 // Retail span 0x00346600..0x0034669c (156 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs14CtrRomFileCore7vfunc_5Ev()
+__asm void _ZN4gfl22fs14CtrRomFileCore4ReadEPvS2_jj()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT _ZN2nn2fs6detail8FileBase7TryReadEPiPvj

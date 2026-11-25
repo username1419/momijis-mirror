@@ -35,13 +35,13 @@ namespace App
             virtual ~TalkWindow();
             virtual void Update();                  // slot 0x34
             virtual void Draw(s32 display);         // slot 0x38
-            virtual void vfunc_21();                // slot 0x54
+            virtual void StopMessageVoice();         // slot 0x54
             virtual void vfunc_22();                // slot 0x58
             virtual bool vfunc_23(void* pButton);   // slot 0x5c
-            virtual void vfunc_24();                // slot 0x60
-            virtual void vfunc_25();                // slot 0x64
-            virtual bool vfunc_26(int mode);        // slot 0x68
-            virtual bool vfunc_27(int mode);        // print::MsgCallback slot 0
+            virtual void AdvanceMessageState();     // slot 0x60
+            virtual void NoOp25();                  // slot 0x64
+            virtual bool ProcessMessageSound(int mode); // slot 0x68
+            virtual bool ProcessMessageSoundCallback(int mode); // print::MsgCallback slot 0
             virtual bool IsButtonTrigger(void* pButton); // UIInputListener slot 6
         };
     }

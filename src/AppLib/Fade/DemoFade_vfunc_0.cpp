@@ -4,10 +4,10 @@
 // Per-frame update of the demo fade, vtable slot 0. The flag at +0x1c gates the whole routine; the state byte at
 // +0xc then steps 1 -> 2 -> 3 -> 4 and back to 0: state 1 allocates the 0x748-byte playback object at +0x4 and
 // fills its header, states 2 and 3 drive it through func_0010fb44 and func_0010fb4c, and state 4 polls the
-// playback object's first virtual and then tears the block down with func_0010fb24 and func_00301810. Every case
+// playback object's first virtual and then tears the block down with func_0010fb24 and _ZdlPv. Every case
 // ends by writing the next state and returning, so one call performs at most one step.
 //
-// Image symbol: _ZN6AppLib4Fade8DemoFade7vfunc_0Ev
+// Image symbol: _ZN6AppLib4Fade8DemoFade6UpdateEv
 //
 // Lane: asm. The state-1 arm builds the flag word at +0x678 with a masked four-byte insert whose first operand is
 // r5, a register this path never writes; every byte is then bicked and re-ORed with zero, so the sequence only
@@ -41,7 +41,7 @@
 //       case 4:
 //           if (!m_pBlock04->vfunc_0()) return;
 //           func_0010fb24(m_pBlock04);
-//           func_00301810(m_pBlock04);
+//           _ZdlPv(m_pBlock04);
 //           m_pBlock04 = NULL;
 //           m_state0c = 0;
 //           return;
@@ -52,7 +52,7 @@
 
 extern "C"
 {
-__asm void _ZN6AppLib4Fade8DemoFade7vfunc_0Ev()
+__asm void _ZN6AppLib4Fade8DemoFade6UpdateEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_0010fb24
@@ -61,7 +61,7 @@ __asm void _ZN6AppLib4Fade8DemoFade7vfunc_0Ev()
     IMPORT func_0010fb3c
     IMPORT func_0010fb44
     IMPORT func_0010fb4c
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push     {r3, r4, r6, lr}
     mov      r4, r0
     ldrb     r0, [r0, #28]
@@ -87,7 +87,7 @@ __asm void _ZN6AppLib4Fade8DemoFade7vfunc_0Ev()
     cmp      r0, #0
     beq      l_003d57b4
     bl       func_0010fb24
-    bl       func_00301810
+    bl       _ZdlPv
     str      r6, [r4, #4]
 l_003d57b4
     strb     r6, [r4, #12]

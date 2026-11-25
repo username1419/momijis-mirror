@@ -5,7 +5,7 @@
 // the render-target write masks cleared to 0x0f bytes. Marks the state dirty so
 // vfunc_13 rebuilds the hardware register words from it.
 //
-// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_2Ev
+// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject10InitializeEv
 //
 // Lane: asm. Every store and literal is retail's, but armcc keeps the `1` that
 // the two source factors receive in the callee-saved r5 across the
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_2Ev()
+__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject10InitializeEv()
 {
     IMPORT func_004d1cfc
     push {r4, lr}

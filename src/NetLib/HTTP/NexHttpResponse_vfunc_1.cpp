@@ -4,7 +4,7 @@
 // response record at +0x4 (two helpers, the second after a `nop`), clears that
 // pointer and deletes the object.
 //
-// Image symbol: _ZN6NetLib4HTTP15NexHttpResponse7vfunc_1Ev
+// Image symbol: _ZN6NetLib4HTTP15NexHttpResponseD0Ev
 //
 // Lane: asm. The vptr store is a fixed literal (pool word 0x0064b4d8), the class
 // has no header for a destructor declaration, and one C++ destructor definition
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib4HTTP15NexHttpResponse7vfunc_1Ev()
+__asm void _ZN6NetLib4HTTP15NexHttpResponseD0Ev()
 {
     IMPORT func_0019220c
     IMPORT func_0017b9ec

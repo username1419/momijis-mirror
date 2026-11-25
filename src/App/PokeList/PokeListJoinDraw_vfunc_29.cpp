@@ -11,7 +11,7 @@
 // 0x0061cec0), case 7 cancels with selector 5. It answers 0 when the view at
 // +0x88 is missing or the dispatch finished, 1 when the step should repeat.
 //
-// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc_29Ev
+// Image symbol: _ZN3App8PokeList16PokeListJoinDraw19OnCursorPaneChangedEi
 //
 // Lane: asm. The dispatch is retail's own byte table: `cmp r1,#8` then
 // `ldrcc pc,[pc,r1,lsl #2]` over eight DCD words that live inside this AREA, and
@@ -55,7 +55,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_29Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw19OnCursorPaneChangedEi()
 {
     IMPORT func_002e7f1c
     IMPORT func_002df648

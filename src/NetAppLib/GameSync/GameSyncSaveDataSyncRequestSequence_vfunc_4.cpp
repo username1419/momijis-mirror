@@ -2,7 +2,7 @@
 // (retail span 0x0047cecc..0x0047ced8, 12 bytes).
 // Clears the listener pointer at +0x20, the sequence's reset hook.
 //
-// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_4Ev
+// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence13ClearListenerEv
 //
 // Embedded asm: the body is one store to the fixed offset +0x20 with no prologue
 // and no return sequence; this TU has no class declaration, and the
@@ -12,7 +12,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_4Ev()
+__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence13ClearListenerEv()
 {
     mov r1, #0
     str r1, [r0, #32]

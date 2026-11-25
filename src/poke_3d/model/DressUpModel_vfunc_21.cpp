@@ -4,7 +4,7 @@
 // every child model that exists (through the child's own slot +0x54) and then to
 // the dress-up model itself. Ghidra names the slot SetUpdateEnableA.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_21Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel16SetUpdateEnableAEh
 //
 // Lane: assembly. The final call to BaseModel::SetUpdateEnableA (0x0042ab48) is a
 // tail call that retail compiled as a fall-through - the body pops the frame and
@@ -15,7 +15,7 @@
 // the flag from r1.
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_21Ev()
+__asm void _ZN7poke_3d5model12DressUpModel16SetUpdateEnableAEh()
 {
     IMPORT func_004c239c
     push {r4, r5, r6, r7, r8, lr}

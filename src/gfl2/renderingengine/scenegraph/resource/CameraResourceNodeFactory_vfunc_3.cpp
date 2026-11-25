@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::CameraResourceNodeFactory::vfunc_3
+// gfl2::renderingengine::scenegraph::resource::CameraResourceNodeFactory::IsFactoryType
 // @ 0x0033967c (retail span 0x0033967c..0x00339718, 156 bytes).
 //
 // Answers whether this factory produces the node type the caller names. The
@@ -7,7 +7,7 @@
 // __cxa_guard_acquire: the guard word is 0x00690628 and the tag buffer
 // 0x00690630. Slot +0x0c of vtable group 0x00647d90 (vptr 0x00647d98).
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory13IsFactoryTypeEijj
 //
 // Lane: asm. Machine dependent in three ways. The guard release is not a call:
 // retail loads the guard address and then runs the `mov r0, r0` interworking
@@ -15,11 +15,11 @@
 // form. The "camera" bytes are the two DCD words the span ends with, reached
 // pc-relatively from inside the section; a C++ string literal goes to
 // .constdata, which has no scatter region. And the pin spells the function as
-// no-argument while retail reads its two parameters from r2/r3, so any C++
-// body would also have to be re-pinned.
+// IsFactoryType(int, u32, u32): the two tag words arrive in r2/r3 and r1 is
+// never read, so the first argument is unused but kept to match the pin.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

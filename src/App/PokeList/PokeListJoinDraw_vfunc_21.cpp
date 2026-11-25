@@ -4,7 +4,7 @@
 // view at +0xa4 and tail-calls the 21-argument message buffer routine with the
 // object's first message word.
 //
-// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc_21Ev
+// Image symbol: _ZN3App8PokeList16PokeListJoinDraw15SetPaneMessagesEv
 //
 // Lane: asm-regalloc. Retail's prologue saves `r6`, which the body never reads or
 // writes, so the 0x10-byte `push {r4,r5,r6,lr}` has no source form: armcc pushes
@@ -18,7 +18,7 @@
 //   func_002ee750(dwMessage, slot, 21);
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_21Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw15SetPaneMessagesEv()
 {
     IMPORT func_002e0284
     IMPORT func_002dfee0

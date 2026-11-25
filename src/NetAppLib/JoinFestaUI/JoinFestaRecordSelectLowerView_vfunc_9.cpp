@@ -5,7 +5,7 @@
 // (its +0x88), disables that pane's input through app::tool::PaneList::
 // SetInputEnabled; with no pane it just returns.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_9Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView10OnAddChildEv
 //
 // Lane: asm. armcc 4.1 keeps retail's zero in the callee-saved r4 and tests the
 // two pointers with separate `cmp`/`beq` pairs; the C++ form (tried with an
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_9Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView10OnAddChildEv()
 {
     IMPORT func_0030a0c8
     mov r1, r0

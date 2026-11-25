@@ -11,7 +11,7 @@
 // Retail span 0x002f7a38..0x002f7a64 (44 bytes).
 extern "C"
 {
-__asm void _ZN3app4tool14TwoButtonsView8vfunc_21Ei()
+__asm void _ZN3app4tool14TwoButtonsView14SetCursorIndexEi()
 {
     IMPORT func_002fa28c
     cmp r1, #0

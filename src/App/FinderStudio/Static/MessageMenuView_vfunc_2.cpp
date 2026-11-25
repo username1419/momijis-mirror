@@ -1,10 +1,10 @@
-// App::FinderStudio::Static::MessageMenuView::vfunc_2 @ 0x002ca930 (88-byte retail
+// App::FinderStudio::Static::MessageMenuView::OnEvent @ 0x002ca930 (88-byte retail
 // span, 0x002ca930..0x002ca988).
 // Handler slot 2: forwards every event to the child view at +0x18, and for the
 // three finish events (2, 3, 4) then hands the child the owner's identifier at
 // +0x9c through its second slot.
 //
-// Image symbol: _ZN3App12FinderStudio6Static15MessageMenuView7vfunc_2Ei
+// Image symbol: _ZN3App12FinderStudio6Static15MessageMenuView7OnEventEi
 //
 // Embedded asm: retail folds the owner load of the second call into a
 // pre-indexed `ldr r1, [r4, #12]!` and keeps `this`/the event in r4/r5; the C++
@@ -18,7 +18,7 @@
 //       m_pChild->vfunc_1(*(u32*)((u8*)m_pOwner + 0x9c));
 #include <App/FinderStudio/Static/MessageMenuView.h>
 
-__asm void App::FinderStudio::Static::MessageMenuView::vfunc_2(s32 param)
+__asm void App::FinderStudio::Static::MessageMenuView::OnEvent(s32 eventKind)
 {
     push {r4, r5, r6, lr}
     mov r4, r0

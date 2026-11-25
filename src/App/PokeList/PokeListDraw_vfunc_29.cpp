@@ -3,7 +3,7 @@
 // vtable slot 0x74: clears the +0x111 flag when button 7 is pressed while the
 // mode byte at +0xe of the work at +0xac is 1 or 2.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc_29Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw18ResetInputConsumedEi
 //
 // Embedded asm: the pin spells the symbol `...8vfunc_29Ev`, but retail reads r1
 // as the button id (`mov r5, r1` at entry, compared with 7). Declaring the
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_29Ev()
+__asm void _ZN3App8PokeList12PokeListDraw18ResetInputConsumedEi()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

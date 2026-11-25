@@ -3,7 +3,7 @@
 // Reports whether any created costume part answers its own slot +0x18 with a
 // non-zero value; the first such child short-circuits the loop.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel7vfunc_6Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel9IsVisibleEv
 //
 // Lane: asm. Two constructs: the body answers in r0 as a bool although
 // include/poke_3d/model/BaseModel.h declares slot +0x18 as `void vfunc_6()`, so a
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel7vfunc_6Ev()
+__asm void _ZN7poke_3d5model12DressUpModel9IsVisibleEv()
 {
     IMPORT func_004c239c
     push {r4, r5, r6, lr}

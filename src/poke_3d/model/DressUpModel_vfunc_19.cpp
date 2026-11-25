@@ -5,7 +5,7 @@
 // 0x005bb438, then looks the argument up in the child's animation list and hands
 // the match to func_0042a07c. Slot +0x4c of the vtable at 0x0064c34c.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_19Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_19Ejjf
 //
 // Lane: asm. The pinned symbol spells no parameters while the body reads r1, r2
 // and the float argument in s0, and the dispatch is the same 0x005bb438 adjustor
@@ -26,9 +26,9 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_19Ev()
+__asm void _ZN7poke_3d5model12DressUpModel8vfunc_19Ejjf()
 {
-    IMPORT _ZN7poke_3d5model9BaseModel8vfunc_19Ev
+    IMPORT _ZN7poke_3d5model9BaseModel8vfunc_19Ejjf
     IMPORT func_00100c48
     IMPORT func_0042a07c
     IMPORT func_004c1ae8
@@ -40,7 +40,7 @@ __asm void _ZN7poke_3d5model12DressUpModel8vfunc_19Ev()
     mov r5, r2
     vpush {d8}
     vmov.f32 s16, s0
-    bl _ZN7poke_3d5model9BaseModel8vfunc_19Ev
+    bl _ZN7poke_3d5model9BaseModel8vfunc_19Ejjf
     ldr r0, [pc, #132]
     mov sl, r4
     mov r9, r5

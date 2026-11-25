@@ -4,7 +4,7 @@
 // falls through into the shared reader at 0x004b3b54, which loads the pointer and
 // reads its +8 halfword.
 //
-// Image symbol: _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_3Ev
+// Image symbol: _ZN4gfl22fs4ver615ArcFileAccessor12GetDataCountEv
 //
 // Lane: asm, unsplit span. The 8 bytes are `add r0,r0,#8` plus the interworking
 // pad `mov r0,r0`; C++ emits neither the pad nor a fall-through into the next
@@ -14,7 +14,7 @@
 //   u16 ArcFileAccessor::vfunc_3() { return pNameTable->w8; }
 extern "C"
 {
-__asm void _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_3Ev()
+__asm void _ZN4gfl22fs4ver615ArcFileAccessor12GetDataCountEv()
 {
     add r0, r0, #8
     mov r0, r0

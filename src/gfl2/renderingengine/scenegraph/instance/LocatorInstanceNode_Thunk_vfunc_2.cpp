@@ -8,7 +8,7 @@
 // Retail span 0x004d1114..0x00004d111f (12 bytes, 4 of them the literal).
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance19LocatorInstanceNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance19LocatorInstanceNode14GetInheritanceEv()
 {
     ldr r0, =0x006a3860
     bx lr

@@ -4,7 +4,7 @@
 // vfunc_4 runs: FUN_003a2d64 at +0x18 and FUN_0035f808 at +0x1c. vfunc_9 and
 // vfunc_10 install the same pair.
 //
-// Image symbol: _ZN5Field18EventFieldmapClose7vfunc_8Ev
+// Image symbol: _ZN5Field18EventFieldmapClose18SetFadeOutDisplay4Ev
 //
 // Lane: asm. Both installed words are code addresses with no symbol in the tree
 // (func_003a2d64 is not declared anywhere), the class header has no layout for
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field18EventFieldmapClose7vfunc_8Ev()
+__asm void _ZN5Field18EventFieldmapClose18SetFadeOutDisplay4Ev()
 {
     ldr	r2, [pc, #20]
     mov	r1, #0

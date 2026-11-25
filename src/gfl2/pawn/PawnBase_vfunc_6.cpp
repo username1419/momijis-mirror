@@ -6,7 +6,7 @@
 // the pawn's own stream slots and then re-seeds the parser state and adopts the
 // source record and prefix length at +0x7c/+0x80.
 //
-// Image symbol: _ZN4gfl24pawn8PawnBase7vfunc_6Eii
+// Image symbol: _ZN4gfl24pawn8PawnBase10InitializeEPvi
 //
 // Lane: asm. Retail keeps a `nop` (0xe320f000) between `mov r0, r9` and each of
 // three consecutive parser calls, a schedule no C++ statement produces, and the
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl24pawn8PawnBase7vfunc_6Eii()
+__asm void _ZN4gfl24pawn8PawnBase10InitializeEPvi()
 {
     IMPORT func_0053e51c
     IMPORT func_0053bbc8

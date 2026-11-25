@@ -10,7 +10,7 @@
 // NetLib::Error::NijiNetworkErrorManager. Every path returns 0 and ends the frame
 // with bActive (+0x10) and dwState updated.
 //
-// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_2Ev
+// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence6UpdateEv
 //
 // Embedded asm: two constructs have no C++ source form. The seven-entry switch
 // dispatch table sits inline in the text as absolute case addresses
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_2Ev()
+__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence6UpdateEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv

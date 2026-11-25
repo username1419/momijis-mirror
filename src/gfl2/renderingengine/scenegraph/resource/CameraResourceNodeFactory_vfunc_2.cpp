@@ -1,11 +1,12 @@
-// gfl2::renderingengine::scenegraph::resource::CameraResourceNodeFactory::vfunc_2
+// gfl2::renderingengine::scenegraph::resource::CameraResourceNodeFactory::CreateResourceNode
 // @ 0x00339508 (retail span 0x00339508..0x0033967c, 372 bytes).
 //
 // Creates a CameraResourceNode: it allocates the node through the factory's
 // allocator hook at slot 2, fills in the name and the request and registers the
-// finished node with the resource manager.
+// finished node with the resource manager. The body reads the request in r1, the
+// name in r2 and the word in r3, so all three argument registers are live.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory18CreateResourceNodeEv
 //
 // Lane: asm. Four callees are still unnamed raw stubs (func_002fed38,
 // func_00301b50, func_0032c0a0, func_00337930), the allocation is bracketed by
@@ -19,7 +20,7 @@
 // node.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_002fed38
     IMPORT func_00301b50

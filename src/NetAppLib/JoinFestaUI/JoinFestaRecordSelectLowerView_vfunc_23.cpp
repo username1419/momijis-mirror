@@ -6,7 +6,7 @@
 // primary vtable slot +0x20 suppresses all of it. The answer is 1 when nothing
 // matched.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_23Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView11OnKeyActionEPN4gfl22ui6ButtonEPvS6_
 //
 // Lane: asm. The body opens with a virtual call through primary vtable slot
 // +0x20 (`ldr r0,[r0]; ldr r1,[r0,#0x20]; blx r1`), which the class header does
@@ -40,7 +40,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_23Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView11OnKeyActionEPN4gfl22ui6ButtonEPvS6_()
 {
     IMPORT func_004b5064
     IMPORT func_002f326c

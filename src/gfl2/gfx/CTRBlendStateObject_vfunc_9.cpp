@@ -3,7 +3,7 @@
 // override at vtable +0x20 (slot 8) and then clears dwStateIsDefault at +0x54.
 // The dispatch is retail's only use of the base class's slot here.
 //
-// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_9Ev
+// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject16SetBlendEquationEh
 //
 // Lane: asm. The body consumes r1 and dispatches through vtable word +0x20
 // while the pin spells no parameters; the slot is not declared in
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_9Ev()
+__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject16SetBlendEquationEh()
 {
     push {r4, lr}
     mov r4, r0

@@ -4,7 +4,7 @@
 // the heap from the layout work at +0x84, creates the number font, publishes it as the layout's
 // system number font and sets the created flag at +0x98.
 //
-// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw8vfunc_18Ev
+// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw13CreateNumFontEv
 //
 // Embedded asm: one heap pointer feeds both SystemFont calls from r0/r1 and the flag store after them
 // reuses r4, a schedule armcc does not reproduce from the C++ form.
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList18PokeListSimpleDraw8vfunc_18Ev()
+__asm void _ZN3App8PokeList18PokeListSimpleDraw13CreateNumFontEv()
 {
     IMPORT func_003d1938
     IMPORT func_003d1f84

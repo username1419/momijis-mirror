@@ -7,7 +7,7 @@
 // wrapper to the callback at +0x8 while m_bDone is still clear, leaves the lock and
 // calls func_00367acc on the thread object at +0x20.
 //
-// Image symbol: _ZN7gflnet27friends17FriendLoginThread7vfunc_2Ev
+// Image symbol: _ZN7gflnet27friends17FriendLoginThread3RunEv
 //
 // Lane: asm. The poll is an inline supervisor `svc 0x24` (the nn::os wait on the
 // handle reached through +0x4) with its own bit-31 test and a conditional `blne` into
@@ -41,7 +41,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet27friends17FriendLoginThread7vfunc_2Ev()
+__asm void _ZN7gflnet27friends17FriendLoginThread3RunEv()
 {
     IMPORT _ZN2nn2os15CriticalSection5EnterEv
     IMPORT _ZN2nn2os15CriticalSection5LeaveEv

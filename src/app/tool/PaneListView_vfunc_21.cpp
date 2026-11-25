@@ -3,7 +3,7 @@
 // the PaneList and raises its "cursor released" flag when it is 0.
 extern "C"
 {
-__asm void _ZN3app4tool12PaneListView8vfunc_21Ev()
+__asm void _ZN3app4tool12PaneListView21SetPaneListInputFlagsEii()
 {
     cmp r2, #0
     bne L_002f2ab8

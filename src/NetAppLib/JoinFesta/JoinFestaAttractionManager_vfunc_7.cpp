@@ -4,7 +4,7 @@
 // through into the manager routine that starts at 0x0048cf74 and the slot behaves
 // as the chained implementation.
 //
-// Image symbol: _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager7vfunc_7Ev
+// Image symbol: _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager9AddMemberEPNS0_21JoinFestaPersonalDataEjj
 //
 // Embedded asm: the whole body is the 4-byte `mov r0, r0` pad followed by a
 // fall-through into the next function, a shape no C++ body produces.
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager7vfunc_7Ev()
+__asm void _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager9AddMemberEPNS0_21JoinFestaPersonalDataEjj()
 {
     mov r0, r0
 }

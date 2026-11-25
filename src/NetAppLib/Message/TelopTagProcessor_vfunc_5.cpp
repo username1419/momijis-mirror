@@ -3,7 +3,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib7Message17TelopTagProcessor7vfunc_5Ev()
+__asm void _ZN9NetAppLib7Message17TelopTagProcessor7vfunc_5EP12TelopTextArg()
 {
     IMPORT func_005ad65c
     push {r4, r5, r6, lr}

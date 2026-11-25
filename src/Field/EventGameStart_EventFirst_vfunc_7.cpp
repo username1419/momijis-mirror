@@ -5,7 +5,7 @@
 // pointer and is re-entered through its own slot 0x1c with three zero arguments,
 // so the "new game" opening continues on that object instead of on EventFirst.
 //
-// Image symbol: _ZN5Field14EventGameStart10EventFirst7vfunc_7Ev
+// Image symbol: _ZN5Field14EventGameStart10EventFirst11OnNextEventEPN7GameSys9GameEventE
 //
 // Lane: asm. The pinned symbol declares no parameter, so the C++ declaration that
 // matches it cannot name the forwarding object; a `vfunc_7(void*)` spelling
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field14EventGameStart10EventFirst7vfunc_7Ev()
+__asm void _ZN5Field14EventGameStart10EventFirst11OnNextEventEPN7GameSys9GameEventE()
 {
     mov	r0, r1
     ldr	r1, [r1]

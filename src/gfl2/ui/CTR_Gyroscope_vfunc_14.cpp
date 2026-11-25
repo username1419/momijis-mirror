@@ -5,7 +5,7 @@
 // and reports the mode as 0, 1 or 2. Any value outside 0..2 is reported as 1,
 // because the clamp arm ends by moving 1 into the return register.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_14Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope7GetModeEv
 //
 // Lane: asm. The clamp arm opens with four `mov` into r3/r2/r1/r0 that nothing
 // reads, then `mov r0, r0` before the real `mov r0, #1`; that dead argument
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_14Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope7GetModeEv()
 {
     IMPORT func_00494b50
     push {r3, lr}

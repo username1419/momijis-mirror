@@ -5,7 +5,7 @@
 // unless the flag at +0x8 says the devices are owned elsewhere, deletes the two
 // objects at +0x150 and +0x154 and clears both fields.
 //
-// Image symbol: _ZN4gfl22ui17CTR_DeviceManager7vfunc_4Ev
+// Image symbol: _ZN4gfl22ui17CTR_DeviceManager20ReleaseAccelerometerEv
 //
 // Embedded asm: the +0x154 object is freed with a bare operator delete and no
 // destructor call, while the +0x150 one goes through func_00179998 first; a C++
@@ -14,7 +14,7 @@
 // C++ shape: release the shared accelerometer, then drop the two owned objects.
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_DeviceManager7vfunc_4Ev()
+__asm void _ZN4gfl22ui17CTR_DeviceManager20ReleaseAccelerometerEv()
 {
     IMPORT func_0034e494
     IMPORT func_00179998

@@ -4,7 +4,7 @@
 // Retail span 0x00475b98 (52 bytes, ends with the vtable/element-dtor literals).
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI25NetAppPokeparaTypeUtility7vfunc_0Ev()
+__asm void _ZN9NetAppLib2UI25NetAppPokeparaTypeUtilityD1Ev()
 {
     IMPORT __aeabi_vec_dtor
     push {r4, lr}

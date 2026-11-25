@@ -7,7 +7,7 @@
 // once per frame for every registered panel and is the only writer of the state
 // buffer the Get*/IsTouch accessors read.
 //
-// Image symbol: _ZN4gfl22ui10TouchPanel7vfunc_4Ev
+// Image symbol: _ZN4gfl22ui10TouchPanel11UpdateStateEPNS0_15TouchPanelStateEPNS0_15CTR_TouchSampleES5_
 //
 // Lane: asm. Retail reads its three arguments from r1 (output state), r2 (current
 // raw record) and r3 (previous raw record) while the image pins the slot with no
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui10TouchPanel7vfunc_4Ev()
+__asm void _ZN4gfl22ui10TouchPanel11UpdateStateEPNS0_15TouchPanelStateEPNS0_15CTR_TouchSampleES5_()
 {
     IMPORT func_004b437c
     push {r4, r5, r6, lr}

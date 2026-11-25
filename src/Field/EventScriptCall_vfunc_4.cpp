@@ -5,7 +5,7 @@
 // offset +0x78; state 1 polls the script and copies its result byte into +0x21; state 2 releases the
 // script, hands the buffer at +0x30 back when that byte is set, and returns true.
 //
-// Image symbol: _ZN5Field15EventScriptCall7vfunc_4Ev
+// Image symbol: _ZN5Field15EventScriptCall6UpdateEPv
 //
 // Embedded asm: most of the span is retail's instruction words kept verbatim as DCD data, including
 // the polling loop in state 1, and the arms rejoin through the fall-through epilogue at 0x0039a22c.
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: switch on the state at +0x18: request the event list, start the script through its
 // pawn virtual (slot +0x78), poll it, then release it and report the result byte at +0x21.
-__asm void _ZN5Field15EventScriptCall7vfunc_4Ev()
+__asm void _ZN5Field15EventScriptCall6UpdateEPv()
 {
     IMPORT func_0010f1f4
     IMPORT func_0010f75c

@@ -6,7 +6,7 @@
 // compiled-out sanity check and reports false. Ghidra names the slot
 // IsReadMode.
 //
-// Image symbol: _ZN4gfl22fs15FsCtrBackupFile8vfunc_10Ev
+// Image symbol: _ZN4gfl22fs15FsCtrBackupFile10IsReadModeEv
 //
 // Lane: asm. The unknown-mode arm is armcc's four-zero-argument assert stub
 // followed by the `mov r0,r0` interworking barrier, which no source form emits
@@ -14,7 +14,7 @@
 // rest").
 extern "C"
 {
-__asm void _ZN4gfl22fs15FsCtrBackupFile8vfunc_10Ev()
+__asm void _ZN4gfl22fs15FsCtrBackupFile10IsReadModeEv()
 {
     push {r4, lr}
     mov r4, r0

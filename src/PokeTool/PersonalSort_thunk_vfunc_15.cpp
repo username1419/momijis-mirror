@@ -4,7 +4,7 @@
 // Retail span 0x004ce0e0 (88 bytes).
 extern "C"
 {
-__asm void _ZThn4292_N8PokeTool12PersonalSort8vfunc_15Ev()
+__asm void _ZThn4292_N8PokeTool12PersonalSort15GetFormNo_ThunkEj()
 {
     IMPORT func_004ab3ac
     sub r0, r0, #4096

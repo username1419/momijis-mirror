@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc11P2pMainWifi7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc11P2pMainWifi6UpdateEPN4gfl24proc7ManagerE()
 {
     IMPORT func_0023b3c8
     IMPORT func_0023c67c

@@ -7,7 +7,7 @@
 // at 0x005ba000 (+0x08..+0x3c) to the member-thunk pair the caller's index at
 // +0x3c selects.
 //
-// Image symbol: _ZN4Main10StartEvent7vfunc_4Ev
+// Image symbol: _ZN4Main10StartEvent6UpdateEPv
 //
 // Lane: asm. The per-state dispatch is a `ldrcc pc, [pc, r0, lsl #2]` seven-entry
 // table emitted inside the span, and state 6 copies that 0x005ba000 block into
@@ -21,7 +21,7 @@
 // the table entry selected by +0x3c on the adjusted `this`.
 extern "C"
 {
-__asm void _ZN4Main10StartEvent7vfunc_4Ev()
+__asm void _ZN4Main10StartEvent6UpdateEPv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT func_0040509c

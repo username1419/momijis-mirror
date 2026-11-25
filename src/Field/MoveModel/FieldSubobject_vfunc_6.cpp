@@ -5,7 +5,7 @@
 // CharaModelFactory::CreateModel, binds the instance node to the model's draw flags
 // through slot 0x28, and is a no-op once the allocator at +0x88 exists.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldSubobject7vfunc_6Ev
+// Image symbol: _ZN5Field9MoveModel14FieldSubobject11CreateModelEPN4gfl24heap11CtrHeapBaseEjPvPj
 //
 // Lane: assembly. Three of the failure paths fall into armcc's four-zero-argument
 // assert stub (`mov r3,#0` / `mov r2,r3` / `mov r1,r3` / `mov r0,r3`) and its
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldSubobject7vfunc_6Ev()
+__asm void _ZN5Field9MoveModel14FieldSubobject11CreateModelEPN4gfl24heap11CtrHeapBaseEjPvPj()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_0010f9dc

@@ -4,7 +4,7 @@
 // vtable slot 0x6c: answers true unconditionally, so every *Draw subclass that
 // inherits it reports the slot as handled.
 //
-// Image symbol: _ZN3App8PokeList16PokeListBaseDraw8vfunc_27Ev
+// Image symbol: _ZN3App8PokeList16PokeListBaseDraw14CreateSubDrawsEv
 //
 // Lane: asm. The body is `mov r0,#1; bx lr`, and the class has no header to
 // declare the member against: PokeListBaseDraw is described only in the
@@ -17,7 +17,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListBaseDraw8vfunc_27Ev()
+__asm void _ZN3App8PokeList16PokeListBaseDraw14CreateSubDrawsEv()
 {
     mov r0, #1
     bx lr

@@ -7,7 +7,7 @@
 // selected by the row's kind (1..3), and hands the row's four pointers to
 // func_00318a78 through the stack.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_26Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView23CallBack_ListWriteThunkEPvS2_jj
 //
 // Lane: asm. The pinned name is a pointer-adjustor thunk, which armcc emits only
 // beside a secondary base's vtable, and the body keeps the `sub r4, r0, #200`
@@ -24,7 +24,7 @@
 //     }
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_26Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView23CallBack_ListWriteThunkEPvS2_jj()
 {
     IMPORT func_00318a78
     push {r4, r5, r6, lr}

@@ -25,8 +25,8 @@ public:
     VectorDevice(heap::CtrHeapBase * pHeap, DeviceImplementer * pImplementer);  // 0x0034dab8
     virtual ~VectorDevice();                     // +0x00 0x0034f420 _ZN4gfl22ui6Device6UpdateEv
     virtual void vfunc_2();                      // +0x08 0x0034dad8 _ZN4gfl22ui12VectorDeviceD0Ev
-    virtual void vfunc_3(void);                  // +0x0c 0x004b46bc _ZN4gfl22ui12VectorDevice7vfunc_3Ev
-    virtual void vfunc_4(void);                  // +0x10 0x004b460c _ZN4gfl22ui12VectorDevice7vfunc_4Ev
+    virtual void vfunc_3(void);                  // +0x0c 0x004b46bc _ZN4gfl22ui12VectorDevice14RawStateEqualsEv
+    virtual void vfunc_4(void);                  // +0x10 0x004b460c _ZN4gfl22ui12VectorDevice11UpdateStateEPNS0_17VectorDeviceStateEPfS4_
     void GetTrigger(void);                       // 0x004b4474
     f32 GetX(void);                              // 0x004b4718
     f32 GetY(void);                              // 0x004b4728

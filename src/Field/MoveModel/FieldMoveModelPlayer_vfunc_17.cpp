@@ -9,11 +9,11 @@
 
 // The class header does not model the FieldMoveModel base, so the inherited
 // reset is declared through its image symbol.
-extern "C" void _ZN5Field9MoveModel14FieldMoveModel8vfunc_17Ev(void* pThis);
+extern "C" void _ZN5Field9MoveModel14FieldMoveModel5ResetEv(void* pThis);
 
 void Field::MoveModel::FieldMoveModelPlayer::vfunc_17()
 {
-    _ZN5Field9MoveModel14FieldMoveModel8vfunc_17Ev(this);
+    _ZN5Field9MoveModel14FieldMoveModel5ResetEv(this);
 
     // The ride-move fields live past the block modelled in the class header.
     *(u32*)((u8*)this + 0x4b4) = 0;

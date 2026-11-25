@@ -7,7 +7,7 @@
 // reports that the event is not finished. Once the phase is 1 the event stays
 // finished.
 //
-// Image symbol: _ZN5Field20EventFieldQuickMatch7vfunc_4Ev
+// Image symbol: _ZN5Field20EventFieldQuickMatch6UpdateEPv
 //
 // Lane: the C++ form reaches 220 of retail's 224 bytes. `nState == 0` dispatch,
 // the three key compares in retail's order and the inlined `nop` after each
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field20EventFieldQuickMatch7vfunc_4Ev()
+__asm void _ZN5Field20EventFieldQuickMatch6UpdateEPv()
 {
     IMPORT func_0010f1fc
     IMPORT func_0037e644

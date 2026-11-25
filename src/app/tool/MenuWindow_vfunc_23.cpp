@@ -5,7 +5,7 @@
 // bits 4 and 8 step the cursor through func_002f0d34 with or without the animation argument and
 // each answer false. Returns true when no event was consumed.
 //
-// Image symbol: _ZN3app4tool10MenuWindow8vfunc_23Ev
+// Image symbol: _ZN3app4tool10MenuWindow11OnKeyActionEPvS2_
 //
 // Embedded asm: the +0x159 index is materialised as the pool constant 0x00000159 because the
 // displacement does not fit the signed-byte offset, and the five event tests share one
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: button trigger 0x10 starts the selected action; otherwise the stick trigger and
 //            repeat bits 4 and 8 step the cursor; true when nothing matched.
-__asm void _ZN3app4tool10MenuWindow8vfunc_23Ev()
+__asm void _ZN3app4tool10MenuWindow11OnKeyActionEPvS2_()
 {
     IMPORT func_004b5064
     IMPORT func_002f326c

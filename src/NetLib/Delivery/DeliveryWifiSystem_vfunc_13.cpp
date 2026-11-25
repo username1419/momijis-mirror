@@ -6,7 +6,7 @@
 // +0x3c and handed to BossManager::StartImmidiateTask with the task id at +0x1c.
 // A negative task result is reported back through the receive listener at +0x18.
 //
-// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem8vfunc_13Ev
+// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem9StartTaskEjPvj
 //
 // Lane: exact bytes only reachable from asm. armcc at -Otime turns the byte-exact
 // C++ port of the record copy into a rolled post-increment loop
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem8vfunc_13Ev()
+__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem9StartTaskEjPvj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet24boss11BossManagerEE11GetInstanceEv
     IMPORT func_0041bedc

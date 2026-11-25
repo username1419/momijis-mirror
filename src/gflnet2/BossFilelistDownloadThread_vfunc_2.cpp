@@ -7,7 +7,7 @@
 // into it and starts the download into +0x10. Both exits release the download
 // action at +0x4c4.
 //
-// Image symbol: _ZN7gflnet24boss26BossFilelistDownloadThread7vfunc_2Ev
+// Image symbol: _ZN7gflnet24boss26BossFilelistDownloadThread3RunEv
 //
 // Lane: asm. include/gflnet2/boss/BossFilelistDownloadThread.h declares no data
 // members (the layout is a comment block), so the body cannot name +0x14, +0xc,
@@ -50,7 +50,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet24boss26BossFilelistDownloadThread7vfunc_2Ev()
+__asm void _ZN7gflnet24boss26BossFilelistDownloadThread3RunEv()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_002643e4

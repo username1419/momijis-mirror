@@ -5,7 +5,7 @@
 // 0x0033f098 and then enters the path's own draw slot (vtable +0xc) with the
 // same argument, passing on whatever that slot returns.
 //
-// Image symbol: _ZN7poke_3d8renderer24DistortionPostRenderPath7vfunc_4Ev
+// Image symbol: _ZN7poke_3d8renderer24DistortionPostRenderPath7vfunc_4EPv
 //
 // Lane: asm. The second call is not a call: the body restores the callee-saved
 // registers with `pop {r4, r5, r6, lr}` and leaves through `bx r2` with the
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath7vfunc_4Ev()
+__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath7vfunc_4EPv()
 {
     IMPORT func_0033f098
     push {r4, r5, r6, lr}

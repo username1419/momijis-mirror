@@ -22,7 +22,7 @@
 // Retail span 0x004b4c4c..0x004b4f68 (796 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22ui6Button7vfunc_4Ev()
+__asm void _ZN4gfl22ui6Button11UpdateStateEPNS1_10InputStateEPjPj()
 {
     IMPORT func_004b437c
     push {r4, r5, r6, r7, r8, r9, sl, fp, lr}

@@ -5,7 +5,7 @@
 // that the singleton pointer at 0x006a3974 is still set, clears it and frees the object with
 // operator delete.
 //
-// Image symbol: _ZN6NetLib5Error23NijiNetworkErrorManager7vfunc_1Ev
+// Image symbol: _ZN6NetLib5Error23NijiNetworkErrorManagerD0Ev
 //
 // Embedded asm: the vptr and the singleton slot are fixed pool literals with no relocatable
 // _ZTV or symbol reference, and the assert survives as a zeroed-argument GFLassertStop call.
@@ -14,7 +14,7 @@ extern "C"
 {
 // C++ shape: store the vptr, release m_p18 and m_p14, clear the members, clear the singleton
 // pointer, then operator delete(this).
-__asm void _ZN6NetLib5Error23NijiNetworkErrorManager7vfunc_1Ev()
+__asm void _ZN6NetLib5Error23NijiNetworkErrorManagerD0Ev()
 {
     IMPORT _ZdaPv
     IMPORT _ZdlPv

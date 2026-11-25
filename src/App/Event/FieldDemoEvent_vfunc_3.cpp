@@ -7,7 +7,7 @@
 // block, or at +0x15c8 when its word at +0x124 is set; the copy is word at a time
 // in retail's order, not a memcpy.
 //
-// Image symbol: _ZN3App5Event14FieldDemoEvent7vfunc_3Ev
+// Image symbol: _ZN3App5Event14FieldDemoEvent5StartEPv
 //
 // Lane: asm, repin-needed. The pin spells no parameters while the body reads the
 // caller's r1 (`ldr r2, [r1, #0x24]`), and the class header already declares
@@ -46,7 +46,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event14FieldDemoEvent7vfunc_3Ev()
+__asm void _ZN3App5Event14FieldDemoEvent5StartEPv()
 {
     ldr r2, [r1, #36]
     add r3, r0, #36

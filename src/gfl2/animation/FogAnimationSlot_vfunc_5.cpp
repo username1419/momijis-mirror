@@ -7,7 +7,7 @@
 // count and the per-frame deltas interpolated from the key range. The track kind selects the
 // handler through a jump table on (kind & 7).
 //
-// Image symbol: _ZN4gfl29animation16FogAnimationSlot7vfunc_5Ev
+// Image symbol: _ZN4gfl29animation16FogAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE
 //
 // Embedded asm: the track-kind switch is a jump table of absolute targets and the SRT maths keeps
 // retail's interleaved VFP register schedule.
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: clear the group counts, walk the fog entries, and fill each track's SRT channels and
 // interpolation terms from the key block.
-__asm void _ZN4gfl29animation16FogAnimationSlot7vfunc_5Ev()
+__asm void _ZN4gfl29animation16FogAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT func_00117514
     push {r4, r5, r6, r7, r8, r9, sl, fp, lr}

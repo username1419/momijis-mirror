@@ -7,7 +7,7 @@
 // flags word that says whether the secondary object (primary - 0x80) or a
 // halfword-adjusted sub-object receives the call.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc2_2Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc2_2EPv
 //
 // Embedded asm: the pin spells the symbol `...8vfunc2_2Ev`, but retail reads r1
 // as the argument it hands to the selected routine (`mov r5, r1` at entry).
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc2_2Ev()
+__asm void _ZN3App8PokeList12PokeListDraw8vfunc2_2EPv()
 {
     push {r4, r5, lr}
     sub r4, r0, #128

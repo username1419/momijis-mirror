@@ -8,7 +8,7 @@
 // nn::os::CTR::detail::HandleInternalError, and the answer handed back is the
 // timeout test, which retail evaluates on the result's low ten bits.
 //
-// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds8vfunc_10Ev
+// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds7TryJoinEv
 //
 // Lane: asm. `svc 0x24` carries the wait itself, followed by the `lsrs`/`blne`
 // error tail into nn::os::CTR::detail::HandleInternalError and a `cmp` against
@@ -28,7 +28,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl26thread16ThreadAdapter3ds8vfunc_10Ev()
+__asm void _ZN4gfl26thread16ThreadAdapter3ds7TryJoinEv()
 {
     IMPORT _ZN2nn2os3CTR6detail19HandleInternalErrorENS_6ResultE
     push {r4, lr}

@@ -7,7 +7,7 @@
 // +0x19d and reports through func_00412d1c, anything else is forwarded unchanged to
 // func_004125cc with the notification's two arguments.
 //
-// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_8Ev
+// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi11NotifyErrorEPvPN2nn3nex7qResultEi
 //
 // Lane: asm. The prologue recovers the process object with `sub r4, r0, #44` because
 // this slot receives the listener subobject at +0x2c, each of the three result literals
@@ -33,7 +33,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_8Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi11NotifyErrorEPvPN2nn3nex7qResultEi()
 {
     IMPORT func_0024227c
     IMPORT func_00412d1c

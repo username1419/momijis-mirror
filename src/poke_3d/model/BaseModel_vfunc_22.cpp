@@ -5,7 +5,7 @@
 // controller pointer at +0x20 is NULL. Slot +0x58 (+0x04 * 22) of the class
 // vtable; BaseModel.h leaves the controller pointer unnamed.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_22Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel16IsUpdateEnabledAEv
 //
 // Lane: asm. BaseModel.h declares +0x04..+0xd8 as one opaque u8 array, so the
 // controller pointer at +0x20 and its flag byte at +0x81 cannot be named without
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_22Ev()
+__asm void _ZN7poke_3d5model9BaseModel16IsUpdateEnabledAEv()
 {
     ldr r0, [r0, #32]
     cmp r0, #0

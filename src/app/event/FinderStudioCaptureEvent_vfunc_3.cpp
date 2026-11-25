@@ -9,16 +9,15 @@
 // sub-object to the new process at +0x18 and plays BGM 0x000100b5 unless the
 // +0x27e flag suppresses it.
 //
-// Image symbol: _ZN3app5event24FinderStudioCaptureEvent7vfunc_3Ev
+// Image symbol: _ZN3app5event24FinderStudioCaptureEvent5StartEPv
 //
-// Lane: asm. The header declares vfunc_3(void* pArg) while the image symbol is
-// zero-parameter (`...7vfunc_3Ev`), so writing the argument the body reads from
-// r1 would respell the symbol. The BGM branch is a tail call as well: it tears
+// Lane: asm. The body reads the event argument from r1 (`ldr r5,[r1,#36]`), so
+// the slot is Start(void* pArg). The BGM branch is a tail call as well: it tears
 // its own frame down (`add sp`/`pop`) before `b func_003bbb6c`, which no C++
 // call at the end of a body produces.
 //
 // C++ equivalent:
-//   void app::event::FinderStudioCaptureEvent::vfunc_3(void* pArg)
+//   void app::event::FinderStudioCaptureEvent::Start(void* pArg)
 //   {
 //       // pArg +0x24 holds the party holder, pArg +0x4 the trainer record;
 //       // card is the 0x28-byte local dress-up record.
@@ -40,7 +39,7 @@
 
 extern "C"
 {
-__asm void _ZN3app5event24FinderStudioCaptureEvent7vfunc_3Ev()
+__asm void _ZN3app5event24FinderStudioCaptureEvent5StartEPv()
 {
     IMPORT func_003270e0        // GetMemberPointer
     IMPORT func_00441aec        // GetSimpleParam

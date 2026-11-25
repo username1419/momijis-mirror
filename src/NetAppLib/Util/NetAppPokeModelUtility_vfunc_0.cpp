@@ -5,7 +5,7 @@
 // 0x0064e08c, leaves the null check on the byte at +0x14 to a compiled-out
 // GFLassertStop, and returns `this`.
 //
-// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtility7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtilityD1Ev
 //
 // Lane: asm. The destructor stores the fixed vptr literal 0x0064e08c, which
 // C++ can only spell as a _ZTV reference, and the null check keeps the
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtility7vfunc_0Ev()
+__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtilityD1Ev()
 {
     push {r4, lr}
     ldrb r1, [r0, #0x14]

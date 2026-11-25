@@ -3,7 +3,7 @@
 // Retail span 0x00351f0c..0x00351f1c (16 bytes).
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject8vfunc_11Ev()
+__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject14SetStencilMaskEh()
 {
     mov r2, #0
     strb r1, [r0, #24]

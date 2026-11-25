@@ -3,7 +3,7 @@
 // CanStart: false while the fade state at +0x1c is 2 or 3, otherwise the inverse of the virtual at
 // vtable offset +0x34, so a fade can start only while that flag is clear.
 //
-// Image symbol: _ZN6AppLib4Fade10LayoutFade7vfunc_7Ev
+// Image symbol: _ZN6AppLib4Fade10LayoutFade11IsEndStatusEv
 //
 // Embedded asm: the two state compares fold into one `cmp`/`cmpne` pair feeding a single `beq`, and
 // the slot result is inverted in place before the one shared epilogue.
@@ -14,7 +14,7 @@ extern "C"
 {
 // C++ shape: false while the state at +0x1c is 2 or 3, otherwise the inverse of the virtual at slot
 // +0x34 (the getter for the flag at +0x70).
-__asm void _ZN6AppLib4Fade10LayoutFade7vfunc_7Ev()
+__asm void _ZN6AppLib4Fade10LayoutFade11IsEndStatusEv()
 {
     push     {r4, lr}
     ldr      r1, [r0, #28]

@@ -5,7 +5,7 @@
 // word at +0x04 exist (primary vtable slot 0x24), passing the caller's r1
 // through untouched; without a model it just returns.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldSubobject7vfunc_9Ev
+// Image symbol: _ZN5Field9MoveModel14FieldSubobject10SetVisibleEb
 //
 // Lane: asm. The pin declares no parameter (`...vfunc_9Ev`) while retail
 // forwards r1 to the model, so a C++ `vfunc_9(void* pArg)` would mangle
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldSubobject7vfunc_9Ev()
+__asm void _ZN5Field9MoveModel14FieldSubobject10SetVisibleEb()
 {
     ldr r0, [r0, #160]
     cmp r0, #0

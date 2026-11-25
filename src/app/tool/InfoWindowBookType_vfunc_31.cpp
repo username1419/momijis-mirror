@@ -5,22 +5,22 @@
 // word set at +0xdc, deletes the 2D and graphics objects, clears the base word at
 // +0x14 and drops the window's own listener at +0xc8 through its vtable slot 1.
 //
-// Image symbol: _ZN3app4tool18InfoWindowBookType8vfunc_31Ev
+// Image symbol: _ZN3app4tool18InfoWindowBookType7ReleaseEv
 //
 // Lane: asm. The section carries armcc instruction padding inside the body - two
 // `nop` words between the WordSet destructor and the class operator delete at
 // 0x00301810, and one before app::ui::UIView::DeleteGraphicsSystem - whose
 // placement no C++ statement sequence controls; the interleaved calls are also
-// pinned stub names (func_002edd88, func_003d3cfc, func_00301810) rather than the
+// pinned stub names (func_002edd88, func_003d3cfc, _ZdlPv) rather than the
 // C++ spellings a `delete` would emit.
 extern "C"
 {
-__asm void _ZN3app4tool18InfoWindowBookType8vfunc_31Ev()
+__asm void _ZN3app4tool18InfoWindowBookType7ReleaseEv()
 {
     IMPORT func_002edd88
     IMPORT func_002ee650
     IMPORT func_002eec24
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT _ZdaPv
     IMPORT func_003d3cfc
     push {r4, r5, r6, lr}
@@ -41,7 +41,7 @@ L_002ff940
     bl func_003d3cfc
     nop
     nop
-    bl func_00301810
+    bl _ZdlPv
     str r5, [r4, #220]
 L_002ff96c
     mov r0, r4

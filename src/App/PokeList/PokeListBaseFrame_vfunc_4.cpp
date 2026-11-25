@@ -3,7 +3,7 @@
 // Slot 0x10 forwards straight to slot 0x2c, so subclasses only have to override
 // the real work once.
 //
-// Image symbol: _ZN3App8PokeList17PokeListBaseFrame7vfunc_4Ev
+// Image symbol: _ZN3App8PokeList17PokeListBaseFrame8DrawFuncEv
 //
 // Lane: exact, blocked on register allocation. The source form
 // `void PokeListBaseFrame::vfunc_4() { vfunc_11(); }` is structurally right and
@@ -13,7 +13,7 @@
 // this class of mismatch under "Register-allocation mismatches".
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListBaseFrame7vfunc_4Ev()
+__asm void _ZN3App8PokeList17PokeListBaseFrame8DrawFuncEv()
 {
     ldr r2, [r0]
     ldr r2, [r2, #44]

@@ -8,7 +8,7 @@
 // controller at +0xa4 by falling through into CursorController::OnDraw at
 // 0x002fa3c0.
 //
-// Image symbol: _ZN3app4tool14TwoButtonsView8vfunc_14Ei
+// Image symbol: _ZN3app4tool14TwoButtonsView4DrawEi
 //
 // Lane: asm. The tail call is an interworking fall-through closed by the
 // `mov r0,r0` barrier after the frame restore.
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool14TwoButtonsView8vfunc_14Ei()
+__asm void _ZN3app4tool14TwoButtonsView4DrawEi()
 {
     IMPORT func_00318c54
     push {r4, r5, lr}

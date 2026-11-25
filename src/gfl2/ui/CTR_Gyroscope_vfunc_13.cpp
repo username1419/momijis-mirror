@@ -5,7 +5,7 @@
 // flag the gyroscope reader sets. Nothing else is touched, so the effect is the
 // next reader pass starting from an empty slot.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_13Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope13DisableSmoothEv
 //
 // Lane: asm. `mov r0, r0` sits between the device load and the store (armcc's
 // barrier, no source form), and no header models gfl2::ui::CTR_Gyroscope, so
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_13Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope13DisableSmoothEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

@@ -4,7 +4,7 @@
 // wait for it, rebuild the gift card from the received buffer, and either hand it to the
 // gift screen or report the failure.
 //
-// Image symbol: _ZN8NetEvent11MysteryGift16MysteryGiftEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent11MysteryGift16MysteryGiftEvent6UpdateEPv
 //
 // Lane: assembly, arity. The pinned symbol declares no parameters, but the body reads
 // the manager from the saved argument register (`ldr r0,[sp,#280]` addresses the pushed
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent11MysteryGift16MysteryGiftEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent11MysteryGift16MysteryGiftEvent6UpdateEPv()
 {
     IMPORT func_00401ba0
     IMPORT func_004bf518

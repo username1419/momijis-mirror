@@ -4,7 +4,7 @@
 // block, clears it and writes the path-following defaults: the -1 sentinels at +0x10 and
 // +0x14 and the pooled 1.0, 0.0 and 6.5 constants.
 //
-// Image symbol: _ZN5Field9MoveModel24FieldMoveCodeTrainerPath7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel24FieldMoveCodeTrainerPath17ResetMoveCodeWorkEPNS0_17FieldMoveCodeWorkE
 //
 // Embedded asm: the block is cleared through __aeabi_memclr4 with the size in r1 before the
 // pooled `vstr` stores, an order the C++ initialisation does not keep.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: pWork->moveCode = 8; clear the 0x50-byte work block, then write the
 // path-following defaults from the pooled constants.
-__asm void _ZN5Field9MoveModel24FieldMoveCodeTrainerPath7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel24FieldMoveCodeTrainerPath17ResetMoveCodeWorkEPNS0_17FieldMoveCodeWorkE()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_003aea3c

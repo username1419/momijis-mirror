@@ -7,7 +7,7 @@
 // block at 0x003f320c; otherwise it does nothing and control falls through past
 // the end of the span into the receive side at 0x003f2df8.
 //
-// Image symbol: _ZN6NetLib8Delivery16DeliveryIRSystem7vfunc_2Ev
+// Image symbol: _ZN6NetLib8Delivery16DeliveryIRSystem6UpdateEPNS0_20DeliveryRecvListenerE
 //
 // Lane: asm. The taken arm is a raw branch word (`DCD 0xea000106`) to
 // 0x003f320c, which is a block inside the receive-side body and not a function
@@ -30,7 +30,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery16DeliveryIRSystem7vfunc_2Ev()
+__asm void _ZN6NetLib8Delivery16DeliveryIRSystem6UpdateEPNS0_20DeliveryRecvListenerE()
 {
     ldr r2, [r0, #28]
     cmp r2, #0

@@ -5,7 +5,7 @@
 // Retail span 0x00469e74 (80 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView8vfunc_22Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView17OnLayoutPaneEventEi()
 {
     mov r2, r0
     push {r4, r5, r6, lr}

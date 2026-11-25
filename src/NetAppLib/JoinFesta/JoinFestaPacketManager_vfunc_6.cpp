@@ -6,7 +6,7 @@
 // through JoinFestaPersonalDataManager. Packets of any other type fall straight
 // through to the epilogue.
 //
-// Image symbol: _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager16OnRelationPacketEPNS0_19JoinFestaPacketDataEj
 //
 // Embedded asm: the pin spells the slot with no parameters (`...7vfunc_6Ev`) while the
 // body reads the packet pointer from r1 and a third word from r2; declaring the
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_6Ev()
+__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager16OnRelationPacketEPNS0_19JoinFestaPacketDataEj()
 {
     IMPORT _ZN7gflnet27friends13FriendManager11GetInstanceEv
     IMPORT func_0041eb80

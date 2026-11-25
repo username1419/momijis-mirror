@@ -5,7 +5,7 @@
 // compared with 1 and the loaded byte is returned as it stands when they match,
 // 0 otherwise.
 //
-// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager7vfunc_3Ev
+// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager10IsSelectedEv
 //
 // Lane: asm. The body is four instructions because the true arm needs no code:
 // r0 already holds the state byte, so only the false arm is written
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager20SingleProcessManager7vfunc_3Ev()
+__asm void _ZN3app4tool13ButtonManager20SingleProcessManager10IsSelectedEv()
 {
     ldrb r0, [r0, #12]
     cmp r0, #1

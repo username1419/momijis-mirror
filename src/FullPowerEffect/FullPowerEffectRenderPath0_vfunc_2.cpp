@@ -4,7 +4,7 @@
 // and SetDrawableNode steps on the path itself, then hands the frame to the
 // DrawManager it owns at +0x4.
 //
-// Image symbol: _ZN26FullPowerEffectRenderPath07vfunc_2Ev
+// Image symbol: _ZN26FullPowerEffectRenderPath06UpdateEPv
 //
 // Lane: asm. The last word is the `mov r0, r0` interworking pad (0x0033cf3c)
 // because DrawManager::Update starts at the very next address and retail enters it
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN26FullPowerEffectRenderPath07vfunc_2Ev()
+__asm void _ZN26FullPowerEffectRenderPath06UpdateEPv()
 {
     IMPORT func_0033f098
     IMPORT func_0033eb6c

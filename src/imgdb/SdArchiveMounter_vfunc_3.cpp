@@ -11,7 +11,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb16SdArchiveMounter7vfunc_3Ev()
+__asm void _ZN5imgdb16SdArchiveMounter7UnmountEv()
 {
     IMPORT func_0016d03c
     push {r4, lr}

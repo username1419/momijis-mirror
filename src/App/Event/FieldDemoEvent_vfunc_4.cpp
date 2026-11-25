@@ -130,7 +130,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event14FieldDemoEvent7vfunc_4Ev()
+__asm void _ZN3App5Event14FieldDemoEvent6UpdateEPv()
 {
     IMPORT func_00402e30
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

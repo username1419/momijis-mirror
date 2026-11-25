@@ -5,7 +5,7 @@
 // block at +0x30 and, while the work is in mode 6, also stores the pane's
 // animation word at +0xdc. Any other event returns before the frame is built.
 //
-// Image symbol: _ZN3App8PokeList19PokeListSimpleFrame8vfunc_13Ev
+// Image symbol: _ZN3App8PokeList19PokeListSimpleFrame23NotifyCursorPaneChangedEi
 //
 // Lane: assembly. The pin spells `Ev` and the body reads r1, but the
 // C-linkage arity form does not reach the bytes: four spellings (direct field
@@ -17,7 +17,7 @@
 // return otherwise match instruction for instruction.
 extern "C"
 {
-__asm void _ZN3App8PokeList19PokeListSimpleFrame8vfunc_13Ev()
+__asm void _ZN3App8PokeList19PokeListSimpleFrame23NotifyCursorPaneChangedEi()
 {
     IMPORT func_004a8c5c
     IMPORT func_004a8d94

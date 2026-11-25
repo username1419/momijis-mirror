@@ -4,7 +4,7 @@
 // Vtable slot +0x44: the "set up the current process" step, with nothing to do
 // in the base application.
 //
-// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase8vfunc_17Ev
+// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase12SetupProcessEv
 //
 // Lane: asm. The header names this slot SetupProcess, so a C++ definition mangles
 // _ZN9NetAppLib6System21ApplicationSystemBase12SetupProcessEv while the image
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System21ApplicationSystemBase8vfunc_17Ev()
+__asm void _ZN9NetAppLib6System21ApplicationSystemBase12SetupProcessEv()
 {
     bx lr
 }

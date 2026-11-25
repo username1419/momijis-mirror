@@ -5,7 +5,7 @@
 // posts them through the Niji request object at +0x28 and then drives the Nex
 // manager, moving the sequence to its next state.
 //
-// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_7Ev
+// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence11SendRequestEPv
 //
 // Lane: assembly, register allocation. The vector inserts are the armlib container
 // helpers handwritten in place (`ldmdb`/`stm`, the `lsls r3, r2, #28` overlap test,
@@ -21,7 +21,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_7Ev()
+__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence11SendRequestEPv()
 {
     IMPORT func_005b72d4
     IMPORT func_003da218

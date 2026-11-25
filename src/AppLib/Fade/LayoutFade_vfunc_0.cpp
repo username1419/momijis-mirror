@@ -10,7 +10,7 @@
 // func_00316d98), and the tail asks func_003d443c whether the fade may start and then calls
 // func_00319034 on the G2DUtil.
 //
-// Image symbol: _ZN6AppLib4Fade10LayoutFade7vfunc_0Ev
+// Image symbol: _ZN6AppLib4Fade10LayoutFade6UpdateEv
 //
 // C++ equivalent:
 //   void LayoutFade::vfunc_0()
@@ -67,7 +67,7 @@
 
 extern "C"
 {
-__asm void _ZN6AppLib4Fade10LayoutFade7vfunc_0Ev()
+__asm void _ZN6AppLib4Fade10LayoutFade6UpdateEv()
 {
     IMPORT func_003d42dc
     IMPORT func_00316d98

@@ -5,7 +5,7 @@
 // caller's animation-bits argument. BaseModel::vfunc_8 then runs with the caller's
 // arguments unchanged.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel7vfunc_8Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel25ChangeAnimationSmoothByIdEPvjjjj
 //
 // Embedded asm: the animation index stays in s16 across the loop while the two stack
 // argument slots are rewritten per iteration, a schedule armcc does not reproduce
@@ -21,9 +21,9 @@
 // }
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel7vfunc_8Ev()
+__asm void _ZN7poke_3d5model12DressUpModel25ChangeAnimationSmoothByIdEPvjjjj()
 {
-    IMPORT _ZN7poke_3d5model9BaseModel7vfunc_8Ev
+    IMPORT _ZN7poke_3d5model9BaseModel25ChangeAnimationSmoothByIdEP11CtrHeapBasejjjj
     IMPORT func_004c203c
     IMPORT func_004c239c
     push {r4, r5, r6, r7, r8, r9, sl, fp, lr}
@@ -73,7 +73,7 @@ L_00420de8
     mov r1, r9
     mov r0, r8
     str r7, [sp, #4]
-    bl _ZN7poke_3d5model9BaseModel7vfunc_8Ev
+    bl _ZN7poke_3d5model9BaseModel25ChangeAnimationSmoothByIdEP11CtrHeapBasejjjj
     add sp, sp, #12
     vpop {d8}
     pop {r4, r5, r6, r7, r8, r9, sl, fp, pc}

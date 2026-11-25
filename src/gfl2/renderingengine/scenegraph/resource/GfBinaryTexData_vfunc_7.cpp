@@ -5,7 +5,7 @@
 // vtable with 0 and reduces the answer to a bool. Both the argument it passes and the
 // result it tests belong to slot 3, which the tree has no prototype for.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7vfunc_7Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7HasDataEv
 //
 // Lane: asm. The prologue saves r4 and the body never touches it, and the bool is
 // materialised with `cmp r0, #0` / `movne r0, #1` instead of a branch, so a two-line
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7vfunc_7Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7HasDataEv()
 {
     push {r4, lr}
     ldr r1, [r0]

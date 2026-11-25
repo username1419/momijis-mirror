@@ -4,7 +4,7 @@
 // Retail span 0x0046e5f4 (52 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListSelectLowerViewBase7vfunc_7Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListSelectLowerViewBase17OnSetInputEnabledEb()
 {
     IMPORT func_0030a0c8
     push {r4, lr}

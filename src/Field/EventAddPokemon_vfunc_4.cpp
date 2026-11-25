@@ -5,7 +5,7 @@
 // passes them to the field-script virtual, and advances the state. The final state returns 1, every
 // other arm returns 0.
 //
-// Image symbol: _ZN5Field15EventAddPokemon7vfunc_4Ev
+// Image symbol: _ZN5Field15EventAddPokemon6UpdateEPv
 //
 // Embedded asm: the span is retail's words verbatim, a literal jump table followed by the state
 // bodies, all carried as DCD data because no source form reproduces that schedule.
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: switch on the state at +0x18; allocate the work object, fill it from the event
 // parameters, then call the script virtual with it and return true once the last state has run.
-__asm void _ZN5Field15EventAddPokemon7vfunc_4Ev()
+__asm void _ZN5Field15EventAddPokemon6UpdateEPv()
 {
     push	{r4, r5, r6, r7, r8, lr}
     mov	r4, r0

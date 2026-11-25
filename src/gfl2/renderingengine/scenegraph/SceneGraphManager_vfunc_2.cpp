@@ -8,7 +8,7 @@
 // last. The manager is reached through the singleton pointer at 0x0066efcc, not
 // through `this`.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph17SceneGraphManager7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph17SceneGraphManager18ReleaseDisplayListEv
 //
 // Lane: asm. Retail carries the four-zero-argument setup and `mov r0, r0` barrier of
 // a compiled-out assert inside the loop (`mov r3, #0` / three register copies), and it
@@ -40,7 +40,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph17SceneGraphManager7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph17SceneGraphManager18ReleaseDisplayListEv()
 {
     IMPORT func_003327dc
     push {r4, r5, r6, lr}

@@ -28,15 +28,15 @@ namespace NetAppLib
         {
         public:
             virtual ~GlobalAttractionOpenCheckRequestSequence();  // +0x00 complete, +0x04 deleting
-            virtual void vfunc_2();                              // +0x08
+            virtual void RequestDataBody(u32 serialId, s32 bReportError); // +0x08
             virtual void vfunc_3();                              // +0x0c
-            virtual void vfunc_4();                              // +0x10
+            virtual void DeliverDataBody(void* pRecord, u32 magic, u16* pBody); // +0x10
             virtual void vfunc_5();                              // +0x14
             virtual void vfunc_6();                              // +0x18
             virtual void vfunc_7();                              // +0x1c
-            virtual void vfunc_8();                              // +0x20
-            virtual void vfunc_9();                              // +0x24
-            virtual void vfunc_10();                             // +0x28
+            virtual void ReportFailure();                        // +0x20
+            virtual void Update();                               // +0x24
+            virtual void UpdateCancel();                         // +0x28
             virtual void vfunc_11();                             // +0x2c
 
             u8 m_unk04[0x20];  // 0x04

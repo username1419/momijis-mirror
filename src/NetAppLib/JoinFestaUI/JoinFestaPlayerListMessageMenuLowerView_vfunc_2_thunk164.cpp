@@ -4,7 +4,7 @@
 // Retail span 0x004ca824 (164 bytes).
 extern "C"
 {
-__asm void _ZThn164_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_2Ev()
+__asm void _ZThn164_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView13AddItemsThunkEPv()
 {
     IMPORT func_002f1610
     push {r3, r4, r5, r6, r7, lr}

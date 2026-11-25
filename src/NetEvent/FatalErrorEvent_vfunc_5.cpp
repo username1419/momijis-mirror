@@ -4,7 +4,7 @@
 // Retail span 0x0043292c (4 bytes).
 extern "C"
 {
-__asm void _ZN8NetEvent10FatalError15FatalErrorEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent10FatalError15FatalErrorEvent6FinishEv()
 {
     bx lr
 }

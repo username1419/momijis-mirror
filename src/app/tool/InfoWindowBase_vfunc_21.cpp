@@ -4,7 +4,7 @@
 // the create states and releases the InfoWindowDataManager when +0x8e is set.
 extern "C"
 {
-__asm void _ZN3app4tool14InfoWindowBase8vfunc_21Ev()
+__asm void _ZN3app4tool14InfoWindowBase12ProcessStateEv()
 {
     IMPORT func_00304614
     IMPORT func_004aa42c

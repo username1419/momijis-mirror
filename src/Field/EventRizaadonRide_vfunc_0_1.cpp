@@ -5,7 +5,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field17EventRizaadonRide9vfunc_0_1Ev()
+__asm void _ZN5Field17EventRizaadonRide9vfunc_0_1EPv()
 {
     str	r1, [r0, #8]
     bx	lr

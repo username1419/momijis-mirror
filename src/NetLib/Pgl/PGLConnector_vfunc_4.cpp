@@ -3,7 +3,7 @@
 // C++ equivalent: PGLConnector::~PGLConnector() { this->vfunc_3(); operator delete(this); }
 extern "C"
 {
-__asm void _ZN6NetLib3Pgl12PGLConnector7vfunc_4Ev()
+__asm void _ZN6NetLib3Pgl12PGLConnectorD0Ev()
 {
     IMPORT func_0035fd50
     IMPORT func_003f803c

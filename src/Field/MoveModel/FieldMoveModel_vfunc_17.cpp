@@ -4,7 +4,7 @@
 // to its initial values, first releasing the action object at +0x498 through the
 // object's slot 0x48 when one is present.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_17Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel5ResetEv
 //
 // Lane: assembly, register allocation. The body is roughly 230 stores where armcc
 // pairs neighbouring VFP writes into `vstmia {s1-s2}` runs and keeps five pool
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_17Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel5ResetEv()
 {
     push {r4, lr}
     mov r4, r0

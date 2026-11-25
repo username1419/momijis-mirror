@@ -6,7 +6,7 @@
 // then starts the row animation with the id pair the table at 0x005c8944 holds for
 // the row, chosen by the record's own flag at +0x249.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_26Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView18CallBack_ListWriteEPvPKvjj
 //
 // Embedded asm: the animation table base 0x005c8944 is a fixed literal in the
 // span's pool, and the two id words at its +0 and +4 are indexed by the row number.
@@ -15,7 +15,7 @@
 // startAnime(table[index][record.bSelected ? 1 : 0]).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_26Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView18CallBack_ListWriteEPvPKvjj()
 {
     IMPORT func_0046c5a8
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta26JoinFestaAttractionManagerEE11GetInstanceEv

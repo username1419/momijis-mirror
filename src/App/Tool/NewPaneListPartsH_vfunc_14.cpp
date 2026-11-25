@@ -5,7 +5,7 @@
 // count, written back as the item's position at +0x1c and marked in the flag byte at +0x44. The last statement
 // is a tail branch into func_002d7264, which draws the result of the pass.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH8vfunc_14Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH12RestackItemsEv
 //
 // Lane: asm. No header in the tree declares App::Tool::NewPaneListPartsH, so there is no class to give this member
 // a definition, and §6 forbids hand-spelling the mangled name on a C++ function. The body is also two chained
@@ -31,7 +31,7 @@
 
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH8vfunc_14Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH12RestackItemsEv()
 {
     IMPORT func_002d626c
     IMPORT func_002d65dc

@@ -7,7 +7,7 @@
 // that stored answer through func_004b78e4 and reports true when the two
 // differ. Every other state answers false without touching anything.
 //
-// Image symbol: _ZN8NetEvent8GameSync13GameSyncEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent8GameSync13GameSyncEvent6UpdateEPv
 //
 // Lane: asm. The class has no header, so the +0x8/+0x20/+0x24 slots have no
 // names; the state store is also the pre-indexed write-back
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent8GameSync13GameSyncEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent8GameSync13GameSyncEvent6UpdateEPv()
 {
     IMPORT func_004029b4
     IMPORT func_004b78e4

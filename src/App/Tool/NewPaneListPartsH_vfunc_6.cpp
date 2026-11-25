@@ -3,7 +3,7 @@
 // (itemY - baseY) / pitch, truncated to int.
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH7vfunc_6Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH13GetRowOfIndexEi()
 {
     ldr r2, [r0, #4]
     rsb r1, r1, r1, lsl #3

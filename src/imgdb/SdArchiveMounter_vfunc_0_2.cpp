@@ -5,7 +5,7 @@
 // object. `this` is the +4 base-view subobject, so the store is pre-indexed into
 // this-4 and the function returns without touching anything else.
 //
-// Image symbol: _ZN5imgdb16SdArchiveMounter9vfunc_0_2Ev
+// Image symbol: _ZN5imgdb16SdArchiveMounter4D1_2Ev
 //
 // C++ equivalent:
 //   *((void**)this - 1) = (void*)0x0064ae48;   // this is the object+4 base view
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb16SdArchiveMounter9vfunc_0_2Ev()
+__asm void _ZN5imgdb16SdArchiveMounter4D1_2Ev()
 {
     ldr      r1, [pc, #4]
     str      r1, [r0, #-4]!

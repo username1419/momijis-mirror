@@ -5,7 +5,7 @@
 // record's predicate through the pointer-to-member-function pair at +0x1c/+0x20,
 // asks pml::personal::PersonalData::GetParam for field 7 and returns the low byte.
 //
-// Image symbol: _ZThn4292_N8PokeTool12PersonalSort8vfunc_14Ev
+// Image symbol: _ZThn4292_N8PokeTool12PersonalSort14GetType2_ThunkEj
 //
 // Lane: asm. The symbol is armcc's thunk spelling for the IOriginalData override
 // at +0x10c4, but retail's body is a full duplicate of vfunc_14 rather than the
@@ -16,7 +16,7 @@
 // thunk, not this body.
 extern "C"
 {
-__asm void _ZThn4292_N8PokeTool12PersonalSort8vfunc_14Ev()
+__asm void _ZThn4292_N8PokeTool12PersonalSort14GetType2_ThunkEj()
 {
     IMPORT func_004ab044
     sub r0, r0, #4096

@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::BlendShapeAnimationResourceNodeFactory::vfunc_3 @
+// gfl2::renderingengine::scenegraph::resource::BlendShapeAnimationResourceNodeFactory::IsFactoryType @
 // 0x0033c1a4 (retail span 0x0033c1a4..0x0033c244, 160 bytes, plus the 20-byte
 // literal pool at 0x0033c230).
 //
@@ -9,23 +9,23 @@
 // literal bytes "blendshp", which fills all eight bytes, so no NUL is copied.
 // The factory object is never read.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource38BlendShapeAnimationResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource38BlendShapeAnimationResourceNodeFactory13IsFactoryTypeEijj
 //
-// Lane: asm. Identical blocker to
-// src/gfl2/renderingengine/scenegraph/resource/AnimationResourceNodeFactory_vfunc_3.cpp:
-// the pinned symbol ends in `Ev` while the body consumes r2/r3, so a C++
-// declaration carrying the two parameters mangles as vfunc_3Ejj instead of the
-// image symbol. The guard sequence and byte copy are armcc's shapes as well.
+// Lane: asm. Same shape as
+// src/gfl2/renderingengine/scenegraph/resource/AnimationResourceNodeFactory_vfunc_3.cpp,
+// and the same signature: IsFactoryType(int, u32, u32), with the two tag words
+// in r2/r3 (r1 unused) and the tag buffer in the data tail. The guard sequence
+// and byte copy are armcc's shapes as well.
 //
 // C++ equivalent:
-//   bool BlendShapeAnimationResourceNodeFactory::vfunc_3(u32 tagWord0, u32 tagWord1) const
+//   bool BlendShapeAnimationResourceNodeFactory::IsFactoryType(s32 unused, u32 tagWord0, u32 tagWord1) const
 //   {
 //       static const Tag s_tag = "blendshp";   // 0x00690620, guard 0x00690618
 //       return s_tag.word0 == tagWord0 && s_tag.word1 == tagWord1;
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource38BlendShapeAnimationResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource38BlendShapeAnimationResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

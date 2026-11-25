@@ -6,7 +6,7 @@
 // state is read. Result is 8 bytes, so r0 is the hidden destination pointer the
 // constructor writes into and the caller sees no register return.
 //
-// Image symbol: _ZN4gfl22fs14CtrRomFileCore7vfunc_6Ev
+// Image symbol: _ZN4gfl22fs14CtrRomFileCore5WriteEPvj
 //
 // Lane: asm. The body runs Result's constructor and then passes the structure
 // back through ldrd/strd on the hidden pointer, with a `mov r0,r0` barrier
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs14CtrRomFileCore7vfunc_6Ev()
+__asm void _ZN4gfl22fs14CtrRomFileCore5WriteEPvj()
 {
     IMPORT _ZN4gfl22fs6ResultC1Ev
     push {r4, lr}

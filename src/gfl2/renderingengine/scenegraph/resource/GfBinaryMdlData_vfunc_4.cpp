@@ -7,19 +7,16 @@
 // own +0x8 word at a time, and the answer is that same +0x8 word of the entry the
 // index lands on. An index at or past the count answers NULL.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData7vfunc_4Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData11GetDataSizeEj
 //
-// Lane: asm. The mangled name ends in `Ev`, so the pin has no parameter, while
-// the body reads the index from r1 and binary-searches nothing: it needs the
-// parameter for both the bound check and the walk. A C++ declaration with the
-// index mangles as vfunc_4Ej and stops naming the pinned symbol. With the pin
-// respelled the section is the retail size but armcc schedules the loop's
+// Lane: asm. The symbol spells GetDataSize(u32); the body reads the index from
+// r1 for both the bound check and the walk. armcc schedules the loop's
 // counter add after the second pointer add (`add r0,r0,#8` before
 // `add r2,r2,#1`) where retail increments the counter first; four spellings of
 // the stride walk, including the writeback-load form, all keep that order.
 //
 // C++ equivalent:
-//   u32 GfBinaryMdlData::vfunc_4(u32 index)
+//   u32 GfBinaryMdlData::GetDataSize(u32 index)
 //   {
 //       if (dwDataCount <= index)
 //           return 0;
@@ -30,7 +27,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData7vfunc_4Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlData11GetDataSizeEj()
 {
     ldr r2, [r0, #12]
     cmp r2, r1

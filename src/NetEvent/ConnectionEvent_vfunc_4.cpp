@@ -5,7 +5,7 @@
 // request it marks the stale byte at +0x24 and reports handled. Runs once per
 // connection request.
 //
-// Image symbol: _ZN8NetEvent10Connection15ConnectionEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent10Connection15ConnectionEvent6UpdateEPv
 //
 // Lane: asm, pinned arity. The image symbol ends in `Ev`, but retail reads the
 // caller's request record from r1 (`mov r0, r1; ldr r0, [r0, #20]`) and passes
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent10Connection15ConnectionEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent10Connection15ConnectionEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     IMPORT func_004bf090

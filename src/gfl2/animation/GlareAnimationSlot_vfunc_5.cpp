@@ -5,7 +5,7 @@
 // block at +0x34 with the interpolated start and end offsets of that entry, and
 // publishes the new track count.
 //
-// Image symbol: _ZN4gfl29animation18GlareAnimationSlot7vfunc_5Ev
+// Image symbol: _ZN4gfl29animation18GlareAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE
 //
 // Lane: the per-track key form is a six-way jump table that retail keeps inside
 // the code span (`ldrcc pc, [pc, r0, lsl #2]` over the DCD table at 0x0036afec,
@@ -29,7 +29,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl29animation18GlareAnimationSlot7vfunc_5Ev()
+__asm void _ZN4gfl29animation18GlareAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT func_00117514
     push {r4, r5, r6, r7, r8, r9, sl, fp, lr}

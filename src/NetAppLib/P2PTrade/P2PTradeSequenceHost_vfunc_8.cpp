@@ -4,7 +4,7 @@
 // Vtable slot +0x20: announces engine step 0x18 to the host sequence, unless the
 // engine reports it is not ready to take it.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost7vfunc_8Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost17AdvanceToSyncStepEv
 //
 // Lane: asm. The readiness check carries the compiled-out assert shape: four
 // zeroed argument registers followed by the `mov r0, r0` interworking barrier
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost7vfunc_8Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost17AdvanceToSyncStepEv()
 {
     IMPORT func_0047ed44
     IMPORT func_0047ed88

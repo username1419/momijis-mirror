@@ -65,17 +65,17 @@ namespace App
             virtual ~NewPaneList();
             virtual void Update();                     // slot 0x34
             virtual void Draw(s32 display);            // slot 0x38
-            virtual s32 vfunc_21(void* pTouch, s32 b); // slot 0x54
+            virtual s32 ProcessTouchInput(void* pTouch, s32 b); // slot 0x54
             virtual s32 vfunc_22(s32 param);           // slot 0x58
             virtual s32 vfunc_23(s32 param);           // slot 0x5c
-            virtual void vfunc_24(s32 param);          // slot 0x60
-            virtual s32 vfunc_25(void* pButton, s32 p); // slot 0x64
+            virtual void SetSelectedRow(s32 param);    // slot 0x60
+            virtual s32 ProcessInput(void* pButton, void* pDevice); // slot 0x64
             // The app::ui::UIInputListener sub-vtable (slots at 0x00645964)
             // repeats slots 0 and 6 of the virtuals above through non-virtual
-            // thunks (`_ZThn128_...vfunc_21EPvi` / `...vfunc_25EPvi`), while
+            // thunks (`_ZThn128_...ProcessTouchInputEPvi` / `...ProcessInputThunkEPvS2_`), while
             // slots 2, 3 and 5 have their own sub-object implementations
             // (vfunc_2/vfunc_3/vfunc_5).
-            virtual s32 vfunc_2(s32 param);
+            virtual s32 ScrollToItemThunk(s32 param);
             virtual s32 vfunc_3(s32 param);
             virtual void vfunc_5(s32 param);
         };

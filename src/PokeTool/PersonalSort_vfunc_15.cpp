@@ -4,7 +4,7 @@
 // pointer at +0x10e4 against the word at +0x10e0, adjusting `this`, and hands the result to
 // 0x004ab3ac, whose tail both paths share.
 //
-// Image symbol: _ZN8PokeTool12PersonalSort8vfunc_15Ev
+// Image symbol: _ZN8PokeTool12PersonalSort9GetFormNoEj
 //
 // Embedded asm: the dispatch resolves the two-word member-function pointer (bit 0 picks the
 // vtable form, the remaining bits adjust `this`) and merges both outcomes into one tail branch
@@ -14,7 +14,7 @@ extern "C"
 {
 // C++ shape: the +0x10cc table byte when the +0x10e9 flag is 1, otherwise the stored
 // member-function pointer's result passed through 0x004ab3ac.
-__asm void _ZN8PokeTool12PersonalSort8vfunc_15Ev()
+__asm void _ZN8PokeTool12PersonalSort9GetFormNoEj()
 {
     IMPORT func_004ab3ac
     add r2, r0, #4096

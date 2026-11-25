@@ -5,7 +5,7 @@
 // integer scroll position plus the selected index, then clears the input
 // swallowed flag at +0x12f and returns 2.
 //
-// Image symbol: _ZN3App4Tool11NewPaneList7vfunc_3Ei
+// Image symbol: _ZN3App4Tool11NewPaneList18ScrollRequestThunkEi
 //
 // Lane: asm-regalloc. The body is written against the +0x80 listener sub-object,
 // so the list object sits 0x80 bytes before `this`. C++ folds that adjustment
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm s32 _ZN3App4Tool11NewPaneList7vfunc_3Ei()
+__asm s32 _ZN3App4Tool11NewPaneList18ScrollRequestThunkEi()
 {
     push {r4, r5, r6, lr}
     sub r4, r0, #0x80

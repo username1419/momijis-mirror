@@ -4,7 +4,7 @@
 // state (pDevice + 0x844).
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_10Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope7SetGainEf()
 {
     vstr s0, [r0, #24]
     ldr r0, [r0, #4]

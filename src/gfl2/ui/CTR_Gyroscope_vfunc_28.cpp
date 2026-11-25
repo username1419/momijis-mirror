@@ -5,7 +5,7 @@
 // writes the shared identity table into pSource + 0x14d0..0x14fc and resets the
 // block at pSource + 0x788.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_28Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope14ResetTransformEv
 //
 // Lane: asm. The function ends in a `mov r0,r0` interworking barrier and falls
 // through into the next function's entry point; Ghidra split the two bodies but
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_28Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope14ResetTransformEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

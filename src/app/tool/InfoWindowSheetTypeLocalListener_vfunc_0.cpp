@@ -7,7 +7,7 @@
 // owner closed (its local listener state at +0xb8 = 1, its flag at +0xc5 = 1).
 // Returns 0, and 1 for state 1.
 //
-// Image symbol: _ZN3app4tool32InfoWindowSheetTypeLocalListener7vfunc_0Ev
+// Image symbol: _ZN3app4tool32InfoWindowSheetTypeLocalListener7OnTouchEPN4gfl22ui10TouchPanelE
 //
 // Lane: asm. The pinned symbol takes no parameters while the body tests the input
 // event in r1 before anything else; declaring that parameter would rename the pin
@@ -32,7 +32,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool32InfoWindowSheetTypeLocalListener7vfunc_0Ev()
+__asm void _ZN3app4tool32InfoWindowSheetTypeLocalListener7OnTouchEPN4gfl22ui10TouchPanelE()
 {
     IMPORT func_004b402c
     IMPORT func_003bde0c

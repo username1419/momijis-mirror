@@ -18,7 +18,7 @@
 // Retail span 0x0040d1f8..0x0040d268 (112 bytes).
 extern "C"
 {
-__asm void _ZN7gflnet23nex17NexDispatchThread7vfunc_2Ev()
+__asm void _ZN7gflnet23nex17NexDispatchThread3RunEv()
 {
     IMPORT _ZN2nn2os15CriticalSection5EnterEv
     IMPORT _ZN2nn2os15CriticalSection5LeaveEv

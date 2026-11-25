@@ -4,7 +4,7 @@
 // Deleting destructor reached through the this+8 non-virtual thunk, so r0
 // arrives on the secondary sub-object. The body rewinds to the NodeName member
 // at +0xb4 of the primary object, tears that member down through
-// _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc (0x0032dbb8, the
+// _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev (0x0032dbb8, the
 // name-clearing slot every node in this tree imports), destroys the
 // CullingObjectNode base and then frees the object through the owner at +0x4,
 // slot 0x10.
@@ -28,11 +28,11 @@ extern "C"
 {
 __asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance9LightNodeD0Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNodeD1Ev
     add r0, r0, #172
     push {r4, lr}
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     sub r0, r0, #180
     bl _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNodeD1Ev
     mov r1, r0

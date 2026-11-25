@@ -4,7 +4,7 @@
 // func_004b4790, the up/down trigger test the list input handling uses. A null device and every other
 // direction return 0.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH8vfunc_11Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH13IsDeviceInputEi
 //
 // Embedded asm: the direction-1 arm runs off the end of the span instead of branching, landing on
 // func_004b4790 at 0x004b4790, a tail no C++ body expresses.
@@ -15,7 +15,7 @@ extern "C"
 //            if (dir == 1) return Trigger(m_pDevice38, 2);
 //            if (dir == 2) return Trigger(m_pDevice38, 1);
 //            return 0;
-__asm void _ZN3App4Tool17NewPaneListPartsH8vfunc_11Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH13IsDeviceInputEi()
 {
     IMPORT func_004b4790
     push {r4, lr}

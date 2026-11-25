@@ -6,7 +6,7 @@
 // caller's blend for the rest, then the model's own step frame is built through
 // func_004255a0. Slot +0x28 of the vtable at 0x0064c34c.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_10Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel14ClearAnimationEjj
 //
 // Lane: asm. The pinned symbol spells no parameters while the body reads r1 and
 // r2, and the tail is a `pop` + `mov r0, r0` interworking barrier.
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_10Ev()
+__asm void _ZN7poke_3d5model12DressUpModel14ClearAnimationEjj()
 {
     IMPORT func_004c203c
     IMPORT func_004c239c

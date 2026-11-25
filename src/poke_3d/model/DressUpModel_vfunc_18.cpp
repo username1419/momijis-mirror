@@ -5,7 +5,7 @@
 // through the virtual slot selected by the shared controller table at 0x005bb438.
 // Runs every frame while the dress-up model animates.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_18Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel21SetAnimationStepFrameEjjf
 //
 // Lane: asm-arity. The pin carries no parameter list, while retail forwards r1,
 // r2 and the float argument in s0 to the child slot, so C++ cannot name the
@@ -18,9 +18,9 @@
 // child->Dispatch(slot, a, b, frame); }`
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_18Ev()
+__asm void _ZN7poke_3d5model12DressUpModel21SetAnimationStepFrameEjjf()
 {
-    IMPORT _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEv
+    IMPORT _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEjjf
     IMPORT func_004c203c
     IMPORT func_004c239c
     push {r4, r5, r6, r7, r8, r9, sl, lr}
@@ -29,7 +29,7 @@ __asm void _ZN7poke_3d5model12DressUpModel8vfunc_18Ev()
     mov r5, r2
     vpush {d8}
     vmov.f32 s16, s0
-    bl _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEv
+    bl _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEjjf
     ldr r0, [pc, #132]
     mov sl, r4
     mov r9, r5

@@ -6,7 +6,7 @@
 // against the two key masks and forwards the accepted one to the list manager at
 // +0x10, which finally decides whether the press is consumed.
 //
-// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_23Ev
+// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView16OnKeyActionThunkEPN4gfl22ui6ButtonEPvS6_
 //
 // C++ equivalent: the same body with `this` rebased by 0xc4 at entry, the
 // subobject fields then read at 0xc4-relative offsets.
@@ -16,7 +16,7 @@
 // emitted only by armcc (notes/asm_to_cpp.md).
 extern "C"
 {
-__asm void _ZThn196_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_23Ev()
+__asm void _ZThn196_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView16OnKeyActionThunkEPN4gfl22ui6ButtonEPvS6_()
 {
     IMPORT func_004b5064
     IMPORT func_002f326c

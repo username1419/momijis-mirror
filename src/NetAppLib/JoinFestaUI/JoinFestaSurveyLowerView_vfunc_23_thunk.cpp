@@ -6,7 +6,7 @@
 // bits onto StartSelectedAct values 0..4, setting the flag byte at +0xe5 for the
 // key 4 and key 8 cases. Returns 0 when a case took the button, 1 otherwise.
 //
-// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_23Ev
+// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView16OnKeyActionThunkEP6ButtonPvS4_
 //
 // Lane: adjustor thunk with a hand-scheduled dispatch. Three constructs have no
 // source form: the `sub r4,r0,#196` rewind of a compiler-placed thunk, the
@@ -15,7 +15,7 @@
 // the slot `Ev` while the body reads r1/r2 as pKey and pMask.
 extern "C"
 {
-__asm void _ZThn196_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_23Ev()
+__asm void _ZThn196_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView16OnKeyActionThunkEP6ButtonPvS4_()
 {
     IMPORT func_004b5064
     IMPORT func_002f326c

@@ -5,7 +5,7 @@
 // a bitfield of present sub-entries, and the offset counts the set bits below
 // `sub` before indexing the record's 12-byte slot table.
 //
-// Image symbol: _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_5Ev
+// Image symbol: _ZN4gfl22fs4ver615ArcFileAccessor15GetRealDataSizeEti
 //
 // Lane: asm. The pinned symbol takes no parameters while the body reads `idx`
 // from r1 and `sub` from r2, and the bit loop keeps retail's `and`/`add`/`bic`
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_5Ev()
+__asm void _ZN4gfl22fs4ver615ArcFileAccessor15GetRealDataSizeEti()
 {
     IMPORT func_004b3b3c
     push {r4, r5, r6, lr}

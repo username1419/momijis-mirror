@@ -4,7 +4,7 @@
 // otherwise the value at +0xd0) sizes count * 0x330 bytes on the caller's heap,
 // which are default-constructed as one array and stored at +0x34.
 //
-// Image symbol: _ZN4gfl29animation18JointAnimationSlot7vfunc_3Ev
+// Image symbol: _ZN4gfl29animation18JointAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE
 //
 // Lane: asm-regalloc. On top of the sibling slots' element-type blocker, the
 // null-heap arm is the compiled-out GFL_ASSERT argument setup (five moves, no call)
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl29animation18JointAnimationSlot7vfunc_3Ev()
+__asm void _ZN4gfl29animation18JointAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_004b011c

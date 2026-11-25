@@ -5,7 +5,7 @@
 // Retail span 0x003412fc..0x00341624 (808 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer4util22MakeReductionImagePath7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine8renderer4util22MakeReductionImagePath8ExecuteEPv()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_003522dc

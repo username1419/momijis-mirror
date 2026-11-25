@@ -6,7 +6,7 @@
 // (CullingObjectNode/NodeTrait) vtable holds: it returns the class tag at
 // 0x006a380c and never reads `this`.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance12DrawableNode7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance12DrawableNode14GetInheritanceEv
 //
 // Lane: asm. The `_ZThn8_` spelling is the compiler's thunk name for the +8 base
 // view, emitted only from a secondary vtable entry; this TU defines that entry
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance12DrawableNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance12DrawableNode14GetInheritanceEv()
 {
     ldr r0, =0x006a380c
     bx lr

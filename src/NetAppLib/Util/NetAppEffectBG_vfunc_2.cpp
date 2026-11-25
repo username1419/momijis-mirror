@@ -5,7 +5,7 @@
 // matching entry's word at +0xc, asserting that the application work object
 // exists first.
 //
-// Image symbol: _ZN9NetAppLib4Util14NetAppEffectBG7vfunc_2Ev
+// Image symbol: _ZN9NetAppLib4Util14NetAppEffectBG15GetResourceByIdEj
 //
 // Lane: asm. The body ends in the `mov r0,r0` interworking barrier that armcc
 // emits at a fall-through virtual leaf, which no source form produces
@@ -14,7 +14,7 @@
 // assert arm.
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util14NetAppEffectBG7vfunc_2Ev()
+__asm void _ZN9NetAppLib4Util14NetAppEffectBG15GetResourceByIdEj()
 {
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_
     push {r4, r5, r6, lr}

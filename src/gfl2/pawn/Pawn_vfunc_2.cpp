@@ -5,7 +5,7 @@
 // into the shared allocator entry that follows it in the image, so every pawn
 // block comes out of that pawn's heap.
 //
-// Image symbol: _ZN4gfl24pawn4Pawn7vfunc_2Ej
+// Image symbol: _ZN4gfl24pawn4Pawn5AllocEj
 //
 // Lane: exact-lane impossible, two reasons. Retail's body has no return at all:
 // it falls through into the shared allocator at 0x004d1b04, which is why the
@@ -15,7 +15,7 @@
 // nor end without one.
 extern "C"
 {
-__asm void _ZN4gfl24pawn4Pawn7vfunc_2Ej()
+__asm void _ZN4gfl24pawn4Pawn5AllocEj()
 {
     mov r2, r1
     ldr r1, [r0, #0x8c]

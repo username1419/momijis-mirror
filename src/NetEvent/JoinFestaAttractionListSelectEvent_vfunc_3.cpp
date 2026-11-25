@@ -5,7 +5,7 @@
 // is kept at +0x28, then this object's +0x24 word is copied into the new
 // object's +0x24. Nothing else is read or written.
 //
-// Image symbol: _ZN8NetEvent29JoinFestaAttractionListSelect34JoinFestaAttractionListSelectEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent29JoinFestaAttractionListSelect34JoinFestaAttractionListSelectEvent5StartEv
 //
 // Lane: asm. The class has no header, so the +0x20/+0x24/+0x28 slots have no
 // names, and func_00404e2c takes the address of the +0x20 member itself
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent29JoinFestaAttractionListSelect34JoinFestaAttractionListSelectEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent29JoinFestaAttractionListSelect34JoinFestaAttractionListSelectEvent5StartEv()
 {
     IMPORT func_00404e2c
     push {r4, lr}

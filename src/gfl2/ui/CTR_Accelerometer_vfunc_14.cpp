@@ -3,7 +3,7 @@
 // Vtable slot 0x38: converts the caller's three f32 axes to integers and stores
 // them as s16 at pSource + 0xe, +0x10 and +0x12, in z, y, x order.
 //
-// Image symbol: _ZN4gfl22ui17CTR_Accelerometer8vfunc_14Ev
+// Image symbol: _ZN4gfl22ui17CTR_Accelerometer9SetOffsetEPf
 //
 // Lane: asm. The pin spells no parameters although the body reads r0 (this) and
 // r1 (the f32 triple); a C++ definition has to declare the parameter, which
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_14Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer9SetOffsetEPf()
 {
     vldr s0, [r1, #8]
     vldr s1, [r1, #4]

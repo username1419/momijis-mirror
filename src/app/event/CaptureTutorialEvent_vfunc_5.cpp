@@ -5,7 +5,7 @@
 // body at 0x003bc170, which takes its sound section and issues request 0x3b849c
 // with kind 10; Ghidra merges both into that one function.
 //
-// Image symbol: _ZN3app5event20CaptureTutorialEvent7vfunc_5Ev
+// Image symbol: _ZN3app5event20CaptureTutorialEvent6FinishEv
 //
 // Lane: asm. The 8 bytes are `mvn r0, #0` followed by the `mov r0, r0`
 // interworking barrier, and the section holds no return: control continues into
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN3app5event20CaptureTutorialEvent7vfunc_5Ev()
+__asm void _ZN3app5event20CaptureTutorialEvent6FinishEv()
 {
     mvn r0, #0
     mov r0, r0

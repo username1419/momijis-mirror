@@ -1,11 +1,11 @@
-// gfl2::renderingengine::scenegraph::resource::CollisionMeshResourceNodeFactory::vfunc_2
+// gfl2::renderingengine::scenegraph::resource::CollisionMeshResourceNodeFactory::CreateResourceNode
 // @ 0x0033bdb4 (retail span 0x0033bdb4..0x0033bf10, 348 bytes).
 //
 // Creates a CollisionMeshResourceNode: it allocates the node through the
 // factory's allocator hook at slot 2, passes name and request to its initialiser
 // and registers the finished node with the resource manager.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource32CollisionMeshResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource32CollisionMeshResourceNodeFactory18CreateResourceNodeEv
 //
 // Lane: asm. Three callees are still unnamed raw stubs (func_0032c0a0,
 // func_00339730, func_00339790), the allocation is bracketed by the compiled-out
@@ -17,7 +17,7 @@
 // then drop the counter and return the node.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource32CollisionMeshResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource32CollisionMeshResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_0032c0a0
     IMPORT func_00339730

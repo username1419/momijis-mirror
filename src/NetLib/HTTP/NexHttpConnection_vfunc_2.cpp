@@ -5,7 +5,7 @@
 // flag pair at +0x1524/+0x1528, the extra field list at +0x1320 and the 0x4c-byte
 // header/footer entries counted at +0x18.
 //
-// Image symbol: _ZN6NetLib4HTTP17NexHttpConnection7vfunc_2Ev
+// Image symbol: _ZN6NetLib4HTTP17NexHttpConnection14ApplyToRequestEPv
 //
 // Embedded asm: the string literals sit inside this function's own span and are reached
 // pc-relative with `add r3, pc, #...`, so the DCD block has to stay at the tail.
@@ -15,7 +15,7 @@ extern "C"
 // C++ shape: write the body-copy flag, then push each extra field and each header/footer entry
 // through the builder's slots 3, 4 and 5. The Content-Type choice from the form kind at +0x1520
 // sits behind an `adds` whose result cannot be zero, so retail never reaches it.
-__asm void _ZN6NetLib4HTTP17NexHttpConnection7vfunc_2Ev()
+__asm void _ZN6NetLib4HTTP17NexHttpConnection14ApplyToRequestEPv()
 {
     IMPORT strlen
     push    {r4, r5, r6, r7, lr}

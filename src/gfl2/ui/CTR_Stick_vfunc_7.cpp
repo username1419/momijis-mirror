@@ -3,7 +3,7 @@
 // and stores it in the stick backend at +0x18. Anything else falls into the
 // compiled-out gfl2::debug::GFLassert call.
 //
-// Image symbol: _ZN4gfl22ui9CTR_Stick7vfunc_7Ev
+// Image symbol: _ZN4gfl22ui9CTR_Stick7SetModeEi
 //
 // Lane: the assert arm is the usual four-zero-argument stub tail-call and the
 // store path carries a `mov r0, r0` interworking barrier between the base
@@ -12,7 +12,7 @@
 // while retail reads r1.
 extern "C"
 {
-__asm void _ZN4gfl22ui9CTR_Stick7vfunc_7Ev()
+__asm void _ZN4gfl22ui9CTR_Stick7SetModeEi()
 {
     IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
     cmp r1, #0

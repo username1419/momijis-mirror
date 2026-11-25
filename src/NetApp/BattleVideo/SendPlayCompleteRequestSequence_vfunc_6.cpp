@@ -5,7 +5,7 @@
 //   void ...::vfunc_6(void* pResponse, u32 result);
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo31SendPlayCompleteRequestSequence7vfunc_6EPvj()
+__asm void _ZN6NetApp11BattleVideo31SendPlayCompleteRequestSequence11OnNexResultEPvj()
 {
     IMPORT func_0049fcc4
     IMPORT func_003f0cbc

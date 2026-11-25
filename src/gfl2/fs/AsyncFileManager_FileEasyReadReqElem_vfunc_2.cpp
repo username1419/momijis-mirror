@@ -6,7 +6,7 @@
 // answer 4, 5 and 6 (the tags their base chains name in
 // include/gfl2/fs/AsyncFileManager/*.h). No instance state is read.
 //
-// Image symbol: _ZN4gfl22fs16AsyncFileManager19FileEasyReadReqElem7vfunc_2Ev
+// Image symbol: _ZN4gfl22fs16AsyncFileManager19FileEasyReadReqElem7getTypeEv
 //
 // Lane: asm. The element class has no declaration in the tree:
 // include/gfl2/fs/AsyncFileManager/FileEasyReadReq.h describes
@@ -21,7 +21,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs16AsyncFileManager19FileEasyReadReqElem7vfunc_2Ev()
+__asm void _ZN4gfl22fs16AsyncFileManager19FileEasyReadReqElem7getTypeEv()
 {
     mov r0, #1
     bx lr

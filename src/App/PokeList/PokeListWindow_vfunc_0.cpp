@@ -5,7 +5,7 @@
 // the menu window helper at +0x8, the list pane and the button manager at +0x10,
 // and returns whether the window should stay open.
 //
-// Image symbol: _ZN3App8PokeList14PokeListWindow7vfunc_0Ev
+// Image symbol: _ZN3App8PokeList14PokeListWindow12OnCellActionEi
 //
 // Lane: asm-unsplit. The csv span covers two Ghidra functions: the dispatcher
 // returns at 0x002e73ac with a `pop {r3,r4,...,lr}`, and the same address starts
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList14PokeListWindow7vfunc_0Ev()
+__asm void _ZN3App8PokeList14PokeListWindow12OnCellActionEi()
 {
     IMPORT func_002e65d8
     IMPORT func_002ed9e8

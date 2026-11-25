@@ -8,7 +8,7 @@
 // Retail span 0x00179330 (20 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_11Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer13DisableOffsetEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

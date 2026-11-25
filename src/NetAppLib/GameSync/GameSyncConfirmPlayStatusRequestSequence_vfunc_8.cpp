@@ -5,7 +5,7 @@
 // to the listener at +0x20 through vtable slot +0x4 and sets the done flag at
 // +0x10.
 //
-// Image symbol: _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_8Ev
+// Image symbol: _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence13OnErrorResultEjjj
 //
 // Embedded asm: the pinned symbol declares no parameter while retail takes the
 // code from r3, so a C++ definition of the slot cannot name its argument.
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_8Ev()
+__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence13OnErrorResultEjjj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f07f8

@@ -4,7 +4,7 @@
 // Retail span 0x00440dec (12 bytes).
 extern "C"
 {
-__asm void _ZN8PokeTool12PersonalSort8vfunc_12Ev()
+__asm void _ZN8PokeTool12PersonalSort9GetMonsNoEj()
 {
     add r0, r1, #1
     uxth r0, r0

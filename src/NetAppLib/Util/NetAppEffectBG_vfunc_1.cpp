@@ -5,7 +5,7 @@
 // carries at +0x8, asserting first that the work object at +0x4 exists. Slot
 // +0x0 of the same class reads the layout work out of the same object.
 //
-// Image symbol: _ZN9NetAppLib4Util14NetAppEffectBG7vfunc_1Ev
+// Image symbol: _ZN9NetAppLib4Util14NetAppEffectBG11GetResourceEv
 //
 // Lane: asm. The returned word is `[m_unk4 + 0x8]`, and the pointee type
 // (NetAppLib::System::ApplicationWorkBase) has no layout header anywhere in the
@@ -25,7 +25,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util14NetAppEffectBG7vfunc_1Ev()
+__asm void _ZN9NetAppLib4Util14NetAppEffectBG11GetResourceEv()
 {
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_
     push {r4, lr}

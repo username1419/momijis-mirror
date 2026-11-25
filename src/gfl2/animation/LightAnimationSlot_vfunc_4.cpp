@@ -11,7 +11,7 @@
 // Retail span 0x0036d204..0x0036d23c (56 bytes).
 extern "C"
 {
-__asm void _ZN4gfl29animation18LightAnimationSlot7vfunc_4Ev()
+__asm void _ZN4gfl29animation18LightAnimationSlot15ReleaseWorkDataEv()
 {
     IMPORT _ZdaPv
     push {r4, r5, r6, r7, r8, lr}

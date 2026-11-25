@@ -19,13 +19,13 @@ namespace PokeList
 class Proc
 {
 public:
-    virtual void vfunc_0();                       // +0x00 0x002ec3a8 _ZN3App8PokeList4Proc7vfunc_0Ev
+    virtual void vfunc_0();                       // +0x00 0x002ec3a8 _ZN3App8PokeList4Proc13NotifyDeletedEPv
     virtual ~Proc();                              // +0x04 0x002ec748 D1, +0x08 0x002ec70c D0
-    virtual void vfunc_3(Proc * param_1);         // +0x0c 0x002ec4b8 _ZN3App8PokeList4Proc7vfunc_3Ev
+    virtual void vfunc_3(Proc * param_1);         // +0x0c 0x002ec4b8 _ZN3App8PokeList4Proc8InitFuncEv
     virtual bool vfunc_4(void);                   // +0x10 0x002ec374 _ZN3App8PokeList4Proc7vfunc_4Ev
-    virtual void vfunc_5(void);                   // +0x14 0x0031249c _ZN3App8PokeList4Proc7vfunc_5Ev
+    virtual void vfunc_5(void);                   // +0x14 0x0031249c _ZN3App8PokeList4Proc8DrawFuncEiii
     virtual bool vfunc_6(void);                   // +0x18 0x002ec3ec _ZN3App8PokeList4Proc7vfunc_6Ev
-    virtual u32 vfunc_7(void);                    // +0x1c 0x002ec3f4 _ZN3App8PokeList4Proc7vfunc_7Ev
+    virtual u32 vfunc_7(void);                    // +0x1c 0x002ec3f4 _ZN3App8PokeList4Proc7EndFuncEv
     virtual bool vfunc_8(void);                   // +0x20 0x004cebb0 _ZN3App8PokeList4Proc7vfunc_8Ev
 
 private:

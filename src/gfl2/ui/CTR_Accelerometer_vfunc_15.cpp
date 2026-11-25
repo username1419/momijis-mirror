@@ -4,7 +4,7 @@
 // Clears the three s16 accelerometer values the device publishes at +0x0e,
 // +0x10 and +0x12, so the next sampling frame starts from a zero sample.
 //
-// Image symbol: _ZN4gfl22ui17CTR_Accelerometer8vfunc_15Ev
+// Image symbol: _ZN4gfl22ui17CTR_Accelerometer11ResetOffsetEv
 //
 // Lane: asm. `mov r0, r0` (the barrier armcc leaves between the device load and
 // the stores) is the first thing after the load, and no header models
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_15Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer11ResetOffsetEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

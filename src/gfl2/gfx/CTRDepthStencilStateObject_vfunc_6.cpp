@@ -5,7 +5,7 @@
 // CTRBlendStateObject::vfunc_12 writes: a new value plus the mark that makes the
 // next flush re-emit it.
 //
-// Image symbol: _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject7vfunc_6Ev
+// Image symbol: _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject19SetDepthWriteEnableEj
 //
 // Lane: asm. The first store is pre-indexed (`str r1, [r0, #16]!`), so the clear
 // at +0x54 is addressed off this + 0x10, and the pinned symbol spells no
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject7vfunc_6Ev()
+__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject19SetDepthWriteEnableEj()
 {
     str r1, [r0, #16]!
     mov r2, #0

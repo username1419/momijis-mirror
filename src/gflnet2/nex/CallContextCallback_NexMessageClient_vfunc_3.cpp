@@ -11,7 +11,7 @@
 // Retail span 0x00579718..0x00579744 (44 bytes).
 extern "C"
 {
-__asm void _ZN7gflnet23nex19CallContextCallbackINS0_16NexMessageClientEE7vfunc_3Ev()
+__asm void _ZN7gflnet23nex19CallContextCallbackINS0_16NexMessageClientEE6InvokeEv()
 {
     ldr r1, [r0, #12]
     ldr r3, [r0, #4]

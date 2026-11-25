@@ -8,7 +8,7 @@
 // circle-pad byte at +0x0c is set, the four circle-pad directions are folded
 // into bits 0..3 as well, so the pad and the cross key share those bits.
 //
-// Image symbol: _ZN4gfl22ui10CTR_Button7vfunc_3Ev
+// Image symbol: _ZN4gfl22ui10CTR_Button11GetRawStateEPj
 //
 // Lane: asm. Each of the fifteen tests re-reads the key word through the
 // pointer at +0x08 and re-stores the whole running mask to the caller's word,
@@ -43,7 +43,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui10CTR_Button7vfunc_3Ev()
+__asm void _ZN4gfl22ui10CTR_Button11GetRawStateEPj()
 {
     mov r2, #0
     str r2, [r1]

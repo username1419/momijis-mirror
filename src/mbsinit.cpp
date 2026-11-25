@@ -67,7 +67,7 @@ __asm void func_00100872()
     DCW 0x1cb6,0xe7d5,0x1e64,0x0020,0xe7ee}
 
 // 0x001008de: mbsinit -- the function this TU ports.
-__asm void mbsinit()
+__asm void mbsinit(void* ps)
 {
     cmp     r0, #0x0
     beq     L_001008ec

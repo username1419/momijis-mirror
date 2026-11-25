@@ -4,7 +4,7 @@
 // Retail span 0x004aa3d0..0x004aa3e8 (24 bytes).
 extern "C"
 {
-__asm void _ZN3app4tool19InfoWindowSheetType8vfunc_23Ev()
+__asm void _ZN3app4tool19InfoWindowSheetType8IsActiveEv()
 {
     ldrb r0, [r0, #188]
     cmp r0, #2

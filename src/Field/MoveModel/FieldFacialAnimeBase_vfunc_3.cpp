@@ -5,7 +5,7 @@
 // fewer than 0x20 keys are stored; reports whether the key was taken. The
 // failure path also serves as the function's return-zero epilogue.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldFacialAnimeBase7vfunc_3Ev
+// Image symbol: _ZN5Field9MoveModel20FieldFacialAnimeBase6AddKeyEjj
 //
 // Lane: asm. The pin spells no parameters, while the body takes both key words
 // from r1 and r2 and the header declares `s32 vfunc_3(u32, u32)`. The C++ name
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldFacialAnimeBase7vfunc_3Ev()
+__asm void _ZN5Field9MoveModel20FieldFacialAnimeBase6AddKeyEjj()
 {
     push {r4, lr}
     ldrb r3, [r0, #4]

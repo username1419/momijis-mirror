@@ -1,4 +1,4 @@
-// App::Tool::NewPaneList::vfunc_24 @ 0x002d2c9c (retail span
+// App::Tool::NewPaneList::SetSelectedRow @ 0x002d2c9c (retail span
 // 0x002d2c9c..0x002d2ce8, 76 bytes, no literal pool).
 //
 // Vtable slot 0x60. When the list is touchable it asks the object at +0xe4 for the
@@ -7,7 +7,7 @@
 // argument, and then records that the state moved at +0x12f. A non-touchable list
 // returns without doing any of it.
 //
-// Image symbol: _ZN3App4Tool11NewPaneList8vfunc_24Ei
+// Image symbol: _ZN3App4Tool11NewPaneList14SetSelectedRowEi
 //
 // Lane: asm. The guard is a forward branch to a bare label named `done`, and the
 // inner call is a raw vtable dispatch (`ldr r0,[r4,#228]`, `ldr r1,[r0]`,
@@ -15,7 +15,7 @@
 // header is shared with batch_21, so no declaration is added from this batch.
 //
 // C++ equivalent:
-//   void App::Tool::NewPaneList::vfunc_24(s32 param)    // vtable slot 0x60
+//   void App::Tool::NewPaneList::SetSelectedRow(s32 param)    // vtable slot 0x60
 //   {
 //       if (!m_bTouchable)                  // +0xda
 //       {
@@ -28,7 +28,7 @@
 
 #include <App/Tool/NewPaneList.h>
 
-__asm void App::Tool::NewPaneList::vfunc_24(s32 param)
+__asm void App::Tool::NewPaneList::SetSelectedRow(s32 param)
 {
     IMPORT func_002d70a4
     push {r4, r5, r6, lr}

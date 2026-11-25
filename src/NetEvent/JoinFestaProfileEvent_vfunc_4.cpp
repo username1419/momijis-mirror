@@ -5,7 +5,7 @@
 // means the event is done, 1 opens the profile the work selected and moves the state
 // to 1. In state 1 the update only polls the process it started.
 //
-// Image symbol: _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent6UpdateEPv
 //
 // Lane: assembly. Register allocation and dead-register pressure. The C++ form of this
 // slot reaches retail's exact 148-byte length with the same control flow, but armcc
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent6UpdateEPv()
 {
     IMPORT func_00436a48
     IMPORT func_004b78e4

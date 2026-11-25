@@ -3,8 +3,8 @@
 // Layout: +0x0 vptr, +0x4 the block, +0x8 its size, +0xc nw::snd::SoundHeap.
 //
 // C++ equivalent (the vptr store is a fixed literal, so this stays asm):
-//   SoundHeap::SoundHeap(gfl2::heap::CtrHeapBase* heapBase, s32 size)
-//   {
+//   SoundHeap::SoundHeap(u32 unused, gfl2::heap::CtrHeapBase* heapBase, s32 size)
+//   {   // heapBase is r2 and size r3 in retail; r1 is never read
 //       vptr = &_ZTVSoundHeap[2];                 // 0x006494b4
 //       m_pBlock = 0;
 //       m_size = 0;
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl25sound9SoundHeapC1EPNS_4heap11CtrHeapBaseEi()
+__asm void _ZN4gfl25sound9SoundHeapC1EjPNS_4heap11CtrHeapBaseEi()
 {
     IMPORT _ZN2nw3snd9SoundHeapC1Ev
     IMPORT _ZN4gfl24heap23GflHeapAllocMemoryBlockEPNS0_11CtrHeapBaseEi

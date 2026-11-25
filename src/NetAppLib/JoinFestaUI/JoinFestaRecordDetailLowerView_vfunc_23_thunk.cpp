@@ -5,7 +5,7 @@
 // maps a 0x20 button press onto cursor position 0 of the pane list at +0x10,
 // reporting whether the key was consumed.
 //
-// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView8vfunc_23Ev
+// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView16OnKeyActionThunkEPN4gfl22ui6ButtonEPvS6_
 //
 // Lane: asm. The pin is a non-virtual thunk symbol (`_ZThn160_`): armcc emits
 // those only as vtable entries for a class that really derives from the +0xa0
@@ -15,7 +15,7 @@
 // busy test.
 extern "C"
 {
-__asm void _ZThn160_N9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView8vfunc_23Ev()
+__asm void _ZThn160_N9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView16OnKeyActionThunkEPN4gfl22ui6ButtonEPvS6_()
 {
     IMPORT func_004b5064
     IMPORT func_002f326c

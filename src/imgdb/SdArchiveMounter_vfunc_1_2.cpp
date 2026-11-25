@@ -6,12 +6,12 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb16SdArchiveMounter9vfunc_1_2Ev()
+__asm void _ZN5imgdb16SdArchiveMounter4D0_2Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     ldr      r1, [pc, #4]
     str      r1, [r0, #-4]!
-    b        func_00301810
+    b        _ZdlPv
     DCD 0x0064ae48
 }
 }

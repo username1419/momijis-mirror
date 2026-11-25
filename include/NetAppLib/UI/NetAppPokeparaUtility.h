@@ -14,8 +14,8 @@ namespace UI
 class NetAppPokeparaUtility
 {
 public:
-    virtual void vfunc_0(void);                  // +0x00 0x00475824 _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_0Ev
-    virtual void vfunc_1(void);                  // +0x04 0x00475764 _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_1Ev
+    virtual void vfunc_0(void);                  // +0x00 0x00475824 _ZN9NetAppLib2UI21NetAppPokeparaUtilityD1Ev
+    virtual void vfunc_1(void);                  // +0x04 0x00475764 _ZN9NetAppLib2UI21NetAppPokeparaUtilityD0Ev
     void OnUpdate(void);                         // 0x004756cc
 
 private:

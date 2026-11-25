@@ -4,7 +4,7 @@
 // clear it builds message 0xac and message 0xb5 through func_002e0284 and func_002dfee0 and installs
 // them on pane 0x18 and pane 0x17. Otherwise it returns without touching anything.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc_21Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw15SetPaneMessagesEv
 //
 // Embedded asm: the second text box is installed from the frame's own epilogue, with the pane id
 // loaded after the `pop` and the call made as a tail branch.
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_21Ev()
+__asm void _ZN3App8PokeList12PokeListDraw15SetPaneMessagesEv()
 {
     IMPORT func_002e0284
     IMPORT func_002dfee0

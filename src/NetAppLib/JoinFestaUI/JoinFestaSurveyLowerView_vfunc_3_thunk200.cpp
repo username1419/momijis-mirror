@@ -4,7 +4,7 @@
 // Empty slot: entry 3 of the +0xc8 sub-object's vtable has nothing to do, so the
 // thunk body is the single interworking return word.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView7vfunc_3Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView24CallBack_ItemChangeThunkEPvP9PANE_DATAjj
 //
 // C++ equivalent: void JoinFestaSurveyLowerView::vfunc_3() {}
 //
@@ -14,7 +14,7 @@
 // body; retail has `bx lr` alone, with neither.
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView7vfunc_3Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView24CallBack_ItemChangeThunkEPvP9PANE_DATAjj()
 {
     bx lr
 }

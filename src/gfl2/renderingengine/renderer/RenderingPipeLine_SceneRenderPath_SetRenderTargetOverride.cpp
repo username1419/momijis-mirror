@@ -6,11 +6,11 @@
 // supplies a depth/stencil target it tail-calls the depth/stencil setter
 // (0x00352b44). The GL device comes from the singleton pointer at 0x006a3958.
 //
-// Image symbol: _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath21SetRenderTargetOverrideEv
+// Image symbol: _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath23SetRenderTargetOverrideEPNS_3gfx7SurfaceES6_
 //
-// Lane: asm. The body reads the two arguments in r1 and r2, but the image pins
-// the slot with the no-argument spelling `...SetRenderTargetOverrideEv`, and
-// C++ cannot declare a member whose parameters are not in its mangled name.
+// Lane: asm. The symbol carries the two Surface* parameters the body reads in r1
+// and r2 (`...23SetRenderTargetOverrideEPNS_3gfx7SurfaceES6_`); the slot is
+// spelled by hand because the two target setters it reaches are still raw stubs.
 //
 // C++ equivalent:
 //   void SceneRenderPath::SetRenderTargetOverride(const Surface* pColor, const Surface* pDepth)
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath21SetRenderTargetOverrideEv()
+__asm void _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath23SetRenderTargetOverrideEPNS_3gfx7SurfaceES6_()
 {
     IMPORT func_00352b44
     IMPORT func_00352b50

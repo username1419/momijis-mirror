@@ -3,7 +3,7 @@
 // Cancels every active button whose id matches the request, releasing its
 // animation state and clearing its input state. Ids do not have to be unique.
 //
-// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager8vfunc_14Ev
+// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager11ResetButtonEj
 // Lane: asm. The straightforward C++ body - `this`, the id and the walked
 // Button* as locals, the id compare, the release call at 0x002f4c80 and the
 // input-state clear - compiles to retail's 92 bytes with retail's store order
@@ -13,7 +13,7 @@
 // the register-allocation mismatch of notes/asm_to_cpp.md, not a source shape.
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager8vfunc_14Ev()
+__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager11ResetButtonEj()
 {
     IMPORT func_002f4c80
     push {r4, r5, r6, r7, r8, lr}

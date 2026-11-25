@@ -5,7 +5,7 @@
 // nex allocator), then a tail branch to nn::nex::RootObject's operator delete at
 // func_0017b9ec.
 //
-// Image symbol: _ZN6NetLib4Wifi32SubscriptionNotificationListener7vfunc_1Ev
+// Image symbol: _ZN6NetLib4Wifi32SubscriptionNotificationListenerD0Ev
 //
 // Embedded asm: the vptr store is a fixed literal of the raw data tail and C++
 // would reference _ZTV<SubscriptionNotificationListener>, which has no scatter
@@ -13,7 +13,7 @@
 extern "C"
 {
 // C++ shape: the slot +0x0 body, then `nn::nex::RootObject::operator delete(this)`.
-__asm void _ZN6NetLib4Wifi32SubscriptionNotificationListener7vfunc_1Ev()
+__asm void _ZN6NetLib4Wifi32SubscriptionNotificationListenerD0Ev()
 {
     IMPORT func_005af31c
     IMPORT func_0019220c

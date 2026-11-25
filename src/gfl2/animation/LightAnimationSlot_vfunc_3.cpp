@@ -4,7 +4,7 @@
 // and when its track count at +0x9c is non-zero, count * 0x348 bytes are allocated
 // on the caller's heap, default-constructed and stored at +0x34 + index * 4.
 //
-// Image symbol: _ZN4gfl29animation18LightAnimationSlot7vfunc_3Ev
+// Image symbol: _ZN4gfl29animation18LightAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE
 //
 // Lane: asm-regalloc. The array is a placement `operator new[]` plus
 // __aeabi_vec_ctor_nocookie_nodtor over the element constructor at 0x00368af0,
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl29animation18LightAnimationSlot7vfunc_3Ev()
+__asm void _ZN4gfl29animation18LightAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_0032dcd4

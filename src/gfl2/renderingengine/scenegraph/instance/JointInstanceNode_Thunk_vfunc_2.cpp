@@ -4,7 +4,7 @@
 // reached through the CullingObjectNode/NodeTrait sub-object. Returns the class descriptor at
 // 0x006a3848 and ignores `this`.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance17JointInstanceNode7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance17JointInstanceNode14GetInheritanceEv
 //
 // Embedded asm: pointer-adjustor thunk whose whole body is a literal-pool load of the descriptor
 // address, so no `this` arithmetic survives in source form.
@@ -12,7 +12,7 @@
 // C++ shape: returns the static type descriptor; the sub-object offset is not used.
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance17JointInstanceNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance17JointInstanceNode14GetInheritanceEv()
 {
     ldr r0, =0x006a3848
     bx lr

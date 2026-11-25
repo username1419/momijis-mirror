@@ -3,7 +3,7 @@
 // reads the s8 flag at pDevice + 0x857.
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_23Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope18IsTransformEnabledEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

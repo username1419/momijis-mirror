@@ -9,11 +9,11 @@ extern "C"
 {
 __asm void _ZN4gfl215renderingengine10scenegraph8instance10CameraNodeD0Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8instance13TransformNodeD1Ev
     add r0, r0, #124
     push {r4, lr}
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     sub r0, r0, #124
     bl _ZN4gfl215renderingengine10scenegraph8instance13TransformNodeD1Ev
     mov r1, r0

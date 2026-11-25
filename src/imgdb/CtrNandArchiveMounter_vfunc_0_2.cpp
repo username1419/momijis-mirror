@@ -6,7 +6,7 @@
 // sits at object+4: r0 arrives as object+4 and the pre-indexed store writes the
 // vptr literal back to object+0. Nothing else is torn down.
 //
-// Image symbol: _ZN5imgdb21CtrNandArchiveMounter9vfunc_0_2Ev
+// Image symbol: _ZN5imgdb21CtrNandArchiveMounter4D1_2Ev
 //
 // Lane: asm. The body stores the fixed vptr literal 0x0064ae58 at [r0, #-4]!,
 // which no C++ statement produces, and the destructor is the class's key
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21CtrNandArchiveMounter9vfunc_0_2Ev()
+__asm void _ZN5imgdb21CtrNandArchiveMounter4D1_2Ev()
 {
     ldr      r1, [pc, #4]
     str      r1, [r0, #-4]!

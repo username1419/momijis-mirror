@@ -5,7 +5,7 @@
 // record with the game server's date while the upload is still open, then
 // reports the result to the client and raises the "uploaded" flag at +0x38.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence8vfunc2_0EPvS2_
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence20OnRecordUploaded_NexEPvjj
 //
 // Lane: asm. Retail fuses the two record-id stores at +0x2ba8 and +0x2bac into
 // one `stm r0, {r5, r6}` with a single address computation; the same two
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence8vfunc2_0EPvS2_()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence20OnRecordUploaded_NexEPvjj()
 {
     IMPORT func_00243528
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex10NexManagerEE11GetInstanceEv

@@ -2,7 +2,7 @@
 // true when any widget has its +0x4c flag set.
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager7vfunc_8Ev()
+__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager10IsNotifiedEv()
 {
     ldr r1, [r0, #8]
     ldr r2, [r1]

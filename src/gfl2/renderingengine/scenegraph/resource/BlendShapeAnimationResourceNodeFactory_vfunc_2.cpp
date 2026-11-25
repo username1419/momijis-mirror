@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::BlendShapeAnimationResourceNodeFactory::vfunc_2
+// gfl2::renderingengine::scenegraph::resource::BlendShapeAnimationResourceNodeFactory::CreateResourceNode
 // @ 0x0033bfc8 (476-byte retail span, 0x0033bfc8..0x0033c1a4; the 5-word pool that
 // follows the epilogue ends it).
 // Slot 2 of the factory's table: CreateResourceNode. The request carries a count
@@ -12,10 +12,10 @@
 // nested call remembers the caller's name pointer at 0x0066ed3c and the counter's
 // return to zero clears it.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource38BlendShapeAnimationResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource38BlendShapeAnimationResourceNodeFactory18CreateResourceNodeEv
 //
 // C++ equivalent:
-//   ResourceNode* BlendShapeAnimationResourceNodeFactory::vfunc_2(void* pArg1, void* pRequest, u32 arg3)
+//   ResourceNode* BlendShapeAnimationResourceNodeFactory::CreateResourceNode(void* pArg1, void* pRequest, s32 arg3)
 //   {
 //       if (pRequest == NULL) GFL_ASSERT(0);              // compiled out
 //       if (var_0066ed40 == 0)
@@ -52,7 +52,7 @@
 // compiler does not reproduce from this source.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource38BlendShapeAnimationResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource38BlendShapeAnimationResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_0032c0a0
     IMPORT func_0033b98c

@@ -17,7 +17,7 @@
 // Retail span 0x00407fc8..0x00408060 (152 bytes).
 extern "C"
 {
-__asm void _ZN7gflnet222NetWirelessCycleThread7vfunc_4Ev()
+__asm void _ZN7gflnet222NetWirelessCycleThread16SendStagedBlocksEv()
 {
     IMPORT _ZN2nn2os15CriticalSection5EnterEv
     IMPORT _ZN2nn2os15CriticalSection5LeaveEv

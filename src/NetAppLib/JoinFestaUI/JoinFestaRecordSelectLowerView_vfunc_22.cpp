@@ -9,7 +9,7 @@
 // whose call is compiled out. Any other state returns 1; a record that is not
 // there returns 0 without writing.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_22Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView17OnLayoutPaneEventEi
 //
 // Lane: asm. The pinned symbol mangles no parameters (`...8vfunc_22Ev`) while
 // the state arrives in r1, so no C++ declaration keeps the name and reads the
@@ -39,7 +39,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_22Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView17OnLayoutPaneEventEi()
 {
     mov r2, r0
     push {r4, r5, r6, lr}

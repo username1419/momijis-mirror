@@ -8,7 +8,7 @@
 // thread object at +0x14. A failing result is reported through
 // nn::os::CTR::detail::HandleInternalError.
 //
-// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds7vfunc_4Ev
+// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds5StartEv
 //
 // Embedded asm: the entry function and the stack-info pointers are taken from this
 // section's literal pool, and the two start-info blocks are filled word by word on
@@ -18,7 +18,7 @@
 // TypeInfo, the entry function and this as the argument.
 extern "C"
 {
-__asm void _ZN4gfl26thread16ThreadAdapter3ds7vfunc_4Ev()
+__asm void _ZN4gfl26thread16ThreadAdapter3ds5StartEv()
 {
     IMPORT _ZN4gfl26thread5Event10InitializeEv
     IMPORT _ZN2nn2os6Thread25TryInitializeAndStartImplERKNS0_8TypeInfoEPFvjEPKvjiib

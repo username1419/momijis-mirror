@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10QuickMatch15QuickMatchEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent10QuickMatch15QuickMatchEvent6FinishEv()
 {
     IMPORT _ZdlPv
     push {r4, lr}

@@ -8,7 +8,7 @@
 // or func_003631c8 resumes it, and the two owner callbacks at +0x18 and +0x1c are polled, returning 0x21 and 1 as
 // each stage completes. The not-ready paths all return 0.
 //
-// Image symbol: _ZN5Field17EventFieldmapOpen7vfunc_4Ev
+// Image symbol: _ZN5Field17EventFieldmapOpen6UpdateEPv
 //
 // Lane: asm. The dispatch is `ldrcc pc, [pc, r0, lsl #2]` over twenty inline bytes, and the two owner callbacks are
 // called through the raw words at +0x18 and +0x1c, so any C++ body would have to reconstruct the table and the
@@ -45,7 +45,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field17EventFieldmapOpen7vfunc_4Ev()
+__asm void _ZN5Field17EventFieldmapOpen6UpdateEPv()
 {
     IMPORT func_003a8394
     IMPORT func_00396b7c

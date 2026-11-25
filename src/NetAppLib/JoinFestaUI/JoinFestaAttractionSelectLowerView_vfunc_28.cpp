@@ -5,7 +5,7 @@
 // the found record into +0xec, stamps it with kind 8 and marks it dirty. Slot
 // +0x70, the button handler for the confirm key.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_28Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView26PaneListItemSelectListenerEj
 //
 // Lane: asm. Two `mov r0, r0` barriers sit in live code: one is the tail of
 // armcc's four-zero-argument GFL_ASSERT stub before the record stamp, one follows
@@ -13,7 +13,7 @@
 // short (notes/asm_to_cpp.md, "What blocks the rest").
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_28Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView26PaneListItemSelectListenerEj()
 {
     IMPORT func_004aa4f4
     IMPORT func_0046c5a8

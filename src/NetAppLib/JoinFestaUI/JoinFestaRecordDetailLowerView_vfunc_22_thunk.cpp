@@ -3,7 +3,7 @@
 // Only mode 0 is handled: it stores the cursor id 0 in the record at primary+0xa4 and
 // returns 0, while any other mode returns 1 without touching the record.
 //
-// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView8vfunc_22Ev
+// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView22OnLayoutPaneEventThunkEi
 //
 // Embedded asm: adjustor thunk; the cursor write keeps a compiled-out GFL_ASSERT as
 // bare `mov r0..r3,#0` argument setup with no call plus a `mov r0, r0` barrier.
@@ -12,7 +12,7 @@
 // m_pCursor->m_id = 0; return 0;
 extern "C"
 {
-__asm void _ZThn160_N9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView8vfunc_22Ev()
+__asm void _ZThn160_N9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView22OnLayoutPaneEventThunkEi()
 {
     sub r2, r0, #0xa0
     push {r4, r5, r6, lr}

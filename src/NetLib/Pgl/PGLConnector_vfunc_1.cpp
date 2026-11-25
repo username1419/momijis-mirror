@@ -7,7 +7,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib3Pgl12PGLConnector7vfunc_1Ev()
+__asm void _ZN6NetLib3Pgl12PGLConnector11OnHttpErrorEjj()
 {
     mov     ip, r0
     push    {r4, r5}

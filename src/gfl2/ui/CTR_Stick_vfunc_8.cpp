@@ -6,7 +6,7 @@
 // holds at +0x04: mode 0 reads +0x0c/+0x12, mode 1 reads +0x0e/+0x14, any other
 // value reads +0x10/+0x16.
 //
-// Image symbol: _ZN4gfl22ui9CTR_Stick7vfunc_8Ev
+// Image symbol: _ZN4gfl22ui9CTR_Stick13GetStickParamEPtS2_
 //
 // Embedded asm: the pin spells the argument list `Ev`, but retail writes the two
 // outputs through r1 and r2, so a C++ declaration needs two `s16*` parameters and
@@ -18,7 +18,7 @@
 //   void vfunc_8(s16* pX, s16* pY);   // pair selected by pSource->bUnk18
 extern "C"
 {
-__asm void _ZN4gfl22ui9CTR_Stick7vfunc_8Ev()
+__asm void _ZN4gfl22ui9CTR_Stick13GetStickParamEPtS2_()
 {
     ldr r0, [r0, #4]
     ldrb r3, [r0, #24]

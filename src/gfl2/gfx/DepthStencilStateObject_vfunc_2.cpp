@@ -4,7 +4,7 @@
 // write/read masks, and both faces at func 6 with keep operations. The CTR back
 // end calls it from its own Initialize and again whenever the device is reset.
 //
-// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject7vfunc_2Ev
+// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject10InitializeEv
 //
 // Lane: asm. Two blockers. include/gfl2/gfx/DepthStencilStateObject.h names the
 // slot Initialize, so a member definition would mangle `10InitializeEv` instead
@@ -35,7 +35,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx23DepthStencilStateObject7vfunc_2Ev()
+__asm void _ZN4gfl23gfx23DepthStencilStateObject10InitializeEv()
 {
     mov r3, #1
     mov r2, #0

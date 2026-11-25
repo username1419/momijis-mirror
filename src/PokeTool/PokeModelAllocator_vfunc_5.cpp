@@ -4,7 +4,7 @@
 // re-dispatches to slot +0x18 (AllocSize) of the same object with the two
 // remaining arguments, keeping the third in r3.
 //
-// Image symbol: _ZN8PokeTool18PokeModelAllocator7vfunc_5Ev
+// Image symbol: _ZN8PokeTool18PokeModelAllocator7vfunc_5EPvjj
 //
 // Embedded asm: the pin spells the slot with no parameter list (`...vfunc_5Ev`)
 // while retail reads r1/r2/r3 and shifts them into slot +0x18. A C++ definition
@@ -13,7 +13,7 @@
 extern "C"
 {
 // C++ shape: `return ((AllocSizeFn)vtable[6])(this, size, alignment);`
-__asm void _ZN8PokeTool18PokeModelAllocator7vfunc_5Ev()
+__asm void _ZN8PokeTool18PokeModelAllocator7vfunc_5EPvjj()
 {
     mov r1, r2
     ldr r2, [r0]

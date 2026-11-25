@@ -5,7 +5,7 @@
 // (0x006474bc) holds: it returns the class tag at 0x006a37e8 and never reads
 // `this`, so retail keeps a full copy instead of an adjusting thunk.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph7DagNode7vfunc_3Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph7DagNode14GetInheritanceEv
 //
 // Lane: asm. The `_ZThn8_` spelling is the compiler's non-virtual-thunk name for
 // the +8 base view, and only a secondary vtable entry makes armcc emit one. This
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph7DagNode7vfunc_3Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph7DagNode14GetInheritanceEv()
 {
     ldr r0, [pc]
     bx lr

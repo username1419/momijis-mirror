@@ -22,10 +22,10 @@ extern "C" bool func_004c239c(poke_3d::model::BaseModel* pThis); // BaseModel::I
 extern "C" bool func_004c203c(poke_3d::model::BaseModel* pThis); // BaseModel::HasAnimationController() const
 
 // BaseModel's own animation-forwarding slot. The image pins it as
-// _ZN7poke_3d5model9BaseModel8vfunc_13Ev (func_0042a4a4) even though retail reads
+// _ZN7poke_3d5model9BaseModel19ChangeAnimationByIdEjjjj (func_0042a4a4) even though retail reads
 // r1..r3 and a stack word, and that TU is not part of this batch, so the tail call
 // is spelled with the pinned image symbol and retail's argument registers.
-extern "C" void _ZN7poke_3d5model9BaseModel8vfunc_13Ev(poke_3d::model::BaseModel* pThis, u32 animId, u32 blendFrame,
+extern "C" void _ZN7poke_3d5model9BaseModel19ChangeAnimationByIdEjjjj(poke_3d::model::BaseModel* pThis, u32 animId, u32 blendFrame,
                                                        u32 animIndex, u32 bits);
 
 namespace poke_3d
@@ -46,10 +46,10 @@ namespace model
             }
             if (func_004c239c(pChild) != 0 && func_004c203c(pChild) != 0)
             {
-                pChild->vfunc_13(animId, blendFrame, animIndex, childBits);
+                pChild->ChangeAnimationById(animId, blendFrame, animIndex, childBits);
             }
         }
-        _ZN7poke_3d5model9BaseModel8vfunc_13Ev(this, animId, blendFrame, animIndex, bits);
+        _ZN7poke_3d5model9BaseModel19ChangeAnimationByIdEjjjj(this, animId, blendFrame, animIndex, bits);
     }
 }
 }

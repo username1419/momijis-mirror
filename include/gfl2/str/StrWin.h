@@ -25,17 +25,17 @@ class StrWin
 {
 public:
     virtual ~StrWin();                           // +0x00 0x0035e2f0 _ZN4gfl23str6StrWinD1Ev
-    virtual void vfunc_2(void);                  // +0x08 0x0035d5a8 _ZN4gfl23str6StrWin7vfunc_2Ev
-    virtual void vfunc_3(void);                  // +0x0c 0x0035d614 _ZN4gfl23str6StrWin7vfunc_3Ev
-    virtual void vfunc_4(void);                  // +0x10 0x0035d738 _ZN4gfl23str6StrWin7vfunc_4Ev
+    virtual void vfunc_2(void);                  // +0x08 0x0035d5a8 _ZN4gfl23str6StrWin10AddTextBoxEj
+    virtual void vfunc_3(void);                  // +0x0c 0x0035d614 _ZN4gfl23str6StrWin16AddTextBoxObjectEPN2nw3lyt7TextBoxE
+    virtual void vfunc_4(void);                  // +0x10 0x0035d738 _ZN4gfl23str6StrWin15RegisterTextBoxEjj
     virtual void vfunc_5(nw::lyt::TextBox* pTextBox, u32 nBufferLength); // +0x14 0x0035d908
-    virtual void vfunc_6(void);                  // +0x18 0x0035dfa0 _ZN4gfl23str6StrWin7vfunc_6Ev
-    virtual void vfunc_7(void);                  // +0x1c 0x0035d90c _ZN4gfl23str6StrWin7vfunc_7Ev
+    virtual void vfunc_6(void);                  // +0x18 0x0035dfa0 _ZN4gfl23str6StrWin7SetTextEPNS0_6StrBufE
+    virtual void vfunc_7(void);                  // +0x1c 0x0035d90c _ZN4gfl23str6StrWin7AdvanceEv
     virtual void vfunc_8(void);                  // +0x20 0x0035d5f8 _ZN4gfl23str6StrWin7vfunc_8Ev
     virtual bool vfunc_9(void);                  // +0x24 0x0035d554 _ZN4gfl23str6StrWin7vfunc_9Ev
-    virtual void vfunc_10(void);                 // +0x28 0x0035d5f0 _ZN4gfl23str6StrWin8vfunc_10Ev
+    virtual void vfunc_10(void);                 // +0x28 0x0035d5f0 _ZN4gfl23str6StrWin17GetCursorPositionEv
     virtual void vfunc_11(void);                 // +0x2c 0x0035ceac _ZN4gfl23str6StrWin8vfunc_11Ev
-    virtual void vfunc_12(void);                 // +0x30 0x0035d65c _ZN4gfl23str6StrWin8vfunc_12Ev
+    virtual void vfunc_12(void);                 // +0x30 0x0035d65c _ZN4gfl23str6StrWin10ProcessTagEv
     void ProcAtOnce(void);                       // 0x0035ce54
     void SetFinishMode(FinishType param_1, u8 param_2); // 0x0035d57c
     void Clear(void);                            // 0x0035d998

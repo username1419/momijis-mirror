@@ -5,7 +5,7 @@
 // CTR_Accelerometer implementer and hands it to the registration helper at
 // 0x0034e118.
 //
-// Image symbol: _ZN4gfl22ui17CTR_DeviceManager7vfunc_3Ev
+// Image symbol: _ZN4gfl22ui17CTR_DeviceManager19CreateAccelerometerEPvi
 //
 // Lane: retail keeps three hand-placed `nop`s (0x0034ebb4, 0x0034ebd0,
 // 0x0034ebe8) between the flag-setting `movs`/`cmp` and the conditional call or
@@ -15,7 +15,7 @@
 // neighbouring csv span), which only the assembler spells.
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_DeviceManager7vfunc_3Ev()
+__asm void _ZN4gfl22ui17CTR_DeviceManager19CreateAccelerometerEPvi()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_00178f00

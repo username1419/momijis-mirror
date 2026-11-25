@@ -2,7 +2,7 @@
 // and sleep.
 extern "C"
 {
-__asm void _ZN7gflnet24boss23BossImmediateTaskThread7vfunc_2Ev()
+__asm void _ZN7gflnet24boss23BossImmediateTaskThread3RunEv()
 {
     IMPORT func_00107650
     IMPORT func_00165f04

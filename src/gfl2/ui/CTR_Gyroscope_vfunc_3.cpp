@@ -5,7 +5,7 @@
 // record (+0x04, +0x10, +0x1c, +0x28, +0x34). The device manager polls it once
 // per frame.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope7vfunc_3Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope11GetRawStateEPNS0_15GyroscopeSampleE
 //
 // Lane: asm, arity. The destination buffer arrives in r1 and the pin is the
 // no-parameter `...7vfunc_3Ev`; declaring the parameter in C++ renames the
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope7vfunc_3Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope11GetRawStateEPNS0_15GyroscopeSampleE()
 {
     IMPORT func_001777a4
     push {r4, r5, r6, lr}

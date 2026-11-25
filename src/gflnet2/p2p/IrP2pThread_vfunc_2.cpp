@@ -3,7 +3,7 @@
 // receive, dispatches to the receive or send helper with the two words at +0x24/+0x28 and the
 // 0xa2 command byte, then kills the worker thread.
 //
-// Image symbol: _ZN7gflnet23p2p11IrP2pThread7vfunc_2Ev
+// Image symbol: _ZN7gflnet23p2p11IrP2pThread3RunEv
 //
 // Lane: asm. Retail puts an interworking `nop` between the `receive` label and its `bl`
 // (`... bl func_004135d4; b kill; receive: nop; bl func_00413310`), which no C++ statement
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet23p2p11IrP2pThread7vfunc_2Ev()
+__asm void _ZN7gflnet23p2p11IrP2pThread3RunEv()
 {
     IMPORT func_004135d4
     IMPORT func_00413310

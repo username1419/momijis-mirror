@@ -6,7 +6,7 @@
 // record slots, sends the delete request through the request client and then
 // polls the result, reporting failures through the error virtuals.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence7vfunc_2EPvS2_
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence6UpdateEv
 //
 // Lane: asm. Retail keeps two `mov r0, r0` pads in front of the request-object
 // constructor sites and closes the span with the two pool words 0x00002bba and
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence7vfunc_2EPvS2_()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence6UpdateEv()
 {
     IMPORT __aeabi_memcpy4
     IMPORT func_0015dae8

@@ -5,7 +5,7 @@
 // manager's +0x49 byte, and report that the step ran. A clear flag returns false
 // without touching anything.
 //
-// Image symbol: _ZN7gflnet23p2p4proc9P2pMainIr7vfunc_3Ev
+// Image symbol: _ZN7gflnet23p2p4proc9P2pMainIr6UpdateEPN4gfl24proc7ManagerE
 //
 // Lane: asm, register allocation. The statement sequence matches, but retail
 // loads the shared word's address into r2 and the constant 1 into r3, while armcc
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc9P2pMainIr7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc9P2pMainIr6UpdateEPN4gfl24proc7ManagerE()
 {
     ldrb	r1, [r0, #8]
     cmp	r1, #0

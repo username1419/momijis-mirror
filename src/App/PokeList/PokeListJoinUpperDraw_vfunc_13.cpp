@@ -3,7 +3,7 @@
 // Jump table at 0x002eb80c, pane-id table 0x0061cef0 (literal pool word at 0x002eb940).
 extern "C"
 {
-__asm void _ZN3App8PokeList21PokeListJoinUpperDraw8vfunc_13Ev()
+__asm void _ZN3App8PokeList21PokeListJoinUpperDraw6UpdateEv()
 {
     IMPORT _ZN3app2ui6UIView6UpdateEv
     IMPORT func_0035f81c

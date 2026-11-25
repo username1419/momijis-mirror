@@ -12,7 +12,7 @@
 // 0x0010fdac and moves to 4; state 4 reports true. Every state at or past 5, and
 // every path that does not satisfy its test, returns false.
 //
-// Image symbol: _ZN8NetEvent39JoinFestaRecreateFieldPersonalListEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent39JoinFestaRecreateFieldPersonalListEvent6UpdateEPv
 //
 // Lane: asm. The class has no header, so the +0x08 state word and the +0x2c
 // context slot have no names; the switch itself is armcc's `cmp r0, #5` /
@@ -63,7 +63,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent39JoinFestaRecreateFieldPersonalListEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent39JoinFestaRecreateFieldPersonalListEvent6UpdateEPv()
 {
     IMPORT func_0010fd9c // OnUnresolved
     IMPORT func_0010fda4 // OnUnresolved

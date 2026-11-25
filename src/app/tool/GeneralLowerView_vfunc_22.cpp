@@ -4,7 +4,7 @@
 // which is passed this view as the sender. Kinds above 4 report failure and are
 // not forwarded.
 //
-// Image symbol: _ZN3app4tool16GeneralLowerView8vfunc_22Ei
+// Image symbol: _ZN3app4tool16GeneralLowerView24NotifyCursorIndexChangedEi
 //
 // C++ equivalent:
 //   s32 GeneralLowerView::vfunc_22(s32 kind)
@@ -24,7 +24,7 @@
 // 260 bytes against the 184-byte span, and the 5-word table's entries differ.
 extern "C"
 {
-__asm void _ZN3app4tool16GeneralLowerView8vfunc_22Ei()
+__asm void _ZN3app4tool16GeneralLowerView24NotifyCursorIndexChangedEi()
 {
     cmp r1, #5
     mov r2, #1

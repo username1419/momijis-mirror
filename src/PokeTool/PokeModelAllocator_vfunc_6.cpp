@@ -4,7 +4,7 @@
 // Bump allocator: it returns base(+0x08) + offset(+0x0c) and grows the offset by the requested
 // size; when the grown offset passes the limit argument the returned pointer is cleared to 0.
 //
-// Image symbol: _ZN8PokeTool18PokeModelAllocator7vfunc_6Ev
+// Image symbol: _ZN8PokeTool18PokeModelAllocator7vfunc_6Ej
 //
 // Lane: asm. The body reads the size in r1 and the limit in r3 while the pin spells no
 // parameters, and it keeps the compiled-out assert block (four zeroed registers plus a
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8PokeTool18PokeModelAllocator7vfunc_6Ev()
+__asm void _ZN8PokeTool18PokeModelAllocator7vfunc_6Ej()
 {
     push {r4, lr}
     ldr ip, [r0, #8]

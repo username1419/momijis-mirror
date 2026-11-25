@@ -2,7 +2,7 @@
 // (this is adjusted once at the top, r0 is still the sub-object for the first
 // member load).
 // C++ equivalent:
-//   s32 NewPaneList::vfunc_2(s32 param)
+//   s32 NewPaneList::ScrollToItemThunk(s32 param)
 //   {
 //       NewPaneList* self = (NewPaneList*)((u8*)this - 0x80);
 //       func_002d6680(self->m_pObjE4, 1);
@@ -16,7 +16,7 @@
 //   }
 #include <App/Tool/NewPaneList.h>
 
-__asm s32 App::Tool::NewPaneList::vfunc_2(s32 param)
+__asm s32 App::Tool::NewPaneList::ScrollToItemThunk(s32 param)
 {
     IMPORT func_002d6680
     push {r4, r5, r6, r7, r8, lr}

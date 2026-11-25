@@ -4,7 +4,7 @@
 // spawns the effect, drives its position and rotation against the actor and the
 // camera, starts the sound and releases the effect when the move ends.
 //
-// Image symbol: _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate7vfunc_3Ev
+// Image symbol: _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate5StartEv
 //
 // Lane: the span cannot be reproduced from source. It is dispatched by a jump
 // table written into the section, keeps the inlined GFL_ASSERT shape (four zero
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate7vfunc_3Ev()
+__asm void _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate5StartEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_003f715c

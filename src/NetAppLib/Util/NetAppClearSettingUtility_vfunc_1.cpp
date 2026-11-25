@@ -3,7 +3,7 @@
 // The class has nothing to tear down, so the deleting form is operator delete on
 // `this` alone.
 //
-// Image symbol: _ZN9NetAppLib4Util25NetAppClearSettingUtility7vfunc_1Ev
+// Image symbol: _ZN9NetAppLib4Util25NetAppClearSettingUtilityD0Ev
 //
 // Embedded asm: the whole body is the fixed `b _ZdlPv` tail call of an empty
 // deleting destructor, with no code of its own for a C++ body to produce.
@@ -12,7 +12,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util25NetAppClearSettingUtility7vfunc_1Ev()
+__asm void _ZN9NetAppLib4Util25NetAppClearSettingUtilityD0Ev()
 {
     IMPORT _ZdlPv
     b _ZdlPv

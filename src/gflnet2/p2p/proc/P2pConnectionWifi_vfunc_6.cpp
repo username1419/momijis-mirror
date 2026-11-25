@@ -7,7 +7,7 @@
 // state 1 at +0xd0 is cancelled through func_0017dd40 with reason 4, and the state byte
 // at +0x140 decides the answer when nothing else does.
 //
-// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi7vfunc_6Ev
+// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi8FinalizeEPN4gfl24proc7ManagerE
 //
 // Embedded asm: two of the flag tests are signed byte loads (`ldrsb` at +0x5) and the
 // three outcomes share retail's single epilogue pair.
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi7vfunc_6Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi8FinalizeEPN4gfl24proc7ManagerE()
 {
     IMPORT func_0040fa04
     IMPORT func_0017dd40

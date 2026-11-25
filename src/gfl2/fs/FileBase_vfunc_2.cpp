@@ -17,7 +17,7 @@
 // Retail span 0x0034b6a0..0x0034b728 (136 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs8FileBase7vfunc_2Ev()
+__asm void _ZN4gfl22fs8FileBase5CloseEv()
 {
     IMPORT _ZN4gfl22fs6ResultC1Ev
     IMPORT func_00344ee8

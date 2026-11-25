@@ -5,7 +5,7 @@
 // (0..3) to the embedded cursor controller at +0xac; any other kind returns
 // without a call. Every arm is a tail branch.
 //
-// Image symbol: _ZThn128_N3app4tool16GeneralLowerView8vfunc_21Ei
+// Image symbol: _ZThn128_N3app4tool16GeneralLowerView14SetCursorIndexEi
 //
 // Lane: asm. Pointer-adjustor thunk (the UIInputListener sub-object at +0x80);
 // the four kind arms are inlined around the adjustment and each one tail-branches
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZThn128_N3app4tool16GeneralLowerView8vfunc_21Ei()
+__asm void _ZThn128_N3app4tool16GeneralLowerView14SetCursorIndexEi()
 {
     IMPORT func_002fa28c
     cmp r1, #0

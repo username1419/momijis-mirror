@@ -4,7 +4,7 @@
 // Retail span 0x004ca938 (108 bytes, ends with the vtable literal pool word).
 extern "C"
 {
-__asm void _ZThn164_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_0Ev()
+__asm void _ZThn164_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD1Ev()
 {
     IMPORT func_002ee5a8
     IMPORT _ZN4gfl23str6StrBufD1Ev

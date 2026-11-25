@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::DrawEnvResourceNodeFactory::vfunc_3
+// gfl2::renderingengine::scenegraph::resource::DrawEnvResourceNodeFactory::IsFactoryType
 // @ 0x00339c0c (156-byte retail span, 0x00339c0c..0x00339ca8).
 //
 // Answers whether this factory produces the node type the caller names. The two
@@ -7,15 +7,15 @@
 // __cxa_guard_acquire. The guard word is 0x00690648 and the tag buffer
 // 0x00690650, both in the raw data tail. Slot +0x0c of the vtable.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26DrawEnvResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26DrawEnvResourceNodeFactory13IsFactoryTypeEijj
 //
-// Lane: asm. The pin spells no parameters although the body reads r2/r3, so the
-// C++ signature (`bool vfunc_3(u32, u32)` on `this`) would mangle
-// `...7vfunc_3Ejj`; and the guarded init ends in a `mov r0,r0` interworking
-// barrier that no source form emits.
+// Lane: asm. The pin spells IsFactoryType(int, u32, u32): the body reads the two
+// tag words from r2/r3 and leaves r1 unused. The guarded init ends in a
+// `mov r0,r0` interworking barrier that no source form emits, and the tag bytes
+// are data-tail words rather than a .constdata literal.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26DrawEnvResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26DrawEnvResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

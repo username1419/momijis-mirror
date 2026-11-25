@@ -5,7 +5,7 @@
 // virtual slot 0x6c with the result. That callee turns the orientation into the
 // sample the device exposes.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_29Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope15UpdateTransformEv
 //
 // Lane: asm, register allocation. Retail expands the function-local identity
 // matrix (0x006d3e94, once flag 0x006a3a18) inline: an `__cxa_guard_acquire`
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_29Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope15UpdateTransformEv()
 {
     IMPORT __cxa_guard_acquire
     IMPORT func_00109038

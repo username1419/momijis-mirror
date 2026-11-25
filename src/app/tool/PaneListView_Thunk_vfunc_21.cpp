@@ -5,7 +5,7 @@
 // cursor-released flag when the reason is 0; the standalone slot at 0x002f2aa4
 // holds the same body.
 //
-// Image symbol: _ZThn128_N3app4tool12PaneListView8vfunc_21Ev
+// Image symbol: _ZThn128_N3app4tool12PaneListView26SetPaneListInputFlagsThunkEii
 //
 // Lane: asm. The `_ZThn128_` spelling is armcc's artifact of the secondary
 // app::ui::UIInputListener base at +0x80, and no header declares
@@ -17,7 +17,7 @@
 // store.
 extern "C"
 {
-__asm void _ZThn128_N3app4tool12PaneListView8vfunc_21Ev()
+__asm void _ZThn128_N3app4tool12PaneListView26SetPaneListInputFlagsThunkEii()
 {
     sub r1, r0, #128
     cmp r2, #0

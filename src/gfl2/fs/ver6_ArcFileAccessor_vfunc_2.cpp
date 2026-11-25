@@ -4,7 +4,7 @@
 // derives the name table, the entry table and the data pointer from the three
 // ver6 helpers.
 //
-// Image symbol: _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_2Ev
+// Image symbol: _ZN4gfl22fs4ver615ArcFileAccessor10InitializeEPv
 //
 // Lane: asm, register allocation. Two spellings (inline `+ 0x24`, and a named
 // header-size temp with a store through a pointer to the slot) both compile to 68
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_2Ev()
+__asm void _ZN4gfl22fs4ver615ArcFileAccessor10InitializeEPv()
 {
     IMPORT func_004b3b54
     IMPORT func_0034a438

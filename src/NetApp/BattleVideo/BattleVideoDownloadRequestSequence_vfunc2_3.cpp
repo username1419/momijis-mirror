@@ -5,7 +5,7 @@
 // object and then falls through into the primary vfunc_5 at 0x003ddecc, the
 // requested-entry-list builder. The fall-through is the whole body.
 //
-// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence8vfunc2_3Ev
+// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence21RequestDownload_ThunkEv
 //
 // Lane: asm. The body is a `this -= 24` adjustment closed by the `mov r0, r0`
 // interworking barrier with no branch, because the target is the next function in
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence8vfunc2_3Ev()
+__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence21RequestDownload_ThunkEv()
 {
     sub r0, r0, #24
     mov r0, r0

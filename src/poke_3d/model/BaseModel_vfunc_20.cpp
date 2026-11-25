@@ -4,7 +4,7 @@
 // +0x20 and the caller's arguments, runs it through the step controller and
 // returns the record. Called while a model's animation step is being retimed.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_20Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_20Ejjf
 //
 // Lane: asm-arity. The pin has no parameter list while retail reads r1, r2 and
 // s0 (the float argument), and naming them would rename the symbol; the trailing
@@ -15,7 +15,7 @@
 // callees at 0x004255a0 and 0x00424c80.
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_20Ev()
+__asm void _ZN7poke_3d5model9BaseModel8vfunc_20Ejjf()
 {
     IMPORT func_00424c80
     IMPORT func_004255a0

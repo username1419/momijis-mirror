@@ -6,7 +6,7 @@
 // process to clear before advancing to state 2; state 2 calls the callback at
 // +0x24 with the value at +0x20 and reports "handled".
 //
-// Image symbol: _ZN3App5Event12TownMapEvent7vfunc_4Ev
+// Image symbol: _ZN3App5Event12TownMapEvent6UpdateEPv
 //
 // Embedded asm: the pin spells the symbol `...8vfunc_4Ev`, but retail reads r1
 // as the second argument (moved into r0 at entry and dereferenced as the
@@ -41,7 +41,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event12TownMapEvent7vfunc_4Ev()
+__asm void _ZN3App5Event12TownMapEvent6UpdateEPv()
 {
     IMPORT func_004b9498
     IMPORT func_0039b444

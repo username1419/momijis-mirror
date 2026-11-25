@@ -5,7 +5,7 @@
 // +0xc is adjusted onto the object at +0x4 (its low bit selecting the virtual half
 // through the table index at +0x8) and called with the single argument at +0x10.
 //
-// Image symbol: _ZN7gflnet23nex19CallContextCallbackINS0_16NexRankingClientEE7vfunc_3Ev
+// Image symbol: _ZN7gflnet23nex19CallContextCallbackINS0_16NexRankingClientEE6InvokeEv
 //
 // Embedded asm: the member-pointer adjustment is retail's own `tst`/`add` pair with
 // the asr-shifted offset folded in before the branch, which armcc does not lay out from
@@ -14,7 +14,7 @@
 // C++ shape: (pObject->*pfn)(arg), with pfn at +0xc, pObject at +0x4 and arg at +0x10.
 extern "C"
 {
-__asm void _ZN7gflnet23nex19CallContextCallbackINS0_16NexRankingClientEE7vfunc_3Ev()
+__asm void _ZN7gflnet23nex19CallContextCallbackINS0_16NexRankingClientEE6InvokeEv()
 {
     ldr r1, [r0, #12]
     ldr r3, [r0, #4]

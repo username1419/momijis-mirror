@@ -8,7 +8,7 @@
 // state 3 when the manager is missing or the call fails and leaves dwState alone
 // on success.
 //
-// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_5EPv
+// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence14OnDeleteResultEPv
 //
 // Lane: asm. The element count is armcc's `smull` by 0x2aaaaaab (the magic for a
 // division by 12) and is re-derived from the list pair on every iteration, the
@@ -33,7 +33,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_5EPv()
+__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence14OnDeleteResultEPv()
 {
     IMPORT func_0049fd24
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex10NexManagerEE11GetInstanceEv

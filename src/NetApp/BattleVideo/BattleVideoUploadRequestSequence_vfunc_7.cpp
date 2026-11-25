@@ -4,7 +4,7 @@
 // frame, sets the result code from the argument, hands it to the NijiNetworkErrorManager
 // singleton and stores state 5 at +0x14.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_7EPvi
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence13OnUploadErrorEPvj
 //
 // Embedded asm: the error object is built in the caller's frame on one stack slot and
 // destroyed there after the manager call, a placement the C++ destructor does not pin.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: NetLib::Error::NijiNetworkError error; error.SetResultErrorCode(code);
 // NijiNetworkErrorManager::GetInstance()->Report(&error); state14 = 5;
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_7EPvi()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence13OnUploadErrorEPvj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f07f8

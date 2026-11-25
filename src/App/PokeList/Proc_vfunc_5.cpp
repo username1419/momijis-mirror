@@ -4,7 +4,7 @@
 // frame manager at +0x2c for this display, then hands the rendering manager to
 // the Draw at 0x003124cc.
 //
-// Image symbol: _ZN3App8PokeList4Proc7vfunc_5Ev
+// Image symbol: _ZN3App8PokeList4Proc8DrawFuncEiii
 //
 // Lane: asm. The last word is the `mov r0, r0` interworking pad (0x003124c8)
 // because Draw starts at 0x003124cc and retail enters it by fall-through. The
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList4Proc7vfunc_5Ev()
+__asm void _ZN3App8PokeList4Proc8DrawFuncEiii()
 {
     IMPORT func_003130d8
     IMPORT func_003ffffc

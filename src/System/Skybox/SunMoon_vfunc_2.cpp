@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZN6System6Skybox7SunMoon7vfunc_2EPv()
+__asm void _ZN6System6Skybox7SunMoon6CreateEPPv()
 {
     IMPORT func_003feed0
     IMPORT func_003fef2c

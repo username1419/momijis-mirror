@@ -4,7 +4,7 @@
 // otherwise polls the request started at +0x1c (completion test 0x004b78e4 with
 // the manager's +0x14 object) and on completion sets state 1 and clears the timer.
 //
-// Image symbol: _ZN8NetEvent9PhotoView14PhotoViewEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent9PhotoView14PhotoViewEvent6UpdateEPv
 //
 // Lane: asm. The pin has no parameters, but retail reads r1 as the event manager:
 // `mov r0, r1; ldr r0, [r0, #0x14]` is the object the completion test runs on.
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent9PhotoView14PhotoViewEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent9PhotoView14PhotoViewEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     push {r4, r5, r6, lr}

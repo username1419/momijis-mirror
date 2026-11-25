@@ -4,7 +4,7 @@
 // allocated from it, and func_00397388 receives the new block plus the address of a stack word that holds the
 // dword at m_pParam18 + 0x38. The result pointer lands at +0x78 and the dword at +0x6c is cleared.
 //
-// Image symbol: _ZN5Field17EventBattleReturn7vfunc_3Ev
+// Image symbol: _ZN5Field17EventBattleReturn5StartEPv
 //
 // Lane: asm. The pinned symbol carries no parameters and the body reads none, so the shape would be reachable;
 // what is not is the type. EventBattleReturn.h declares no members below the vtable, so nothing names the
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field17EventBattleReturn7vfunc_3Ev()
+__asm void _ZN5Field17EventBattleReturn5StartEPv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

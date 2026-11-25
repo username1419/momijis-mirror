@@ -27,8 +27,8 @@ public:
     // Slots 0x00..0x50 belong to the inherited app::ui::UIView / UIResponder.
     virtual ~InfoWindowBase();                   // +0x14 complete / +0x18 deleting
     virtual void Update();                       // +0x34 0x002f5afc _ZN3app4tool14InfoWindowBase6UpdateEv
-    virtual void Draw(s32 display);              // +0x38 0x002f5af4 _ZN3app4tool14InfoWindowBase8vfunc_14Ev
-    virtual void vfunc_21();                     // +0x54 0x002f5b74 _ZN3app4tool14InfoWindowBase8vfunc_21Ev
+    virtual void Draw(s32 display);              // +0x38 0x002f5af4 _ZN3app4tool14InfoWindowBase4DrawEv
+    virtual void ProcessState();                 // +0x54 0x002f5b74 _ZN3app4tool14InfoWindowBase12ProcessStateEv
     virtual void vfunc_22();                     // +0x58 pure (0x00103e62)
     virtual void vfunc_23();                     // +0x5c pure (0x00103e62)
     virtual void vfunc_24();                     // +0x60 pure (0x00103e62)
@@ -36,7 +36,7 @@ public:
     virtual void vfunc_26(u8 value);             // +0x68 0x002f5c48 _ZN3app4tool14InfoWindowBase8vfunc_26Eh
     virtual void vfunc_27();                     // +0x6c 0x002f5af8 _ZN3app4tool14InfoWindowBase8vfunc_27Ev
     virtual void vfunc_28();                     // +0x70 pure (0x00103e62)
-    virtual void vfunc_29();                     // +0x74 0x002f5c50 _ZN3app4tool14InfoWindowBase8vfunc_29Ev
+    virtual void WaitForRelease();               // +0x74 0x002f5c50 _ZN3app4tool14InfoWindowBase14WaitForReleaseEv
     virtual void vfunc_30();                     // +0x78 pure (0x00103e62)
     virtual void vfunc_31();                     // +0x7c pure (0x00103e62)
     void SetBgVisible(u8);                       // 0x002f597c

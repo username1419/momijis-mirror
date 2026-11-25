@@ -4,7 +4,7 @@
 // steps back onto it with a pre-decrementing store, re-points the vptr at the
 // class table and jumps to the shared operator delete at 0x00301810.
 //
-// Image symbol: _ZN5imgdb21CtrNandArchiveMounter9vfunc_1_2Ev
+// Image symbol: _ZN5imgdb21CtrNandArchiveMounter4D0_2Ev
 //
 // Lane: asm. A pointer-adjusting deleting destructor: the `str r1, [r0, #-4]!`
 // that lands on the primary object, the fixed vptr literal 0x0064ae58 and the
@@ -15,12 +15,12 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21CtrNandArchiveMounter9vfunc_1_2Ev()
+__asm void _ZN5imgdb21CtrNandArchiveMounter4D0_2Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     ldr      r1, [pc, #4]
     str      r1, [r0, #-4]!
-    b        func_00301810
+    b        _ZdlPv
     DCD 0x0064ae58
 }
 }

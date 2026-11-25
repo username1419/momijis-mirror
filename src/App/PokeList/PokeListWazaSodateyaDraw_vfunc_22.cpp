@@ -1,7 +1,7 @@
 // App::PokeList::PokeListWazaSodateyaDraw vtable slot 0x58: end the poke-icon and item-icon tools.
 extern "C"
 {
-__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_22Ev()
+__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw7EndFuncEv()
 {
     IMPORT func_002f6e10
     IMPORT func_002f6218

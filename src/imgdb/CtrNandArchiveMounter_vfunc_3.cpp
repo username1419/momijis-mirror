@@ -5,7 +5,7 @@
 // archive handle from the singleton at 0x0069ce54, closes it through
 // func_0016d03c and clears the flag. A failing close is reported as fatal.
 //
-// Image symbol: _ZN5imgdb21CtrNandArchiveMounter7vfunc_3Ev
+// Image symbol: _ZN5imgdb21CtrNandArchiveMounter7UnmountEv
 //
 // Lane: asm. The fatal-error path passes its own address in r1 (`mov r1, pc`) to
 // nn::err::CTR::ThrowFatalErrAll; a C++ argument becomes a pc-relative pool load.
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21CtrNandArchiveMounter7vfunc_3Ev()
+__asm void _ZN5imgdb21CtrNandArchiveMounter7UnmountEv()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT func_0016d03c

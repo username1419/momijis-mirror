@@ -7,7 +7,7 @@
 // queues it through the game event manager, advancing the state when the
 // manager accepts it.
 //
-// Image symbol: _ZN5Field12EventAppCall7vfunc_4Ev
+// Image symbol: _ZN5Field12EventAppCall6UpdateEPv
 //
 // Lane: asm. The span is retail's words verbatim: 285 DCD entries carry the
 // state switch's jump table, the float literals and parts of the state bodies.
@@ -20,7 +20,7 @@ extern "C"
 {
 // C++ equivalent: switch on m_state4c; each arm fetches the manager data,
 // builds the requested App process and stores m_state4c.
-__asm void _ZN5Field12EventAppCall7vfunc_4Ev()
+__asm void _ZN5Field12EventAppCall6UpdateEPv()
 {
     push	{r4, r5, r6, r7, r8, lr}
     mov	r4, r0

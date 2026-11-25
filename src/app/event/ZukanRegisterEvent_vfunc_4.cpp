@@ -7,7 +7,7 @@
 // completion tears the helpers down again before finishing. It runs once per
 // frame and reports whether the event is done.
 //
-// Image symbol: _ZN3app5event18ZukanRegisterEvent7vfunc_4Ev
+// Image symbol: _ZN3app5event18ZukanRegisterEvent6UpdateEPv
 //
 // Lane: asm. Three things keep it off the C++ lane, judged from the listing:
 // the six-way dispatch is retail's in-span jump table of absolute addresses; the
@@ -15,14 +15,15 @@
 // armcc's flag-preserving null test (`cmp r0,#0` then `blne` the constructor over
 // an unconditional `str r6,[r0,#32]`, and a later `movs r5,r0` that re-tests the
 // same register for `addne r1,r5,#4` / `moveq r1,#0`) - the very shape Ghidra
-// gives up on, reporting both arms as outside any function; and the pin spells no
-// arguments while retail reads r1. notes/asm_to_cpp.md carries the jump table and
-// the register-shape blockers.
+// gives up on, reporting both arms as outside any function; and the body reads
+// the event argument from r1 (`mov r9,r1`), so the slot is Update(void* pArg).
+// notes/asm_to_cpp.md carries the jump table and the
+// register-shape blockers.
 #include <app/event/ZukanRegisterEvent.h>
 
 extern "C"
 {
-__asm void _ZN3app5event18ZukanRegisterEvent7vfunc_4Ev()
+__asm void _ZN3app5event18ZukanRegisterEvent6UpdateEPv()
 {
     IMPORT func_00401d2c
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv

@@ -7,7 +7,7 @@
 // descriptor is data outside the compiled section, so the body is a load of the
 // literal and a return: nothing in the node is read.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance17JointInstanceNode7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance17JointInstanceNode14GetInheritanceEv
 //
 // Lane: asm. The return value is a fixed data-tail address loaded through the
 // literal pool; the only source spelling is a cast from an integer to a
@@ -20,7 +20,7 @@
 //   // descriptor at 0x006a3848; the base's is 0x006a37e8
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8instance17JointInstanceNode7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8instance17JointInstanceNode14GetInheritanceEv()
 {
     ldr r0, =0x006a3848
     bx lr

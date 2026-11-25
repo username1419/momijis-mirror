@@ -7,7 +7,7 @@
 // offset and then undone, which is why the function returns the primary `this`
 // rather than the adjusted pointer.
 //
-// Image symbol: _ZN9NetAppLib4Util17NetAppBattleParty7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib4Util17NetAppBattlePartyD1Ev
 //
 // Lane: asm. Slot +0x0 is the class's first virtual, so this is the destructor
 // slot of an object that is destroyed through its embedded member; the member is
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util17NetAppBattleParty7vfunc_0Ev()
+__asm void _ZN9NetAppLib4Util17NetAppBattlePartyD1Ev()
 {
     IMPORT func_0043e9e8
     add r0, r0, #4

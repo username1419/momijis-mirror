@@ -5,7 +5,7 @@
 // move-code setup fills, runs that base setup, then clears the player flag the
 // ride code sets at +0x417.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_15Ev
+// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer15SetupPoseBufferEv
 //
 // Lane: register allocation. The two descriptor words are adjacent and retail
 // stores them with one `stm r3, {r0, r2}`, which armcc does reproduce for the
@@ -19,9 +19,9 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_15Ev()
+__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer15SetupPoseBufferEv()
 {
-    IMPORT _ZN5Field9MoveModel14FieldMoveModel8vfunc_15Ev
+    IMPORT _ZN5Field9MoveModel14FieldMoveModel5SetupEPv
     push {r4, lr}
     mov r4, r0
     add r3, r4, #0x1e0
@@ -29,7 +29,7 @@ __asm void _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_15Ev()
     add r2, r4, #0x4c0
     stm r3, {r0, r2}
     mov r0, r4
-    bl _ZN5Field9MoveModel14FieldMoveModel8vfunc_15Ev
+    bl _ZN5Field9MoveModel14FieldMoveModel5SetupEPv
     mov r0, #0
     strb r0, [r4, #0x417]
     pop {r4, pc}

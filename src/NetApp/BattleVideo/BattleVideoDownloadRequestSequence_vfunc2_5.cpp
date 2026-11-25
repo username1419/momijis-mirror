@@ -4,7 +4,7 @@
 // vfunc_6 (0x003de050) from the sub-object at +0x18. It subtracts that offset
 // and falls through into the body at the next address.
 //
-// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence8vfunc2_5EPvS2_
+// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence22OnDownloadResult_ThunkEPvS2_
 //
 // Embedded asm: the thunk is compiler-generated, so C++ has no statement that
 // emits it, and the `mov r0, r0` tail is the interworking pad that carries the
@@ -15,7 +15,7 @@
 // C++ equivalent: the non-virtual thunk to vfunc_6 (this -= 0x18, then the body).
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence8vfunc2_5EPvS2_()
+__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence22OnDownloadResult_ThunkEPvS2_()
 {
     sub r0, r0, #24
     mov r0, r0

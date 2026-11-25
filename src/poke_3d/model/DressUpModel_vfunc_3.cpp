@@ -24,9 +24,9 @@
 // }
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel7vfunc_3Ev()
+__asm void _ZN7poke_3d5model12DressUpModel14IsUnreferencedEv()
 {
-    IMPORT _ZN7poke_3d5model9BaseModel7vfunc_3Ev
+    IMPORT _ZN7poke_3d5model9BaseModel14IsUnreferencedEv
     push {r4, r5, r6, lr}
     mov r5, r0
     mov r4, #0
@@ -44,7 +44,7 @@ L_004c07f4
     bcc L_004c07f4
     mov r0, r5
     pop {r4, r5, r6, lr}
-    b _ZN7poke_3d5model9BaseModel7vfunc_3Ev
+    b _ZN7poke_3d5model9BaseModel14IsUnreferencedEv
 L_004c082c
     pop {r4, r5, r6, pc}
 }

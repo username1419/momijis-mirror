@@ -6,7 +6,7 @@
 // to release, so the class needs no member teardown of its own, and the factory
 // tables that point at this slot skip the object entirely.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory7vfunc_0Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactoryD1Ev
 //
 // Lane: asm. Slot 0 of the class's first vtable is its key function: a C++
 // definition would emit _ZTV<CameraResourceNodeFactory> into this TU, and retail
@@ -18,7 +18,7 @@
 //   CameraResourceNodeFactory::~CameraResourceNodeFactory() {}
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactory7vfunc_0Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource25CameraResourceNodeFactoryD1Ev()
 {
     bx lr
 }

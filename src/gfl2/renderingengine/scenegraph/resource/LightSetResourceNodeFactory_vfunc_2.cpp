@@ -7,7 +7,7 @@
 // NodeName, and registers it with the scene graph manager before handing it
 // back. Slot +0x08 of vtable group 0x00647e88 (vptr 0x00647e90).
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27LightSetResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27LightSetResourceNodeFactory18CreateResourceNodeEv
 //
 // Lane: asm. The body carries five copies of armcc's compiled-out GFL_ASSERT
 // stub - the four zeroed argument registers in r0..r3 followed by the
@@ -17,7 +17,7 @@
 // C++ spelling of the same logic reproduces the schedule.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource27LightSetResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource27LightSetResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_00301b50
     IMPORT func_0032c0a0

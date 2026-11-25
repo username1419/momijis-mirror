@@ -5,7 +5,7 @@
 // func_00412c78 at 0x00412c78, which is the same routine entered by a `b` from
 // the sibling slots.
 //
-// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi7vfunc_8Ev
+// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi17OnSessionFinishedEv
 //
 // Lane: asm. Two `mov r0, r0` interworking barriers are part of the body, and the
 // body ends by loading the argument and falling through into the neighbouring
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc11P2pMainWifi7vfunc_8Ev()
+__asm void _ZN7gflnet23p2p4proc11P2pMainWifi17OnSessionFinishedEv()
 {
     mov     r3, #0
     push    {r4, lr}

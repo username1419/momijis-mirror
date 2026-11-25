@@ -6,7 +6,7 @@
 // caller's three-float vector. The caller passes that vector in r1, which the
 // pinned image symbol does not declare.
 //
-// Image symbol: _ZN4gfl22ui17CTR_Accelerometer8vfunc_13Ev
+// Image symbol: _ZN4gfl22ui17CTR_Accelerometer9GetOffsetEPf
 //
 // Lane: asm. No header models gfl2::ui::CTR_Accelerometer (its vtable is raw
 // image data), and the axis conversion is a `ldrsh` / `vmov s0, r0` /
@@ -27,7 +27,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_13Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer9GetOffsetEPf()
 {
     IMPORT func_00494cd4
     push {r4, lr}

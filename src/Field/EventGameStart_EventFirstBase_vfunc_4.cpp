@@ -7,7 +7,7 @@
 // the case that completes a step writes the step word back incremented by one.
 // The event being driven arrives in r1; the tail returns 0, 0x21 or 1 per case.
 //
-// Image symbol: _ZN5Field14EventGameStart14EventFirstBase7vfunc_4Ev
+// Image symbol: _ZN5Field14EventGameStart14EventFirstBase6UpdateEPv
 //
 // Lane: asm. The dispatch is `ldrcc pc, [pc, r0, lsl #2]` over a table of absolute
 // code addresses (0x0039621c, 0x003962dc, 0x003963b0, ...) written into the body
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field14EventGameStart14EventFirstBase7vfunc_4Ev()
+__asm void _ZN5Field14EventGameStart14EventFirstBase6UpdateEPv()
 {
     push	{r4, r5, r6, lr}
     mov	r4, r0

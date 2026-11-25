@@ -4,7 +4,7 @@
 // detached through func_0010f87c, the model at +0xa0 and the object at +0x7c are destroyed
 // through their slot 1, and +0x88..+0x9c are cleared.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldSubobject7vfunc_7Ev
+// Image symbol: _ZN5Field9MoveModel14FieldSubobject7ReleaseEv
 //
 // Embedded asm: the null-guarded release of three pointers is written out three times in
 // retail's `ldr`/`cmp`/`beq`/`blx` order, each clearing its pointer right after the call.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: detach the model pair, delete the two owned objects, then clear the six state
 // words at +0x88..+0x9c.
-__asm void _ZN5Field9MoveModel14FieldSubobject7vfunc_7Ev()
+__asm void _ZN5Field9MoveModel14FieldSubobject7ReleaseEv()
 {
     IMPORT func_0010f87c
     push {r4, r5, r6, lr}

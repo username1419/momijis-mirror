@@ -7,7 +7,7 @@
 // IntermediateData members at +0x134, +0xb8, +0x90, +0x68 and +0x40, restores
 // the object address and tail-branches into GameSys::GameEvent's destructor.
 //
-// Image symbol: _ZN3app5event18ZukanRegisterEvent7vfunc_0Ev
+// Image symbol: _ZN3app5event18ZukanRegisterEventD1Ev
 //
 // Lane: asm. The image pairs a destructor body with the slot name vfunc_0, and
 // the body stores the fixed vptr literal 0x0064722c, which is retail's raw
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app5event18ZukanRegisterEvent7vfunc_0Ev()
+__asm void _ZN3app5event18ZukanRegisterEventD1Ev()
 {
     IMPORT func_002e7c40        // ~IntermediateData
     IMPORT _ZN7GameSys9GameEventD1Ev

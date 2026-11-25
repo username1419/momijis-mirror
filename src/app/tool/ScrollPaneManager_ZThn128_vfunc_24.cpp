@@ -7,7 +7,7 @@
 // matches the argument at r1 calls the layout window's vtable slot 2 with the
 // pane's value, then publishes the result pair and a zero into primary +0xd4.
 //
-// Image symbol: _ZThn128_N3app4tool17ScrollPaneManager8vfunc_24Ev
+// Image symbol: _ZThn128_N3app4tool17ScrollPaneManager12DeselectItemEi
 //
 // Lane: asm. Pointer adjustor thunk: `this` is the +0x80 sub-object, which is a
 // `sub r5, r0, #128` no C++ member definition produces.
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZThn128_N3app4tool17ScrollPaneManager8vfunc_24Ev()
+__asm void _ZThn128_N3app4tool17ScrollPaneManager12DeselectItemEi()
 {
     IMPORT func_004a9510
     push {r4, r5, r6, r7, r8, r9, sl, lr}

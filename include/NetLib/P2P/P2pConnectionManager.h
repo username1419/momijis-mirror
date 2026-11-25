@@ -27,17 +27,17 @@ public:
     virtual void vfunc_0(void);                  // +0x00 0x003e8d9c _ZN6NetLib3P2P20P2pConnectionManager7vfunc_0Ev
     virtual void vfunc_1(void);                  // +0x04 0x003f1498 _ZN6NetLib3P2P20P2pConnectionManager7vfunc_1Ev
     virtual void vfunc_2(void);                  // +0x08 0x003e877c _ZN6NetLib3P2P20P2pConnectionManager7vfunc_2Ev
-    virtual void vfunc_3(void);                  // +0x0c 0x003e8728 _ZN6NetLib3P2P20P2pConnectionManager7vfunc_3Ev
+    virtual void vfunc_3(void);                  // +0x0c 0x003e8728 _ZN6NetLib3P2P20P2pConnectionManager7vfunc_3EPvS2_
     virtual void vfunc_4(void);                  // +0x10 0x003e8cc0 _ZN6NetLib3P2P20P2pConnectionManager7vfunc_4Ev
     virtual void vfunc_5(void);                  // +0x14 0x003e8dc0 _ZN6NetLib3P2P20P2pConnectionManager7vfunc_5Ev
     virtual void vfunc_6(void);                  // +0x18 0x003e8ec4 _ZN6NetLib3P2P20P2pConnectionManager7vfunc_6Ev
     virtual void vfunc_7(void);                  // +0x1c 0x003e8f10 _ZN6NetLib3P2P20P2pConnectionManager7vfunc_7Ev
     virtual void vfunc_8(void);                  // +0x20 0x003e8d90 _ZN6NetLib3P2P20P2pConnectionManager7vfunc_8Ev
-    virtual void vfunc_9(void);                  // +0x24 0x003e953c _ZN6NetLib3P2P20P2pConnectionManager7vfunc_9Ev
-    virtual void vfunc_10(void);                 // +0x28 0x003e952c _ZN6NetLib3P2P20P2pConnectionManager8vfunc_10Ev
-    virtual void vfunc_11(void);                 // +0x2c 0x003e8e0c _ZN6NetLib3P2P20P2pConnectionManager8vfunc_11Ev
+    virtual void vfunc_9(void);                  // +0x24 0x003e953c _ZN6NetLib3P2P20P2pConnectionManagerD1Ev
+    virtual void vfunc_10(void);                 // +0x28 0x003e952c _ZN6NetLib3P2P20P2pConnectionManagerD0Ev
+    virtual void vfunc_11(void);                 // +0x2c 0x003e8e0c _ZN6NetLib3P2P20P2pConnectionManager7SetNameEPi
     virtual void vfunc_12(void);                 // +0x30 0x003e8d84 _ZN6NetLib3P2P20P2pConnectionManager8vfunc_12Ev
-    virtual void vfunc_13(void);                 // +0x34 0x003e8c4c _ZN6NetLib3P2P20P2pConnectionManager8vfunc_13Ev
+    virtual void vfunc_13(void);                 // +0x34 0x003e8c4c _ZN6NetLib3P2P20P2pConnectionManager8vfunc_13EPvS2_
     virtual void vfunc_14(void);                 // +0x38 0x003e8d68 _ZN6NetLib3P2P20P2pConnectionManager8vfunc_14Ev
     virtual void vfunc_15(void);                 // +0x3c 0x003e87c8 _ZN6NetLib3P2P20P2pConnectionManager8vfunc_15Ev
     void Initialize(u8);                         // 0x003e7d58

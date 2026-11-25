@@ -9,7 +9,7 @@
 // forward. The shared tail then asks func_003b8d80 whether the event is done and
 // returns 1 when it is not, 0 when it is.
 //
-// Image symbol: _ZN8NetEvent10BattleSpot15BattleSpotEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent10BattleSpot15BattleSpotEvent6UpdateEPv
 //
 // C++ equivalent: `switch (m_dwUnk08)` over the six state constants, with the
 // second `switch (m_dwUnk28)` inside the join arm and the same calls and state
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10BattleSpot15BattleSpotEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent10BattleSpot15BattleSpotEvent6UpdateEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT __aeabi_memclr4

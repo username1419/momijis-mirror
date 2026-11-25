@@ -6,7 +6,7 @@
 // absolute step to +0x20, with a step below 1e-6 taken as no motion and stored as
 // zero. The check runs on the step twice, so the second read is a real reload.
 //
-// Image symbol: _ZN5Field9MoveModel23FieldMoveCodeTrainerEye7vfunc_7Ev
+// Image symbol: _ZN5Field9MoveModel23FieldMoveCodeTrainerEye19StoreAnimationStateEPNS0_17FieldMoveCodeWorkE
 //
 // Lane: asm. The pinned symbol declares no parameter while the body reads r1 as the
 // work record, so the header's `vfunc_7(void* pWork)` mangles to ...7vfunc_7EPv and
@@ -31,7 +31,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel23FieldMoveCodeTrainerEye7vfunc_7Ev()
+__asm void _ZN5Field9MoveModel23FieldMoveCodeTrainerEye19StoreAnimationStateEPNS0_17FieldMoveCodeWorkE()
 {
     IMPORT func_003aea3c          // GetMoveCodeWork
     IMPORT func_004c1e08          // GetAnimationFrame

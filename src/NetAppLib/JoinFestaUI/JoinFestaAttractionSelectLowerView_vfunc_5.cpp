@@ -5,7 +5,7 @@
 // pane list at +0xf0 through its release helpers and its slot +0x18, frees the owned
 // buffer at +0xf4, then tail-calls JoinFestaPlayerListLowerViewBase::vfunc_5.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerViewD1Ev
 //
 // Embedded asm: the four vptrs come from the fixed literal 0x0064daa8 and its
 // +0x7c/+0xa0/+0xb8 offsets, and the base teardown is a `b` tail call after the pop;
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_5Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerViewD1Ev()
 {
     IMPORT func_002ee5a8
     IMPORT func_002f2c60

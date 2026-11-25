@@ -4,7 +4,7 @@
 // gets its vtable slot 0x08 run first, then each object is destroyed through its
 // deleting destructor (slot 0x04) and the owning slot is cleared.
 //
-// Image symbol: _ZN6System6Skybox9CloudySky7vfunc_3Ev
+// Image symbol: _ZN6System6Skybox9CloudySky7ReleaseEv
 //
 // Lane: asm. Both releases are inline virtual dispatch (`ldr r1,[r0];
 // ldr r1,[r1,#8]; blx r1`, then slot 0x04) on objects whose classes the tree
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN6System6Skybox9CloudySky7vfunc_3Ev()
+__asm void _ZN6System6Skybox9CloudySky7ReleaseEv()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

@@ -5,7 +5,7 @@
 // Primary vtable slot 3: reports the class's static type descriptor, the fixed address
 // 0x006a3800 in the zero-initialised data tail.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance11DrawEnvNode7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance11DrawEnvNode14GetInheritanceEv
 //
 // Lane: asm. The body is `ldr r0, =0x006a3800; bx lr`, with the descriptor address
 // materialised from the pool word; include/gfl2/renderingengine/scenegraph/instance has
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8instance11DrawEnvNode7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8instance11DrawEnvNode14GetInheritanceEv()
 {
     ldr r0, =0x006a3800
     bx lr

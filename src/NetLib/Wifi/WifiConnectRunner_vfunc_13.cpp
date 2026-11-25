@@ -4,7 +4,7 @@
 // Vtable slot 0x34. Raises the flag byte at +0x48 and returns; nothing else in
 // the body reads or clears it.
 //
-// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunner8vfunc_13Ev
+// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunner18SetGameServerReadyEv
 //
 // Lane: asm. include/NetLib/Wifi carries SubscriptionManager only, so the class
 // this slot belongs to has no header that could declare the byte at +0x48, and
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib4Wifi17WifiConnectRunner8vfunc_13Ev()
+__asm void _ZN6NetLib4Wifi17WifiConnectRunner18SetGameServerReadyEv()
 {
     mov     r1, #1
     strb    r1, [r0, #0x48]

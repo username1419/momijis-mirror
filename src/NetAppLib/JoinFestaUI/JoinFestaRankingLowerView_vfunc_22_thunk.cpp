@@ -3,7 +3,7 @@
 // Maps modes 0, 1 and 2 onto the cursor record at primary+0xd0, storing the ids 0, 3
 // and 4, and returns 1 for any other mode.
 //
-// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_22Ev
+// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView22OnLayoutPaneEventThunkEi
 //
 // Embedded asm: adjustor thunk; every access is on `this - 0xc4`, and each mode keeps
 // a compiled-out GFL_ASSERT as bare `mov r0..r3,#0` setup with no call plus a
@@ -13,7 +13,7 @@
 // default: return 1; }
 extern "C"
 {
-__asm void _ZThn196_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_22Ev()
+__asm void _ZThn196_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView22OnLayoutPaneEventThunkEi()
 {
     sub r2, r0, #196
     push {r4, r5, r6, lr}

@@ -4,7 +4,7 @@
 // vtable slot 0x2c: draws the sub view tree held at +0x68 through
 // func_002eecfc (DrawTree), and returns untouched when the frame owns none.
 //
-// Image symbol: _ZN3App8PokeList17PokeListJoinFrame8vfunc_11Ev
+// Image symbol: _ZN3App8PokeList17PokeListJoinFrame9DrawDrawsEv
 //
 // Lane: asm. PokeListJoinFrame has no class header (it is not in
 // include/App/PokeList/), so the slot has no member declaration to define, and
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListJoinFrame8vfunc_11Ev()
+__asm void _ZN3App8PokeList17PokeListJoinFrame9DrawDrawsEv()
 {
     IMPORT func_002eecfc // DrawTree
     ldr r0, [r0, #104]

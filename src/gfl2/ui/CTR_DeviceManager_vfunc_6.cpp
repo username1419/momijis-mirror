@@ -6,7 +6,7 @@
 // and +0x15c are destroyed, deleted and cleared. The early exit leaves both
 // pointers in place, so a manager that still holds a gyroscope keeps them.
 //
-// Image symbol: _ZN4gfl22ui17CTR_DeviceManager7vfunc_6Ev
+// Image symbol: _ZN4gfl22ui17CTR_DeviceManager16ReleaseGyroscopeEv
 //
 // Lane: asm. The early-out reads DeviceManager::gyroscopeCount at +0x09, a
 // private member of the base header that a derived member cannot name, and the
@@ -38,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_DeviceManager7vfunc_6Ev()
+__asm void _ZN4gfl22ui17CTR_DeviceManager16ReleaseGyroscopeEv()
 {
     IMPORT func_0034e0dc
     IMPORT func_00178ec4

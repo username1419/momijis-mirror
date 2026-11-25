@@ -1,7 +1,7 @@
 // gfl2::renderingengine::scenegraph::instance::CameraNode @ 0x004cfc9c
 // (44-byte retail span, 0x004cfc9c..0x004cfcc8).
 // The +8 NodeTrait vtable's copy of CameraNode's deleting destructor: it steps
-// forward 0x74 to reach the +0x7c NodeName slice, runs NodeName::vfunc_0 there,
+// forward 0x74 to reach the +0x7c NodeName slice, runs NodeName::~NodeName there,
 // steps back 0x7c to the primary object, runs TransformNode's complete-object
 // destructor, then dispatches the delete through the heap memory block at +0x4.
 //
@@ -18,11 +18,11 @@ extern "C"
 {
 __asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance10CameraNodeD0Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8instance13TransformNodeD1Ev
     add r0, r0, #116
     push {r4, lr}
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     sub r0, r0, #124
     bl _ZN4gfl215renderingengine10scenegraph8instance13TransformNodeD1Ev
     mov r1, r0

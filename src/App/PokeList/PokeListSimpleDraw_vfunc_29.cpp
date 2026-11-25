@@ -8,7 +8,7 @@
 // selector 3) is below 6, 0x20 always starts action 7. Every handled press
 // answers 1.
 //
-// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw8vfunc_29Ev
+// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw15OnButtonTriggerEPN4gfl22ui6ButtonE
 //
 // Lane: asm. PokeListSimpleDraw has no class header (it is described only in the
 // PokeListDraw.h comment), so the slot has no declaration, and the header gap
@@ -35,7 +35,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList18PokeListSimpleDraw8vfunc_29Ev()
+__asm void _ZN3App8PokeList18PokeListSimpleDraw15OnButtonTriggerEPN4gfl22ui6ButtonE()
 {
     IMPORT func_002df484
     IMPORT func_004a8b9c

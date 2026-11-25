@@ -5,7 +5,7 @@
 // page's selected action and to the button manager taken from the view at +0xa4,
 // with the mode byte at +0xe of the work at +0xac deciding which path applies.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc_31Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw15OnButtonTriggerEPN4gfl22ui6ButtonE
 //
 // Embedded asm: the pin spells the symbol `...8vfunc_31Ev`, but retail reads r1
 // as the button object (`mov r6, r1` at entry, passed to every
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_31Ev()
+__asm void _ZN3App8PokeList12PokeListDraw15OnButtonTriggerEPN4gfl22ui6ButtonE()
 {
     IMPORT func_002df484
     IMPORT func_004a8b9c

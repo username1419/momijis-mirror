@@ -5,7 +5,7 @@
 // guard inlines as a compare against the connection manager's step and the
 // request is filled in by the caller.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost18AdvanceToTradeStepEv
 //
 // Lane: asm. The guard is armcc's compiled-out `GFLassertStop` shape: four
 // zero argument registers and the `mov r0,r0` interworking barrier that no
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost7vfunc_6Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost18AdvanceToTradeStepEv()
 {
     IMPORT func_0047ed44
     push {r4, lr}

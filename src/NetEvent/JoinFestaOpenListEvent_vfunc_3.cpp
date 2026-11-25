@@ -4,7 +4,7 @@
 // 0x004046e8, keeps it at +0x28, and copies this event's +0x24 word into the
 // work's own +0x24 slot.
 //
-// Image symbol: _ZN8NetEvent17JoinFestaOpenList22JoinFestaOpenListEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent17JoinFestaOpenList22JoinFestaOpenListEvent5StartEv
 //
 // Lane: asm. The class has no header: the descriptor at +0x20, the work pointer
 // at +0x28 and the copied word at +0x24 have no members, and the work type the
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent17JoinFestaOpenList22JoinFestaOpenListEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent17JoinFestaOpenList22JoinFestaOpenListEvent5StartEv()
 {
     IMPORT func_004046e8
     push {r4, lr}

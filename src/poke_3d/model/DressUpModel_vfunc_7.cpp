@@ -59,7 +59,7 @@
 // }
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel7vfunc_7Ev()
+__asm void _ZN7poke_3d5model12DressUpModel15UpdateAnimationEj()
 {
     IMPORT func_004c203c
     IMPORT func_004c239c

@@ -7,7 +7,7 @@
 // the status through func_00346918, stores that flag at +0x25 and returns the
 // count written, or 0 when the flag is set.
 //
-// Image symbol: _ZN4gfl22fs15FsCtrBackupFile7vfunc_5Ev
+// Image symbol: _ZN4gfl22fs15FsCtrBackupFile5WriteEv
 //
 // Lane: asm. The pinned symbol takes no argument beyond `this` while the body
 // reads r1, r2, r3 and a stack word, and FsCtrBackupFile.h declares the slot as
@@ -28,7 +28,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs15FsCtrBackupFile7vfunc_5Ev()
+__asm void _ZN4gfl22fs15FsCtrBackupFile5WriteEv()
 {
     IMPORT func_0016cf8c
     IMPORT func_00346918

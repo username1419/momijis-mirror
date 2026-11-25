@@ -8,7 +8,7 @@
 // 3/4 callbacks point at; Ghidra never split them out of this span.
 extern "C"
 {
-__asm void _ZN4gfl24heap10CTRExpHeap8vfunc_10Ev()
+__asm void _ZN4gfl24heap10CTRExpHeap11GetFreeSizeEv()
 {
     IMPORT func_00176adc
     IMPORT _ZN2nn2os15CriticalSection5EnterEv

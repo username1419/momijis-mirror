@@ -5,7 +5,7 @@
 // the frame manager, deletes the heap the process ran on, and reports whether it
 // got that far.
 //
-// Image symbol: _ZN3App8PokeList4Proc7vfunc_7Ev
+// Image symbol: _ZN3App8PokeList4Proc7EndFuncEv
 //
 // Lane: the teardown of the four members mixes three different release shapes -
 // a vtable-slot-0 call, an explicit non-deleting-destructor call followed by
@@ -18,7 +18,7 @@
 // recovering those four class layouts.
 extern "C"
 {
-__asm void _ZN3App8PokeList4Proc7vfunc_7Ev()
+__asm void _ZN3App8PokeList4Proc7EndFuncEv()
 {
     IMPORT func_003fff98
     IMPORT func_004aa6fc

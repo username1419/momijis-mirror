@@ -4,7 +4,7 @@
 // argument +0x0c, rotation quaternion from +0x18, then a tail branch to the position setter
 // with the argument itself. Does nothing while the model or its base pointer is null.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel7vfunc_7Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel12SetTransformEPv
 //
 // Embedded asm: the three setters are still image stubs (func_0042b140, func_0042a1d4,
 // func_00429c50) reached through one `ldrne`/`cmpne` guard, the last of them as a tail
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: if the base model exists, set scale from pMtx+0x0c, set the rotation
 // quaternion from pMtx+0x18, then set position from pMtx itself.
-__asm void _ZN5Field9MoveModel14FieldMoveModel7vfunc_7Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel12SetTransformEPv()
 {
     IMPORT func_00429c50
     IMPORT func_0042a1d4

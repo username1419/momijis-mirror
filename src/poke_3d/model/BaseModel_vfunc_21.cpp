@@ -4,7 +4,7 @@
 // controller at +0x20 and leaves that byte's other bits alone; a NULL controller
 // stores nothing.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_21Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel16SetUpdateEnableAEh
 //
 // Embedded asm: the read-modify-write is `bic` then `orr` with the incoming
 // register, which armcc will not lay out from the equivalent C++ statement.
@@ -17,7 +17,7 @@
 // }
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_21Ev()
+__asm void _ZN7poke_3d5model9BaseModel16SetUpdateEnableAEh()
 {
     ldr r0, [r0, #32]
     cmp r0, #0

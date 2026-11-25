@@ -3,7 +3,7 @@
 // Retail span 0x0045315c (76 bytes).
 extern "C"
 {
-__asm void _ZN8Savedata15MysteryGiftSave5ResetEPv()
+__asm void _ZN8Savedata15MysteryGiftSave5ResetEv()
 {
     IMPORT __aeabi_memclr4
     push {r4, lr}

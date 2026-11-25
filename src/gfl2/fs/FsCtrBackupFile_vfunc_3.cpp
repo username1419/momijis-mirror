@@ -4,7 +4,7 @@
 // Closes the backup file handle at +0xc, panicking on an odd handle, then clears
 // the handle and the open flag at +0x20.
 //
-// Image symbol: _ZN4gfl22fs15FsCtrBackupFile7vfunc_3Ev
+// Image symbol: _ZN4gfl22fs15FsCtrBackupFile5CloseEv
 //
 // Lane: asm. The header names the slot `Close`, so a C++ definition would mangle
 // as ...5CloseEv and lose the pin; the odd-handle probe also keeps retail's
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22fs15FsCtrBackupFile7vfunc_3Ev()
+__asm void _ZN4gfl22fs15FsCtrBackupFile5CloseEv()
 {
     IMPORT nndbgPanic
     IMPORT func_0016a9d4

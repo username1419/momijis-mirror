@@ -10,7 +10,7 @@
 // clear, the controller exists, its +0x88 holder is set and the cached byte is
 // still 0; both then clear +0xe5 and return 0. Any group above 4 returns 1.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_22Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView17OnLayoutPaneEventEi
 //
 // Lane: asm. The switch is `ldrcc pc, [pc, r1, lsl #2]` over five absolute
 // target words stored inside the function's own span, and the group id arrives
@@ -56,7 +56,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_22Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView17OnLayoutPaneEventEi()
 {
     IMPORT func_00309888
     push {r4, r5, r6, lr}

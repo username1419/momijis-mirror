@@ -5,7 +5,7 @@
 // when that returns a record and the view owns one, stamps the record at +0xc
 // with it and marks it dirty.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_0Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView19CallBack_CursorMoveEPvPKvjj
 //
 // Lane: asm. The pin is a non-virtual thunk symbol: `_ZThn` names are emitted by
 // armcc for a vtable entry of a class that really derives from the +0xc8
@@ -14,7 +14,7 @@
 // neither a thunk nor a member function reproduces the name.
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_0Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView19CallBack_CursorMoveEPvPKvjj()
 {
     IMPORT func_0046c5a8
     push {r4, lr}

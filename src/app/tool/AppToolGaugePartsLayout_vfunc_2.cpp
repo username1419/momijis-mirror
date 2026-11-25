@@ -6,7 +6,7 @@
 // animation resource. A request beyond the maximum is first converted to a frame
 // count by app::tool::Gauge::GetDottoNumF32.
 //
-// Image symbol: _ZN3app4tool23AppToolGaugePartsLayout7vfunc_2Eifj
+// Image symbol: _ZN3app4tool23AppToolGaugePartsLayout8SetFrameEifj
 //
 // Lane: asm. The clamping branch opens with the zeroed-argument setup of an
 // elided call (r3, r2, r1, r0 all zero) and a `mov r0, r0` interworking barrier
@@ -16,7 +16,7 @@
 // call) is ordinary code, so the barrier alone keeps this on the asm lane.
 extern "C"
 {
-__asm void _ZN3app4tool23AppToolGaugePartsLayout7vfunc_2Eifj()
+__asm void _ZN3app4tool23AppToolGaugePartsLayout8SetFrameEifj()
 {
     IMPORT func_00308330
     IMPORT func_003171fc

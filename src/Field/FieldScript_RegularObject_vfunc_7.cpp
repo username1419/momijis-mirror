@@ -6,7 +6,7 @@
 // publishes the pawn as ready by setting the byte at +0x98 and clearing the byte at
 // +0x99.
 //
-// Image symbol: _ZN5Field11FieldScript13RegularObject7vfunc_7Ev
+// Image symbol: _ZN5Field11FieldScript13RegularObject8CopyFromEPv
 //
 // Lane: asm. The pinned symbol declares no parameter while the body forwards r1 to
 // gfl2::pawn::PawnBase::vfunc_7(int), so the C++ declaration that matches the
@@ -28,13 +28,13 @@
 
 extern "C"
 {
-__asm void _ZN5Field11FieldScript13RegularObject7vfunc_7Ev()
+__asm void _ZN5Field11FieldScript13RegularObject8CopyFromEPv()
 {
-    IMPORT _ZN4gfl24pawn8PawnBase7vfunc_7Ei
+    IMPORT _ZN4gfl24pawn8PawnBase8CopyFromEPv
     IMPORT func_00382bb0
     push {r4, lr}
     mov r4, r0
-    bl _ZN4gfl24pawn8PawnBase7vfunc_7Ei
+    bl _ZN4gfl24pawn8PawnBase8CopyFromEPv
     str r4, [r4, #72]
     ldr r1, [r4, #156]
     mov r0, r4

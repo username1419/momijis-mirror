@@ -13,7 +13,7 @@
 // The zeroed r0..r3 block followed by `mov r0, r0` is a compiled-out assert of
 // the shape notes/source_style.md section 2 describes.
 //
-// Image symbol: _ZN3app4tool17ScrollPaneManager8vfunc_21Ev
+// Image symbol: _ZN3app4tool17ScrollPaneManager10SelectItemEi
 //
 // Lane: asm. The header declares the slot with an empty parameter list while
 // retail reads its id from r1, and every field the body drives (+0x130, +0x131,
@@ -58,7 +58,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool17ScrollPaneManager8vfunc_21Ev()
+__asm void _ZN3app4tool17ScrollPaneManager10SelectItemEi()
 {
     IMPORT __aeabi_idivmod
     IMPORT func_002fb9e0

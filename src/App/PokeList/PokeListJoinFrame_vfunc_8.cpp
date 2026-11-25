@@ -6,7 +6,7 @@
 // and published at +0x68 and +0x6c; the join view then receives the frame's
 // listener word at +0x18.
 //
-// Image symbol: _ZN3App8PokeList17PokeListJoinFrame7vfunc_8Ev
+// Image symbol: _ZN3App8PokeList17PokeListJoinFrame11CreateDrawsEv
 //
 // Lane: assembly. Retail closes the span with an interworking pad (`mov r0,r0`,
 // 0xe1a00000) after the pop-and-return, which no C++ body emits; the compiled
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListJoinFrame7vfunc_8Ev()
+__asm void _ZN3App8PokeList17PokeListJoinFrame11CreateDrawsEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_002e9210

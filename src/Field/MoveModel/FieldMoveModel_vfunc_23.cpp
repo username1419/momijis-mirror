@@ -7,7 +7,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_23Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel6UpdateEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_0010f344

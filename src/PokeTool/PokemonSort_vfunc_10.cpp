@@ -6,7 +6,7 @@
 // Retail span 0x0043f784 (492 bytes).
 extern "C"
 {
-__asm void _ZN8PokeTool11PokemonSort8vfunc_10Ev()
+__asm void _ZN8PokeTool11PokemonSort11FilterRangeEjjj()
 {
     IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
     IMPORT func_004b3838

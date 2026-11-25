@@ -2,10 +2,12 @@
 // CTRGL (adds the outline pass to the rendering pipe line).
 // Body transcribed from the retail code at 0x0042e2bc (1568 bytes); embedded assembly because
 // the exact register allocation is not reproducible from C++.
+//
+// Image symbol: _ZN7poke_3d8renderer21OutLinePostRenderPath7ExecuteEPv
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer21OutLinePostRenderPath7vfunc_3Ev()
+__asm void _ZN7poke_3d8renderer21OutLinePostRenderPath7ExecuteEPv()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT __cxa_guard_acquire

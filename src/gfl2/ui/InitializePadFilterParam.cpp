@@ -1,10 +1,10 @@
-// InitializePadFilterParam @ 0x001791d8 (retail span 0x001791d8..0x0017923c,
+// _Z24InitializePadFilterParamPt @ 0x001791d8 (retail span 0x001791d8..0x0017923c,
 // 100 bytes: 88 bytes of code plus the 0.0f / 1.5f / 141.0f pool words).
 // Fills the default analog-stick filter block of a CTR pad source: three
 // (deadzone, saturation) word pairs, the mode byte, the 141 scaling word and the
 // three response floats. Runs when the device manager builds a pad source.
 //
-// Image symbol: InitializePadFilterParam
+// Image symbol: _Z24InitializePadFilterParamPt
 //
 // Lane: asm, register allocation. The straight C++ store sequence compiles to 108
 // bytes: armcc keeps 36 and 141 in r4/ip with a `push {r4}` frame and addresses
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void InitializePadFilterParam()
+__asm void _Z24InitializePadFilterParamPt()
 {
     mov r2, #0x28
     mov r3, #0x24

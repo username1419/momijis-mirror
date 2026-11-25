@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_10Ev()
+__asm void _ZN7poke_3d5model9BaseModel14ClearAnimationEjj()
 {
     push {r4, r5, r6, lr}
     mov r5, r0

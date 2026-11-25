@@ -6,7 +6,7 @@
 // destroys the five StrBuf members ending at +0x108 and chains the second base's
 // NetApplicationViewBase destructor.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD1Ev
 //
 // Embedded asm: the three vptr stores are fixed literals taken from 0x0064dc98 with
 // no relocatable _ZTV reference, and the base destructor is reached by stepping the
@@ -16,7 +16,7 @@
 // ~NetApplicationViewBase on the object.
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_5Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD1Ev()
 {
     IMPORT func_002ee5a8
     IMPORT _ZN4gfl23str6StrBufD1Ev

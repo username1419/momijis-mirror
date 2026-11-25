@@ -5,7 +5,7 @@
 // through MessageUtility::GetString and applies them to the two text-box pointers of
 // the row at primary+0xdc.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_26Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView23CallBack_ListWriteThunkEPvP9PANE_DATAjj
 //
 // Embedded asm: adjustor thunk; the list walk and both text boxes are addressed from
 // `this - 0xc8`, and the second cell is set by a `pop {r4..r8, lr}` plus `b` tail
@@ -15,7 +15,7 @@
 // row's cell pair.
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_26Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView23CallBack_ListWriteThunkEPvP9PANE_DATAjj()
 {
     IMPORT func_0047c770
     IMPORT func_003188d0

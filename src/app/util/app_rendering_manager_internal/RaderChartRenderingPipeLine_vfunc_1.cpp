@@ -1,7 +1,7 @@
 // slot 1: deleting destructor — call slot 0's teardown, then operator delete(this).
 extern "C"
 {
-__asm void _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7vfunc_1Ev()
+__asm void _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine16ReleaseAndDeleteEv()
 {
     IMPORT _ZdlPv
     push {r4, lr}

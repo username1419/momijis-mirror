@@ -4,7 +4,7 @@
 // Draw slot 0x60: appends the fade layout for one frame when the fade object is
 // active, then draws the menu cursor under the parent node the caller passes.
 //
-// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw8vfunc_24Ev
+// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw8DrawListEi
 //
 // Lane: asm. The pin declares no parameter while the body forwards r1 as the
 // parent draw node of the two draw calls.
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList18PokeListSimpleDraw8vfunc_24Ev()
+__asm void _ZN3App8PokeList18PokeListSimpleDraw8DrawListEi()
 {
     IMPORT func_004a8ba4
     IMPORT func_00318c54

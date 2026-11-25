@@ -1,11 +1,11 @@
-// App::Tool::NewPaneList::vfunc_25 @ 0x002d10a8 (retail span
+// App::Tool::NewPaneList::ProcessInput @ 0x002d10a8 (retail span
 // 0x002d10a8..0x002d12d8, 560 bytes).
 // Vtable slot 0x64: button handling for the list. It gates on m_bEnabled and
 // m_state, lets the object at +0xe4 turn the button into a selection, maps the
 // selection to one of the twelve scroll states, and otherwise falls back to the
 // direct button path through app::tool::ButtonManager.
 //
-// Image symbol: _ZN3App4Tool11NewPaneList8vfunc_25EPvi
+// Image symbol: _ZN3App4Tool11NewPaneList12ProcessInputEPvS2_
 //
 // Lane: asm-regalloc. The body keeps eight values live across three virtual calls
 // and reuses `r8` as the zero constant, so armcc allocates the whole function
@@ -31,7 +31,7 @@
 //   return 1;
 #include <App/Tool/NewPaneList.h>
 
-__asm s32 App::Tool::NewPaneList::vfunc_25(void* pButton, s32 param)
+__asm s32 App::Tool::NewPaneList::ProcessInput(void* pButton, void* pDevice)
 {
     IMPORT func_002d66ac
     IMPORT func_004b5064

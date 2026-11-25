@@ -6,7 +6,7 @@
 // +0xb0, destroys the five gfl2::str::StrBuf members ending at +0x108, chains the
 // NetApplicationViewBase destructor and frees the enclosing object through _ZdlPv.
 //
-// Image symbol: _ZThn164_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_1Ev
+// Image symbol: _ZThn164_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD0Ev
 //
 // Embedded asm: adjustor thunk; the body runs on `this - 0xa4` and every vptr store
 // is a fixed literal derived from 0x0064dc98 with no relocatable _ZTV reference.
@@ -14,7 +14,7 @@
 // C++ shape: the deleting destructor written against the enclosing object.
 extern "C"
 {
-__asm void _ZThn164_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_1Ev()
+__asm void _ZThn164_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD0Ev()
 {
     IMPORT func_002ee5a8
     IMPORT _ZN4gfl23str6StrBufD1Ev

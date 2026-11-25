@@ -5,7 +5,7 @@
 // Retail span 0x00337d44..0x00337d4c (8 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource19GfBinaryMdlDataPack7vfunc_8Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource19GfBinaryMdlDataPack17GetDataHeaderWordEv()
 {
     mov r0, #0
     bx lr

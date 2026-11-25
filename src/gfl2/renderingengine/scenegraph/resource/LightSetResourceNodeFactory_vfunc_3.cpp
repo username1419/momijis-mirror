@@ -7,15 +7,15 @@
 // __cxa_guard_acquire. The guard word is 0x00690688 and the tag buffer
 // 0x00690690, both in the raw data tail. Slot +0x0c of the vtable.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27LightSetResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27LightSetResourceNodeFactory13IsFactoryTypeEijj
 //
-// Lane: asm. The pin spells no parameters although the body reads r2/r3, so the
-// C++ signature (`bool vfunc_3(u32, u32)` on `this`) would mangle
-// `...7vfunc_3Ejj`; and the guarded init ends in a `mov r0,r0` interworking
-// barrier that no source form emits.
+// Lane: asm. The symbol spells IsFactoryType(s32, u32, u32): the body reads r2/r3
+// as the two requested tag words and never touches r1, so the first argument is
+// unused but kept to match the slot; and the guarded init ends in a `mov r0,r0`
+// interworking barrier that no source form emits.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource27LightSetResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource27LightSetResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

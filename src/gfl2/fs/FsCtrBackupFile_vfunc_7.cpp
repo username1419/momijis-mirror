@@ -6,7 +6,7 @@
 // handle at +0x0c, and returns that value unless bit 31 of the returned status is
 // set, in which case the answer is 0.
 //
-// Image symbol: _ZN4gfl22fs15FsCtrBackupFile7vfunc_7Ev
+// Image symbol: _ZN4gfl22fs15FsCtrBackupFile7GetSizeEv
 //
 // Lane: asm. The failure path sets only r0 (`movlt r0,#0`) and leaves the high
 // half of the s64 as the status call left it, so the answer is not a `return 0`
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs15FsCtrBackupFile7vfunc_7Ev()
+__asm void _ZN4gfl22fs15FsCtrBackupFile7GetSizeEv()
 {
     IMPORT func_004912a0
     push {r4, lr}

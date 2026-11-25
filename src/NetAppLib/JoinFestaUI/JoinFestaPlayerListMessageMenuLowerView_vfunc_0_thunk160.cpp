@@ -6,7 +6,7 @@
 // destroys the five StrBufs ending at +0x108 with an adjuster chain, and tail
 // branches into NetApplicationViewBase's destructor at (this-0xa0).
 //
-// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_0Ev
+// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD1Ev
 //
 // Lane: asm. Non-virtual thunk plus destructor: the `_ZThn160_` prefix, the
 // `sub r4, r0, #0xa0` adjust, the three fixed vptr literals and the repeated
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn160_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_0Ev()
+__asm void _ZThn160_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD1Ev()
 {
     IMPORT func_002ee5a8
     IMPORT _ZN4gfl23str6StrBufD1Ev

@@ -5,7 +5,7 @@
 // 0x0064b5a0 + 0x24), runs the teardown at 0x003ef724 and clears the managed singleton pointer
 // at 0x006a3970, asserting that it was still set.
 //
-// Image symbol: _ZN6NetLib4Wifi19SubscriptionManager7vfunc_4Ev
+// Image symbol: _ZN6NetLib4Wifi19SubscriptionManagerD1Ev
 //
 // Lane: asm. The body stores two fixed vptr literals (0x0064b5a0, 0x0064b5c4); C++ stores
 // _ZTV references instead, and the singleton slot is not declared in the class header.
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib4Wifi19SubscriptionManager7vfunc_4Ev()
+__asm void _ZN6NetLib4Wifi19SubscriptionManagerD1Ev()
 {
     IMPORT func_003ef724
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_

@@ -7,7 +7,7 @@
 // 6 at +0x4. A failed extended-work request falls through the zeroed argument block
 // that stands in for the compiled-out assert.
 //
-// Image symbol: _ZN5Field9MoveModel26FieldMoveCodeRideSamehader7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel26FieldMoveCodeRideSamehader17ResetMoveCodeWorkEPv
 //
 // Lane: asm. Three blockers: the pinned symbol declares no parameter while the body
 // reads r1 as the work record; the extended-work NULL test is an argument block with
@@ -38,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel26FieldMoveCodeRideSamehader7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel26FieldMoveCodeRideSamehader17ResetMoveCodeWorkEPv()
 {
     IMPORT _ZN5Field9MoveModel19FieldMoveCodePlayer7vfunc_2Ev
     IMPORT func_003aea68          // GetMoveCodeExtendWork

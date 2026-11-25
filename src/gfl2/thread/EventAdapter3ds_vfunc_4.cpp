@@ -3,7 +3,7 @@
 // Reports whether the light event this adapter owns at +0x04 is signalled. It is
 // the adapter's slot 4, called by the event users that poll instead of waiting.
 //
-// Image symbol: _ZN4gfl26thread15EventAdapter3ds7vfunc_4Ev
+// Image symbol: _ZN4gfl26thread15EventAdapter3ds10IsSignaledEv
 //
 // Lane: asm. Retail holds only the `add r0, r0, #4` argument adjustment: the
 // branch to nn::os::LightEvent::IsSignaled, which is the next function at
@@ -15,7 +15,7 @@
 //   bool EventAdapter3ds::vfunc_4() { return lightEvent.IsSignaled(); }
 extern "C"
 {
-__asm void _ZN4gfl26thread15EventAdapter3ds7vfunc_4Ev()
+__asm void _ZN4gfl26thread15EventAdapter3ds10IsSignaledEv()
 {
     add r0, r0, #4
     mov r0, r0

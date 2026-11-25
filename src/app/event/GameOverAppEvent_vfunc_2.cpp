@@ -5,7 +5,7 @@
 // and `mov r0, #1` has no void-body spelling.
 extern "C"
 {
-__asm void _ZN3app5event16GameOverAppEvent7vfunc_2Ev()
+__asm void _ZN3app5event16GameOverAppEvent7IsReadyEv()
 {
     mov r0, #1
     bx lr

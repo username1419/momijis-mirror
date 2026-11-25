@@ -6,7 +6,7 @@
 // third argument goes to +0x20, the fourth, which arrives on the stack, to
 // +0x21, and the word at +0x54 is cleared so the next flush re-emits the state.
 //
-// Image symbol: _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject8vfunc_10Ev
+// Image symbol: _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject14SetStencilFuncEjhhh
 //
 // Lane: asm. The pinned symbol spells no parameters, yet the body consumes
 // three register arguments and one stack argument (loaded at [sp, #4] after
@@ -25,7 +25,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject8vfunc_10Ev()
+__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject14SetStencilFuncEjhhh()
 {
     push {r4}
     and r1, r1, #255

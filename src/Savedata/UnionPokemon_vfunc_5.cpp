@@ -3,7 +3,7 @@
 // Retail span 0x0044e8d8 (12 bytes).
 extern "C"
 {
-__asm void _ZN8Savedata12UnionPokemon11CopyPayloadEPKv()
+__asm void _ZN8Savedata12UnionPokemon11DeserializeEPv()
 {
     IMPORT __aeabi_memcpy
     mov r2, #780

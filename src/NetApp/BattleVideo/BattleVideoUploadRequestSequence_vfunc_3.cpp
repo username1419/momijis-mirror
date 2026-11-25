@@ -4,7 +4,7 @@
 // 0 while the request is still connecting; otherwise finalises and deletes it,
 // clears the slot and returns 1.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_3Ev
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence12UpdateCancelEv
 //
 // Lane: assembly. The three functions that drive the request (0x003e2390,
 // 0x004beec8, 0x003e2d38) are unported func_* stubs and the release step is a bare
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_3Ev()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence12UpdateCancelEv()
 {
     IMPORT func_003e2390
     IMPORT func_003e2d38

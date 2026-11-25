@@ -6,7 +6,7 @@
 // 0.0f otherwise, so a cleared flag reads as a zero vector component rather
 // than as the previous sample.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_38Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope13GetCorrectionEv
 //
 // Lane: asm. The answer is produced by a predicated `vldrne` / `vldreq` pair
 // that loads either the field or the pooled zero into s0, with `mov r0, r0`
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_38Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope13GetCorrectionEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

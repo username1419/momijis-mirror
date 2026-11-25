@@ -5,7 +5,7 @@
 // +0xe4 becomes 1), lets the callback at +0x40 run through func_002e0dc4, then
 // raises the update flag at +0x4.
 //
-// Image symbol: _ZN3App8PokeList13PokeListFrame8vfunc_12Ev
+// Image symbol: _ZN3App8PokeList13PokeListFrame16NotifyDrawClosedEv
 //
 // Lane: asm. The pinned symbol takes no argument (8vfunc_12Ev) while
 // PokeListFrame.h declares vfunc_12(int nArg), and that header declares no data
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList13PokeListFrame8vfunc_12Ev()
+__asm void _ZN3App8PokeList13PokeListFrame16NotifyDrawClosedEv()
 {
     IMPORT func_002e0dc4
     push {r4, r5, r6, lr}

@@ -4,7 +4,7 @@
 // +0xd4 has a target, re-enables input on it through
 // app::tool::PaneList::SetInputEnabled.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_11Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView13OnRemoveChildEv
 //
 // Embedded asm: the flag store sits between the two dependent guard loads and the call
 // is a `pop {r4, lr}` plus `b` tail branch, the register schedule retail keeps.
@@ -13,7 +13,7 @@
 // SetInputEnabled(pView->pPaneList, true);
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_11Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView13OnRemoveChildEv()
 {
     IMPORT func_0030a0c8
     mov r1, r0

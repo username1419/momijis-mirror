@@ -10,7 +10,7 @@
 // +0xc8 together with its six per-pane values from +0xf1, the pane object into
 // +0xcc and finally the two waza panes from the table at 0x0061cf1c.
 //
-// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_25Ev
+// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw11CreateDrawsEv
 //
 // Lane: asm. `bic r0, r5, #255` in the second flag-word setup reads r5 before
 // any write to it (retail reuses an uninitialised register there; r5 only
@@ -49,7 +49,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_25Ev()
+__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw11CreateDrawsEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_004a8b54

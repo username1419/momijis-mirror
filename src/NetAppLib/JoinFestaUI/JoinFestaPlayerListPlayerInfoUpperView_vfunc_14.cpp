@@ -6,7 +6,7 @@
 // while the window-visible flag at +0xc8 is set, and mirrors that flag into bit 0
 // of the player-icon pane's byte at +0x44.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListPlayerInfoUpperView8vfunc_14Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListPlayerInfoUpperView4DrawEi
 //
 // Lane: asm. The player index arrives in r1 (`mov r6, r1`, then passed as the
 // second argument of func_00318c54) while the pinned symbol mangles no
@@ -28,7 +28,7 @@
 //     }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListPlayerInfoUpperView8vfunc_14Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListPlayerInfoUpperView4DrawEi()
 {
     IMPORT func_004aac60
     IMPORT func_004b56f0

@@ -4,7 +4,7 @@
 // NetApplicationViewBase destructor and tail-calls the global operator delete
 // with the object in r0. Slot +0x18, reached from a `delete` on the base view.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperView7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperViewD0Ev
 //
 // Lane: asm. The slot is a deleting destructor body: C++ can only express it as
 // `~JoinFestaAttractionInfoUpperView()`, which makes armcc emit the D0/D1/D2
@@ -13,7 +13,7 @@
 // named from C++ (notes/source_style.md §6).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperView7vfunc_6Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperViewD0Ev()
 {
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev
     IMPORT _ZdlPv

@@ -4,7 +4,7 @@
 // Retail span 0x0040b7dc..0x0040b824 (72 bytes).
 extern "C"
 {
-__asm void _ZN7gflnet23nex16NexMessageClient7vfunc_2Ev()
+__asm void _ZN7gflnet23nex16NexMessageClient15DispatchMessageEPv()
 {
     push {r4, r5, r6, lr}
     mov r5, r0

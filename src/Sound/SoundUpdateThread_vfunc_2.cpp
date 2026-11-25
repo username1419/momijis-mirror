@@ -1,10 +1,10 @@
-// Sound::SoundUpdateThread vtable slot 0x8 (vfunc_2): the thread main loop
+// Sound::SoundUpdateThread vtable slot 0x8 (Run): the thread main loop
 // body (gfl2::thread::ThreadInterface callback): waits on and clears the
 // wake-up event at +0x8, runs the sound update, sleeps 16 ms and then,
 // while the "sound system active" flag is set, updates the SE/BGM managers
 // inside the sound critical section.
 //
-// C++ equivalent: void Sound::SoundUpdateThread::vfunc_2()
+// C++ equivalent: void Sound::SoundUpdateThread::Run()
 //                 {
 //                     m_pEvent->Wait();
 //                     m_pEvent->Clear();
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN5Sound17SoundUpdateThread7vfunc_2Ev()
+__asm void _ZN5Sound17SoundUpdateThread3RunEv()
 {
     IMPORT _ZN4gfl26thread5Event4WaitEv          // gfl2::thread::Event::Wait
     IMPORT _ZN4gfl26thread5Event5ClearEv          // gfl2::thread::Event::Clear

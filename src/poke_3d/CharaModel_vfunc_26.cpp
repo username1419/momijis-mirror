@@ -5,7 +5,7 @@
 // node's child list for the entry named "Head" whose type is 4, and stores its
 // address at +0xf0. Runs when a character model is bound to a new resource.
 //
-// Image symbol: _ZN7poke_3d5model10CharaModel8vfunc_26Ev
+// Image symbol: _ZN7poke_3d5model10CharaModel19ResetAnimationStateEv
 //
 // Lane: asm (register allocation). A C++ spelling reproduces the body in the same
 // 236-byte span, pool words included, up to the node walk: armcc loads the child
@@ -18,7 +18,7 @@
 // at the first node whose name compares equal and whose +0x40 word is 4.
 extern "C"
 {
-__asm void _ZN7poke_3d5model10CharaModel8vfunc_26Ev()
+__asm void _ZN7poke_3d5model10CharaModel19ResetAnimationStateEv()
 {
     IMPORT func_00301010
     IMPORT func_004c1b1c

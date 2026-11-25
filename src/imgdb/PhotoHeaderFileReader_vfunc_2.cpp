@@ -6,16 +6,16 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21PhotoHeaderFileReader7vfunc_2Ev()
+__asm void _ZN5imgdb21PhotoHeaderFileReader7ReadAllEiPKw()
 {
-    IMPORT _ZN5imgdb10FileReader7vfunc_3Ev
+    IMPORT _ZN5imgdb10FileReader4ReadEiPKwxj
     mov      ip, #0
     push     {r4, lr}
     sub      sp, sp, #16
     mov      r3, ip
     mov      r4, ip
     stm      sp, {r3, r4, ip}
-    bl       _ZN5imgdb10FileReader7vfunc_3Ev
+    bl       _ZN5imgdb10FileReader4ReadEiPKwxj
     add      sp, sp, #16
     pop      {r4, pc}
 }

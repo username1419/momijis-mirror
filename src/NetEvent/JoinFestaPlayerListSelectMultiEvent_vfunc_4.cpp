@@ -4,7 +4,7 @@
 // process manager: the process search returns 0 exactly then, and 1 while the
 // process is still registered.
 //
-// Image symbol: _ZN8NetEvent30JoinFestaPlayerListSelectMulti35JoinFestaPlayerListSelectMultiEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent30JoinFestaPlayerListSelectMulti35JoinFestaPlayerListSelectMultiEvent6UpdateEPv
 //
 // Lane: assembly. Store scheduling only. The C++ form of this slot compares the
 // search result and sets a local `bool`, which reproduces retail's r4 accumulator and
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent30JoinFestaPlayerListSelectMulti35JoinFestaPlayerListSelectMultiEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent30JoinFestaPlayerListSelectMulti35JoinFestaPlayerListSelectMultiEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     push {r4, lr}

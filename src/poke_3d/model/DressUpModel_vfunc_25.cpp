@@ -20,7 +20,7 @@ namespace model
 {
     void DressUpModel::vfunc_25()
     {
-        BaseModel::vfunc_25();
+        BaseModel::UpdateInterest();
         func_00420ef0(this, 1);
     }
 }

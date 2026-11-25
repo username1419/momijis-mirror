@@ -7,7 +7,7 @@
 // nn::os::CTR::detail::HandleInternalError as a tail call that reuses the
 // frame's pop.
 //
-// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds7vfunc_3Ev
+// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds11SetPriorityEi
 //
 // Lane: asm. `svc 0x0c` performs the priority change and the error arm ends in
 // a `b` tail call out of a shared `pop {r4, lr}`; the pinned symbol
@@ -24,7 +24,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl26thread16ThreadAdapter3ds7vfunc_3Ev()
+__asm void _ZN4gfl26thread16ThreadAdapter3ds11SetPriorityEi()
 {
     IMPORT func_00172dc0
     IMPORT _ZN2nn2os3CTR6detail19HandleInternalErrorENS_6ResultE

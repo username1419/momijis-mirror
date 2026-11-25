@@ -5,7 +5,7 @@
 // open, and nothing when it is not: the pair is only loaded on the open path, so
 // a closed file answers whatever the IsOpen call left in r0.
 //
-// Image symbol: _ZN4gfl22fs15FsCtrBackupFile7vfunc_8Ev
+// Image symbol: _ZN4gfl22fs15FsCtrBackupFile11GetPositionEv
 //
 // Lane: asm. The closed path never writes the return pair, which no `return 0`
 // shape produces (both halves would need a zeroing instruction that retail does
@@ -21,7 +21,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs15FsCtrBackupFile7vfunc_8Ev()
+__asm void _ZN4gfl22fs15FsCtrBackupFile11GetPositionEv()
 {
     push {r4, lr}
     mov r4, r0

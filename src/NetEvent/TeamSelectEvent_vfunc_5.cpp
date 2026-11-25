@@ -7,7 +7,7 @@
 // 0x0043e9e8 and operator delete, and finally releases the heap at +0xcc through
 // 0x003608b8.
 //
-// Image symbol: _ZN8NetEvent10TeamSelect15TeamSelectEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent10TeamSelect15TeamSelectEvent6FinishEv
 //
 // Lane: asm. The release loop keeps two `nop` words between the 0x0043e9e8 call
 // and the operator delete, the default word is built by `mvn` from an immediate
@@ -38,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10TeamSelect15TeamSelectEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent10TeamSelect15TeamSelectEvent6FinishEv()
 {
     IMPORT func_0043e9e8
     IMPORT _ZdlPv

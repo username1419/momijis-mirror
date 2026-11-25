@@ -7,12 +7,11 @@
 // open, and the state byte at +0x8 records 5, 7, 8, 9, 0xa, 0xe or 0 on success.
 // Slot +0x8 of the vtable at 0x0064abe4.
 //
-// Image symbol: _ZN5imgdb10FileWriter7vfunc_2Ev
+// Image symbol: _ZN5imgdb10FileWriter7vfunc_2EiPKwPKvj
 //
-// Lane: asm. The pinned symbol spells no parameters while the body reads r1..r3
-// and the stacked fourth argument, which imgdb::FileWriter.h declares as
-// vfunc_2(int, const wchar_t*, const void*, u32); a C++ definition would carry
-// _ZN5imgdb10FileWriter7vfunc_2EiPKwPKvj. Retail also keeps three
+// Lane: asm. The body reads r1..r3 and the stacked fourth argument, so the pin
+// carries the signature imgdb::FileWriter.h declares for the slot
+// (int, const wchar_t*, const void*, u32). Retail also keeps three
 // `DCD 0xe320f000` call barriers inside the span.
 
 #include <imgdb/FileWriter.h>
@@ -39,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb10FileWriter7vfunc_2Ev()
+__asm void _ZN5imgdb10FileWriter7vfunc_2EiPKwPKvj()
 {
     IMPORT nndbgPanic
     IMPORT _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem11TryOpenFileEPPvPKwj

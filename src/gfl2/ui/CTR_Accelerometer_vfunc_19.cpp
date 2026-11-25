@@ -4,7 +4,7 @@
 // Retail span 0x00494c9c..0x00494cd4 (56 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_19Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer12GetTransformEPf()
 {
     ldr r0, [r0, #4]
     mov r0, r0

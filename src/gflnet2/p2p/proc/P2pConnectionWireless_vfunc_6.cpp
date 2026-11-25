@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc19P2pConnectionWireless7vfunc_6Ev()
+__asm void _ZN7gflnet23p2p4proc21P2pConnectionWireless8FinalizeEPN4gfl24proc7ManagerE()
 {
     IMPORT func_00367b24
     IMPORT func_0017dd40

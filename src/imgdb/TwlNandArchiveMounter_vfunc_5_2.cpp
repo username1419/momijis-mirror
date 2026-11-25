@@ -6,7 +6,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21TwlNandArchiveMounter9vfunc_5_2Ev()
+__asm void _ZN5imgdb21TwlNandArchiveMounter14GetTotalSize_2Ev()
 {
     IMPORT func_001686d8
     push     {lr}

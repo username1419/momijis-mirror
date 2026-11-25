@@ -7,7 +7,7 @@
 // done" leave the state where it is; only the bounded steps advance and return
 // false.
 //
-// Image symbol: _ZN7gflnet23p2p4proc20P2pDisconnectionWifi7vfunc_3Ev
+// Image symbol: _ZN7gflnet23p2p4proc20P2pDisconnectionWifi6UpdateEPN4gfl24proc7ManagerE
 //
 // Embedded asm: the dispatch is retail's own absolute jump table
 // (`cmp r0,#11; ldrcc pc,[pc,r0,lsl #2]` followed by eleven `dcd` case addresses)
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc20P2pDisconnectionWifi7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc20P2pDisconnectionWifi6UpdateEPN4gfl24proc7ManagerE()
 {
     IMPORT func_004166ac
     IMPORT func_00416728

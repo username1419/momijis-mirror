@@ -7,7 +7,7 @@
 // request), states 2, 3 and 4 finish or fail the exchange, and the tail always
 // feeds the packet back to the event.
 //
-// Image symbol: _ZN8NetEvent3GTS8GTSEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent3GTS8GTSEvent6UpdateEPv
 //
 // Lane: asm, pinned arity. The symbol ends in `Ev` while retail reads the packet
 // argument from r1 (`mov r6, r1`) and dereferences +0x14, +0x24 and +0x28
@@ -31,7 +31,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent3GTS8GTSEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent3GTS8GTSEvent6UpdateEPv()
 {
     IMPORT func_0031a75c
     IMPORT func_0034d104

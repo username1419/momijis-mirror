@@ -8,7 +8,7 @@
 // converts it with func_003434f8 and stores the flag at +0x2c. The count is
 // returned unless the flag is set, in which case the answer is 0.
 //
-// Image symbol: _ZN4gfl22fs11ExtSaveFile7vfunc_4Ev
+// Image symbol: _ZN4gfl22fs11ExtSaveFile4ReadEv
 //
 // Lane: asm. The pinned symbol takes no argument beyond `this`, while the body
 // reads the destination in r1 and the size in r2; ExtSaveFile.h declares the
@@ -31,7 +31,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs11ExtSaveFile7vfunc_4Ev()
+__asm void _ZN4gfl22fs11ExtSaveFile4ReadEv()
 {
     IMPORT _ZN2nn2fs6detail8FileBase7TryReadEPiPvj
     IMPORT func_003434f8

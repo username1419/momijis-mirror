@@ -6,7 +6,7 @@
 // answer through the flag byte at 0x0066ecf6 and repeats the query as the slot's
 // tail call.
 //
-// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_0Ev
+// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi21NotifyCommunityJoinedEPv
 //
 // Embedded asm: retail keeps the primary object in r4 (`sub r4, r0, #0x2c`) and
 // addresses every field from it, while armcc folds the two pre-call accesses back
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_0Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi21NotifyCommunityJoinedEPv()
 {
     IMPORT func_00412fc0
     IMPORT func_004bf868

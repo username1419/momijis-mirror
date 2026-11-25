@@ -5,7 +5,7 @@
 // 0x0064e07c, leaves through the compiled-out null check on the byte at +0x20,
 // and frees the object with operator delete.
 //
-// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtility16ModelEnvironment7vfunc_1Ev
+// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtility16ModelEnvironmentD0Ev
 //
 // Lane: asm. Three constructs are out of reach from C++: the destructor stores
 // the fixed vptr literal 0x0064e07c (C++ would reference _ZTV, whose bytes live
@@ -24,7 +24,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtility16ModelEnvironment7vfunc_1Ev()
+__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtility16ModelEnvironmentD0Ev()
 {
     IMPORT _ZdlPv
     push {r4, lr}

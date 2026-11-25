@@ -7,7 +7,7 @@
 // func_002f2fa0 and func_002f3288. Each lookup is followed by retail's zero-argument barrier
 // (`mov r0..r3,#0` then `mov r0, r0`), the compile-time half of a debug assert.
 //
-// Image symbol: _ZN3app4tool18InfoWindowBookType8vfunc_30Ev
+// Image symbol: _ZN3app4tool18InfoWindowBookType6CreateEv
 //
 // Embedded asm: the six pool literals (the id tables and the vtable of the 12-byte helper it
 // builds), those barriers, and the `_Znwj`/`_Znaj` calls with the heap base passed as the
@@ -17,7 +17,7 @@ extern "C"
 {
 // C++ shape: fetch the handles for a fixed list of ids, store them in the +0x90..+0x184 block,
 //            then build the helper and the two four-entry tables on the +0x80 heap.
-__asm void _ZN3app4tool18InfoWindowBookType8vfunc_30Ev()
+__asm void _ZN3app4tool18InfoWindowBookType6CreateEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT __aeabi_vec_ctor_nocookie_nodtor

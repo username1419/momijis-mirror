@@ -6,7 +6,7 @@
 // key is available, and otherwise restarts the talking loop when the state byte
 // at +0x118 says the model is talking.
 //
-// Image symbol: _ZN5Field9MoveModel21FieldFacialAnimeMouth7vfunc_9Ev
+// Image symbol: _ZN5Field9MoveModel21FieldFacialAnimeMouth6UpdateEv
 //
 // Lane: asm. The body ends with armcc's shrink-wrapped epilogue
 // (`pop {r4, lr}; mov r0, r0`) and falls through into the block Ghidra splits
@@ -36,7 +36,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth7vfunc_9Ev()
+__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth6UpdateEv()
 {
     IMPORT func_003b15b4
     push {r4, lr}

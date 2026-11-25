@@ -11,7 +11,7 @@
 // byte at +0x24 and the status byte at +0x25 are published and the answer is
 // true.
 //
-// Image symbol: _ZN4gfl22fs15FsCtrBackupFile7vfunc_2Ev
+// Image symbol: _ZN4gfl22fs15FsCtrBackupFile4OpenEv
 //
 // Lane: asm. The pinned symbol takes three registers of arguments while
 // FsCtrBackupFile.h declares the slot as `Open(void)`, so named parameters would
@@ -54,7 +54,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs15FsCtrBackupFile7vfunc_2Ev()
+__asm void _ZN4gfl22fs15FsCtrBackupFile4OpenEv()
 {
     IMPORT _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem11TryOpenFileEPPvPKwj
     IMPORT func_0016a590

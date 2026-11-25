@@ -5,7 +5,7 @@
 // for that subobject. It returns without adjusting `this` and without doing any
 // work.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_1Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView18CallBack_CursorOffEPvPKvjj
 //
 // Lane: asm. The symbol is the compiler's thunk spelling (`_ZThn200_`), which no
 // C++ definition can mangle to, and the body is only the 4-byte `bx lr`.
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_1Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView18CallBack_CursorOffEPvPKvjj()
 {
     bx lr
 }

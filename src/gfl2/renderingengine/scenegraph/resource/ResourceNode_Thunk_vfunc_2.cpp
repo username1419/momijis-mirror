@@ -4,7 +4,7 @@
 // Slot 2 of the +8 sub-table returns the fixed data-tail address 0x006a38a8, the value ResourceNode
 // publishes as its own tag. The body never reads `this`.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource12ResourceNode7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource12ResourceNode14GetInheritanceEv
 //
 // Lane: asm. The symbol is a non-virtual thunk (`_ZThn8_`), yet it forwards nothing: the body
 // materialises the absolute address 0x006a38a8 from its own pool with `ldr r0, [pc, #0]`, which the
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource12ResourceNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource12ResourceNode14GetInheritanceEv()
 {
     ldr r0, [pc, #0]
     bx lr

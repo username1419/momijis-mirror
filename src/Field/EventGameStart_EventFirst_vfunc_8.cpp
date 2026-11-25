@@ -1,13 +1,13 @@
 // Field::EventGameStart::EventFirst vtable slot 0x20: fills the sub-object at +0x1c..+0x3c: flags +0x1c/+0x1e, the zone id from the
 // ZoneDataLoader and seven float constants, then calls 0x004b99f8 with a stack
 // ZoneDataAccessor.
-// C++ equivalent: void Field::EventGameStart::EventFirst::vfunc_8()
+// C++ equivalent: void Field::EventGameStart::EventFirst::SetupLocation(void* pManager)
 
 #include <Field/EventGameStart.h>
 
 extern "C"
 {
-__asm void _ZN5Field14EventGameStart10EventFirst7vfunc_8Ev()
+__asm void _ZN5Field14EventGameStart10EventFirst13SetupLocationEPv()
 {
     IMPORT func_0039b444
     IMPORT func_004b9498

@@ -6,7 +6,7 @@
 // split out).
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH8vfunc_18Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH11GetRowAlphaEi()
 {
     IMPORT func_002d64a4
     ldr r2, [r0, #4]

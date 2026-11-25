@@ -1,4 +1,4 @@
-// System::MotionBlur::vfunc_3 @ 0x003f5d48 (retail span
+// System::MotionBlur::Execute @ 0x003f5d48 (retail span
 // 0x003f5d48..0x003f5db8, 112 bytes, no literal pool).
 //
 // Capture slot (vtable slot 0x0c) of the motion-blur render path: it runs once
@@ -9,7 +9,7 @@
 // render target (+0xc8) into a texture through func_003541bc, which is a tail
 // branch taken after the frame has been popped.
 //
-// Image symbol: _ZN6System10MotionBlur7vfunc_3Ev
+// Image symbol: _ZN6System10MotionBlur7ExecuteEPv
 //
 // Lane: asm. The image pins the symbol as `vfunc_3Ev` (no parameters), while the
 // body reads the draw context from r1 at +112 and hands it to the base path;
@@ -37,7 +37,7 @@
 
 extern "C"
 {
-__asm void _ZN6System10MotionBlur7vfunc_3Ev()
+__asm void _ZN6System10MotionBlur7ExecuteEPv()
 {
     IMPORT func_0033eb1c
     IMPORT func_0033f29c

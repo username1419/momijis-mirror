@@ -5,7 +5,7 @@
 // the controller flag byte at +0x81 and shifts the argument into it. Slot +0x5c of
 // the vtable at 0x0064c34c.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_23Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel16SetUpdateEnableBEh
 //
 // Lane: asm. The pinned symbol spells no parameters while the body reads the flag
 // in r1, and the tail is a `pop` + `mov r0, r0` interworking barrier that falls
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_23Ev()
+__asm void _ZN7poke_3d5model12DressUpModel16SetUpdateEnableBEh()
 {
     IMPORT func_004c239c
     push {r4, r5, r6, r7, r8, lr}

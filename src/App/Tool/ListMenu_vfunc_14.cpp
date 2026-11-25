@@ -4,7 +4,7 @@
 // it submits the layout work at +0x88 to func_00318c54 with material type 0x80, the display index
 // passed through and both remaining arguments zero.
 //
-// Image symbol: _ZN3App4Tool8ListMenu8vfunc_14Ev
+// Image symbol: _ZN3App4Tool8ListMenu4DrawEi
 //
 // Embedded asm: both early-outs reach the one epilogue at 0x002d8c28 through a shared `add sp, sp,
 // #12`, and the two stack arguments are written by a single `stm sp, {r1, r2}`.
@@ -13,7 +13,7 @@ extern "C"
 {
 // C++ shape: returns unless the active byte at +0xac is 1 and the layout work at +0x88 exists, then
 // submits that work with material type 0x80.
-__asm void _ZN3App4Tool8ListMenu8vfunc_14Ev()
+__asm void _ZN3App4Tool8ListMenu4DrawEi()
 {
     IMPORT func_00318c54
     IMPORT func_004a9184

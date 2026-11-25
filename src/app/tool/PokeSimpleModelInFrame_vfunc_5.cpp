@@ -7,7 +7,7 @@
 // it. It ends by handing the viewer, the block at +0xe4 and a zero to the next
 // retail function at 0x003fa754, which it reaches by falling through.
 //
-// Image symbol: _ZN3app4tool22PokeSimpleModelInFrame7vfunc_5Ev
+// Image symbol: _ZN3app4tool22PokeSimpleModelInFrame6UpdateEv
 //
 // Lane: asm. The tail call is an interworking fall-through closed by the
 // `mov r0,r0` barrier, and the two `nop` fillers after the SetAndInitModel call
@@ -32,14 +32,14 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool22PokeSimpleModelInFrame7vfunc_5Ev()
+__asm void _ZN3app4tool22PokeSimpleModelInFrame6UpdateEv()
 {
-    IMPORT _ZN3app4tool15PokeSimpleModel7vfunc_5Ev
+    IMPORT _ZN3app4tool15PokeSimpleModel6UpdateEv
     IMPORT func_003fa340
     push {r4, r5, r6, lr}
     mov r4, r0
     ldrb r5, [r0, #48]
-    bl _ZN3app4tool15PokeSimpleModel7vfunc_5Ev
+    bl _ZN3app4tool15PokeSimpleModel6UpdateEv
     ldrb r0, [r4, #48]
     cmp r5, #1
     beq L_003fa714

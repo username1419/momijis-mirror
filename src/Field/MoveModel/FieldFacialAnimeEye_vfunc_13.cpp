@@ -5,7 +5,7 @@
 // channel through slot 0x2c with the blink mode 1 and returns the channel state
 // byte at +0x04 to 0.
 //
-// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye8vfunc_13Ev
+// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye5ResetEv
 //
 // Lane: asm. The CharaModel pointer the body loads from +0x114 is
 // FieldFacialAnimeBase::m_target114, declared private in the base header, and
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye8vfunc_13Ev()
+__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye5ResetEv()
 {
     push {r4, lr}
     mov r4, r0

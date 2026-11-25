@@ -11,10 +11,11 @@
 // +0x2c. The nn::fs::FileBase local at sp+0xc is built on the vtable word
 // 0x0063dba8 and released through CloseFile on every exit.
 //
-// Image symbol: _ZN5imgdb10FileReader7vfunc_3Ev
+// Image symbol: _ZN5imgdb10FileReader4ReadEiPKwxj
 //
-// Lane: asm. The pinned symbol declares no parameters while the header declares
-// six, so the arguments only exist in r1..r3 and the stack; the FileBase local's
+// Lane: asm. The pin carries the signature imgdb/FileReader.h declares for the
+// slot (int, const wchar_t*, s64, u32), i.e. r1, r2 and a three-word stack area,
+// so the arguments only exist in registers and the stack; the FileBase local's
 // handle word carries a bit-0 live marker that is tested with bics and tst before
 // CloseFile, and the clamp is retail's 64-bit subs/sbc/rscs chain. Neither the
 // local's vtable seeding nor the exit schedule has a C++ shape.
@@ -57,7 +58,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb10FileReader7vfunc_3Ev()
+__asm void _ZN5imgdb10FileReader4ReadEiPKwxj()
 {
     IMPORT nndbgPanic
     IMPORT _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem11TryOpenFileEPPvPKwj

@@ -6,7 +6,7 @@
 // 0x400 transfer buffers and the 0x2000 work area). The slot reports success even
 // when the driver close failed.
 //
-// Image symbol: _ZN7gflnet23dev9IrAdapter8vfunc_13Ev
+// Image symbol: _ZN7gflnet23dev9IrAdapter9TerminateEv
 //
 // Embedded asm: the failed-close arm is the inlined GFLassertStop argument setup
 // (r3..r0 all zero) whose call was compiled out, followed by the `mov r0,r0`
@@ -17,7 +17,7 @@
 // the three blocks and return true.
 extern "C"
 {
-__asm void _ZN7gflnet23dev9IrAdapter8vfunc_13Ev()
+__asm void _ZN7gflnet23dev9IrAdapter9TerminateEv()
 {
     IMPORT func_001719c4
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv

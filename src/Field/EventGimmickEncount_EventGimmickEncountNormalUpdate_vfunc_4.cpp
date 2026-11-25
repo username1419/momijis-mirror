@@ -6,7 +6,7 @@
 // starts it and then advances the state at +0x14 until the effect reports that
 // the battle is over. Returns 1 from the state that ends the wait.
 //
-// Image symbol: _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate7vfunc_4Ev
+// Image symbol: _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate6UpdateEv
 //
 // Lane: asm. The body builds a 1364-byte stack frame whose contents are reached
 // only by fixed offsets (sp+8, sp+48, sp+152, sp+1352, sp+1356) around a
@@ -19,7 +19,7 @@ extern "C"
 {
 // C++ equivalent: switch on m_state14; the first state fills the encount
 // parameter and starts the effect, the others wait for it to report back.
-__asm void _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate7vfunc_4Ev()
+__asm void _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate6UpdateEv()
 {
     IMPORT func_003a5808
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

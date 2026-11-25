@@ -15,7 +15,7 @@
 
 #include <nn/types.h>
 
-extern "C" bool _ZN7poke_3d5model9BaseModel7vfunc_3Ev(void* pThis);
+extern "C" bool _ZN7poke_3d5model9BaseModel14IsUnreferencedEv(void* pThis);
 
 namespace PokeTool
 {
@@ -37,7 +37,7 @@ namespace detail
 
 bool PokeModel::vfunc_3()
 {
-    if (!_ZN7poke_3d5model9BaseModel7vfunc_3Ev(this))
+    if (!_ZN7poke_3d5model9BaseModel14IsUnreferencedEv(this))
     {
         return false;
     }

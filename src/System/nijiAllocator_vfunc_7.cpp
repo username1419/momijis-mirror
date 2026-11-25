@@ -8,18 +8,18 @@
 // that belongs to neither heap falls through to
 // gfl2::debug::GFLassertStop(NULL, 0, NULL).
 //
-// Image symbol: _ZN6System13nijiAllocator7vfunc_7Ev
+// Image symbol: _ZN6System13nijiAllocator7vfunc_7EPv
 //
 // Lane: asm. Both frees are `b 0x003f6c88`, a target in the middle of another
 // function rather than a symbol, so they are kept as the raw branch words
-// `DCD 0xeaffff35` and `DCD 0xeaffff2d`; and the image pins the symbol as
-// `vfunc_7Ev`, so the block the body reads from r1 has no parameter to name (see
-// the note in include/System/nijiAllocator.h).
+// `DCD 0xeaffff35` and `DCD 0xeaffff2d`; and retail reads the block from r1, so
+// the slot carries the void* parameter Ghidra types (include/System/nijiAllocator.h
+// still declares `virtual void vfunc_7()`).
 //
 // C++ equivalent:
-//   void System::nijiAllocator::vfunc_7()
+//   void System::nijiAllocator::vfunc_7(void* pBlock)
 //   {
-//       // r1 is the block; the pin has no parameter for it.
+//       // r1 is the block.
 //       if ((u32)(pBlock - dwHeap0Start08) < dwHeap0Size10)
 //           return func_003f6c88(&m_memHeap, pBlock, 1);   // shared free path
 //       if ((u32)(pBlock - dwHeap1Start0c) < dwHeap1Size14)
@@ -30,7 +30,7 @@
 
 extern "C"
 {
-__asm void _ZN6System13nijiAllocator7vfunc_7Ev()
+__asm void _ZN6System13nijiAllocator7vfunc_7EPv()
 {
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_
     ldr r3, [r0, #8]

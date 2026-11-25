@@ -3,7 +3,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System21ApplicationSystemBase7vfunc_1Ev()
+__asm void _ZN9NetAppLib6System21ApplicationSystemBaseD0Ev()
 {
     IMPORT _ZN9NetAppLib6System21ApplicationSystemBase7DestroyEv
     IMPORT _ZdlPv

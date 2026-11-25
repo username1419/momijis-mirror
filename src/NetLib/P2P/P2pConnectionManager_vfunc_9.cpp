@@ -21,7 +21,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib3P2P20P2pConnectionManager7vfunc_9Ev()
+__asm void _ZN6NetLib3P2P20P2pConnectionManagerD1Ev()
 {
     IMPORT func_003e48ec
     IMPORT func_0019220c

@@ -4,7 +4,7 @@
 // states 0..8, which start the session, wait for the live download, build the player
 // presentation from the party data and finally tear the session down.
 //
-// Image symbol: _ZN8NetEvent4Live9LiveEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent4Live9LiveEvent6UpdateEPv
 //
 // Lane: assembly, arity. The pinned symbol declares no parameters, but the body keeps
 // the manager from r1 (`mov r7,r1`, later `ldr r0,[r7,#20]`). The dispatch is also two
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent4Live9LiveEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent4Live9LiveEvent6UpdateEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_003e18cc

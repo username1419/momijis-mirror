@@ -5,7 +5,7 @@
 // flag vfunc_13 clears. vfunc_38 reads the same byte to decide whether the
 // stored f32 is valid.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_32Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope17DisableCorrectionEv
 //
 // Lane: asm. `mov r0, r0` between the device load and the store is armcc's
 // barrier and has no source form, and no header models gfl2::ui::CTR_Gyroscope,
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_32Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope17DisableCorrectionEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

@@ -3,7 +3,7 @@
 // Secondary vtable slot 0x08: returns the class descriptor 0x006a37dc, the same
 // value primary slot vfunc_3 returns.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldSubobject9vfunc_2_1Ev
+// Image symbol: _ZN5Field9MoveModel14FieldSubobject27GetClassDescriptorSubobjectEv
 //
 // Lane: assembly, arity. `vfunc_2_1` is the slot alias the image carries; the
 // class header names this virtual `vfunc_3(void*)`, and C++ cannot declare a second
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldSubobject9vfunc_2_1Ev()
+__asm void _ZN5Field9MoveModel14FieldSubobject27GetClassDescriptorSubobjectEv()
 {
     ldr r0, [pc]
     bx lr

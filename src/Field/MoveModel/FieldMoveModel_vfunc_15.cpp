@@ -5,7 +5,7 @@
 // kind byte through 0x003ae978, initialises the move-code work at +0x16c and
 // snapshots the transform at +0x418/+0x434.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_15Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel5SetupEPv
 //
 // Lane: assembly, arity. Retail reads the parameter from r1 and the class header
 // declares `vfunc_15(void* pParam)`, but the image symbol is pinned `Ev`; a C++
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_15Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel5SetupEPv()
 {
     IMPORT func_003ae978
     IMPORT func_003aea98

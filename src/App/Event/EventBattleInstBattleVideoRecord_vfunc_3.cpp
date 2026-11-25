@@ -8,7 +8,7 @@
 // at +0x30 from the instance's +0x74 and +0x5d8 blocks and attaches the event's
 // own +0x58 word to it, then publishes the recorder address at +0x20.
 //
-// Image symbol: _ZN3App5Event32EventBattleInstBattleVideoRecord7vfunc_3Ev
+// Image symbol: _ZN3App5Event32EventBattleInstBattleVideoRecord5StartEPv
 //
 // Lane: asm. The pinned symbol carries no parameters while EventBattleInstBattleVideoRecord.h
 // declares vfunc_3(void* pGameManager), so a definition with that parameter list
@@ -35,7 +35,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event32EventBattleInstBattleVideoRecord7vfunc_3Ev()
+__asm void _ZN3App5Event32EventBattleInstBattleVideoRecord5StartEPv()
 {
     IMPORT func_0015cdf4
     IMPORT func_0015da8c

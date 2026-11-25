@@ -5,7 +5,7 @@
 // accessor for this object through the interface pair at +0x10e0, then reads
 // accessor byte 0x20 through func_004ab044 and narrows the answer to u8.
 //
-// Image symbol: _ZN8PokeTool12PersonalSort8vfunc_16Ev
+// Image symbol: _ZN8PokeTool12PersonalSort10GetParam20Ej
 //
 // Lane: asm. The body opens with `ldrd r2, [r2, #224]` and the `tst r3, #1` /
 // `add r0, r0, r3, asr #1` virtual-base prologue, an inlined virtual dispatch
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8PokeTool12PersonalSort8vfunc_16Ev()
+__asm void _ZN8PokeTool12PersonalSort10GetParam20Ej()
 {
     IMPORT func_004ab044
     add r2, r0, #4096

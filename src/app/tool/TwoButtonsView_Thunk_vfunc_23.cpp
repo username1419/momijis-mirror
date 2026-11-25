@@ -5,7 +5,7 @@
 // hit walks a six-entry key/action table against the live binding table before reporting the
 // result.
 //
-// Image symbol: _ZThn128_N3app4tool14TwoButtonsView8vfunc_23EPvS2_S2_
+// Image symbol: _ZThn128_N3app4tool14TwoButtonsView11OnKeyActionEPvS2_S2_
 //
 // Embedded asm: adjustor thunk; the body opens with the -0x80 correction and then runs the
 // primary object's code, staging both literal tables into a 0x30-byte frame with
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: the primary object's vfunc_23 reached with this -= 0x80, including the six-entry
 //            key table walk.
-__asm void _ZThn128_N3app4tool14TwoButtonsView8vfunc_23EPvS2_S2_()
+__asm void _ZThn128_N3app4tool14TwoButtonsView11OnKeyActionEPvS2_S2_()
 {
     IMPORT _ZN3app4tool16CursorController11OnKeyActionEPvS2_S2_
     IMPORT func_004b5064

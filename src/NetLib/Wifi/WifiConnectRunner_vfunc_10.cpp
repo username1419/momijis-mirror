@@ -3,7 +3,7 @@
 // Stores the error code it received at +0x1c and raises the done byte at +0xd inside the
 // nn::os::CriticalSection at +0x2c.
 //
-// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunner8vfunc_10Ev
+// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunner12SetErrorCodeEPvi
 //
 // Embedded asm: the leave is a `b` into nn::os::CriticalSection::Leave after the frame has
 // been popped, so the two critical-section calls do not share a frame.
@@ -11,7 +11,7 @@
 extern "C"
 {
 // C++ shape: m_cs2c.Enter(); m_errorCode1c = code; m_bDone0d = true; m_cs2c.Leave();
-__asm void _ZN6NetLib4Wifi17WifiConnectRunner8vfunc_10Ev()
+__asm void _ZN6NetLib4Wifi17WifiConnectRunner12SetErrorCodeEPvi()
 {
     IMPORT _ZN2nn2os15CriticalSection5EnterEv
     IMPORT _ZN2nn2os15CriticalSection5LeaveEv

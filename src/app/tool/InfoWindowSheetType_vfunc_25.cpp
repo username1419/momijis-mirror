@@ -4,7 +4,7 @@
 // clears the pending id and the three request bytes, cancels the listener state
 // again and tail-calls the virtual at slot +0x08 of the object at +0xa0.
 //
-// Image symbol: _ZN3app4tool19InfoWindowSheetType8vfunc_25Ev
+// Image symbol: _ZN3app4tool19InfoWindowSheetType5ResetEv
 //
 // Lane: asm. The object at +0xa0 has no type in the header (it is `m_unkA0`),
 // so the closing virtual call can only be spelled as a manual vtable load,
@@ -16,7 +16,7 @@
 //   if (pClosing != NULL) pClosing->vfunc_1();
 extern "C"
 {
-__asm void _ZN3app4tool19InfoWindowSheetType8vfunc_25Ev()
+__asm void _ZN3app4tool19InfoWindowSheetType5ResetEv()
 {
     push {r4, r5, r6, lr}
     mov r2, #1

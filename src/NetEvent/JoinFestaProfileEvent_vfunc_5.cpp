@@ -3,7 +3,7 @@
 // Finish step: calls slot +0x4 of the work object at +0x20, which tears the
 // profile view down, and clears the pointer so a second finish is harmless.
 //
-// Image symbol: _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent6FinishEv
 //
 // Lane: asm. ProfileWork is declared with its first field as data at +0x00
 // (m_unk0, 0x50 bytes) and a size check against 0x94; the slot that is called is
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent16JoinFestaProfile21JoinFestaProfileEvent6FinishEv()
 {
     push {r4, lr}
     mov r4, r0

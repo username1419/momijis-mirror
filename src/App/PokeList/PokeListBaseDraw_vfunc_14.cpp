@@ -5,7 +5,7 @@
 // same object, with r1 and r2 untouched. PokeListDraw, PokeListSimpleDraw and
 // PokeListWazaSodateyaDraw inherit this body, so it belongs to the base TU only.
 //
-// Image symbol: _ZN3App8PokeList16PokeListBaseDraw8vfunc_14Ev
+// Image symbol: _ZN3App8PokeList16PokeListBaseDraw4DrawEv
 //
 // Lane: asm. The body is the three-instruction virtual tail call
 // (`ldr r2,[r0]; ldr r2,[r2,#96]; bx r2`), and PokeListBaseDraw has no class
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListBaseDraw8vfunc_14Ev()
+__asm void _ZN3App8PokeList16PokeListBaseDraw4DrawEv()
 {
     ldr r2, [r0]
     ldr r2, [r2, #96]

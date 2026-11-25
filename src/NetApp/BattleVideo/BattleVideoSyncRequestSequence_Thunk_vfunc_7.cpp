@@ -5,7 +5,7 @@
 // C++ equivalent: non-virtual thunk to vfunc_7.
 extern "C"
 {
-__asm void _ZThn24_N6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_7Ev()
+__asm void _ZThn24_N6NetApp11BattleVideo30BattleVideoSyncRequestSequence17SendRequest_ThunkEPv()
 {
     sub r0, r0, #24
     mov r0, r0

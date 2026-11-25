@@ -67,7 +67,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event12MyAlbumEvent7vfunc_4Ev()
+__asm void _ZN3App5Event12MyAlbumEvent6UpdateEPv()
 {
     IMPORT func_00403ab0
     IMPORT func_0010f0bc

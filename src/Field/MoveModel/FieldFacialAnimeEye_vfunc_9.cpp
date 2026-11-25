@@ -4,7 +4,7 @@
 // channel through virtual slots +0x18 and +0x14 and, while that channel reports
 // idle, writes the returned frame into the model's blink byte at +0xdc.
 //
-// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye7vfunc_9Ev
+// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye6UpdateEv
 //
 // Lane: asm-pad. The span ends in retail's interworking pad: `pop {r4,lr}`
 // followed by `mov r0,r0` and no return branch, so the function runs into the
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye7vfunc_9Ev()
+__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye6UpdateEv()
 {
     push {r4, lr}
     mov r4, r0

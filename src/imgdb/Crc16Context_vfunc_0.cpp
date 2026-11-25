@@ -4,7 +4,7 @@
 // Restarts the CRC-16 hash: clears the running value at +0x6 and marks the
 // context busy through the flag at +0x4. Slot +0x0 of the vtable at 0x0064ac28.
 //
-// Image symbol: _ZN5imgdb12Crc16Context7vfunc_0Ev
+// Image symbol: _ZN5imgdb12Crc16Context10InitializeEv
 //
 // Lane: asm. This is the class key function, the first non-inline virtual
 // declared in imgdb::Crc16Context, so a C++ definition also emits
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb12Crc16Context7vfunc_0Ev()
+__asm void _ZN5imgdb12Crc16Context10InitializeEv()
 {
     mov r2, #0
     mov r1, #1

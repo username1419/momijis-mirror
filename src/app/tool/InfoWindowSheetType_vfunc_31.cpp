@@ -5,7 +5,7 @@
 // resources, clears the word at +0x14, and when the local listener at +0xb8 is
 // installed runs its vtable slot 8 and clears the pointer.
 //
-// Image symbol: _ZN3app4tool19InfoWindowSheetType8vfunc_31Ev
+// Image symbol: _ZN3app4tool19InfoWindowSheetType7ReleaseEv
 //
 // Lane: asm. The cleared word at +0x14 lies inside app::tool::InfoWindowBase's
 // private byte array, and the listener call goes through vtable slot 8 of a class
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool19InfoWindowSheetType8vfunc_31Ev()
+__asm void _ZN3app4tool19InfoWindowSheetType7ReleaseEv()
 {
     IMPORT func_002ee650
     IMPORT func_002eec24

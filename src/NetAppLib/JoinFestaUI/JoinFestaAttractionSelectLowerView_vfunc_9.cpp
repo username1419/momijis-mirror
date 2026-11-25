@@ -5,7 +5,7 @@
 // pane list reached through the view at +0xf0, when that view and its list both
 // exist.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_9Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView10OnAddChildEv
 //
 // Lane: asm. The input target is the list pointer at +0x88 of the view at +0xf0,
 // which only app::tool::PaneListView::m_pPaneList holds; that member is private
@@ -25,7 +25,7 @@
 //     }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_9Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView10OnAddChildEv()
 {
     IMPORT func_0030a0c8
     mov r1, r0

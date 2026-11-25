@@ -9,7 +9,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost7vfunc_3Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost6UpdateEP24P2PTradeResponseListener()
 {
     IMPORT _ZN3pml8pokepara12PokemonParam7vfunc_0EPv
     IMPORT _ZN3pml8pokepara12PokemonParamD1Ev

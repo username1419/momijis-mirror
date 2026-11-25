@@ -4,7 +4,7 @@
 // Starts the route-walking move code: it stamps move-code id 7 on the work record
 // and then clears the 0x20-byte payload that follows the id, one word at a time.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldMoveCodeTraffic7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel20FieldMoveCodeTraffic17ResetMoveCodeWorkEPv
 //
 // Lane: asm. The pinned symbol declares no parameter while the body moves r1 into
 // r0 as the work pointer before the push, so the C++ definition that matches the
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldMoveCodeTraffic7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel20FieldMoveCodeTraffic17ResetMoveCodeWorkEPv()
 {
     IMPORT func_003aea3c          // GetMoveCodeWork
     mov r0, r1

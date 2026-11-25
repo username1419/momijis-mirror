@@ -20,7 +20,7 @@ namespace thread
 {
 __asm EventAdapter3ds::EventAdapter3ds()
 {
-    IMPORT _ZN2nn2os10LightEvent10InitializeEi
+    IMPORT _ZN2nn2os10LightEvent10InitializeEb
     stmdb sp!, {r4, lr}
     mov r4, r0
     ldr r0, =0x00649578
@@ -29,7 +29,7 @@ __asm EventAdapter3ds::EventAdapter3ds()
     str r1, [r4, #8]
     mov r1, #1
     add r0, r4, #4
-    bl _ZN2nn2os10LightEvent10InitializeEi
+    bl _ZN2nn2os10LightEvent10InitializeEb
     mov r0, r4
     ldmia sp!, {r4, pc}
 }

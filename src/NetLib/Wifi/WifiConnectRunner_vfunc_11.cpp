@@ -5,7 +5,7 @@
 // the flag byte at +0x14 to 1, and leaves the section by tail-calling
 // CriticalSection::Leave, so the caller sees Leave's result.
 //
-// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunner8vfunc_11Ev
+// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunner18SetWifiCleanupDoneEv
 //
 // Lane: asm. The section address is formed with `add r5, r0, #0x2c`, the flag
 // store sits between the Enter call and the Leave tail branch, and the class has
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib4Wifi17WifiConnectRunner8vfunc_11Ev()
+__asm void _ZN6NetLib4Wifi17WifiConnectRunner18SetWifiCleanupDoneEv()
 {
     IMPORT _ZN2nn2os15CriticalSection5EnterEv
     IMPORT _ZN2nn2os15CriticalSection5LeaveEv

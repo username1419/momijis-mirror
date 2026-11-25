@@ -5,7 +5,7 @@
 // object together with its Regulation object and the two helper objects at +0x48/+0x4c, starts the
 // battle and then tracks it to the result, which the last state returns.
 //
-// Image symbol: _ZN5Field24EventBattleFesBattleCall7vfunc_4Ev
+// Image symbol: _ZN5Field24EventBattleFesBattleCall6UpdateEPv
 //
 // Embedded asm: ten states over one DCD jump table, a 52-byte frame with a `vpush {d8}`, and six
 // pooled literals, two of them vtable pointers; armcc lays none of that out from the C++ switch.
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: switch on the state at +0x1c; build the battle, fill in the ids, create the battle,
 // Regulation and helper objects, then wait for the battle result and return it.
-__asm void _ZN5Field24EventBattleFesBattleCall7vfunc_4Ev()
+__asm void _ZN5Field24EventBattleFesBattleCall6UpdateEPv()
 {
     IMPORT func_003bcd84
     IMPORT func_0035fe70

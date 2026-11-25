@@ -5,7 +5,7 @@
 // mirrored at +0x30, the block tail is cleared field by field, and +0x42 takes
 // the move-code id of the current move model.
 //
-// Image symbol: _ZN5Field9MoveModel24FieldMoveCodeFureaiTypeA7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel24FieldMoveCodeFureaiTypeA17SetupMoveCodeWorkEPv
 //
 // Lane: register allocation. The pin spells the argument list `Ev` while the body
 // reads the work pointer from r1; a C-linkage definition carrying the pinned name
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel24FieldMoveCodeFureaiTypeA7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel24FieldMoveCodeFureaiTypeA17SetupMoveCodeWorkEPv()
 {
     IMPORT func_003aea3c
     IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev

@@ -7,7 +7,7 @@
 // vfunc_14 (slot +0x38); the two middle blocks also post engine steps 4 and 7 and
 // record them at +0x12fb / +0x12fd.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest8vfunc_15Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest16UpdateTradeOfferEP24P2PTradeResponseListener
 //
 // Lane: asm. The listener arrives in r1 (`mov r6, r1`, then three indirect calls
 // through it) while the pinned symbol mangles no parameters.
@@ -47,7 +47,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest8vfunc_15Ev()
+__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest16UpdateTradeOfferEP24P2PTradeResponseListener()
 {
     IMPORT func_0047e9a4
     push {r3, r4, r5, r6, r7, r8, r9, lr}

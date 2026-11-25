@@ -21,7 +21,7 @@ extern "C"
 __asm void _ZN4gfl22fs12CtrRomDeviceD1Ev()
 {
     IMPORT _ZN4gfl22fs10DeviceBaseD1Ev
-    IMPORT _ZN4gfl22fs12CtrRomDevice7vfunc_3Ev
+    IMPORT _ZN4gfl22fs12CtrRomDevice5CloseEv
     push {r4, lr}
     mov r4, r0
     ldr r0, [pc, #32]
@@ -29,7 +29,7 @@ __asm void _ZN4gfl22fs12CtrRomDeviceD1Ev()
     mov r1, r4
     str r0, [r4]
     mov r0, sp
-    bl _ZN4gfl22fs12CtrRomDevice7vfunc_3Ev
+    bl _ZN4gfl22fs12CtrRomDevice5CloseEv
     add sp, sp, #8
     mov r0, r4
     pop {r4, lr}

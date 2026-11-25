@@ -7,7 +7,7 @@
 // It runs once per frame while the event is active and reports whether the event
 // is still running.
 //
-// Image symbol: _ZN3app5event18FieldPokeListEvent7vfunc_4Ev
+// Image symbol: _ZN3app5event18FieldPokeListEvent6UpdateEPv
 //
 // Lane: asm. Two exits end in the zeroed-argument GFL_ASSERT setup followed by a
 // `mov r0, r0` interworking barrier (r3, r2, r1, r0 all zero, then the barrier),
@@ -18,7 +18,7 @@
 // in `blne 0x2ec69c` with no symbol of its own.
 extern "C"
 {
-__asm void _ZN3app5event18FieldPokeListEvent7vfunc_4Ev()
+__asm void _ZN3app5event18FieldPokeListEvent6UpdateEPv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_00362e84

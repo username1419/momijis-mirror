@@ -2,7 +2,7 @@
 //
 // Vtable slot 0x48: sets the enable byte at pSource + 0x854.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_18Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope12EnableDetectEv
 //
 // Lane: asm. The store is preceded by a `mov r0,r0` interworking barrier, which
 // is what retail's compiled-out GFL_ASSERT leaves behind; C++ emits the load and
@@ -15,7 +15,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_18Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope12EnableDetectEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

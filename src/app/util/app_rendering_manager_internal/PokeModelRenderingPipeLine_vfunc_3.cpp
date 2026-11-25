@@ -9,7 +9,7 @@
 // returns the pointer at +0x88, +0x90, +0x8c, +0x94 or +0x98, or NULL when the
 // index is out of range.
 //
-// Image symbol: _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7vfunc_3Ev
+// Image symbol: _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine11GetRendererEv
 //
 // Lane: asm. The body carries an absolute jump table (`ldrcc pc, [pc, r0, lsl
 // #2]` over five whole addresses) that no source switch reproduces byte for
@@ -37,7 +37,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7vfunc_3Ev()
+__asm void _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine11GetRendererEv()
 {
     IMPORT func_004c3224 // GetPokeShaderPathNum
     IMPORT func_004437b0 // GetPokeShaderPath

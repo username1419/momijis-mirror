@@ -4,7 +4,7 @@
 // table allocated on the caller's heap, which is stored at +0x34 with the count at
 // +0x38 and every entry cleared. A zero count returns immediately.
 //
-// Image symbol: _ZN4gfl29animation21MaterialAnimationSlot7vfunc_3Ev
+// Image symbol: _ZN4gfl29animation21MaterialAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE
 //
 // Lane: asm-regalloc. The null-heap arm is the compiled-out GFL_ASSERT argument
 // setup (`cmp r5,#0` followed by five moves and a `mov r0,r0`, no call), and armcc
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl29animation21MaterialAnimationSlot7vfunc_3Ev()
+__asm void _ZN4gfl29animation21MaterialAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT _ZnajPN4gfl24heap11CtrHeapBaseE
     push {r4, r5, r6, lr}

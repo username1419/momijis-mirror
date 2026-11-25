@@ -13,7 +13,7 @@
 // func_00459d5c over the +0x30 save buffer, rebuilds the request with
 // func_004053e4 and leaves the sequence in state 5.
 //
-// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence13SetPlayStatusEjjPv
 //
 // Lane: asm. The free-slot check opens with the four zeroed argument registers and
 // the `mov r0, r0` barrier of a compiled-out GFL_ASSERT, the chunk fill is an
@@ -41,7 +41,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_5Ev()
+__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence13SetPlayStatusEjjPv()
 {
     IMPORT _ZdlPv
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

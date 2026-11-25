@@ -7,7 +7,7 @@
 // after 0xea60 polls; then it calls slot 0x7c and releases the
 // InfoWindowDataManager at +0x88 when the +0x8e flag is set.
 //
-// Image symbol: _ZN3app4tool14InfoWindowBase8vfunc_29Ev
+// Image symbol: _ZN3app4tool14InfoWindowBase14WaitForReleaseEv
 //
 // Lane: asm. The head inlines a compiled-out GFL_ASSERT argument setup
 // (`mov r0..r3,#0` plus the `mov r0,r0` barrier), the poll count is the literal
@@ -37,7 +37,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool14InfoWindowBase8vfunc_29Ev()
+__asm void _ZN3app4tool14InfoWindowBase14WaitForReleaseEv()
 {
     IMPORT _ZN4gfl26thread12ThreadStatic12CurrentSleepEi
     push {r4, r5, r6, lr}

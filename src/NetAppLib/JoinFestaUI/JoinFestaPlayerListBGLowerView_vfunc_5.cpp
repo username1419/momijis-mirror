@@ -4,7 +4,7 @@
 // Second-base vtable slot +0x14: the destructor entry, which hands the subobject
 // to NetApplicationViewBase's complete destructor as a tail call.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerView7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerViewD1Ev
 //
 // Lane: asm. The body is one branch to the base `D1` symbol; a C++ destructor
 // here would emit both `D1` and `D0` bodies of its own class, and the destructor
@@ -17,7 +17,7 @@
 //     }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerView7vfunc_5Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerViewD1Ev()
 {
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev
     b _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev

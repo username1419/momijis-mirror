@@ -6,7 +6,7 @@
 // object at +0x68, which it hands the frame's arguments and rebases the event
 // source into.
 //
-// Image symbol: _ZN3App8PokeList13PokeListFrame7vfunc_8Ev
+// Image symbol: _ZN3App8PokeList13PokeListFrame11CreateDrawsEv
 //
 // Lane: asm, register allocation. Each of the three allocations is followed by
 // retail's inlined zeroed-argument GFL_ASSERT block (`mov r3,#0; mov r2,r3;
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList13PokeListFrame7vfunc_8Ev()
+__asm void _ZN3App8PokeList13PokeListFrame11CreateDrawsEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_002ce12c

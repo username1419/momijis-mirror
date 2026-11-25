@@ -4,7 +4,7 @@
 // input flag at +0xe4 through the pointer at +0x18, raises the sub-object's own
 // field at -0x14, and returns.
 //
-// Image symbol: _ZThn24_N3App8PokeList25PokeListWazaSodateyaFrame8vfunc_12Ev
+// Image symbol: _ZThn24_N3App8PokeList25PokeListWazaSodateyaFrame16NotifyDrawClosedEv
 //
 // Lane: asm-thunk. `_ZThn24_` is armcc's secondary-base thunk spelling, and the
 // body is a hand-written copy against the shifted object (the store at
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn24_N3App8PokeList25PokeListWazaSodateyaFrame8vfunc_12Ev()
+__asm void _ZThn24_N3App8PokeList25PokeListWazaSodateyaFrame16NotifyDrawClosedEv()
 {
     ldr r2, [r0, #0x18]
     mov r1, #1

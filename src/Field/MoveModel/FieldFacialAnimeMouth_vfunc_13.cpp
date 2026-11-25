@@ -4,7 +4,7 @@
 // model at +0x114, stops talking through its own slot +0x2c (vfunc_11(0)) and
 // clears the animation state byte at +0x04.
 //
-// Image symbol: _ZN5Field9MoveModel21FieldFacialAnimeMouth8vfunc_13Ev
+// Image symbol: _ZN5Field9MoveModel21FieldFacialAnimeMouth5ResetEv
 //
 // Lane: asm-alloc. The talk model is the base class's private `u32 m_target114`,
 // so the C++ form cannot write its +0xec expression byte without an accessor or
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth8vfunc_13Ev()
+__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth5ResetEv()
 {
     push {r4, lr}
     mov r4, r0

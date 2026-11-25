@@ -10,7 +10,7 @@
 // 0x80-byte stage record per entry. The chunk cursor is realigned to 16 bytes
 // before the trailing words are read.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor117vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor1116ReadMaterialDataEP12IGLAllocatorP12MaterialDataPv
 //
 // Embedded asm: the field copies are interleaved with cursor bumps over a
 // hand-scheduled record layout, and the signature and shader-name words sit in
@@ -19,7 +19,7 @@
 // C++ shape: a per-field parse of the material chunk into the fixed record.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor117vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor1116ReadMaterialDataEP12IGLAllocatorP12MaterialDataPv()
 {
     IMPORT __aeabi_memclr4
     IMPORT __aeabi_memcpy

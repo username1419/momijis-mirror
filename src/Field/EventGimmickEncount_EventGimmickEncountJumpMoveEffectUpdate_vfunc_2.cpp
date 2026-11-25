@@ -4,7 +4,7 @@
 // the encount work object reached through the description's +0x2c pointer
 // (+0x8c, +0x124, +0xd8 and +0xe8 of the work object).
 //
-// Image symbol: _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate7vfunc_2Ev
+// Image symbol: _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate10InitializeEPv
 //
 // Lane: asm. Arity: both the description pointer and its fields come from the
 // second register (`vldmia r1`), while the pin spells the slot `Ev`; declaring
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate7vfunc_2Ev()
+__asm void _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate10InitializeEPv()
 {
     vldmia	r1, {s0-s3}
     add	r2, r0, #4

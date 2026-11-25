@@ -12,7 +12,7 @@
 // answer zero, and the tail hands the applet from func_0035fce0 to func_002ee0ec
 // with argument 1 and returns that call's value.
 //
-// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase5BuildEv
+// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase5BuildEP25IApplicationSystemBuilder
 //
 // Lane: asm. Every allocation uses the two-place `_ZnwjPN4gfl24heap11CtrHeapBaseE`
 // / `_ZnajPN4gfl24heap11CtrHeapBaseE` forms, the row array is filled by
@@ -60,7 +60,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib6System21ApplicationSystemBase5BuildEv()
+__asm void _ZN9NetAppLib6System21ApplicationSystemBase5BuildEP25IApplicationSystemBuilder()
 {
     IMPORT _ZdlPv
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

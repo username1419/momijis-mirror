@@ -35,7 +35,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent3GTS8GTSEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent3GTS8GTSEvent5StartEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

@@ -17,8 +17,8 @@ public:
 
     virtual ~DeviceBase();                       // +0x00 0x00342364 _ZN4gfl22fs10DeviceBaseD1Ev
     virtual u32 vfunc_2(void);                   // +0x08 0x004b2860 _ZN4gfl22fs10DeviceBase7vfunc_2Ev
-    virtual void vfunc_3(void);                  // +0x0c 0x00342324 _ZN4gfl22fs10DeviceBase7vfunc_3Ev
-    virtual void vfunc_4(void);                  // +0x10 0x004b2868 _ZN4gfl22fs10DeviceBase7vfunc_4Ev
+    virtual void Close();                        // +0x0c 0x00342324 _ZN4gfl22fs10DeviceBase5CloseEv
+    virtual void BuildPath();                    // +0x10 0x004b2868 _ZN4gfl22fs10DeviceBase9BuildPathEv
 
 private:
     // vptr at +0x0

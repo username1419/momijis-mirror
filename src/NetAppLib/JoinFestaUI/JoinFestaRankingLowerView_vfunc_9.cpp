@@ -5,7 +5,7 @@
 // the pane list at +0xd4 currently holds a pane (its +0x88), disables that pane's
 // input through SetInputEnabled(pane, 0); with no pane it just returns.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView7vfunc_9Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView10OnAddChildEv
 //
 // Lane: asm. The pane is reached through two loads (+0xd4, then +0x88) and the
 // call is a tail branch after `pop {r4, lr}`, with the flag byte cleared through r1
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView7vfunc_9Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView10OnAddChildEv()
 {
     IMPORT func_0030a0c8 // SetInputEnabled
     mov r1, r0

@@ -4,7 +4,7 @@
 // Retail span 0x0033b43c..0x0033b440 (4 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor107vfunc_0Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor10D1Ev()
 {
     bx lr
 }

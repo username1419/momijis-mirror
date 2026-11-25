@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi7vfunc_2Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi10InitializeEPN4gfl24proc7ManagerE()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex10NexManagerEE11GetInstanceEv
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex20NexMatchMakingClientEE11GetInstanceEv

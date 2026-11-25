@@ -5,7 +5,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate7vfunc_4Ev()
+__asm void _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate6UpdateEv()
 {
     IMPORT func_0010f514
     IMPORT func_0010f864

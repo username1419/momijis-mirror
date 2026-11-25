@@ -4,7 +4,7 @@
 // Deleting form of the pipeline teardown, vtable slot +0x04: it runs the
 // complete-object teardown in slot 0 and then frees the object through _ZdlPv.
 //
-// Image symbol: _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7vfunc_1Ev
+// Image symbol: _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine16ReleaseAndDeleteEv
 //
 // Lane: asm. The slot is pinned as vfunc_1 rather than as a D0 destructor, and
 // no C++ member definition mangles to that name; PokeModelRenderingPipeLine also
@@ -19,12 +19,12 @@
 
 extern "C"
 {
-__asm void _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7vfunc_1Ev()
+__asm void _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine16ReleaseAndDeleteEv()
 {
-    IMPORT _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7vfunc_0Ev
+    IMPORT _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7ReleaseEv
     IMPORT _ZdlPv
     push {r4, lr}
-    bl _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7vfunc_0Ev
+    bl _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7ReleaseEv
     pop {r4, lr}
     b _ZdlPv
 }

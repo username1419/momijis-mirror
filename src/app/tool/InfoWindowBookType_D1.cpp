@@ -25,14 +25,14 @@ extern "C"
 {
 __asm void _ZN3app4tool18InfoWindowBookTypeD1Ev()
 {
-    IMPORT _ZN3app4tool14InfoWindowBase8vfunc_29Ev
+    IMPORT _ZN3app4tool14InfoWindowBase14WaitForReleaseEv
     IMPORT _ZN3app4tool14InfoWindowBaseD1Ev
     push {r4, lr}
     mov r4, r0
     ldr r0, [pc, #20]
     str r0, [r4]
     mov r0, r4
-    bl _ZN3app4tool14InfoWindowBase8vfunc_29Ev
+    bl _ZN3app4tool14InfoWindowBase14WaitForReleaseEv
     mov r0, r4
     pop {r4, lr}
     b _ZN3app4tool14InfoWindowBaseD1Ev

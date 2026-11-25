@@ -9,7 +9,7 @@
 // completion flag together with the byte at +0x19d into the returned bool, so a failure
 // is only seen through that exit flag and not through the block that set it.
 //
-// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi7vfunc_3Ev
+// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi6UpdateEPN4gfl24proc7ManagerE
 //
 // Lane: asm. The fifteen blocks are reached through two `ldrcc pc,[pc,r0,lsl #2]` jump
 // tables whose entries are absolute code addresses, the calls are followed by the `nop`
@@ -58,7 +58,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi6UpdateEPN4gfl24proc7ManagerE()
 {
     IMPORT func_0040a654
     IMPORT func_004125f8

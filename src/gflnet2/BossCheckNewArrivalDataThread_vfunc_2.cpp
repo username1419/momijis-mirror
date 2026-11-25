@@ -8,7 +8,7 @@
 // m_bNewArrival from the halfword at +0x14 or does nothing, and both paths call
 // func_00367acc on the request object at +0x24. The thread then sleeps 16 ticks.
 //
-// Image symbol: _ZN7gflnet24boss29BossCheckNewArrivalDataThread7vfunc_2Ev
+// Image symbol: _ZN7gflnet24boss29BossCheckNewArrivalDataThread3RunEv
 //
 // Lane: asm. The two `nop`s after `bl func_00367acc` are retail's branch-relaxation
 // padding inside the taken arm, the negative timeout is materialised as a register
@@ -37,7 +37,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet24boss29BossCheckNewArrivalDataThread7vfunc_2Ev()
+__asm void _ZN7gflnet24boss29BossCheckNewArrivalDataThread3RunEv()
 {
     IMPORT func_00264458
     IMPORT func_00265324

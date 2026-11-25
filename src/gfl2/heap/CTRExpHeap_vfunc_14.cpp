@@ -4,7 +4,7 @@
 // adjust: the inner heap at +0x1c is asked for the size of the adjusted block, and
 // the u16 at user - 0x1c is subtracted from the answer.
 //
-// Image symbol: _ZN4gfl24heap10CTRExpHeap8vfunc_14EPv
+// Image symbol: _ZN4gfl24heap10CTRExpHeap9GetSizeOfEPv
 //
 // Embedded asm: the two-step lookup runs through the unported stubs func_00360290 and
 // func_0017695c, with the block header pointer kept in r5 across both calls.
@@ -12,7 +12,7 @@
 // C++ shape: return GetSize(pInner, Adjust(p)) - the u16 adjust size at p - 0x1c;
 extern "C"
 {
-__asm void _ZN4gfl24heap10CTRExpHeap8vfunc_14EPv()
+__asm void _ZN4gfl24heap10CTRExpHeap9GetSizeOfEPv()
 {
     IMPORT func_00360290
     IMPORT func_0017695c

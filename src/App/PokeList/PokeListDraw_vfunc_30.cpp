@@ -6,7 +6,7 @@
 // callback either directly (offset bit 0 set: it is a function pointer) or
 // through an object's vtable (`this + offset/2`, offset bit 0 clear).
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc_30Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw21TryDispatchPaneActionEi
 //
 // Lane: asm, register allocation. Retail copies the 32-byte table with one
 // `vldmia r0,{s0-s7}` / `vstmia sp,{s0-s7}` pair, then selects between the two
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_30Ev()
+__asm void _ZN3App8PokeList12PokeListDraw21TryDispatchPaneActionEi()
 {
     push {r4, r5, lr}
     mov r4, r0

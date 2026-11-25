@@ -11,7 +11,7 @@
 // Retail span 0x003675f0..0x0036761c (44 bytes).
 extern "C"
 {
-__asm void _ZN4gfl26thread16ThreadAdapter3ds7vfunc_6Ev()
+__asm void _ZN4gfl26thread16ThreadAdapter3ds4JoinEv()
 {
     IMPORT _ZN2nn2os3CTR6detail19HandleInternalErrorENS_6ResultE
     push {r4, lr}

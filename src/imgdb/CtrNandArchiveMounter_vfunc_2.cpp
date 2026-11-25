@@ -3,7 +3,7 @@
 // (1 when the mount did not fail) and a failure is escalated to nn::err::CTR::ThrowFatalErrAll.
 // An already-mounted object returns 0 without touching the archive.
 //
-// Image symbol: _ZN5imgdb21CtrNandArchiveMounter7vfunc_2Ev
+// Image symbol: _ZN5imgdb21CtrNandArchiveMounter5MountEv
 //
 // Lane: asm. The failure path builds ThrowFatalErrAll's link-register argument with
 // `mov r1, pc` (0xe1a0100f at 0x003c63ac, the address after the call); no C++ expression writes
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21CtrNandArchiveMounter7vfunc_2Ev()
+__asm void _ZN5imgdb21CtrNandArchiveMounter5MountEv()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT func_00168be4

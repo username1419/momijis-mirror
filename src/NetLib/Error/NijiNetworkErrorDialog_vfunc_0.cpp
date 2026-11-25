@@ -16,7 +16,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib5Error22NijiNetworkErrorDialog7vfunc_0Ev()
+__asm void _ZN6NetLib5Error22NijiNetworkErrorDialogD1Ev()
 {
     IMPORT _ZdaPv
     IMPORT _ZdlPv

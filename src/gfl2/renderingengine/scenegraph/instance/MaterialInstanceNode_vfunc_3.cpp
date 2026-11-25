@@ -6,7 +6,7 @@
 // 0x006a386c, overriding the DagNode base slot that returns 0x006a37e8. Only
 // the literal is loaded, so the node's own state plays no part.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance20MaterialInstanceNode7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance20MaterialInstanceNode14GetInheritanceEv
 //
 // Lane: asm. Same shape as the other instance-node slot 3: a fixed data-tail
 // address (0x006a386c) fetched from the literal pool, which source can only
@@ -18,7 +18,7 @@
 //   // descriptor at 0x006a386c; the base's is 0x006a37e8
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8instance20MaterialInstanceNode7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8instance20MaterialInstanceNode14GetInheritanceEv()
 {
     ldr r0, =0x006a386c
     bx lr

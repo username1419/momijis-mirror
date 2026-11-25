@@ -8,7 +8,7 @@
 // directions +4/+8 step the selection on trigger or repeat, and the result is 1
 // only when no direction is pressed and the manager has nothing to update.
 //
-// Image symbol: _ZThn128_N3app4tool10MenuWindow8vfunc_23Ev
+// Image symbol: _ZThn128_N3app4tool10MenuWindow11OnKeyActionEPvS2_
 //
 // Lane: asm. It is a secondary-base thunk written against the shifted object
 // (`sub r4,r0,#0x80`), a byte read out of the 0x00000159 literal indexed by that
@@ -52,7 +52,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn128_N3app4tool10MenuWindow8vfunc_23Ev()
+__asm void _ZThn128_N3app4tool10MenuWindow11OnKeyActionEPvS2_()
 {
     IMPORT func_004b5064        // IsTrigger
     IMPORT func_002f326c        // StartSelectedAct

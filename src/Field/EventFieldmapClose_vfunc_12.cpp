@@ -1,11 +1,12 @@
 // vtable slot 0x30: panel setup taking the arguments from the stack (colour, scale, position)
-// C++ equivalent: void Field::EventFieldmapClose::vfunc_12(u32 a, u32 b, float c, float d)
+// C++ equivalent: void Field::EventFieldmapClose::SetFadeOut(u8 display, u8 fadeType, float* pColorFrom,
+//                                                         float* pColorTo, float duration)
 
 #include <Field/EventFieldmapClose.h>
 
 extern "C"
 {
-__asm void _ZN5Field18EventFieldmapClose8vfunc_12Ev()
+__asm void _ZN5Field18EventFieldmapClose10SetFadeOutEhhPfS1_f()
 {
     push	{r4, r5}
     ldr	r5, [pc, #108]

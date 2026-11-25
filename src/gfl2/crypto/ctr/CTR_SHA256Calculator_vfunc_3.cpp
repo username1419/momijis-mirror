@@ -6,7 +6,7 @@
 // +0x08 is non-zero. No header declares the controller's layout, so the tested
 // word is addressed by its offset only.
 //
-// Image symbol: _ZN4gfl26crypto3ctr20CTR_SHA256Calculator7vfunc_3Ev
+// Image symbol: _ZN4gfl26crypto3ctr20CTR_SHA256Calculator15IsThreadCreatedEv
 //
 // Lane: asm. Retail keeps a `mov r0,r0` scheduling barrier between the two
 // loads; armcc -O3 schedules `return pController->dwUnk08 != 0` without one, and
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl26crypto3ctr20CTR_SHA256Calculator7vfunc_3Ev()
+__asm void _ZN4gfl26crypto3ctr20CTR_SHA256Calculator15IsThreadCreatedEv()
 {
     ldr r0, [r0, #8]
     mov r0, r0

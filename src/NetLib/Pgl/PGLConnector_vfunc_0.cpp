@@ -6,7 +6,7 @@
 // has walked its payload), 5 advances the PGL job through the GameManager singleton, and
 // anything else reports the raw type as a failure.
 //
-// Image symbol: _ZN6NetLib3Pgl12PGLConnector7vfunc_0Ev
+// Image symbol: _ZN6NetLib3Pgl12PGLConnector14OnHttpResponseEPv
 //
 // Embedded asm: the type division uses the pool constant 0x51eb851f as magic, and the short
 // message path stages a zero byte in the 0x94-byte frame before the qResult call.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: switch on nType08 / 100: case 2 reports the result through slot 0x30 of
 // m_pConnector, case 5 advances the PGL job, default reports the type through slot 0x2c.
-__asm void _ZN6NetLib3Pgl12PGLConnector7vfunc_0Ev()
+__asm void _ZN6NetLib3Pgl12PGLConnector14OnHttpResponseEPv()
 {
     IMPORT func_00242248
     IMPORT func_0049fd24

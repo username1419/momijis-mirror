@@ -10,7 +10,7 @@
 // Retail span 0x00367c1c..0x00367c44 (40 bytes).
 extern "C"
 {
-__asm void _ZN4gfl27imagedb11MyAllocator7vfunc_0Ev()
+__asm void _ZN4gfl27imagedb11MyAllocator7vfunc_0Ejj()
 {
     IMPORT func_00176038
     mov r3, #0

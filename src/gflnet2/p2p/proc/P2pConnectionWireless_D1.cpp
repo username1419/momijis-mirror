@@ -4,7 +4,7 @@
 // Complete-object destructor: re-points the vptr at 0x00649304, releases the heap
 // block at +0x14 and clears the slot.
 //
-// Image symbol: _ZN7gflnet23p2p4proc19P2pConnectionWirelessD1Ev
+// Image symbol: _ZN7gflnet23p2p4proc21P2pConnectionWirelessD1Ev
 //
 // Lane: asm. Complete-object destructor group pin (D1) with the fixed vptr
 // literal 0x00649304; the C++ spelling emits its own D0 and the vtable.
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc19P2pConnectionWirelessD1Ev()
+__asm void _ZN7gflnet23p2p4proc21P2pConnectionWirelessD1Ev()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     push	{r4, lr}

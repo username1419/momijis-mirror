@@ -5,7 +5,7 @@
 // against the pane entries and either resets the scroll to the list origin or
 // starts the drag interpolation at the entry under the pointer.
 //
-// Image symbol: _ZN3app4tool17ScrollPaneManager8vfunc_23Ev
+// Image symbol: _ZN3app4tool17ScrollPaneManager13OnTouchActionEPvi
 //
 // Embedded asm: the scatter pins the slot as `Ev`, but retail reads r1 (the
 // touched button) and r2 (the input kind) as parameters. Declaring them is what
@@ -14,7 +14,7 @@
 extern "C"
 {
 // C++ shape: bool ScrollPaneManager::vfunc_23(Button* pButton, s32 mode);
-__asm void _ZN3app4tool17ScrollPaneManager8vfunc_23Ev()
+__asm void _ZN3app4tool17ScrollPaneManager13OnTouchActionEPvi()
 {
     IMPORT func_002fd154
     IMPORT func_002fd274

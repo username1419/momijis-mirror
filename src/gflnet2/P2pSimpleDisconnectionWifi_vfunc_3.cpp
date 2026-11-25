@@ -8,7 +8,7 @@
 // the connection pair at +0x2c; the final step clears the byte at +0x49 of the object
 // at +0x20 and the global cancel byte.
 //
-// Image symbol: _ZN7gflnet23p2p4proc26P2pSimpleDisconnectionWifi7vfunc_3Ev
+// Image symbol: _ZN7gflnet23p2p4proc26P2pSimpleDisconnectionWifi6UpdateEPN4gfl24proc7ManagerE
 //
 // Embedded asm: the eleven states are dispatched by a jump table inside the code
 // section, each state ending in a shared `str r0,[r4,#4]` epilogue; a C++ switch puts
@@ -17,7 +17,7 @@
 // C++ shape: switch on m_state (+0x4) over eleven teardown steps, 1 from the last.
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc26P2pSimpleDisconnectionWifi7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc26P2pSimpleDisconnectionWifi6UpdateEPN4gfl24proc7ManagerE()
 {
     IMPORT func_00165f04
     IMPORT func_001e4144

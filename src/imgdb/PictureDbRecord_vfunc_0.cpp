@@ -11,7 +11,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb15PictureDbRecord7vfunc_0Ev()
+__asm void _ZN5imgdb15PictureDbRecord16GetRecordAddressEv()
 {
     ldr r1, [r0, #4]
     ldr r0, [r0, #8]

@@ -2,7 +2,7 @@
 // (layout mode 5 only; select-SE table at 0x0061cf1c, sound id 0x00050019).
 extern "C"
 {
-__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_26Ev()
+__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw12SetupButtonsEPN3app4tool13ButtonManagerE()
 {
     IMPORT func_002f3468
     IMPORT func_002f3288

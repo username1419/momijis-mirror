@@ -172,7 +172,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event13BoxEventNoNet7vfunc_4Ev()
+__asm void _ZN3App5Event13BoxEventNoNet6UpdateEPv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT func_002ccdac

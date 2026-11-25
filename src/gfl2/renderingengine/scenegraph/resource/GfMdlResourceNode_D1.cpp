@@ -33,7 +33,7 @@ extern "C"
 {
 __asm void _ZN4gfl215renderingengine10scenegraph8resource17GfMdlResourceNodeD1Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev
     push {r4, r5, r6, lr}
     mov r4, r0
@@ -63,7 +63,7 @@ L_003378f8
     str r5, [r4, #248]
 L_00337918
     add r0, r4, #44
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     pop {r4, r5, r6, lr}
     sub r0, r0, #44
     b _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev

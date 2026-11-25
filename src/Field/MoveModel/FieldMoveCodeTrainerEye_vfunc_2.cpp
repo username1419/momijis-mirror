@@ -4,7 +4,7 @@
 // block and writes the head/eye tracking defaults into it: the -1 sentinels at +0x04, +0x14
 // and +0x18 and the pooled 1.0, 0.0 and 6.5 constants, zero elsewhere.
 //
-// Image symbol: _ZN5Field9MoveModel23FieldMoveCodeTrainerEye7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel23FieldMoveCodeTrainerEye17ResetMoveCodeWorkEPv
 //
 // Embedded asm: retail interleaves the `vstr` stores with the pool loads and keeps the
 // three constants in a literal pool at the end of the span.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: pWork->moveCode = 4; then write the head-tracking defaults (-1 sentinels,
 // 1.0, 0.0, 6.5, rest zero) into the 0x3c-byte work block.
-__asm void _ZN5Field9MoveModel23FieldMoveCodeTrainerEye7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel23FieldMoveCodeTrainerEye17ResetMoveCodeWorkEPv()
 {
     IMPORT func_003aea3c
     mov r0, r1

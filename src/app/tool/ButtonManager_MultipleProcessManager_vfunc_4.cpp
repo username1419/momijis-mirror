@@ -3,7 +3,7 @@
 // the count held by the container at +0x8 and returns the id (+0x4) of the first widget whose
 // +0x4d flag is set, or -1 when no widget matches.
 //
-// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager7vfunc_4Ev
+// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager18GetHoldingButtonIdEv
 //
 // Embedded asm: the array pointer is loaded only on the taken path after the count test, and
 // the same count register serves both that test and the loop bound; a C++ `for` loads both
@@ -13,7 +13,7 @@ extern "C"
 {
 // C++ shape: pArray = pWidgets (+0x4), nCount = pContainer (+0x8)->count; return the id of
 //            the first widget with bFlag4d set, else -1.
-__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager7vfunc_4Ev()
+__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager18GetHoldingButtonIdEv()
 {
     ldr r1, [r0, #8]
     ldr r2, [r1]

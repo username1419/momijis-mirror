@@ -2,7 +2,7 @@
 // C++ equivalent: NetLib::Error::NijiNetworkErrorDetectDefault::~vfunc_2() { operator delete(this); }
 extern "C"
 {
-__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault7vfunc_2Ev()
+__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefaultD0Ev()
 {
     IMPORT _ZdlPv
     ldr     r1, [pc, #60]

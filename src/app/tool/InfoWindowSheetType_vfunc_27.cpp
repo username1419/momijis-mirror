@@ -3,7 +3,7 @@
 // Retail span 0x003029e4..0x00302a40 (92 bytes).
 extern "C"
 {
-__asm void _ZN3app4tool19InfoWindowSheetType8vfunc_27Ev()
+__asm void _ZN3app4tool19InfoWindowSheetType9DrawLytWkEiii()
 {
     IMPORT func_00318c54
     push {r4, r5, r6, r7, lr}

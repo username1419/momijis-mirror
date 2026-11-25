@@ -10,7 +10,7 @@
 // the drawable node (+0x20), its render target or the draw-tag override (+0x18)
 // is unset; one completed pass decrements the execute count at +0x4.
 //
-// Image symbol: _ZN4gfl215renderingengine8renderer4util28ColorShaderTextureRenderPath7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine8renderer4util28ColorShaderTextureRenderPath8ExecuteEPv
 //
 // Lane: asm (notes/source_style.md §9). Retail carries four compiled-out
 // GFL_ASSERT sites, each left as the four zeroed argument registers plus the
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer4util28ColorShaderTextureRenderPath7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine8renderer4util28ColorShaderTextureRenderPath8ExecuteEPv()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_003522dc

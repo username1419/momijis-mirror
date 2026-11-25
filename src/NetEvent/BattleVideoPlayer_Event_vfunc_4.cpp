@@ -6,7 +6,7 @@
 // player's own, states 3/4 wind the replay down, and state 6 finishes. Runs once per
 // frame from the event manager; the state word is at +0x8.
 //
-// Image symbol: _ZN8NetEvent17BattleVideoPlayer5Event7vfunc_4Ev
+// Image symbol: _ZN8NetEvent17BattleVideoPlayer5Event6UpdateEPv
 //
 // Lane: assembly. The body contains two copies of armcc's four-zero-argument assert
 // stub (`mov r3,#0; mov r2,r3; mov r1,r3; mov r0,r3`) each followed by the `mov r0, r0`
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent17BattleVideoPlayer5Event7vfunc_4Ev()
+__asm void _ZN8NetEvent17BattleVideoPlayer5Event6UpdateEPv()
 {
     IMPORT func_004bf518
     IMPORT func_004b78e4

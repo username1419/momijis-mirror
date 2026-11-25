@@ -3,7 +3,7 @@
 // token 0xd8a0c4f5 while the flag at +0x28 is set) is stored; everything else
 // just raises the "done" flag at +0x10.
 // C++ equivalent:
-//   void WifiConnectRunner::vfunc_0(u32 *result)
+//   void WifiConnectRunner::OnLoginResult(u32 *result)
 //   {
 //       m_cs2c.Enter();
 //       if ((s32)*result < 0 && (!m_b28 || *result != 0xd8a0c4f5)) {
@@ -16,7 +16,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib4Wifi17WifiConnectRunner7vfunc_0Ev()
+__asm void _ZN6NetLib4Wifi17WifiConnectRunner13OnLoginResultEPj()
 {
     IMPORT _ZN2nn2os15CriticalSection5EnterEv
     IMPORT _ZN2nn2os15CriticalSection5LeaveEv

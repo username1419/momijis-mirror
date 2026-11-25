@@ -8,7 +8,7 @@
 // object at +0x10 to func_002f326c. Every other event, and an index at or past
 // the count, returns immediately.
 //
-// Image symbol: _ZThn164_N9NetAppLib2UI16NetAppCursorView24CursorController_OnEventEv
+// Image symbol: _ZThn164_N9NetAppLib2UI16NetAppCursorView24CursorController_OnEventEP16CursorControllerh
 //
 // Lane: asm. Non-virtual adjustor thunk: `this` is the +0xa4 sub-object and the
 // body recovers the primary object with `sub r4, r0, #0xa4` because every member
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn164_N9NetAppLib2UI16NetAppCursorView24CursorController_OnEventEv()
+__asm void _ZThn164_N9NetAppLib2UI16NetAppCursorView24CursorController_OnEventEP16CursorControllerh()
 {
     IMPORT func_002f326c
     push {r4, r5, r6, lr}

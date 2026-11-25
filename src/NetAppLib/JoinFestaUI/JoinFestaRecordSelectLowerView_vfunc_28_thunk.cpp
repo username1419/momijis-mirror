@@ -6,7 +6,7 @@
 // runs the confirm helper at 0x0046a804 and, when it succeeds, writes the key it
 // returns into the animation object at +0xd0 (state 8 at +0x04, key at +0x08).
 //
-// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_28Ev
+// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView31PaneListItemSelectListenerThunkEj
 //
 // Lane: asm. Non-virtual thunk: the `_ZThn204_` prefix, the `sub r4, r0, #0xcc`
 // adjust, the `str r6,[r4,#4]!` write-through that leaves r4 on the key slot, the
@@ -31,7 +31,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn204_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_28Ev()
+__asm void _ZThn204_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView31PaneListItemSelectListenerThunkEj()
 {
     IMPORT func_0046a804
     push {r4, r5, r6, lr}

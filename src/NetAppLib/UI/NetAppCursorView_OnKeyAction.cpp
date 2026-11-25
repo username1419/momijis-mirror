@@ -7,7 +7,7 @@
 // matches. The pairs are the default table at 0x005cc968 with the action words
 // replaced by the per-button members at +0x124..+0x13c.
 //
-// Image symbol: _ZN9NetAppLib2UI16NetAppCursorView11OnKeyActionEv
+// Image symbol: _ZN9NetAppLib2UI16NetAppCursorView11OnKeyActionEP6ButtonP12VectorDeviceS5_
 //
 // Lane: asm. The pairs are a 56-byte rodata table that the body block-copies to
 // the stack and then patches word by word with the +0x124..+0x13c members, and
@@ -18,7 +18,7 @@
 // arity-less while retail reads r1..r3.
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI16NetAppCursorView11OnKeyActionEv()
+__asm void _ZN9NetAppLib2UI16NetAppCursorView11OnKeyActionEP6ButtonP12VectorDeviceS5_()
 {
     IMPORT func_004b5064
     IMPORT func_002f326c

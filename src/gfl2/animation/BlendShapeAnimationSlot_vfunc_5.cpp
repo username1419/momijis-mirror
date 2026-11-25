@@ -5,7 +5,7 @@
 // shape to its node by dynamic type, lets the node blend the shape for the current
 // frame, and records the shapes it applied in the slot.
 //
-// Image symbol: _ZN4gfl29animation23BlendShapeAnimationSlot7vfunc_5Ev
+// Image symbol: _ZN4gfl29animation23BlendShapeAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE
 //
 // Lane: the body carries the four-zero-argument assert stub and the following
 // `mov r0,r0` (0xe1a00000) interworking barrier, and it compares the node's
@@ -16,7 +16,7 @@
 // resource's shape list and hand every shape to the node that side-casts to it.
 extern "C"
 {
-__asm void _ZN4gfl29animation23BlendShapeAnimationSlot7vfunc_5Ev()
+__asm void _ZN4gfl29animation23BlendShapeAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT func_00301010
     IMPORT func_005a0450

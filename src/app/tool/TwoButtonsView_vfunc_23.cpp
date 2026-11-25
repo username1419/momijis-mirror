@@ -4,7 +4,7 @@
 // maps the six button assignments at +0x10c..+0x120 through the shared key table,
 // starting the selected action on the first entry whose key is triggered.
 //
-// Image symbol: _ZN3app4tool14TwoButtonsView8vfunc_23EPvS2_S2_
+// Image symbol: _ZN3app4tool14TwoButtonsView11OnKeyActionEPvS2_S2_
 //
 // Embedded asm: the C++ form (a local six-entry pair array filled from the key
 // table and the assignment words, then the trigger loop) reproduces the body but
@@ -17,7 +17,7 @@ extern "C"
 //                if (r == 1) for each of six key/assignment pairs: if (assign != *0x005bc550
 //                && pButton->IsTrigger(key, 0)) { manager->StartSelectedAct(assign); return 0; }
 //                return r; }
-__asm void _ZN3app4tool14TwoButtonsView8vfunc_23EPvS2_S2_()
+__asm void _ZN3app4tool14TwoButtonsView11OnKeyActionEPvS2_S2_()
 {
     IMPORT _ZN3app4tool16CursorController11OnKeyActionEPvS2_S2_
     IMPORT func_004b5064

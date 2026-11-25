@@ -6,7 +6,7 @@
 // is refused, otherwise m_state becomes 3, the three cursors are cleared, the
 // 0x20-entry key list at +0x14 is zeroed and the call reports success.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldFacialAnimeBase7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel20FieldFacialAnimeBase9ResetKeysEv
 //
 // Lane: asm. The playing-state exit branches into a tail block that clears r0..r3
 // with four moves and then repeats r0 through the `mov r0, r0` barrier before the
@@ -32,7 +32,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldFacialAnimeBase7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel20FieldFacialAnimeBase9ResetKeysEv()
 {
     IMPORT __aeabi_memclr4
     push {r4, lr}
