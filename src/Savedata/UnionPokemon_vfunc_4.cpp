@@ -1,72 +1,70 @@
 // Savedata::UnionPokemon::Reset @ 0x0044e840 (144-byte retail span,
 // 0x0044e840..0x0044e8d0).
-// Reset slot (+0x10) of the union-Pokemon block: allocates a 16-byte arena
-// on the caller's heap through the heap operator new at 0x004d1b9c, constructs a
-// PokemonParam (0x0031ffe8) in it, feeds the three 0x104-byte-stride
-// records at +0x4 through 0x004abd98, and finally releases the arena through its
-// vtable slot +0x8.
+//
+// Save interface slot +0x10: rebuilds the union-Pokemon payload from defaults.
+// A temporary pml::pokepara::PokemonParam is allocated on the caller's heap and
+// constructed empty, fed the three 0x104-byte union records at +0x4 in order,
+// and then released through its virtual deleting destructor. One param serves
+// all three records, so the order (allocate, construct, three passes, release)
+// is what the function is.
 //
 // Image symbol: _ZN8Savedata12UnionPokemon5ResetEPv
 //
-// Lane: asm. The pin now carries the heap object retail reads in r1;
-// the body stays a transcription because the arena's release goes through the
-// constructor's vtable slot, which the C++ form would have to type.
-//
-// C++ equivalent:
-//   void UnionPokemon::Reset(void* pHeap)
-//   {
-//       void* pArena = operator new(16, pHeap);  // 0x004d1b9c
-//       PokemonParam* pParam = (pArena != NULL) ? new (pArena) PokemonParam(pHeap, 0, 0) : NULL;
-//       for (u32 i = 0; i < 3; i++)
-//           func_004abd98(pParam, m_payload04 + i * 0x104);
-//       if (pParam != NULL)
-//           DestroyPokemonParam(pParam);  // through its vtable slot +0x8
-//   }
+// The three callees are still raw stubs; the retail decompilation gives their
+// identity: the gfl2 heap operator new at 0x004d1b9c
+// (_ZnwjPN4gfl24heap11CtrHeapBaseEi), pml::pokepara::PokemonParam's constructor
+// at 0x0031ffe8 and the two-instruction param-load thunk at 0x004abd98.
+
+#include <pml/pokepara/PokemonParam.h>
+
+#include <Savedata/UnionPokemon.h>
+
+namespace
+{
+// Union payload: three 0x104-byte records (a party-sized slot plus its 0xe8-byte
+// Pokemon record, see 0x00322040) starting at the payload member's offset +0x4.
+// The temporary param the records are built through is 0x10 bytes.
+enum
+{
+    PARAM_SIZE = 0x10,
+    RECORD_COUNT = 3,
+    RECORD_STRIDE = 0x104
+};
+} // namespace
+
 extern "C"
 {
-__asm void _ZN8Savedata12UnionPokemon5ResetEPv()
+    // operator new(unsigned int, gfl2::heap::CtrHeapBase*, int) @ 0x004d1b9c.
+    void* func_004d1b9c(u32 size, void* pHeap, s32 clearFlag);
+
+    // pml::pokepara::PokemonParam::PokemonParam @ 0x0031ffe8: retail passes the
+    // heap in r1, a zero MonsNo in r2, a zero ushort in r3 and a zero 64-bit
+    // argument on the stack.
+    pml::pokepara::PokemonParam* func_0031ffe8(void* pMemory, void* pHeap, u32 monsNo, u32 form, u64 arg4);
+
+    // Param-load thunk @ 0x004abd98: `ldr r0,[r0,#0xc]; b 0x00322040`, i.e. the
+    // param loads its packed CoreData block at +0xc and hands the caller one
+    // record. It is a member function of PokemonParam that the stub carries
+    // under its address name.
+    void func_004abd98(pml::pokepara::PokemonParam* pParam, void* pRecord);
+}
+
+namespace Savedata
 {
-    IMPORT func_004d1b9c
-    IMPORT func_0031ffe8
-    IMPORT func_004abd98
-    push {r4, r5, r6, lr}
-    mov r5, r0
-    sub sp, sp, #8
-    mov r4, r1
-    mov r2, #1
-    mov r0, #16
-    bl func_004d1b9c
-    cmp r0, #0
-    moveq r6, #0
-    beq L_0044e884
-    mov r1, #0
-    mov r2, r1
-    mov r3, r1
-    stm sp, {r1, r2}
-    mov r1, r4
-    bl func_0031ffe8
-    mov r6, r0
-L_0044e884
-    mov r4, #0
-L_0044e888
-    add r0, r4, r4, lsl #6
-    add r0, r5, r0, lsl #2
-    add r1, r0, #4
-    mov r0, r6
-    bl func_004abd98
-    add r4, r4, #1
-    cmp r4, #3
-    bcc L_0044e888
-    cmp r6, #0
-    beq L_0044e8c8
-    ldr r0, [r6]
-    ldr r1, [r0, #8]
-    add sp, sp, #8
-    mov r0, r6
-    pop {r4, r5, r6, lr}
-    bx r1
-L_0044e8c8
-    add sp, sp, #8
-    pop {r4, r5, r6, pc}
+// Rebuilds the three union records of the payload through a temporary param.
+void UnionPokemon::Reset(void* pHeap)
+{
+    void* pMemory = func_004d1b9c(PARAM_SIZE, pHeap, 1);
+
+    pml::pokepara::PokemonParam* pParam = (pMemory != NULL) ? func_0031ffe8(pMemory, pHeap, 0, 0, 0) : NULL;
+
+    // ---- the three 0x104-byte union records ----
+    for (u32 recordIndex = 0; recordIndex < RECORD_COUNT; recordIndex++)
+    {
+        u8* pRecord = m_payload04 + recordIndex * RECORD_STRIDE;
+        func_004abd98(pParam, pRecord);
+    }
+
+    delete pParam;
 }
-}
+} // namespace Savedata
