@@ -1,25 +1,32 @@
 // Savedata::SaveData::SetDirty @ 0x0045a294 (16-byte retail span,
 // 0x0045a294..0x0045a2a4).
-// Sets the save-dirty flag at +0x68478. Retail branches into the shared store
-// tail of vfunc_10 (0x00458ad0 is vfunc_10 + 0x10), so the two slots share the
-// flag store.
+// Save interface slot +0x24: sets the container's dirty flag byte.
 //
 // Image symbol: _ZN8Savedata8SaveData8SetDirtyEv
 //
-// Lane: asm, unsplit neighbour. The body ends in `b vfunc_10 + 0x10`, a target
-// inside another pinned function with no symbol of its own; C++ cannot branch to
-// an interior label of a separate TU, and defining the shared tail here would
-// duplicate vfunc_10's region.
+// The flag is the record block's: the body walks `this + 0x68000` and then
+// `+ 0x11c` into SaveData::m_recordStorage + RecordStorage::m_bDirty, which is
+// the container's +0x68478 and Record's +0x35c.
+//
+// Lane: semantic. Retail and this body both build the flag address from the two
+// members (not a loaded literal), but retail sets the byte through
+// `strb r1, [r0, #0x35c]` after materialising the full address, so the store
+// carries a displacement into the record; C++ keeps the record-relative
+// `strb r0, [r1, #0x11c]` and emits 16 bytes of the 20. Retail also tail-jumps
+// backwards into ClearDirty's store (0x00458ad0), which a separate C++ body
+// cannot do - and must not, since that store is ClearDirty's body. SetDirty takes
+// its own private store instead, and ClearDirty keeps its own as well;
+// notes/savedata_pipeline.md section 2 has the reasoning.
 //
 // C++ equivalent:
-//   void SaveData::SetDirty() { m_bDirty = 1; }   // shared tail of vfunc_10
+//   void Savedata::SaveData::SetDirty()
+//   {
+//       m_recordStorage.m_bDirty = 1;
+//   }
+#include <Savedata/Record.h>
 #include <Savedata/SaveData.h>
 
-__asm void Savedata::SaveData::SetDirty()
+void Savedata::SaveData::SetDirty()
 {
-    IMPORT _ZN8Savedata8SaveData10ClearDirtyEv
-    add r0, r0, #0x68000
-    mov r1, #1
-    add r0, r0, #0x11c
-    b _ZN8Savedata8SaveData10ClearDirtyEv + 0x10
+    m_recordStorage.m_bDirty = 1;
 }

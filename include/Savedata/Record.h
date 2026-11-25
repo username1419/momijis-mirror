@@ -15,18 +15,35 @@
 
 namespace Savedata
 {
-    class Record
+class Record
+{
+public:
+    enum
     {
-    public:
-        enum { kPayloadSize = 0x358 };
-
-        virtual ~Record();  // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();  // +0x08
-        virtual s32 vfunc_3();  // +0x0c
-        virtual void vfunc_4(void* pHeap);  // +0x10
-
-        u8 m_payload04[kPayloadSize];  // +0x04
+        kPayloadSize = 0x358
     };
-}
+
+    virtual ~Record();                 // +0x00 complete, +0x04 deleting
+    virtual void* vfunc_2();           // +0x08
+    virtual s32 vfunc_3();             // +0x0c
+    virtual void vfunc_4(void* pHeap); // +0x10
+
+    u8 m_payload04[kPayloadSize]; // +0x04
+    // The record's dirty flag, at the end of the 0x35c block. The container's
+    // SetDirty/ClearDirty reach it as SaveData::m_recordStorage (+0x68000) plus
+    // this offset.
+    u8 m_bDirty11c; // +0x11c
+};
+
+// A raw record body, so its members stay at retail offsets. The container
+// holds one at +0x68000; the record object itself is built at +0x6811c in it
+// and the flag at the end of that object's block.
+struct RecordStorage
+{
+    u8 m_body[0x11c];           // +0x0000
+    u8 m_bDirty;                // +0x011c
+    u8 m_pad11d[0x478 - 0x11d]; // +0x011d, the container's tail of the block
+};
+} // namespace Savedata
 
 #endif // MOMIJIS_SAVEDATA_RECORD_H
