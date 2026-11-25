@@ -6,12 +6,22 @@
 #include <gfl2/fs/FsCtrBackupFile.h>
 #include <gfl2/heap/CtrHeapBase.h>
 
-// Savedata::CTRSaveLoadControlThread (typeinfo 0x00627bfc, vtable 0x0064d300), the save-load worker thread wrapper
-// a Savedata::SaveDataInterface implementation.
+// Savedata::CTRSaveLoadControlThread (typeinfo 0x00627bfc, vtable 0x0064d300), the worker thread a
+// Savedata::CTRSaveLoadControl runs its save requests on.
 //
 //   +0x00 ~CTRSaveLoadControlThread 0x00456c04  Complete destructor: stores the vtable, then deletes the owned
+//                                              thread at +0x10.
 //   +0x04 ~CTRSaveLoadControlThread 0x00456bc0  Deleting destructor: same, then `operator delete`.
-//   +0x08 ReleaseThread      0x00456b9c  Stops the worker thread: releases the thread argument triple and
+//   +0x08 Run                       0x00456b9c  Thread entry: hands the controller, its heap and the request
+//                                              kind to the worker body, then kills the thread.
+
+namespace gfl2
+{
+namespace thread
+{
+    class Thread;
+}
+} // namespace gfl2
 
 namespace Savedata
 {
@@ -30,7 +40,18 @@ public:
                           gfl2::fs::FsCtrBackupFile* pBackupFile, SaveData* pSaveData, u32 nKind);
 
     virtual ~CTRSaveLoadControlThread(); // +0x00 complete, +0x04 deleting
-    virtual void* ReleaseThread();             // +0x08
+    // +0x08. The image spells this slot `Run`, and it is the thread entry rather
+    // than a shutdown path: the thread interface StartSave hands to
+    // gfl2::thread::Thread is this object, so the adapter calls the slot to start
+    // the work.
+    virtual void Run();
+
+    // StartSave allocates the object as 0x14 bytes and fills these four slots
+    // after the vptr.
+    CTRSaveLoadControl* m_pRequest04;   // +0x04 controller whose request state the worker drives
+    u32 m_dwKind08;                     // +0x08 request kind handed to the worker
+    gfl2::heap::CtrHeapBase* m_pHeap0c; // +0x0c heap the thread and its adapter are created on
+    gfl2::thread::Thread* m_pThread10;  // +0x10 worker thread, deleted by the destructor
 };
 } // namespace Savedata
 
