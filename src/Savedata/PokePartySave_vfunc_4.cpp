@@ -1,65 +1,73 @@
 // Savedata::PokePartySave::Reset @ 0x004505ac (100-byte retail span,
 // 0x004505ac..0x00450610).
 //
-// Save interface slot +0x10: builds a 28-byte party through the heap-by-id
-// operator new and 0x003274ac, constructs it on the caller's heap, reads the party
-// into the payload at +0x4 with 0x004afab8, then releases it through 0x00327534
-// and 0x00301810.
+// Save interface slot +0x10: rebuilds the 0x61c-byte party payload from scratch.
+// It builds an empty pml::PokeParty (0x1c bytes) on the branch's heap argument,
+// clears it, serialises it into the payload at +0x4 and releases it again, so the
+// slot ends up holding a party with no members.
 //
 // Image symbol: _ZN8Savedata13PokePartySave5ResetEPv
 //
-// Lane: asm. The pin now carries the heap object retail reads in r1; retail also
-// keeps `nop` padding before the release branch, which no source form emits.
-//
-// C++ equivalent:
-//   void PokePartySave::Reset(void* pHeap)
-//   {
-//       Party* pBuilt = new (pHeap) Party();
-//       if (pBuilt != NULL) pBuilt = func_003274ac(pBuilt, pParty);
-//       func_00327338(pBuilt);
-//       func_004afab8(pBuilt, m_payload04);
-//       if (pBuilt != NULL)
-//       {
-//           func_00327534(pBuilt);
-//           return _ZdlPv(pBuilt);
-//       }
-//   }
+// Lane: semantic. The section is the retail size and differs in one pair of
+// words: armcc schedules the two argument setups of the payload write in the
+// opposite order (retail `mov r0,r4; add r1,r5,#4`, this body `add r1,r5,#4; mov
+// r0,r4`). The two instructions are independent, and the `if (p != NULL)` form,
+// the `?:` form and a null-initialised local all produce the same schedule, so
+// the order is not steerable from source (notes/asm_to_cpp.md, "register
+// allocation mismatches"). Every other word, retail's two `nop` words included,
+// is identical.
+#include <new>
+
+#include <pml/PokeParty.h>
+#include <operators.h>
+
+#include <Savedata/PokePartySave.h>
+
 extern "C"
 {
-__asm void _ZN8Savedata13PokePartySave5ResetEPv()
+    // 0x003274ac pml::PokeParty::PokeParty(CtrHeapBase*). include/pml/PokeParty.h
+    // declares no constructor, so the image symbol is called directly; it returns
+    // the storage it was handed, like `this`.
+    pml::PokeParty* func_003274ac(void* pMemory, gfl2::heap::CtrHeapBase* pHeap);
+
+    // 0x00327338 pml::PokeParty::Clear.
+    void func_00327338(void* pThis);
+
+    // 0x004afab8: the party-to-payload writer. It serialises the party's six
+    // members into the records at payload +0x4 and copies the member count and the
+    // two marking bytes into payload +0x618..+0x61b. Its identity is unproven, so
+    // it keeps its address.
+    void func_004afab8(void* pParty, void* pPayload);
+
+    // 0x00327534 pml::PokeParty::~PokeParty. Declared as returning `this` because
+    // operator delete then reuses r0 instead of reloading the party, which is how
+    // armcc lowers `delete`.
+    void* func_00327534(void* pThis);
+}
+
+namespace Savedata
 {
-    IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
-    IMPORT func_003274ac
-    IMPORT func_00327338
-    IMPORT func_004afab8
-    IMPORT func_00327534
-    IMPORT _ZdlPv
-    push {r4, r5, r6, lr}
-    mov r5, r0
-    mov r4, r1
-    mov r0, #28
-    bl _ZnwjPN4gfl24heap11CtrHeapBaseE
-    cmp r0, #0
-    moveq r4, #0
-    beq L_004505d8
-    mov r1, r4
-    bl func_003274ac
-    mov r4, r0
-L_004505d8
-    mov r0, r4
-    bl func_00327338
-    mov r0, r4
-    add r1, r5, #4
-    bl func_004afab8
-    cmp r4, #0
-    nop
-    beq L_0045060c
-    mov r0, r4
-    bl func_00327534
-    pop {r4, r5, r6, lr}
-    nop
-    b _ZdlPv
-L_0045060c
-    pop {r4, r5, r6, pc}
+// Builds the empty party this save slot's payload holds.
+void PokePartySave::Reset(void* pHeap)
+{
+    // The class header names this parameter `pParty`, but retail hands it to
+    // operator new as the heap and reads it in r1 only, so the pin's `void*`
+    // carries a heap. That is the single conversion at this ABI boundary.
+    gfl2::heap::CtrHeapBase* pHeapBase = (gfl2::heap::CtrHeapBase*)pHeap;
+
+    // Retail skips the constructor when the allocation returns null, and passes
+    // that same null to Clear afterwards.
+    void* pMemory = operator new(sizeof(pml::PokeParty), pHeapBase);
+    pml::PokeParty* pParty = (pMemory != NULL) ? func_003274ac(pMemory, pHeapBase) : NULL;
+
+    func_00327338(pParty);
+    func_004afab8(pParty, m_payload04);
+
+    // The destructor returns `this`, so the release reuses r0 for operator delete.
+    if (pParty != NULL)
+    {
+        void* pReleased = func_00327534(pParty);
+        operator delete(pReleased);
+    }
 }
-}
+} // namespace Savedata

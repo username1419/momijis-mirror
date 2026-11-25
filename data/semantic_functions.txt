@@ -2283,3 +2283,5 @@ func_001791d8 InitializePadFilterParam
 func_0017a12c InitializePadSource
 func_003cf13c _ZN5print10SystemFontC1Ev
 func_00457740 _ZN8Savedata4Misc5ResetEPv src/Savedata/Misc_vfunc_4.cpp
+func_00457740 _ZN8Savedata4Misc5ResetEPv
+func_004505ac _ZN8Savedata13PokePartySave5ResetEPv src/Savedata/PokePartySave_vfunc_4.cpp
