@@ -8,13 +8,13 @@
 // The sector-interface vtable; only the slot called here (vfunc_4) is named.
 struct SectorVtbl
 {
-    void* m_apUnk[4];  // +0x00 dtor, +0x04 deleting dtor, +0x08 vfunc_2, +0x0c vfunc_3
-    void (*vfunc_4)(void* pSelf, u32 arg);  // +0x10
+    void* m_apUnk[4];                      // +0x00 dtor, +0x04 deleting dtor, +0x08 vfunc_2, +0x0c vfunc_3
+    void (*vfunc_4)(void* pSelf, u32 arg); // +0x10
 };
 
 void Savedata::SaveData::vfunc_8()
 {
-    void* pSector = *(void**)((u8*)this + 4);
+    void* pSector = m_pHeader;
     SectorVtbl* pVtbl = *(SectorVtbl**)pSector;
     pVtbl->vfunc_4(pSector, 0);
 }

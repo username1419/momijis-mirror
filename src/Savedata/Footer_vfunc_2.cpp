@@ -6,5 +6,5 @@
 
 void* Savedata::Footer::vfunc_2()
 {
-    return m_payload08;
+    return &m_payload;
 }

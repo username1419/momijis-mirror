@@ -9,37 +9,27 @@
 //
 // The container layout this reads is described in notes/savedata_pipeline.md.
 //
-// Lane: semantic. Every source form of this body compiles to retail's exact
-// instruction sequence plus one armcc-inserted `nop` between the `beq` that
-// takes the header and the `bcc` that skips the assertion (68 bytes, 4 over the
-// span); retail has those two conditional branches adjacent. Twenty-odd
-// spellings of the same three statements (braced, else, switch, goto, ?:, `>`
-// versus `>=`, signed and unsigned index) all emit that `nop`, so it is
-// compiler padding rather than a source shape, and no form fits the span.
+// Lane: semantic. The section fits the 64-byte span only because the body
+// hoists the sector-table base ahead of the branches; retail builds it after
+// the assertion. armcc also inserts a `nop` between the `beq` that takes the
+// header and the `blt` that skips the assertion, where retail has the two
+// conditional branches adjacent. Twenty-odd spellings of the same three
+// statements (braced, else, switch, goto, ?:, `>` versus `>=`, signed and
+// unsigned index) keep that `nop`, so it is compiler padding rather than a
+// source shape, and no spelling found reproduces retail's bytes.
 #include <nn/types.h>
 #include <gfl2/debug/Debug.h>
 #include <Savedata/SaveData.h>
 
-namespace
-{
-    // +0x4 holds the header object, +0x6a588 the table of 0x27 sector-object
-    // pointers indexed by slot. The shared SaveData header declares no layout,
-    // so both slots are read through a byte view of the container.
-    enum
-    {
-        kSectorCount       = 0x27,
-        kHeaderOffset      = 0x4,
-        kSectorTableOffset = 0x6a588,
-    };
-}
-
 void* Savedata::SaveData::GetSectorDescriptor(s32 index)
 {
-    u8* pSelf = (u8*)this;
-    void** pSectors = (void**)(pSelf + kSectorTableOffset);
+    // Hoisting the table base keeps the load and its scaled index in one
+    // instruction after the branches; the direct member access needs a third
+    // instruction there and no longer fits the 64-byte span.
+    void** pSectors = m_aSectors;
 
     if (index == kSectorCount)
-        return *(void**)(pSelf + kHeaderOffset);
+        return m_pHeader;
 
     if (index >= kSectorCount)
         gfl2::debug::GFLassertStop(NULL, 0, NULL);

@@ -12,15 +12,14 @@
 // duplicate vfunc_10's region.
 //
 // C++ equivalent:
-//   void SaveData::SetDirty() { m_bDirty68478 = 1; }   // shared tail of vfunc_10
-extern "C"
-{
-__asm void _ZN8Savedata8SaveData8SetDirtyEv()
+//   void SaveData::SetDirty() { m_bDirty = 1; }   // shared tail of vfunc_10
+#include <Savedata/SaveData.h>
+
+__asm void Savedata::SaveData::SetDirty()
 {
     IMPORT _ZN8Savedata8SaveData10ClearDirtyEv
     add r0, r0, #0x68000
     mov r1, #1
     add r0, r0, #0x11c
     b _ZN8Savedata8SaveData10ClearDirtyEv + 0x10
-}
 }
