@@ -1,5 +1,3 @@
 code_offset,name,thumb,size,kind
-0x0,__cxa_guard_acquire,0,8,veneer
-0x8,__cxa_guard_release,0,8,veneer
-0x10,gfl2::renderingengine::scenegraph::Inheritance::Generate,0,8,veneer
-0x598,nnroControlObject_,0,48,body
+0x0,cro_front,0,1432,body
+0x598,nnroControlObject_,0,180,body

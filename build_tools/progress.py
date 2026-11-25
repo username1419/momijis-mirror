@@ -18,7 +18,10 @@ with the lane, the asm/source kind and the owning source file, which is the row
 set a decomp.dev/objdiff report can be generated from.
 
 `--svg` writes the README progress chart (progress.svg by default): an overall
-exact/semantic/stub bar plus one coverage bar per 1 MB address bank.
+exact/semantic/stub bar plus one coverage bar per 1 MB address bank. It also
+writes the CRO chart next to it (`progress_cro.svg`), and `--cro-svg` writes
+that one alone: an overall CRO bar plus one coverage bar per RomFS module,
+excluding modules that still lack a function table.
 
 The remaining (stub) work queue can be broken down four ways: `--by bucket`
 (1 MB address ranges from 0x00100000), `--by namespace` (the top-level
@@ -40,8 +43,8 @@ address space.
 
 Usage:
     progress.py [--format text|csv|json] [--manifest [PATH]] [--no-source]
-                [--svg [PATH]] [--map PATH] [--by bucket|namespace|size|module]
-                [--top N] [--holes]
+                [--svg [PATH]] [--cro-svg [PATH]] [--map PATH]
+                [--by bucket|namespace|size|module] [--top N] [--holes]
 """
 import argparse
 import csv
@@ -133,6 +136,21 @@ MAP = next((p for p in (
 CRO_DATA_DIR = os.path.join(REPO, 'data', 'cro')
 CRO_BUILD_DIR = os.path.join(os.path.dirname(REPO), 'build', 'release', 'romfs')
 
+# The 32 identical SDK skeleton modules all export the same hand-written
+# nnroControlObject_ command dispatcher, ported once as an embedded-__asm TU and
+# reused verbatim. Register the port here so the chart keeps counting it even
+# when a regenerated functions.csv/ports.txt no longer carries the row. The
+# modules are listed by name because the port is shared, not per-module state.
+CRO_SHARED_DISPATCHER = 'nnroControlObject_'
+CRO_SHARED_DISPATCHER_MODULES = frozenset("""
+AnaiTest ArakiTest BattleDebug BattleFontTest CharaViewer DebugBattle
+DebugItemMake DebugKeyboard DebugNumInput DebugPokeMake DebugWordSet
+DrawUtilTextTest FontViewer FStudioDecoTest FukushimaTest HaradaTest ImageDBTest
+IshiguroTest IslandTest KawadaTest LayoutArcTest MenuFrameTest NakahiroTest
+ObataTest PeteTest PokeIconView PokeViewer RoTest SimpleAppTest SoundTest
+TakedaTest UIUnitTest
+""".split())
+
 # Image symbol table rows: "<name> 0x<addr> ARM Code <size> <obj>(<section>)".
 # Embedded-__asm ports are placed in .emb_text, which armlink types as "Data".
 # Local "Section" rows name the section instead of the symbol and are skipped.
@@ -157,6 +175,10 @@ def load_cro_modules():
         if code is None:
             continue
         ports, semantic = read_ports(os.path.join(base, 'ports.txt'))
+        if manifest['name'] in CRO_SHARED_DISPATCHER_MODULES:
+            # Hard-coded shared port: every skeleton module owns one copy of the
+            # same dispatcher, so register it even without a ports.txt row.
+            ports.setdefault(CRO_SHARED_DISPATCHER, CRO_SHARED_DISPATCHER)
         modules.append({
             'name': manifest['name'],
             'code_offset': code['offset'],
@@ -238,6 +260,34 @@ def analyse_cro(modules):
                 'module': module['name'],
             })
     return {'stats': stats, 'rows': rows, 'entries': entries}
+
+
+def cro_module_progress(modules):
+    """One dict per module with its countable rows and lane split.
+
+    `tabled` is False for a module whose code segment is still one raw span, so
+    the chart can show it as unanalysed instead of as 0% ported.
+    """
+    out = []
+    for module in modules:
+        rec = {'name': module['name'], 'code_size': module['code_size'],
+               'tabled': module['rows'] is not None, 'functions': 0,
+               'exact': 0, 'semantic': 0, 'stub': 0, 'bytes': 0}
+        if module['rows'] is not None:
+            for row in module['rows']:
+                if row['kind'] in ('folded', 'veneer'):
+                    continue
+                name = row['name']
+                rec['functions'] += 1
+                rec['bytes'] += row['size']
+                if name not in module['ports']:
+                    rec['stub'] += 1
+                elif name in module['semantic']:
+                    rec['semantic'] += 1
+                else:
+                    rec['exact'] += 1
+        out.append(rec)
+    return out
 
 
 def cro_problems(modules):
@@ -606,6 +656,138 @@ def write_svg(path, stats, banks):
         f.write('\n'.join(out) + '\n')
 
 
+def write_cro_svg(path, modules, stats):
+    """Write the CRO progress chart: overall bar plus one bar per module.
+
+    Modules without a function table have no countable rows yet; they are drawn
+    last with an empty track so the chart does not read them as 0% ported.
+    """
+    def num(n):
+        return f'{n:,}'
+
+    def pct(part, whole):
+        return 100.0 * part / whole if whole else 0.0
+
+    tabled = sorted((m for m in modules if m['tabled']), key=lambda m: m['name'])
+    untabled = sorted((m for m in modules if not m['tabled']), key=lambda m: m['name'])
+    shown = tabled + untabled
+
+    total = stats['functions']
+    exact_n, semantic_n = stats['exact'], stats['semantic']
+    done = exact_n + semantic_n
+    stub_n = total - done
+    byte_pct = pct(stats['exact_bytes'] + stats['semantic_bytes'], stats['bytes'])
+    code_mb = stats['code_bytes'] / 1e6
+
+    skeleton_n = sum(1 for m in modules
+                     if m['name'] in CRO_SHARED_DISPATCHER_MODULES)
+    note = (f'{skeleton_n} SDK skeleton modules share the ported '
+            f'{CRO_SHARED_DISPATCHER} dispatcher (one function each).'
+            if skeleton_n else '')
+
+    bar_x, bar_w = 36, 788
+    exact_w = bar_w * exact_n / total if total else 0.0
+    semantic_w = bar_w * semantic_n / total if total else 0.0
+    rule_y = 216 + (20 if note else 0)
+    row_y0, row_h = rule_y + 46, 22
+    height = row_y0 + row_h * len(shown) + 16
+
+    desc = (f'{num(stats["modules"])} RomFS CRO modules hold '
+            f'{code_mb:.2f} MB of code. Of the {num(total)} functions in the '
+            f'{len(tabled)} modules with a function table, {num(exact_n)} are '
+            f'ported to C++ byte-exact and {num(semantic_n)} are functionally '
+            f'matched; {num(stub_n)} remain. {len(untabled)} modules still have '
+            f'no function table.' +
+            (f' {skeleton_n} SDK skeleton modules share the ported '
+             f'{CRO_SHARED_DISPATCHER} dispatcher.' if skeleton_n else ''))
+
+    out = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="860" '
+        f'height="{height}" viewBox="0 0 860 {height}" role="img" '
+        'aria-labelledby="title desc">',
+        '  <title id="title">Momiji-S CRO module decompilation progress</title>',
+        f'  <desc id="desc">{desc}</desc>',
+        '',
+        SVG_STYLE,
+        f'  <rect class="bg" x="0" y="0" width="860" height="{height}"/>',
+        '',
+        '  <text class="title" x="36" y="42">CRO module progress</text>',
+        '  <text class="subtitle" x="36" y="64">Pokémon Ultra Sun v1.0 (USA) · '
+        f'{num(stats["modules"])} RomFS modules · {code_mb:.2f} MB of code · '
+        f'{len(tabled)} with a function table</text>',
+        '',
+        '  <defs>',
+        f'    <clipPath id="bar"><rect x="{bar_x}" y="92" width="{bar_w}" '
+        'height="46" rx="6"/></clipPath>',
+        '  </defs>',
+        '  <g clip-path="url(#bar)">',
+        f'    <rect class="exact" x="{bar_x}" y="92" width="{exact_w:.1f}" height="46"/>',
+        f'    <rect class="semantic" x="{bar_x + exact_w:.1f}" y="92" '
+        f'width="{semantic_w:.1f}" height="46"/>',
+        f'    <rect class="remaining" x="{bar_x + exact_w + semantic_w:.1f}" y="92" '
+        f'width="{bar_w - exact_w - semantic_w:.1f}" height="46"/>',
+        '  </g>',
+        '',
+        '  <g transform="translate(36,168)">',
+        '    <rect class="exact" x="0" y="-10" width="12" height="12" rx="2"/>',
+        f'    <text class="legend" x="20" y="1">C++ exact '
+        f'<tspan class="num">{num(exact_n)}</tspan> · '
+        f'{pct(exact_n, total):.1f}%</text>',
+        '    <rect class="semantic" x="204" y="-10" width="12" height="12" rx="2"/>',
+        f'    <text class="legend" x="224" y="1">C++ semantic '
+        f'<tspan class="num">{num(semantic_n)}</tspan> · '
+        f'{pct(semantic_n, total):.1f}%</text>',
+        '    <rect class="remaining" x="428" y="-10" width="12" height="12" rx="2"/>',
+        f'    <text class="legend" x="448" y="1">Not C++ '
+        f'<tspan class="num">{num(stub_n)}</tspan> · '
+        f'{pct(stub_n, total):.1f}%</text>',
+        '  </g>',
+        '',
+        f'  <text class="subtitle" x="36" y="196">{pct(done, total):.1f}% of '
+        f'CRO functions ported to C++, {byte_pct:.1f}% of bytes. Modules '
+        'without a function table are not counted.</text>',
+        '',
+        *([f'  <text class="subtitle" x="36" y="214">{note}</text>', '']
+          if note else []),
+        f'  <line class="rule" x1="36" y1="{rule_y}" x2="824" y2="{rule_y}"/>',
+        '',
+        f'  <text class="heading" x="36" y="{rule_y + 28}">C++ coverage by module</text>',
+        '',
+        '  <g>',
+    ]
+    for i, module in enumerate(shown):
+        y = row_y0 + row_h * i
+        ty = y + 11
+        out.append(f'    <text class="addr" x="36" y="{ty}">{module["name"]}</text>')
+        out.append(f'    <rect class="track" x="276" y="{y}" width="390" '
+                   'height="14" rx="3"/>')
+        if not module['tabled']:
+            out += [
+                f'    <text class="left" x="676" y="{ty}">no function table</text>',
+                f'    <text class="left" x="790" y="{ty}">'
+                f'{num(module["code_size"])} B</text>',
+                '',
+            ]
+            continue
+        count = module['functions']
+        share = pct(module['exact'], count)
+        sem_share = pct(module['semantic'], count)
+        out += [
+            f'    <rect class="exact" x="276" y="{y}" '
+            f'width="{390 * share / 100.0:.1f}" height="14" rx="3"/>',
+            f'    <rect class="semantic" x="{276 + 390 * share / 100.0:.1f}" '
+            f'y="{y}" width="{390 * sem_share / 100.0:.1f}" height="14" rx="3"/>',
+            f'    <text class="pct" x="676" y="{ty}">{share + sem_share:.1f}%</text>',
+            f'    <text class="left" x="726" y="{ty}">'
+            f'{num(module["exact"] + module["semantic"])}/{num(count)}</text>',
+            '',
+        ]
+    out += ['  </g>', '</svg>']
+
+    with open(path, 'w') as f:
+        f.write('\n'.join(out) + '\n')
+
+
 def print_breakdown(mode, table):
     title = {'bucket': 'remaining stubs by 1 MB address bucket',
              'namespace': 'remaining stubs by namespace',
@@ -677,7 +859,11 @@ def main():
     ap.add_argument('--svg', nargs='?', const='progress.svg', default=None,
                     metavar='PATH',
                     help='write the README progress chart (default '
-                         'progress.svg)')
+                         'progress.svg) and the CRO module chart beside it')
+    ap.add_argument('--cro-svg', nargs='?', const='progress_cro.svg',
+                    default=None, metavar='PATH',
+                    help='write the CRO module progress chart (default '
+                         'progress_cro.svg); implied by --svg')
     args = ap.parse_args()
 
     inventory = load_inventory()
@@ -806,6 +992,21 @@ def main():
         write_svg(path, stats,
                   bank_progress(inventory, exact, semantic, kinds))
         print(f'wrote {display_path(path)}', file=sys.stderr)
+
+    cro_svg = args.cro_svg
+    if cro_svg is None and args.svg:
+        root, ext = os.path.splitext(args.svg)
+        cro_svg = f'{root}_cro{ext}'
+    if cro_svg:
+        if not cro:
+            print('note: no CRO manifests under data/cro - '
+                  'CRO chart skipped', file=sys.stderr)
+        else:
+            path = (cro_svg if os.path.isabs(cro_svg)
+                    else os.path.join(REPO, cro_svg))
+            os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+            write_cro_svg(path, cro_module_progress(cro_modules), cro['stats'])
+            print(f'wrote {display_path(path)}', file=sys.stderr)
 
     extras = {}
     hole_ranges = []
