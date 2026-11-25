@@ -4,11 +4,11 @@
 // Field::MoveModel family), so it is one global function, not a class member.
 // It panics and never returns.
 //
-// Image symbol: _Z12OnUnresolvedv
+// Image symbol: OnUnresolved
 extern "C" void nndbgPanic();
 
 // The panic never returns, so retail tail-calls it without building a frame.
-void OnUnresolved()
+extern "C" void OnUnresolved()
 {
     nndbgPanic();
 }

@@ -5,7 +5,7 @@
 // nothing, so the slot is a bare return; it needs no `this` adjustment for that
 // reason and the whole body is the interworking return.
 //
-// Image symbol: _ZThn188_N4gfl215renderingengine10scenegraph8instance17ModelInstanceNode7PreDrawEv
+// Image symbol: _ZThn188_N4gfl215renderingengine10scenegraph8instance17ModelInstanceNode7PreDrawERNS0_8renderer11RenderStateE
 //
 // Lane: asm. `_ZThn188_` is a name only the compiler emits, as the +0xbc entry of
 // a secondary vtable; the primary copy is its own TU
@@ -17,7 +17,7 @@
 //   ModelInstanceNode::PreDraw() {}   // the secondary copy adjusts and returns
 extern "C"
 {
-__asm void _ZThn188_N4gfl215renderingengine10scenegraph8instance17ModelInstanceNode7PreDrawEv()
+__asm void _ZThn188_N4gfl215renderingengine10scenegraph8instance17ModelInstanceNode7PreDrawERNS0_8renderer11RenderStateE()
 {
     bx lr
 }
