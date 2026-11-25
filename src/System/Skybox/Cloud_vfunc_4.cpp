@@ -7,7 +7,7 @@
 // part to the draw context's position, flushes it through slot 0x1c with argument
 // 2 and clears +0x11; while +0x11 is clear it only positions and flushes it.
 //
-// Image symbol: _ZN6System6Skybox5Cloud7vfunc_4EPv
+// Image symbol: _ZN6System6Skybox5Cloud6UpdateEPv
 //
 // Lane: asm. The part is a `void**` in the header, so both dispatches are raw
 // vptr loads, and the inactive path is entered by a `beq` that leaves r0 holding
@@ -38,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN6System6Skybox5Cloud7vfunc_4EPv()
+__asm void _ZN6System6Skybox5Cloud6UpdateEPv()
 {
     IMPORT func_00429c50
     push {r4, r5, r6, lr}

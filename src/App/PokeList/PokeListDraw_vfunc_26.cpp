@@ -46,7 +46,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_26Ev()
+__asm void _ZN3App8PokeList12PokeListDraw12SetupButtonsEPN3app4tool13ButtonManagerE()
 {
     IMPORT func_002f2fa0
     IMPORT func_002f2ffc

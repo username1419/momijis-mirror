@@ -3,7 +3,7 @@
 // SetDepthFunc writes its byte into; the CTR back end feeds it straight back to
 // nngx when it revalidates the depth state.
 //
-// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject7vfunc_4Ev
+// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject12GetDepthFuncEv
 //
 // Lane: asm. Retail reads the full word at +0x08 (`ldr r0,[r0,#8]`) while
 // include/gfl2/gfx/DepthStencilStateObject.h declares that offset as a `u8`
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx23DepthStencilStateObject7vfunc_4Ev()
+__asm void _ZN4gfl23gfx23DepthStencilStateObject12GetDepthFuncEv()
 {
     ldr r0, [r0, #8]
     bx lr

@@ -5,7 +5,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel7vfunc_8Ev()
+__asm void _ZN7poke_3d5model9BaseModel25ChangeAnimationSmoothByIdEP11CtrHeapBasejjjj()
 {
     IMPORT func_0036a4f0
     push {r4, r5, r6, lr}

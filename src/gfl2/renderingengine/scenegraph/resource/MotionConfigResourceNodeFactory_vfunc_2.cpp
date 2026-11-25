@@ -6,15 +6,16 @@
 // The parameter path runs through the resource-manager lifetime counters at
 // 0x0066ed40/0x0066ed3c and the current-node global at 0x0066ed38.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory18CreateResourceNodeEv
 //
 // Lane: asm. Six GFL_ASSERT calls are compiled out into four-zeroed-argument
 // blocks closed by a `mov r0,r0` interworking barrier; no source form emits those
-// barriers. The pin also spells no parameters while the body reads r1/r2/r3, so a
-// C++ signature would mangle differently.
+// barriers. The symbol keeps the `Ev` parameter list even though the body reads
+// r1/r2/r3: slot 2 of this factory table is untyped in Ghidra
+// (`undefined CreateResourceNode(void)`), so no parameter list can be pinned.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_0032c0a0
     IMPORT func_00339364

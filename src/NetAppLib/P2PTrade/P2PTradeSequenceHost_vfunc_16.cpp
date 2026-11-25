@@ -11,7 +11,7 @@
 // gated by +0x12f0 and a listener, calls listener slot +0x30 once and clears the
 // flag.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost8vfunc_16Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost18UpdateTradeConfirmEP24P2PTradeResponseListener
 //
 // Lane: asm. The listener arrives in r1 although the pinned symbol mangles no
 // parameters, and the flag bytes are reached through two different base registers
@@ -65,7 +65,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost8vfunc_16Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost18UpdateTradeConfirmEP24P2PTradeResponseListener()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib3P2P20P2pConnectionManagerEE11GetInstanceEv
     IMPORT func_003e856c

@@ -12,7 +12,7 @@
 // Retail span 0x004b8000..0x004b801c (28 bytes).
 extern "C"
 {
-__asm void _ZN4gfl29animation18JointAnimationSlot7vfunc_2Ev()
+__asm void _ZN4gfl29animation18JointAnimationSlot15IsResourceValidEv()
 {
     ldr r0, [r0, #44]
     cmp r0, #0

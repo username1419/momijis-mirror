@@ -5,7 +5,7 @@
 // 10, then hands 0x00402224 a four-word request built from heap 5, the caller's first
 // argument and that manager.
 //
-// Image symbol: _ZN8NetEvent15BattleVideoCall5Event7vfunc_3Ev
+// Image symbol: _ZN8NetEvent15BattleVideoCall5Event5StartEPv
 //
 // Embedded asm: the request block is assembled on the stack in retail's store order
 // around a `bl` and read back through `mov r0, sp`, a shape C++ only produces with a
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent15BattleVideoCall5Event7vfunc_3Ev()
+__asm void _ZN8NetEvent15BattleVideoCall5Event5StartEPv()
 {
     IMPORT func_003bcd94
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

@@ -4,7 +4,7 @@
 // at has a zero at +0x10, which the opening events read as "no script is running
 // yet".
 //
-// Image symbol: _ZN5Field14EventGameStart14EventFirstBase7vfunc_2Ev
+// Image symbol: _ZN5Field14EventGameStart14EventFirstBase7IsReadyEPv
 //
 // Lane: asm. The pin spells `Ev` while retail reads the event argument from r1
 // (the header declares vfunc_2(void*), which would mangle differently); a
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field14EventGameStart14EventFirstBase7vfunc_2Ev()
+__asm void _ZN5Field14EventGameStart14EventFirstBase7IsReadyEPv()
 {
     ldr	r0, [r1, #20]
     ldr	r0, [r0, #16]

@@ -3,7 +3,7 @@
 // cached flag sits at +0x4 and the mount failure bit is inverted into the flag word at +0x8.
 // Returns 0 when the archive was already mounted.
 //
-// Image symbol: _ZN5imgdb21TwlNandArchiveMounter9vfunc_2_2Ev
+// Image symbol: _ZN5imgdb21TwlNandArchiveMounter7Mount_2Ev
 //
 // Lane: asm. The base-view entry point adjusts the object pointer (`sub r4, r0, #4`) and its
 // literal pool holds the unmapped word 0x567890ac beside the config pointer 0x0069ce54, a pool
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21TwlNandArchiveMounter9vfunc_2_2Ev()
+__asm void _ZN5imgdb21TwlNandArchiveMounter7Mount_2Ev()
 {
     IMPORT func_001689fc
     push     {r4, lr}

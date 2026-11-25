@@ -9,7 +9,7 @@
 // written and never read. A failing result throws through
 // nn::err::CTR::ThrowFatalErrAll; an unmounted archive returns 0 in r0:r1.
 //
-// Image symbol: _ZN5imgdb21CtrNandArchiveMounter9vfunc_5_2Ev
+// Image symbol: _ZN5imgdb21CtrNandArchiveMounter14GetTotalSize_2Ev
 //
 // Lane: asm. The mount check is dispatched as two separate `blx` through vtable
 // slot 4, and the product is built as a umull plus two mla over r5/r6 while the
@@ -34,7 +34,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21CtrNandArchiveMounter9vfunc_5_2Ev()
+__asm void _ZN5imgdb21CtrNandArchiveMounter14GetTotalSize_2Ev()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT func_00168eec

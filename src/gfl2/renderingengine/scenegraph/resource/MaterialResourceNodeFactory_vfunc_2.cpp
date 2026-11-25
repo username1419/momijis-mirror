@@ -14,17 +14,19 @@
 // func_0032c0a0 before it is returned. The same body is shared by the other
 // node factories, so a change here is a change to all of them.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory18CreateResourceNodeEv
 //
 // Lane: asm. Five argument-setup blocks in it are compiled-out GFLassert calls
 // (`mov r3,#0; mov r2,r3; mov r1,r3; mov r0,r3; mov r0,r0`, the `mov r0,r0`
 // barrier documenting the missing call), and the type dispatch is a binary
 // compare chain whose constants armcc builds from the packed pool words with
-// `sub`/`subs`/`adds` sequences no source form produces. The `Ev` pin also has
-// no parameters although the body reads r1 (the heap) and r2/r3.
+// `sub`/`subs`/`adds` sequences no source form produces. The symbol keeps the
+// `Ev` parameter list even though the body reads r1 (the heap) and r2/r3: slot 2
+// of this factory table is untyped in Ghidra (`undefined CreateResourceNode(void)`),
+// so no parameter list can be pinned for it.
 //
 // C++ equivalent:
-//   MaterialResourceNode* MaterialResourceNodeFactory::vfunc_2(
+//   MaterialResourceNode* MaterialResourceNodeFactory::CreateResourceNode(
 //       void* pHeap, const char* pName, const void* pRequest, u32 arg)
 //   {
 //       if (pHeap == NULL)      // GFLassert, compiled out
@@ -35,7 +37,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_0032c0a0
     IMPORT func_00338520

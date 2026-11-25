@@ -3,7 +3,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System21ApplicationSystemBase8vfunc_12Ev()
+__asm void _ZN9NetAppLib6System21ApplicationSystemBase7EndLoadEv()
 {
     bx lr
 }

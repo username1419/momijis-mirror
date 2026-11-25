@@ -21,8 +21,11 @@ class AnimationResourceNodeFactory
 {
 public:
     virtual ~AnimationResourceNodeFactory();     // +0x00 0x0033b988 _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory7vfunc_0Ev
-    virtual void CreateResourceNode(IGLAllocator * param_1, void * param_2, u8); // +0x08 0x0033b77c _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory7vfunc_2Ev
-    virtual void vfunc_3(void);                  // +0x0c 0x0033b8d8 _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory7vfunc_3Ev
+
+    // The image pins the empty +0x00 slot body under the slot spelling.
+    void vfunc_0();
+    virtual void CreateResourceNode(IGLAllocator * param_1, void * param_2, u8); // +0x08 0x0033b77c _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory18CreateResourceNodeEP12IGLAllocatorPvi
+    virtual void vfunc_3(void);                  // +0x0c 0x0033b8d8 _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory13IsFactoryTypeEijj
     virtual void vfunc_4();                      // +0x10 0x00338280 _ZN4gfl215renderingengine10scenegraph8resource20IResourceNodeFactory7vfunc_4EPv
     virtual void vfunc_5();                      // +0x14 0x004b0934 _ZN4gfl215renderingengine10scenegraph8resource20IResourceNodeFactory7vfunc_5Ev
 

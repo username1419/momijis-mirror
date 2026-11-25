@@ -5,7 +5,7 @@
 // nothing when that object is NULL. The flag is shifted and ORed in without a
 // mask, so the bits of r1 above bit 0 land in the neighbouring bits of the byte.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_23Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel16SetUpdateEnableBEh
 //
 // Lane: asm. The pinned symbol declares no parameters, so the flag the body reads
 // from r1 has no declaration to come from; it exists only because callers reach
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_23Ev()
+__asm void _ZN7poke_3d5model9BaseModel16SetUpdateEnableBEh()
 {
     ldr r0, [r0, #32]
     cmp r0, #0

@@ -6,7 +6,7 @@
 // the event's own card block (+0x252) before starting the next process. It runs
 // once per frame and reports whether the event is still running.
 //
-// Image symbol: _ZN3app5event24FinderStudioCaptureEvent7vfunc_4Ev
+// Image symbol: _ZN3app5event24FinderStudioCaptureEvent6UpdateEPv
 //
 // Lane: asm, register allocation. The C++ body was written out and compiled: it
 // reproduces retail's instruction sequence - the three-way dispatch, the two
@@ -19,13 +19,13 @@
 // puts the constants in r7/r8/r9 and the pointer in sl. The section came out 388
 // bytes against retail's 396 for that reason. Declaring the pointer locals in
 // source order, dropping the hoists and reordering them were all tried; this is
-// the register-allocation blocker of notes/asm_to_cpp.md. The pin is also
-// arity-`Ev` while retail reads r1.
+// the register-allocation blocker of notes/asm_to_cpp.md. The body reads the
+// event argument from r1 (`mov r5,r1`), so the slot is Update(void* pArg).
 #include <app/event/FinderStudioCaptureEvent.h>
 
 extern "C"
 {
-__asm void _ZN3app5event24FinderStudioCaptureEvent7vfunc_4Ev()
+__asm void _ZN3app5event24FinderStudioCaptureEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     IMPORT func_004328b0

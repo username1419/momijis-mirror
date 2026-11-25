@@ -4,7 +4,7 @@
 // `this` and returns the class' static Inheritance record, whose address is the
 // word after the `bx lr`.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource19TextureResourceNode7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource19TextureResourceNode14GetInheritanceEv
 //
 // Lane: asm. The `_ZThn8_` name is a pointer-adjustor thunk, which C++ only gets
 // as a compiler-generated companion of a normal definition placed in that class'
@@ -16,7 +16,7 @@
 //   Inheritance* TextureResourceNode::vfunc_2() { return &mStaticInheritance; }
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource19TextureResourceNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource19TextureResourceNode14GetInheritanceEv()
 {
     ldr r0, [pc]
     bx lr

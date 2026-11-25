@@ -11,7 +11,7 @@
 // Retail span 0x0033efa0..0x0033f028 (136 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath23ClearRenderTargetOverrideEv()
+__asm void _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath25ClearRenderTargetOverrideEv()
 {
     IMPORT func_00353f18
     push {r4, r5, r6, r7, lr}

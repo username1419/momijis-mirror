@@ -5,7 +5,7 @@
 // through _ZdlPv. The +0x14 companion slot (0x00469b0c) is the plain `b` thunk that
 // reaches this body after adjusting `this`.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerView7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerViewD0Ev
 //
 // Embedded asm: a deleting destructor of a secondary base is emitted by armcc from the
 // class hierarchy, never from a C++ definition (a C++ ~Class() would also emit a D0 for
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerView7vfunc_6Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerViewD0Ev()
 {
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev
     IMPORT _ZdlPv

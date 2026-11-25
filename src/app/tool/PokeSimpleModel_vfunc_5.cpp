@@ -73,7 +73,7 @@
 // Retail span 0x002f81f8..0x002f8524 (812 bytes, the last 8 the float literals).
 extern "C"
 {
-__asm void _ZN3app4tool15PokeSimpleModel7vfunc_5Ev()
+__asm void _ZN3app4tool15PokeSimpleModel6UpdateEv()
 {
     IMPORT func_00443650
     IMPORT func_00447db4

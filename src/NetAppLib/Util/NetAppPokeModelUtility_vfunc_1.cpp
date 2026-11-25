@@ -5,7 +5,7 @@
 // assert block guards (with the four zero arguments a compiled-out GFL_ASSERT
 // leaves behind), then frees the object through operator delete.
 //
-// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtility7vfunc_1Ev
+// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtilityD0Ev
 //
 // C++ equivalent: `delete this;` with the vptr store and the guarded release
 // keep in front of it.
@@ -16,7 +16,7 @@
 // (notes/asm_to_cpp.md, "Destructors and ctors").
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtility7vfunc_1Ev()
+__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtilityD0Ev()
 {
     IMPORT _ZdlPv
     push {r4, lr}

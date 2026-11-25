@@ -4,7 +4,7 @@
 // the first call behind __cxa_guard_acquire and then copied into the caller's
 // return slot.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource19GfBinaryMdlDataPack7vfunc_5Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource19GfBinaryMdlDataPack10GetDataTagEj
 //
 // Lane: asm. Retail keeps the guard word and the tag in the raw data tail at
 // 0x0066efe8 and 0x0066efe8+8, which the load words in the pool prove; a
@@ -17,7 +17,7 @@
 //   { static ExtendedDataTag sTag("mdlp"); return sTag; }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource19GfBinaryMdlDataPack7vfunc_5Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource19GfBinaryMdlDataPack10GetDataTagEj()
 {
     IMPORT __cxa_guard_acquire
     push {r4, r5, r6, lr}

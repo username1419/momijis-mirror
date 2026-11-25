@@ -6,7 +6,7 @@
 // +0x28 and a pointer to this object's +0x30 at its +0x34, and the state word at
 // +0x08 is cleared.
 //
-// Image symbol: _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent5StartEv
 //
 // Lane: asm. The class has no header, so the +0x2c/+0x28/+0x30/+0x34 slots have
 // no names; the answer is also reloaded from +0x2c (`ldr r0, [r4, #44]`) instead
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent5StartEv()
 {
     IMPORT func_00404f34
     push {r4, lr}

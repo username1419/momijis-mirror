@@ -8,7 +8,7 @@
 // advances; state 2 reports done once the byte at +0x40 is not 1, after
 // func_00415be4 and func_00408a38 have run.
 //
-// Image symbol: _ZN7gflnet23p2p4proc24P2pDisconnectionWireless7vfunc_6Ev
+// Image symbol: _ZN7gflnet23p2p4proc24P2pDisconnectionWireless8FinalizeEPN4gfl24proc7ManagerE
 //
 // Embedded asm: the three states are retail's own `cmp`/`beq` chain with the
 // singleton loaded from the pool, and each state falls into one shared epilogue that
@@ -17,7 +17,7 @@
 // C++ shape: switch on m_state (+0x4) over the three steps above, false by default.
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc24P2pDisconnectionWireless7vfunc_6Ev()
+__asm void _ZN7gflnet23p2p4proc24P2pDisconnectionWireless8FinalizeEPN4gfl24proc7ManagerE()
 {
     IMPORT func_00408a38
     IMPORT func_00408c40

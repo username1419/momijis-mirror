@@ -18,9 +18,9 @@ class NetworkBattleEvent
 public:
     virtual ~NetworkBattleEvent();               // +0x00 0x004363f0 _ZN8NetEvent13NetworkBattle18NetworkBattleEventD1Ev
     virtual bool vfunc_2(void);                  // +0x08 0x00435b44 _ZN8NetEvent13NetworkBattle18NetworkBattleEvent7vfunc_2Ev
-    virtual void vfunc_3(void);                  // +0x0c 0x00435f08 _ZN8NetEvent13NetworkBattle18NetworkBattleEvent7vfunc_3Ev
-    virtual void vfunc_4(void);                  // +0x10 0x00435f4c _ZN8NetEvent13NetworkBattle18NetworkBattleEvent7vfunc_4Ev
-    virtual void vfunc_5(void);                  // +0x14 0x0014d7a4 _ZN8NetEvent13NetworkBattle18NetworkBattleEvent7vfunc_5Ev
+    virtual void vfunc_3(void);                  // +0x0c 0x00435f08 _ZN8NetEvent13NetworkBattle18NetworkBattleEvent5StartEv
+    virtual void vfunc_4(void);                  // +0x10 0x00435f4c _ZN8NetEvent13NetworkBattle18NetworkBattleEvent6UpdateEPv
+    virtual void vfunc_5(void);                  // +0x14 0x0014d7a4 _ZN8NetEvent13NetworkBattle18NetworkBattleEvent6FinishEv
                                                  // +0x18 vfunc_6 is GameSys::GameEvent's
 
 private:

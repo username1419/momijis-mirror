@@ -7,15 +7,15 @@
 // lifetime counters at 0x0066ed40/0x0066ed3c and the current-node global at
 // 0x0066ed38.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource23MeshResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource23MeshResourceNodeFactory18CreateResourceNodeEP12IGLAllocatorPvi
 //
 // Lane: asm. Six GFL_ASSERT calls are compiled out into four-zeroed-argument
 // blocks closed by a `mov r0,r0` interworking barrier; no source form emits those
-// barriers. The pin also spells no parameters while the body reads r1/r2/r3, so a
-// C++ signature would mangle differently.
+// barriers. The symbol spells CreateResourceNode(IGLAllocator*, void*, s32), which
+// is what the body reads: r1 the allocator, r2 the request and r3 the size.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource23MeshResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource23MeshResourceNodeFactory18CreateResourceNodeEP12IGLAllocatorPvi()
 {
     IMPORT func_00336854
     IMPORT func_0033633c

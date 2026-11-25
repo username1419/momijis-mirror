@@ -5,7 +5,7 @@
 // deleting destructor. The accessor has no members and no bases to tear down, so
 // the whole slot is a tail call into operator delete with the incoming this.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor117vfunc_1Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor11D0Ev
 //
 // Lane: asm. It is a deleting destructor (D0) written the way armcc writes one
 // for a class with an empty destructor: nothing but the tail call. C++ spells it
@@ -15,7 +15,7 @@
 // so the tail call can only be spelled as assembly.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor117vfunc_1Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor11D0Ev()
 {
     IMPORT _ZdlPv
     b _ZdlPv

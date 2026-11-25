@@ -18,7 +18,7 @@
 // Retail span 0x0033f028..0x0033f098 (112 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath7ExecuteEv()
+__asm void _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath7ExecuteEPv()
 {
     IMPORT func_0033cbc4
     IMPORT func_0033eb6c

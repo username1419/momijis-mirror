@@ -4,7 +4,7 @@
 // otherwise the client at +0x20 is handed the result through its own slot
 // +0x14.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_8Ev
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence15OnConnectResultEjjjj
 //
 // Lane: asm. The pin spells the slot with no parameters, but the first
 // instruction reads the caller's stacked argument (`ldr r1, [sp]`, the fifth
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_8Ev()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence15OnConnectResultEjjjj()
 {
     ldr r1, [sp]
     cmp r1, #0

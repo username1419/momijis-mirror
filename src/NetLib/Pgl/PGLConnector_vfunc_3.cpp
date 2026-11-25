@@ -5,7 +5,7 @@
 // +0xb50 is set, tears down the session at +0xb5c (two teardown calls and one
 // heap free) and clears the flag. The object itself is returned.
 //
-// Image symbol: _ZN6NetLib3Pgl12PGLConnector7vfunc_3Ev
+// Image symbol: _ZN6NetLib3Pgl12PGLConnectorD1Ev
 //
 // Lane: asm. The two vptr stores are fixed literals taken from one pool word
 // (0x0064b480) and land as a single `strd`, which C++ cannot write: it stores
@@ -31,7 +31,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib3Pgl12PGLConnector7vfunc_3Ev()
+__asm void _ZN6NetLib3Pgl12PGLConnectorD1Ev()
 {
     IMPORT func_0035fd50
     IMPORT func_003f803c

@@ -5,7 +5,7 @@
 // +0x60 is the first argument, the layout is taken from the object at +0xa4
 // (+0x2c), and the call carries 0x80 and 0 in its two stack words.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView8vfunc_14Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView4DrawEi
 //
 // Lane: asm. The callee takes six arguments, two of them pushed by `strd r2, [sp]`,
 // and the layout comes from `*(+0xa4) + 0x2c`; JoinFestaAlertLowerView.h models no
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView8vfunc_14Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView4DrawEi()
 {
     IMPORT func_00318c54 // AddDrawableLytWkForOneFrame
     push {r4, r5, lr}

@@ -11,7 +11,7 @@
 // JoinFestaPlayerListLowerViewBase::vfunc_5, the base's complete destructor, with
 // the same `this`.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerViewD1Ev
 //
 // Lane: asm. Destructor: it stores fixed vptr literals (0x0064d920 and the three
 // secondary tables derived from it) before any member teardown. A C++ destructor
@@ -40,7 +40,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_5Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerViewD1Ev()
 {
     IMPORT func_002ee5a8
     IMPORT func_002f2c60

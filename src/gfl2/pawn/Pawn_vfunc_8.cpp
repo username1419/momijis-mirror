@@ -9,7 +9,7 @@
 // wanted value. A status of 0 or 12 finishes; otherwise one pending retry at
 // +0x84 is consumed before the loop reads again.
 //
-// Image symbol: _ZN4gfl24pawn4Pawn7vfunc_8Ev
+// Image symbol: _ZN4gfl24pawn4Pawn4StepEv
 //
 // Lane: asm. gfl2::pawn::Pawn has no header under include/, so neither the slot
 // nor the +0x84/+0x88/+0x8a stream fields can be declared as C++ members; the
@@ -40,7 +40,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl24pawn4Pawn7vfunc_8Ev()
+__asm void _ZN4gfl24pawn4Pawn4StepEv()
 {
     IMPORT func_0053bbd8
     push {r4, lr}

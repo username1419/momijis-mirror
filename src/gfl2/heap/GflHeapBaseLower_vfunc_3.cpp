@@ -5,7 +5,7 @@
 // doSomethingInCriticalSection slot of gfl2::heap::CTRExpHeap, without reading or
 // writing any state of its own.
 //
-// Image symbol: _ZN4gfl24heap16GflHeapBaseLower7vfunc_3Ev
+// Image symbol: _ZN4gfl24heap16GflHeapBaseLower28doSomethingInCriticalSectionEv
 //
 // Lane: asm. The wrapped heap is only forward-declared in
 // include/gfl2/heap/GflHeapBaseLower.h (`CTRExpHeap* m_unk1c`) and
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl24heap16GflHeapBaseLower7vfunc_3Ev()
+__asm void _ZN4gfl24heap16GflHeapBaseLower28doSomethingInCriticalSectionEv()
 {
     ldr r0, [r0, #0x1c]
     ldr r1, [r0]

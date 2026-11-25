@@ -4,7 +4,7 @@
 // Draw slot 0x58: ends the poke-icon tool when one is running. Reports false
 // while the tool refuses to end, so the frame keeps the view alive.
 //
-// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw8vfunc_22Ev
+// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw7EndFuncEv
 //
 // Lane: asm. Two early `return true` paths: armcc predicates the two NULL checks
 // into `ldrne`/`cmpne`/`moveq` and shares the exit, while retail keeps two
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList18PokeListSimpleDraw8vfunc_22Ev()
+__asm void _ZN3App8PokeList18PokeListSimpleDraw7EndFuncEv()
 {
     IMPORT func_002f6e10
     IMPORT func_002e004c

@@ -5,7 +5,7 @@
 // of its own, so the body is the bare tail branch into
 // NetApplicationViewBase::~NetApplicationViewBase.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperView7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperViewD1Ev
 //
 // Lane: asm. The override is the class's complete destructor but is pinned under
 // a `vfunc_5` name: the same body written as `~JoinFestaAttractionInfoUpperView`
@@ -16,7 +16,7 @@
 //   ~JoinFestaAttractionInfoUpperView() {}   // +0x14; the base destructor is the only call
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperView7vfunc_5Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperViewD1Ev()
 {
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev
     b _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev

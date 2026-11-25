@@ -4,7 +4,7 @@
 // PokeListDrawListener slot 5 for the listener subobject at +0x18: raises the
 // flag at +0xc0 of the object the frame holds at +0x40.
 //
-// Image symbol: _ZThn24_N3App8PokeList17PokeListBaseFrame8vfunc_17Ev
+// Image symbol: _ZThn24_N3App8PokeList17PokeListBaseFrame7VFunc17Ev
 //
 // Lane: asm. `_ZThn24_` pointer-adjustor thunk: `this` is the primary object
 // minus 24 bytes, so naming a member would emit the wrong address.
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZThn24_N3App8PokeList17PokeListBaseFrame8vfunc_17Ev()
+__asm void _ZThn24_N3App8PokeList17PokeListBaseFrame7VFunc17Ev()
 {
     ldr r0, [r0, #24]
     mov r1, #1

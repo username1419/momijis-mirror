@@ -5,7 +5,7 @@
 // 16-bit value at +0x5c of the object held at frame +0x40 into +0xe8 of the
 // view at frame +0x30, then asks the frame's helper at +0x68 for action 5.
 //
-// Image symbol: _ZN3App8PokeList13PokeListFrame8vfunc2_1Ev
+// Image symbol: _ZN3App8PokeList13PokeListFrame8vfunc2_1Ei
 //
 // Lane: asm. `this` is the +0x18 subobject (retail subtracts 24), and the pin
 // declares no parameter although the body tests r1 against 3.
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList13PokeListFrame8vfunc2_1Ev()
+__asm void _ZN3App8PokeList13PokeListFrame8vfunc2_1Ei()
 {
     IMPORT func_002e7f1c
     push {r4, lr}

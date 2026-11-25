@@ -7,7 +7,7 @@
 // separate retail function row, so this TU holds only the thunk's head and adds
 // nothing after the call.
 //
-// Image symbol: _ZThn24_N8NetEvent12NetEventBase7vfunc_0Ev
+// Image symbol: _ZThn24_N8NetEvent12NetEventBase6VFunc0Ev
 //
 // Lane: asm. The thunk has no epilogue of its own: `push {r4, lr}`, `sub r4, r0,
 // #24` and the `bl` to SingletonAccessor<GameSys::GameManager>::GetInstance, whose
@@ -24,7 +24,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn24_N8NetEvent12NetEventBase7vfunc_0Ev()
+__asm void _ZThn24_N8NetEvent12NetEventBase6VFunc0Ev()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     push {r4, lr}

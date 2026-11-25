@@ -7,7 +7,7 @@
 // the word at [sp], which on entry is the caller's return address, so it is taken
 // on every real call.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence8vfunc3_0Ev
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence26OnConnectResult_ValidationEjjjj
 //
 // Lane: asm. The body opens with the `sub r0, r0, #28` adjustment for the +0x1c
 // sub-object and tests the caller's return address, which no C++ statement can
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence8vfunc3_0Ev()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence26OnConnectResult_ValidationEjjjj()
 {
     ldr r1, [sp]
     sub r0, r0, #28

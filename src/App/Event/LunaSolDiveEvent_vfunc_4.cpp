@@ -6,7 +6,7 @@
 // sub-mode at +0x8 of the object at +0x18 selects, stores the helper result at +0x14 and moves to 3;
 // state 3 pops the BGM request and reports the event finished.
 //
-// Image symbol: _ZN3App5Event16LunaSolDiveEvent7vfunc_4Ev
+// Image symbol: _ZN3App5Event16LunaSolDiveEvent6UpdateEPv
 //
 // Embedded asm: each sub-mode writes its id from the literal pool and its three floats with a
 // `vstmia` pair over one shared tail, a constant schedule C++ does not produce from a switch.
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event16LunaSolDiveEvent7vfunc_4Ev()
+__asm void _ZN3App5Event16LunaSolDiveEvent6UpdateEPv()
 {
     IMPORT func_003b9ce4
     IMPORT func_003be15c

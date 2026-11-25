@@ -5,7 +5,7 @@
 // correction against the move-code state and writes the result back through
 // 0x00429c50.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_19Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel10UpdateWalkEv
 //
 // Lane: assembly, register allocation. The body carries three hand-placed
 // `mov r0,r0` barriers with `DCD 0xe320f000` ARM nops around the assert stubs, a
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_19Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel10UpdateWalkEv()
 {
     IMPORT __aeabi_uidivmod
     IMPORT __aeabi_vec_ctor_nocookie_nodtor

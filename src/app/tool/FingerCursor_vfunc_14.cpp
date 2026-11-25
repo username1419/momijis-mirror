@@ -4,7 +4,7 @@
 // the view's rendering manager and the caller's display number go to the
 // layout-work queue with material type 0 and the stored drawable kind (+0x84).
 //
-// Image symbol: _ZN3app4tool12FingerCursor8vfunc_14Ev
+// Image symbol: _ZN3app4tool12FingerCursor4DrawEi
 //
 // Lane: asm. The pin spells the slot no-argument although retail reads the display
 // number in r1, and the argument schedule is only reachable through a member call
@@ -15,7 +15,7 @@
 // callee app::util::G2DUtil::AddDrawableLytWkForOneFrame has no header here.
 extern "C"
 {
-__asm void _ZN3app4tool12FingerCursor8vfunc_14Ev()
+__asm void _ZN3app4tool12FingerCursor4DrawEi()
 {
     IMPORT func_00318c54
     push {r4, r5, lr}

@@ -4,7 +4,7 @@
 // +0x6c and the party data of the event argument, compares party levels, evolves,
 // awards gold and loads the kawaigari param dll before it reports back.
 //
-// Image symbol: _ZN5Field17EventBattleReturn7vfunc_4Ev
+// Image symbol: _ZN5Field17EventBattleReturn6UpdateEPv
 //
 // Lane: asm. The pin spells `Ev`, but the body reads the event argument from r1
 // (`mov r9, r1`, `ldr r7, [r1, #36]`), so a C++ definition would need a parameter
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field17EventBattleReturn7vfunc_4Ev()
+__asm void _ZN5Field17EventBattleReturn6UpdateEPv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT func_004aff40

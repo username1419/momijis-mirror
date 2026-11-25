@@ -5,7 +5,7 @@
 // DeviceImplementerForVectorDevice's, whose body is a bare return, so nothing of
 // CTR_Stick's own is released.
 //
-// Image symbol: _ZN4gfl22ui9CTR_Stick7vfunc_0Ev
+// Image symbol: _ZN4gfl22ui9CTR_StickD1Ev
 //
 // Embedded asm: the slot is a fixed `b` into the base class's destructor symbol,
 // which armcc does not emit for a derived destructor body.
@@ -13,7 +13,7 @@
 // C++: CTR_Stick::~CTR_Stick() { }  // complete-object slot
 extern "C"
 {
-__asm void _ZN4gfl22ui9CTR_Stick7vfunc_0Ev()
+__asm void _ZN4gfl22ui9CTR_StickD1Ev()
 {
     IMPORT _ZN4gfl22ui32DeviceImplementerForVectorDeviceD1Ev
     b _ZN4gfl22ui32DeviceImplementerForVectorDeviceD1Ev

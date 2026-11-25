@@ -8,7 +8,7 @@
 // 3, and state 3 removes the listener and the app heap from the manager and
 // answers 1. Any other state answers 0.
 //
-// Image symbol: _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence8vfunc_10Ev
+// Image symbol: _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence12UpdateCancelEv
 //
 // Lane: asm. Retail pads every call with `nop` fillers and keeps the state in a
 // register across the BossManager::GetInstance call, and NetAppLib/GlobalAttraction
@@ -43,7 +43,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence8vfunc_10Ev()
+__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence12UpdateCancelEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet24boss11BossManagerEE11GetInstanceEv
     IMPORT func_0041bf9c // CancelImmidiateTask

@@ -8,7 +8,7 @@
 // Retail span 0x004b3934..0x004b3974 (64 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_9Ev()
+__asm void _ZN4gfl22fs4ver615ArcFileAccessor23GetOffsetFromArchiveTopEti()
 {
     IMPORT func_004b3b3c
     IMPORT func_004b3a64

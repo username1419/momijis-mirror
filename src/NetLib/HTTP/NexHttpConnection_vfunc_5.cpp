@@ -13,7 +13,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib4HTTP17NexHttpConnection7vfunc_5Ev()
+__asm void _ZN6NetLib4HTTP17NexHttpConnection10AppendDataEPvi()
 {
     IMPORT func_00192234
     IMPORT func_0019220c

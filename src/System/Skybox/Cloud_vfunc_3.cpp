@@ -6,7 +6,7 @@
 // both entries of the pointer array at +0x20 are released through slot 0x04, each
 // slot being cleared as it is released.
 //
-// Image symbol: _ZN6System6Skybox5Cloud7vfunc_3Ev
+// Image symbol: _ZN6System6Skybox5Cloud7ReleaseEv
 //
 // Lane: asm. The header models the three lists as `void**`, so the released
 // objects have no declared type to call a virtual through: the body loads each
@@ -42,7 +42,7 @@
 
 extern "C"
 {
-__asm void _ZN6System6Skybox5Cloud7vfunc_3Ev()
+__asm void _ZN6System6Skybox5Cloud7ReleaseEv()
 {
     push {r4, r5, r6, lr}
     mov r5, r0

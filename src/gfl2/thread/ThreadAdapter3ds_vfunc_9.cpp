@@ -4,7 +4,7 @@
 // 1000 into the tick unit nn::os::Thread::SleepImpl takes and passed as a 64-bit
 // TimeSpan.
 //
-// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds7vfunc_9Ev
+// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds17SleepMicrosecondsEj
 //
 // Lane: asm, arity. The delay arrives in r1, while the pin is the no-parameter
 // `...7vfunc_9Ev`; declaring the parameter in C++ renames the symbol and breaks
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl26thread16ThreadAdapter3ds7vfunc_9Ev()
+__asm void _ZN4gfl26thread16ThreadAdapter3ds17SleepMicrosecondsEj()
 {
     IMPORT _ZN2nn2os6Thread9SleepImplENS_3fnd8TimeSpanE
     mov ip, #1000

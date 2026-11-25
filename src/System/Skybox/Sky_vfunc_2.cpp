@@ -5,7 +5,7 @@
 // each created handle through the object's pointer slots at +0x18/+0x1c/+0x20,
 // and finally enables the part.
 //
-// Image symbol: _ZN6System6Skybox3Sky7vfunc_2EPv
+// Image symbol: _ZN6System6Skybox3Sky6CreateEPv
 //
 // Lane: asm, unsplit neighbour. Retail ends by falling through into the shared
 // "set enabled" helper at 0x003ff384 rather than branching to it: the tail is
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN6System6Skybox3Sky7vfunc_2EPv()
+__asm void _ZN6System6Skybox3Sky6CreateEPv()
 {
     IMPORT func_003feed0
     IMPORT func_003fef2c

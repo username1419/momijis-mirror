@@ -6,7 +6,7 @@
 // then rolls the contact state at +0x314..+0x33c forward and mirrors the previous
 // contact id at +0x31c unless it is the 0xffff "none" marker.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_28Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel23RestorePositionFromNodeEv
 //
 // Lane: register allocation and store merging. The pin's arity is right (only
 // `this` is read), and three spellings of the body - `if ((m_dwC8 & 4) != 0)
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_28Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel23RestorePositionFromNodeEv()
 {
     IMPORT func_00429c50
     push {r4, r5, r6, lr}

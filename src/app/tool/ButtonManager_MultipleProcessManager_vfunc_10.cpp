@@ -3,7 +3,7 @@
 // Per-frame multi-button test: it walks the widgets owned by the manager and
 // reports true as soon as one of them has its "release" flag at +0x4e raised.
 //
-// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager8vfunc_10Ev
+// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager10IsReleasedEv
 //
 // Lane: asm. The loop shape is the blocker: armcc unrolls every C++ spelling by
 // two (a `cmn count,#0x80000001` remainder test, an `and` mask and a duplicated
@@ -17,7 +17,7 @@
 //   return 0;
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager8vfunc_10Ev()
+__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager10IsReleasedEv()
 {
     ldr r1, [r0, #8]
     ldr r2, [r1]

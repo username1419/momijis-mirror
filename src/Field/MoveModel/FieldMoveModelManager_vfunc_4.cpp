@@ -6,7 +6,7 @@
 // table and runs the front or the behind pass first according to the facing byte at +0xc9,
 // placing each candidate through the domain matrix and hiding the rest.
 //
-// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_4Ev
+// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager11PlaceModelsEPfS2_ii
 //
 // Embedded asm: the body keeps retail's own interleaved store schedule across the two
 // passes, with the assert barriers kept as `DCD`-encoded `mov r0, r0` words.
@@ -18,7 +18,7 @@ extern "C"
 // C++ shape: if the layer is disabled, hide all 0x23 slots and return. Otherwise build the
 // domain matrix and the eight corner points, collect the candidates in range, order the
 // front and behind passes by the facing byte, then place or hide each candidate.
-__asm void _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_4Ev()
+__asm void _ZN5Field9MoveModel21FieldMoveModelManager11PlaceModelsEPfS2_ii()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_003aadbc

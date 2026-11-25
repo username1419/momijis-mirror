@@ -6,7 +6,7 @@
 // dwStateIsDefault. Otherwise it lays the raw blender command into the manager's
 // command buffer, records the blend factor pointer and marks the buffer dirty.
 //
-// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject8vfunc_13Ev
+// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject5ApplyEv
 //
 // Lane: asm. Two command-buffer range checks compile their GFL_ASSERT out, which
 // leaves the four-zeroed-argument setup plus the `mov r0,r0` interworking
@@ -15,7 +15,7 @@
 // stays byte-identical.
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject8vfunc_13Ev()
+__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject5ApplyEv()
 {
     IMPORT __aeabi_memcpy4
     IMPORT func_0016ede0

@@ -6,7 +6,7 @@
 // Retail span 0x0033a504..0x0033a5a0 (156 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26LocatorResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26LocatorResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

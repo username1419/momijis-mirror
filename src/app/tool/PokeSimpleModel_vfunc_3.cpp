@@ -14,7 +14,7 @@ namespace tool
 {
     bool PokeSimpleModel::vfunc_3()
     {
-        vfunc_5(); // +0x14: the model's own update slot
+        Update(); // +0x14: the model's own update slot
         if (m_unk04[0x30] == 1 && m_unk04[0x2c] == 0)
         {
             return m_pModel == NULL;

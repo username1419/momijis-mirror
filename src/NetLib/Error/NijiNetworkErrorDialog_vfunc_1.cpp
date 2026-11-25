@@ -5,7 +5,7 @@
 // the +0x4 subobject), clears the four words at +0xc..+0x18, releases the owned
 // object at +0x18 through its vtable slot +0x4 and finally deletes the object.
 //
-// Image symbol: _ZN6NetLib5Error22NijiNetworkErrorDialog7vfunc_1Ev
+// Image symbol: _ZN6NetLib5Error22NijiNetworkErrorDialogD0Ev
 //
 // Lane: asm. The vptr store is a fixed literal (pool word 0x0064b5f4), the class
 // has no header for a destructor declaration, and one C++ destructor definition
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib5Error22NijiNetworkErrorDialog7vfunc_1Ev()
+__asm void _ZN6NetLib5Error22NijiNetworkErrorDialogD0Ev()
 {
     IMPORT _ZdaPv
     IMPORT _ZdlPv

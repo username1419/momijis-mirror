@@ -5,7 +5,7 @@
 // one in the response it keeps waiting; otherwise it reports a NijiNetworkError and
 // moves the sequence to state 2.
 //
-// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence9vfunc2_12EPvi
+// Image symbol: _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence19OnNexResultListenerEPvj
 //
 // Lane: assembly. The body opens with `sub r4, r0, #24` to rebase to the primary
 // object, builds a NetLib::Error::NijiNetworkError on the stack through four
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence9vfunc2_12EPvi()
+__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence19OnNexResultListenerEPvj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f07f8

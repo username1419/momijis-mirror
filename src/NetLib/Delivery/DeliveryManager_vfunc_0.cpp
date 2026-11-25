@@ -9,7 +9,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery15DeliveryManager7vfunc_0Ev()
+__asm void _ZN6NetLib8Delivery15DeliveryManager11SelectEntryEPvj()
 {
     cmp r2, #256
     bcs L_003f24c4

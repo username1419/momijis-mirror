@@ -1,6 +1,6 @@
 // Vtable slot 0x54: touch handling for the scrolled list.
 // C++ equivalent:
-//   s32 NewPaneList::vfunc_21(TouchPanel* pTouch, s32 pressed)
+//   s32 NewPaneList::ProcessTouchInput(TouchPanel* pTouch, s32 pressed)
 //   {
 //       if (!m_bTouchable) return 1;                       // 0xda
 //       if (m_unk12f == 1 && pressed == 0)                 // 0x12f
@@ -52,7 +52,7 @@
 //   }
 #include <App/Tool/NewPaneList.h>
 
-__asm s32 App::Tool::NewPaneList::vfunc_21(void* pTouch, s32 pressed)
+__asm s32 App::Tool::NewPaneList::ProcessTouchInput(void* pTouch, s32 pressed)
 {
     IMPORT func_002d6680
     IMPORT func_004b403c

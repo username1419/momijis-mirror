@@ -15,7 +15,7 @@
 // Retail span 0x002f8970..0x002f89ac (60 bytes).
 extern "C"
 {
-__asm void _ZN3app4tool15TimerIconUIView8vfunc_14Ei()
+__asm void _ZN3app4tool15TimerIconUIView4DrawEi()
 {
     IMPORT func_00318c54
     push {r4, r5, lr}

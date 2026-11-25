@@ -8,7 +8,7 @@
 // below the last entry (+0xbc). Every handled key returns 0; the state-1 page
 // also returns 0 and any other state returns 1.
 //
-// Image symbol: _ZN3app4tool31InfoWindowBookTypeLocalListener7vfunc_2Ev
+// Image symbol: _ZN3app4tool31InfoWindowBookTypeLocalListener5OnKeyEj
 //
 // Lane: asm. app::tool::InfoWindowBookTypeLocalListener has no header in
 // include/, so there is no class to declare the override in, and the body drives
@@ -64,7 +64,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool31InfoWindowBookTypeLocalListener7vfunc_2Ev()
+__asm void _ZN3app4tool31InfoWindowBookTypeLocalListener5OnKeyEj()
 {
     IMPORT func_002fee40
     push {r4, r5, r6, lr}

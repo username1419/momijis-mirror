@@ -6,7 +6,7 @@
 // notifies the listener at +0x1c through slot +0x20, state 3 releases it through
 // slot +0x00, and every path returns true once the sequence is finished.
 //
-// Image symbol: _ZN6NetApp11BattleVideo27IncPlayCountRequestSequence7vfunc_2Ev
+// Image symbol: _ZN6NetApp11BattleVideo27IncPlayCountRequestSequence6UpdateEv
 //
 // Lane: asm. The two Nex request blocks in state 0 are built on the frame around
 // the fixed vptr literals 0x00641658 and 0x006425c4, and their pool words end up
@@ -18,7 +18,7 @@
 // send the request, notify the listener or release it.
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo27IncPlayCountRequestSequence7vfunc_2Ev()
+__asm void _ZN6NetApp11BattleVideo27IncPlayCountRequestSequence6UpdateEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex10NexManagerEE11GetInstanceEv
     IMPORT func_0040ecd4

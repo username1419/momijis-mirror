@@ -4,7 +4,7 @@
 // Deleting destructor: republishes the vptr, destroys the helper at +0x8
 // through its vtable slot +0x10, then releases the utility itself.
 //
-// Image symbol: _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib4Util30NetAppPokemonValidationUtilityD0Ev
 //
 // Lane: asm. The vptr store uses the fixed literal 0x0064e0d4 where C++ emits a
 // `_ZTV` reference, and one `~NetAppPokemonValidationUtility()` definition makes
@@ -12,7 +12,7 @@
 // vfunc_5 cannot be spelled in source (notes/asm_to_cpp.md).
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_5Ev()
+__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtilityD0Ev()
 {
     IMPORT _ZdlPv
     push {r4, lr}

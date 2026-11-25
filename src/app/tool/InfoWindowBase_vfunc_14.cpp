@@ -4,7 +4,7 @@
 // Draw override (vtable slot 0x38) that draws nothing: the base window only has
 // a background, so every draw path is left to the subclasses.
 //
-// Image symbol: _ZN3app4tool14InfoWindowBase8vfunc_14Ev
+// Image symbol: _ZN3app4tool14InfoWindowBase4DrawEv
 //
 // Lane: asm. The header names this slot `virtual void Draw(s32 display)` while
 // the image symbol is zero-parameter (`...8vfunc_14Ev`); writing the parameter,
@@ -17,7 +17,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool14InfoWindowBase8vfunc_14Ev()
+__asm void _ZN3app4tool14InfoWindowBase4DrawEv()
 {
     bx lr
 }

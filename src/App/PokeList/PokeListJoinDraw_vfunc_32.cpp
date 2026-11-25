@@ -5,7 +5,7 @@
 // to the selected cursor action and bit 0x20 to action 7 of the button manager,
 // unless the list is not shown yet.
 //
-// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc_32Ev
+// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc2_6EPN4gfl22ui6ButtonE
 //
 // Lane: asm. `this` is the +0x80 subobject (retail subtracts 128), the pin has
 // no parameter although r1 is the input object, and the bounded compare is a
@@ -33,7 +33,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_32Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc2_6EPN4gfl22ui6ButtonE()
 {
     IMPORT func_002df484
     IMPORT func_004a8b9c

@@ -18,8 +18,8 @@ extern "C"
 __asm void _ZN5Field9MoveModel14FieldMoveModel9vfunc_1_1Ev()
 {
     IMPORT _ZN4gfl215renderingengine10scenegraph8instance12InstanceNodeD1Ev
-    IMPORT _ZN5Field9MoveModel14FieldMoveModel8vfunc_17Ev
-    IMPORT _ZN5Field9MoveModel14FieldMoveModel8vfunc_18Ev
+    IMPORT _ZN5Field9MoveModel14FieldMoveModel5ResetEv
+    IMPORT _ZN5Field9MoveModel14FieldMoveModel16ReleaseResourcesEv
     ldr r1, [pc, #64]
     push {r4, lr}
     sub r4, r0, #8
@@ -27,9 +27,9 @@ __asm void _ZN5Field9MoveModel14FieldMoveModel9vfunc_1_1Ev()
     str r1, [r4]
     mov r0, r4
     str r2, [r4, #8]
-    bl _ZN5Field9MoveModel14FieldMoveModel8vfunc_17Ev
+    bl _ZN5Field9MoveModel14FieldMoveModel5ResetEv
     mov r0, r4
-    bl _ZN5Field9MoveModel14FieldMoveModel8vfunc_18Ev
+    bl _ZN5Field9MoveModel14FieldMoveModel16ReleaseResourcesEv
     mov r0, r4
     bl _ZN4gfl215renderingengine10scenegraph8instance12InstanceNodeD1Ev
     mov r1, r0

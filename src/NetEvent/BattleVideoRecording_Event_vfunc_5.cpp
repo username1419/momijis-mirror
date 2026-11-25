@@ -3,7 +3,7 @@
 // Empty finish step: the recording event has released everything before this
 // slot runs, so there is nothing left to do.
 //
-// Image symbol: _ZN8NetEvent20BattleVideoRecording5Event7vfunc_5Ev
+// Image symbol: _ZN8NetEvent20BattleVideoRecording5Event6FinishEv
 //
 // Lane: asm. The class has no header in the tree and its table lives in the raw
 // data tail, so declaring slot +0x14 would mean inventing the two virtuals
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent20BattleVideoRecording5Event7vfunc_5Ev()
+__asm void _ZN8NetEvent20BattleVideoRecording5Event6FinishEv()
 {
     bx lr
 }

@@ -4,7 +4,7 @@
 // argument, hands it to the shared manager, forwards it to the listener's slot
 // +0x04 and marks the request cancelled.
 //
-// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_9Ev
+// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence13OnErrorResultEjjj
 //
 // Lane: asm. The body ends with `mov r0, sp` followed by `mov r0, r0` before
 // the epilogue: the second instruction is armcc's placeholder for the address
@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_9Ev()
+__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence13OnErrorResultEjjj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f07f8

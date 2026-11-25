@@ -6,7 +6,7 @@
 // caller's word and a negative status is reported through
 // nn::err::CTR::ThrowFatalErrAll.
 //
-// Image symbol: _ZN4gfl22fs14CtrRomFileCore7vfunc_4Ev
+// Image symbol: _ZN4gfl22fs14CtrRomFileCore7GetSizeEPv
 //
 // Lane: asm. The pin has no parameter, but retail reads r2 as the size-out
 // pointer (`str r0, [r5]`); the C++ signature that matches the body is
@@ -17,7 +17,7 @@ extern "C"
 {
 // C++ shape: check the tag slot, read into the caller's buffer, store the size
 // through the effective address retail keeps in r2.
-__asm void _ZN4gfl22fs14CtrRomFileCore7vfunc_4Ev()
+__asm void _ZN4gfl22fs14CtrRomFileCore7GetSizeEPv()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT _ZN4gfl22fs6ResultC1Ev

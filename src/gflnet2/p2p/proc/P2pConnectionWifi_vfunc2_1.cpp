@@ -5,7 +5,7 @@
 // at +0x2c. It copies two words of the notification argument into +0x164 and +0x168 of
 // the receiver, raises the byte at +0x16d and clears the shared byte at 0x0066ecf6.
 //
-// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_1Ev
+// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi19NotifyCommunityInfoEPvS3_
 //
 // Lane: asm. The receiver is addressed through r0 as it arrives, with no adjustor, so the
 // offsets below are those of the listener subobject the slot is published for; the class
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_1Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi19NotifyCommunityInfoEPvS3_()
 {
     ldr	r2, [r1, #16]
     mov	r3, #1

@@ -3,7 +3,7 @@
 // Runs the generic NPC move-code setup, then sets bit 0 of the work block's
 // +0x38 flags word and mirrors the same word into +0x2c.
 //
-// Image symbol: _ZN5Field9MoveModel26FieldMoveCodeNpcLookReturn7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel26FieldMoveCodeNpcLookReturn17SetupMoveCodeWorkEPv
 //
 // Lane: asm. Arity: the work record arrives in the second register, is forwarded
 // to FieldMoveCodeNpc::vfunc_2 and then to
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel26FieldMoveCodeNpcLookReturn7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel26FieldMoveCodeNpcLookReturn17SetupMoveCodeWorkEPv()
 {
     IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev
     IMPORT func_003aea3c

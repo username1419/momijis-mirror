@@ -4,7 +4,7 @@
 // NetAppLib::Util::BossUtility::GetSerialIdMin (0x004764ac), which returns the serial id lower
 // bound for that index.
 //
-// Image symbol: _ZN6NetLib8Delivery15DeliveryManager7vfunc_2Ev
+// Image symbol: _ZN6NetLib8Delivery15DeliveryManager14GetSerialIdMinEv
 //
 // Embedded asm: the body ends in the `mov r0, r0` interworking pad and hands control to the
 // next region by falling into it, which no C++ call site produces.
@@ -14,7 +14,7 @@
 extern "C"
 {
 // C++ shape: u32 index = (m_serialCode88 != 0); return GetSerialIdMin(index);
-__asm void _ZN6NetLib8Delivery15DeliveryManager7vfunc_2Ev()
+__asm void _ZN6NetLib8Delivery15DeliveryManager14GetSerialIdMinEv()
 {
     ldr r0, [r0, #136]
     cmp r0, #0

@@ -4,7 +4,7 @@
 // Slot 0 of the eleventh accessor is an empty override: a call to it only returns.
 //
 // Image symbol:
-//   _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor117vfunc_0Ev
+//   _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor11D1Ev
 //
 // Lane: asm. The byte shape is exactly what armcc emits for an empty body (`bx lr`), so the blocker
 // is the declaration and not the code: no header declares the nested BinaryFileAccessor11, its
@@ -17,7 +17,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor117vfunc_0Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor11D1Ev()
 {
     bx lr
 }

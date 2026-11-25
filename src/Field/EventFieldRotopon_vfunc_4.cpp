@@ -4,7 +4,7 @@
 // 0x21 and then calls script 0x13be; state 1 asks the actor for wait state 11; state 2 finishes,
 // returning true once the actor reports 0x20.
 //
-// Image symbol: _ZN5Field17EventFieldRotopon7vfunc_4Ev
+// Image symbol: _ZN5Field17EventFieldRotopon6UpdateEPv
 //
 // Embedded asm: the script id 0x13be is a position-dependent pool word, and the three arms share the
 // one `add sp, sp, #20` epilogue with the result set by `moveq r0, #1` in place.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: switch on the state at +0x24; run script 0x13be on the actor result 0x21, request wait
 // state 11, then return true on the actor result 0x20.
-__asm void _ZN5Field17EventFieldRotopon7vfunc_4Ev()
+__asm void _ZN5Field17EventFieldRotopon6UpdateEPv()
 {
     IMPORT func_0010f1fc
     IMPORT func_0039a044

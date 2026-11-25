@@ -4,7 +4,7 @@
 // running it tells the BossManager singleton the wait is over and answers false,
 // otherwise the two state bytes at +0x25/+0x27 decide.
 //
-// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem7vfunc_5Ev
+// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem10IsFinishedEv
 //
 // Lane: exact bytes only reachable from asm. Every source form of the +0x08 test
 // (a signed byte compared with 0, with an `s32` temporary, with `false`) is
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem7vfunc_5Ev()
+__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem10IsFinishedEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet24boss11BossManagerEE11GetInstanceEv
     IMPORT func_0041c278

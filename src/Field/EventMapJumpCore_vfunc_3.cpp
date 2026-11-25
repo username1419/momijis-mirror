@@ -5,7 +5,7 @@
 // latches the two map ids of the zone being entered, the words at +0x4c and +0x50
 // of the session held at +0x24 of the argument, into m_mapId18 and m_mapId1c.
 //
-// Image symbol: _ZN5Field16EventMapJumpCore7vfunc_3Ev
+// Image symbol: _ZN5Field16EventMapJumpCore5StartEPv
 //
 // Lane: asm. The pinned symbol declares no parameter while the body reads r1 for
 // the session, so the header's `vfunc_3(void* pArg, int a3)` cannot be the
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field16EventMapJumpCore7vfunc_3Ev()
+__asm void _ZN5Field16EventMapJumpCore5StartEPv()
 {
     push	{r4, r5, r6, lr}
     mov	r4, r0

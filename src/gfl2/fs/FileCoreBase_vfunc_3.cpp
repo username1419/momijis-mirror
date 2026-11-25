@@ -4,7 +4,7 @@
 // Default close step: builds a zeroed gfl2::fs::Result on the stack, copies it
 // into the hidden return slot and returns it.
 //
-// Image symbol: _ZN4gfl22fs12FileCoreBase7vfunc_3Ev
+// Image symbol: _ZN4gfl22fs12FileCoreBase5CloseEv
 //
 // Lane: asm. gfl2::fs::Result deliberately declares no constructor (Result.h
 // explains why), so a C++ `return Result();` zero-fills in place and drops the
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22fs12FileCoreBase7vfunc_3Ev()
+__asm void _ZN4gfl22fs12FileCoreBase5CloseEv()
 {
     IMPORT _ZN4gfl22fs6ResultC1Ev
     push {r4, lr}

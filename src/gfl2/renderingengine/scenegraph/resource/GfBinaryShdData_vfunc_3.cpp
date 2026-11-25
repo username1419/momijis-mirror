@@ -6,7 +6,7 @@
 // Retail span 0x0033533c..0x0033537c (64 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7GetDataEj()
 {
     ldr r2, [r0, #12]
     cmp r2, r1

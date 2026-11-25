@@ -4,7 +4,7 @@
 // destructor, so the whole body branches to the inherited GameSys::GameEvent
 // destructor.
 //
-// Image symbol: _ZN3app5event20CaptureTutorialEvent7vfunc_0Ev
+// Image symbol: _ZN3app5event20CaptureTutorialEventD1Ev
 //
 // Lane: asm. No C++ spelling produces this symbol: the pin names the slot
 // vfunc_0 while the header declares `~CaptureTutorialEvent`, which mangles as
@@ -15,7 +15,7 @@
 //   virtual CaptureTutorialEvent::~CaptureTutorialEvent() { }
 extern "C"
 {
-__asm void _ZN3app5event20CaptureTutorialEvent7vfunc_0Ev()
+__asm void _ZN3app5event20CaptureTutorialEventD1Ev()
 {
     IMPORT _ZN7GameSys9GameEventD1Ev
     b _ZN7GameSys9GameEventD1Ev

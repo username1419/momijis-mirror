@@ -5,7 +5,7 @@
 // it keeps. The forward is a tail branch, so this frame is gone before the
 // callee runs and retail returns straight to the device manager.
 //
-// Image symbol: _ZN4gfl22ui17CTR_Accelerometer8vfunc_20Ev
+// Image symbol: _ZN4gfl22ui17CTR_Accelerometer12SetTransformEPf
 //
 // Lane: asm. The body is a single load followed by `b func_00179440`, a tail
 // branch no source call produces without a frame; no header models
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_20Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer12SetTransformEPf()
 {
     IMPORT func_00179440
     ldr r0, [r0, #4]

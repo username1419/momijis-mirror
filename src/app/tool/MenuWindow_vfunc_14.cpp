@@ -4,7 +4,7 @@
 // clear, hands the layout to the 2D util, then draws the menu cursor with the
 // window's own pane id.
 //
-// Image symbol: _ZN3app4tool10MenuWindow8vfunc_14Ev
+// Image symbol: _ZN3app4tool10MenuWindow4DrawEi
 //
 // Lane: asm. The pin is `...vfunc_14Ev` but retail reads r1 as the display
 // number and passes it to both draw calls, so a C++ definition would mangle
@@ -17,7 +17,7 @@
 //   pMenuCursor->Draw(lytWkId, display, animationFrame, 0x80, 0);
 extern "C"
 {
-__asm void _ZN3app4tool10MenuWindow8vfunc_14Ev()
+__asm void _ZN3app4tool10MenuWindow4DrawEi()
 {
     IMPORT func_00318c54
     IMPORT func_002f0ac8

@@ -6,7 +6,7 @@
 // short-circuits to the success path, which clears the byte at +0x49 of the object at
 // +0x20 and calls func_004160f8.
 //
-// Image symbol: _ZN7gflnet23p2p4proc19P2pConnectionWireless7vfunc_3Ev
+// Image symbol: _ZN7gflnet23p2p4proc21P2pConnectionWireless6UpdateEPN4gfl24proc7ManagerE
 //
 // Embedded asm: the mode dispatch is a `cmp`/`beq`/`bleq` chain in which the case 2 call
 // is predicated rather than branched, and the abort exit shares the success path.
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc19P2pConnectionWireless7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc21P2pConnectionWireless6UpdateEPN4gfl24proc7ManagerE()
 {
     IMPORT func_00418270
     IMPORT func_00417f18

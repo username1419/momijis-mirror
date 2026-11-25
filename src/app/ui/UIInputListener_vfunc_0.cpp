@@ -6,7 +6,7 @@
 // MenuWindow and of the App::PokeList views).
 extern "C"
 {
-__asm void _ZN3app2ui15UIInputListener7vfunc_0Ev()
+__asm void _ZN3app2ui15UIInputListener7OnTouchEv()
 {
     mov r0, #1
     bx lr

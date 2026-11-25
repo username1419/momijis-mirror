@@ -27,8 +27,8 @@ namespace NetAppLib
             virtual void vfunc_0() = 0;   // +0x0
             virtual ~P2PTradeSequenceBase();  // +0x4/+0x8
             virtual void vfunc_12();      // +0x30
-            virtual void vfunc_13();      // +0x34
-            virtual void vfunc_14();      // +0x38
+            virtual void ResetHandshake(); // +0x34
+            virtual void ClearStepFlags(); // +0x38
             virtual void vfunc_18();      // +0x48
             virtual void vfunc_19();      // +0x4c
 

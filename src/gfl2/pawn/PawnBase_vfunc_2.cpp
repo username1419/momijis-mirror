@@ -8,7 +8,7 @@
 // Retail span 0x004d1b84..0x004d1b8c (8 bytes, no return).
 extern "C"
 {
-__asm void _ZN4gfl24pawn8PawnBase7vfunc_2Ej()
+__asm void _ZN4gfl24pawn8PawnBase5AllocEj()
 {
     mov r0, r1
     mov r0, r0

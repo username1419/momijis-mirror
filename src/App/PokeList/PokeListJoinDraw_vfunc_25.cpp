@@ -2,7 +2,7 @@
 // set and the sub views and hooks them into the view tree.
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_25Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw11CreateDrawsEv()
 {
     IMPORT func_004a8b54
     IMPORT func_004a8ea4

@@ -24,7 +24,7 @@ namespace App
 
             public:
                 virtual ~MessageMenuView();
-                virtual void vfunc_2(int param); // slot 2
+                virtual void OnEvent(s32 eventKind); // slot 2
             };
         }
     }

@@ -5,7 +5,7 @@
 // buffers, and ends by reporting success or the network error to the completion
 // object at +0x20.
 //
-// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_2Ev
+// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence6UpdateEv
 //
 // Lane: asm. The four-way state dispatch is a jump table retail keeps inside
 // the function's own code region (`ldrcc pc, [pc, r2, lsl #2]` plus the four
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_2Ev()
+__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence6UpdateEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv

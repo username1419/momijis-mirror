@@ -4,7 +4,7 @@
 // set, otherwise 0.0f.
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_16Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope11GetActivityEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

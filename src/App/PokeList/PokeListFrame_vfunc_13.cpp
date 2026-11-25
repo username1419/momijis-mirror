@@ -5,7 +5,7 @@
 // at +0x30, and then loads the responder at +0x68 and passes it to the UI
 // controller entry at 0x002e7f1c.
 //
-// Image symbol: _ZN3App8PokeList13PokeListFrame8vfunc_13Ev
+// Image symbol: _ZN3App8PokeList13PokeListFrame23NotifyCursorPaneChangedEi
 //
 // Lane: asm, un-split neighbour. The span ends with `mov r1, #5; mov r0, r0`:
 // the argument setup for the call that continues at 0x002e7f1c, with no epilogue
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList13PokeListFrame8vfunc_13Ev()
+__asm void _ZN3App8PokeList13PokeListFrame23NotifyCursorPaneChangedEi()
 {
     cmp r1, #3
     bxne lr

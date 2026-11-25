@@ -4,7 +4,7 @@
 // Stores the value handed in r1 into the word at +0xf8 of the team-select event
 // (primary vtable slot 0x24) and returns.
 //
-// Image symbol: _ZN8NetEvent10TeamSelect15TeamSelectEvent7vfunc_9Ev
+// Image symbol: _ZN8NetEvent10TeamSelect15TeamSelectEvent18SetTargetPokemonIdEj
 //
 // Lane: asm. Two instructions, but the class has no header in the tree, so
 // there is no declaration to hang `m_unkf8 = value;` on and no place for the
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10TeamSelect15TeamSelectEvent7vfunc_9Ev()
+__asm void _ZN8NetEvent10TeamSelect15TeamSelectEvent18SetTargetPokemonIdEj()
 {
     str r1, [r0, #248]
     bx lr

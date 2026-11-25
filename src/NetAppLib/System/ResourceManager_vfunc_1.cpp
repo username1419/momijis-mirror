@@ -3,9 +3,9 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System15ResourceManager7vfunc_1Ev()
+__asm void _ZN9NetAppLib6System15ResourceManagerD0Ev()
 {
-    IMPORT _ZN9NetAppLib6System19FontResourceManager7vfunc_0Ev
+    IMPORT _ZN9NetAppLib6System19FontResourceManagerD1Ev
     IMPORT _ZdlPv
     IMPORT _ZdaPv
     IMPORT func_0047a59c
@@ -15,7 +15,7 @@ __asm void _ZN9NetAppLib6System15ResourceManager7vfunc_1Ev()
     str r1, [r0]
     bl func_0047a59c
     add r0, r4, #56
-    bl _ZN9NetAppLib6System19FontResourceManager7vfunc_0Ev
+    bl _ZN9NetAppLib6System19FontResourceManagerD1Ev
     sub r4, r0, #28
     ldr r0, [r0, #-24]
     mov r5, #0

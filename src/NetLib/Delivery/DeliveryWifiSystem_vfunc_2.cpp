@@ -12,7 +12,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem7vfunc_2Ev()
+__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem6UpdateEPNS0_20DeliveryRecvListenerE()
 {
     IMPORT _ZN2nn2os10LightEvent6SignalEv
     IMPORT func_00107650

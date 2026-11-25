@@ -4,7 +4,7 @@
 // Stores the byte argument at +0x19 of that sub-object and returns; the field is the listener's own
 // value, not part of the primary event object.
 //
-// Image symbol: _ZN5Field10EventXMenu9vfunc_1_1Ev
+// Image symbol: _ZN5Field10EventXMenu14OnEventCommandEh
 //
 // Embedded asm: the listener sub-object has no virtual declaration of its own (the slot is declared
 // on EventXMenu), so making it virtual would emit a second `_ZTV`; the body is one `strb`.
@@ -14,7 +14,7 @@
 extern "C"
 {
 // C++: void Field::EventXMenuListener::vfunc_1(u8 value) { m_value19 = value; }
-__asm void _ZN5Field10EventXMenu9vfunc_1_1Ev()
+__asm void _ZN5Field10EventXMenu14OnEventCommandEh()
 {
     strb r1, [r0, #25]
     bx lr

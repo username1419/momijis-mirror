@@ -6,7 +6,7 @@
 // destination size, commits one textured full-screen quad and restores the
 // caller's render target at +0x70/+0x74.
 //
-// Image symbol: _ZN4gfl215renderingengine8renderer4util25StretchBltFrameBufferPath7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine8renderer4util25StretchBltFrameBufferPath8ExecuteEPv
 //
 // Lane: asm. Eighteen callees are still unnamed raw stubs (func_00354b08,
 // func_00354e18, func_00354f4c, ...), the body inlines the compiled-out
@@ -22,7 +22,7 @@
 // from pUnk70/pUnk74.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer4util25StretchBltFrameBufferPath7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine8renderer4util25StretchBltFrameBufferPath8ExecuteEPv()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_003522dc

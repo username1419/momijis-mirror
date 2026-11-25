@@ -6,7 +6,7 @@
 // the two orientations and writes the resulting scale and translation back into
 // the node. The second argument decides whether the integration step runs.
 //
-// Image symbol: _ZN4gfl29animation19SpringJointFunction7vfunc_2Ev
+// Image symbol: _ZN4gfl29animation19SpringJointFunction6UpdateEj
 //
 // Lane: the body constructs two three-element, 16-byte-per-element arrays by
 // hand-calling `__aeabi_vec_ctor_nocookie_nodtor` with the raw element constructor
@@ -18,7 +18,7 @@
 // (notes/asm_to_cpp.md, "Arity pinned as Ev").
 extern "C"
 {
-__asm void _ZN4gfl29animation19SpringJointFunction7vfunc_2Ev()
+__asm void _ZN4gfl29animation19SpringJointFunction6UpdateEj()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_0032ba34

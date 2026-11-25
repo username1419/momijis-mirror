@@ -3,7 +3,7 @@
 // parameter block at +0x20, points the sub-record references at the tail arrays
 // (+0xb4..+0xf4) the state machine fills, and clears both state bytes.
 //
-// Image symbol: _ZN8NetEvent3NBR8NBREvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent3NBR8NBREvent5StartEv
 //
 // Lane: exact bytes only reachable from asm. Two armcc choices keep the C++ port
 // off the span (see include/NetEvent/NBREvent.h for the layout the port used):
@@ -13,7 +13,7 @@
 // the +0x50/+0x54 pair, which shortens the body to 108 bytes.
 extern "C"
 {
-__asm void _ZN8NetEvent3NBR8NBREvent7vfunc_3Ev()
+__asm void _ZN8NetEvent3NBR8NBREvent5StartEv()
 {
     mov r1, #0
     push {r4}

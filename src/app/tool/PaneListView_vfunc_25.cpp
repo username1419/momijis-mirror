@@ -5,7 +5,7 @@
 // inherited behaviour and overrides nothing, so there is no state to read or
 // publish.
 //
-// Image symbol: _ZN3app4tool12PaneListView8vfunc_25Ev
+// Image symbol: _ZN3app4tool12PaneListView6NoOp25Ev
 //
 // Lane: asm. app::tool::PaneListView has no class header in this tree, so the
 // slot has no declaration, and a lone `bx lr` body of four bytes has no member
@@ -15,7 +15,7 @@
 //   void PaneListView::vfunc_25() {}              // vtable slot 0x64
 extern "C"
 {
-__asm void _ZN3app4tool12PaneListView8vfunc_25Ev()
+__asm void _ZN3app4tool12PaneListView6NoOp25Ev()
 {
     bx lr
 }

@@ -3,7 +3,7 @@
 // Draws one frame of the message window: it queues the view's G2DUtil and its
 // rendering manager with the caller's display number and material type 0x80.
 //
-// Image symbol: _ZN3App4Tool23CommonMessageWindowView8vfunc_14Ev
+// Image symbol: _ZN3App4Tool23CommonMessageWindowView4DrawEi
 //
 // Lane: the exact lane does not reproduce retail's register allocation. Retail
 // keeps `this` in r4 and the display number in r5 across the argument setup
@@ -17,7 +17,7 @@
 // which does convert exactly because it cannot reorder the two loads.
 extern "C"
 {
-__asm void _ZN3App4Tool23CommonMessageWindowView8vfunc_14Ev()
+__asm void _ZN3App4Tool23CommonMessageWindowView4DrawEi()
 {
     IMPORT func_00318c54
     push {r4, r5, lr}

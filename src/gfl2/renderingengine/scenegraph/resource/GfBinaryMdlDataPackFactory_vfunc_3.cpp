@@ -8,24 +8,23 @@
 // tag's two words ("mdlp" plus its NUL padding). The factory object itself is
 // never read.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26GfBinaryMdlDataPackFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26GfBinaryMdlDataPackFactory13IsFactoryTypeEijj
 //
-// Lane: asm. The mangled name ends in `Ev`, so the pinned symbol has no
-// parameters while the body reads the two requested words from r2/r3: a C++
-// declaration with the parameters the comparison needs mangles as vfunc_3Ejj and
-// stops naming the pinned symbol. The tag and guard words are retail's static
-// data tail as well, and a function-local static would move them into this TU's
-// own sections.
+// Lane: asm. The symbol spells IsFactoryType(s32, u32, u32): the body reads the
+// two requested words from r2/r3 and never touches r1, so the first argument is
+// unused but kept to match the slot's parameter list. The tag and guard words are
+// retail's static data tail as well, and a function-local static would move them
+// into this TU's own sections.
 //
 // C++ equivalent:
-//   bool GfBinaryMdlDataPackFactory::vfunc_3(u32 tagWord0, u32 tagWord1)
+//   bool GfBinaryMdlDataPackFactory::IsFactoryType(s32 unused, u32 tagWord0, u32 tagWord1)
 //   {
 //       static const ExtendedDataTag s_tag = "mdlp";    // 0x00690670, guard 0x00690668
 //       return s_tag.word0 == tagWord0 && s_tag.word1 == tagWord1;
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26GfBinaryMdlDataPackFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26GfBinaryMdlDataPackFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

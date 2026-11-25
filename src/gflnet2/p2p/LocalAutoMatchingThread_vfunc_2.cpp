@@ -9,7 +9,7 @@
 // from the tag words in the section's own pool. Every cancel path tail-calls
 // func_00367acc, gfl2::thread::Thread::Kill, on the handle at +0x8.
 //
-// Image symbol: _ZN7gflnet23p2p23LocalAutoMatchingThread7vfunc_2Ev
+// Image symbol: _ZN7gflnet23p2p23LocalAutoMatchingThread3RunEv
 //
 // Embedded asm: the machine keeps retail's `ldrcc pc,[pc,r5,lsl #2]` jump table inside
 // the code, the inlined `nop; svc 0x28; nop` system-tick read and a hand-scheduled
@@ -18,7 +18,7 @@
 // C++ shape: six-state tick-timed matching loop, ending in Thread::Kill on cancel.
 extern "C"
 {
-__asm void _ZN7gflnet23p2p23LocalAutoMatchingThread7vfunc_2Ev()
+__asm void _ZN7gflnet23p2p23LocalAutoMatchingThread3RunEv()
 {
     IMPORT func_00100910
     IMPORT func_00100114

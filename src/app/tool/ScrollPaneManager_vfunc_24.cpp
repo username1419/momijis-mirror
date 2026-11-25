@@ -5,7 +5,7 @@
 // selected id notifies the listener at +0xcc through its slot 2 and resets the
 // scroll origin words at +0xd4..+0xdc to zero.
 //
-// Image symbol: _ZN3app4tool17ScrollPaneManager8vfunc_24Ev
+// Image symbol: _ZN3app4tool17ScrollPaneManager12DeselectItemEi
 //
 // Embedded asm: the scatter pins the slot as `Ev` while retail reads r1 as the
 // selected id, so the parameter C++ needs would rename the symbol to
@@ -13,7 +13,7 @@
 extern "C"
 {
 // C++ shape: bool ScrollPaneManager::vfunc_24(s32 id);
-__asm void _ZN3app4tool17ScrollPaneManager8vfunc_24Ev()
+__asm void _ZN3app4tool17ScrollPaneManager12DeselectItemEi()
 {
     IMPORT func_004a9510
     push {r4, r5, r6, r7, r8, r9, sl, lr}

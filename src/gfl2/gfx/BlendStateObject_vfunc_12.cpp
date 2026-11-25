@@ -3,7 +3,7 @@
 // Retail span 0x0034fc8c..0x0034fc94 (8 bytes).
 extern "C"
 {
-__asm void _ZN4gfl23gfx16BlendStateObject8vfunc_12Ev()
+__asm void _ZN4gfl23gfx16BlendStateObject8vfunc_12Ej()
 {
     str r1, [r0, #8]
     bx lr

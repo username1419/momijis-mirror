@@ -5,7 +5,7 @@
 // +0x6c) once the scene reports finished, and reports completion. When the
 // scene is not finished yet it returns 0 and leaves everything in place.
 //
-// Image symbol: _ZN3App8PokeList13PokeListFrame7vfunc_9Ev
+// Image symbol: _ZN3App8PokeList13PokeListFrame9ExitFrameEv
 //
 // Lane: asm. The two raw-slot virtual calls and the `operator delete` call are
 // separated by `mov r0, r0`/`nop` interworking barriers that C++ cannot emit.
@@ -38,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList13PokeListFrame7vfunc_9Ev()
+__asm void _ZN3App8PokeList13PokeListFrame9ExitFrameEv()
 {
     IMPORT func_002e8350
     IMPORT func_00310e74

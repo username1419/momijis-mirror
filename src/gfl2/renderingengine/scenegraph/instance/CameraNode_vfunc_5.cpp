@@ -4,7 +4,7 @@
 // arrives in r1 although the signature declares no parameter. The bit stays set when the node
 // already carries a light set (bit 0x10 or 0x20) and is cleared otherwise.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance10CameraNode7vfunc_5Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance10CameraNode22SetWorldTransformDirtyEi
 //
 // Embedded asm: the update reads the undeclared argument register directly and keeps retail's
 // conditional `bic`/`orr` pair, which a C++ body with a declared parameter does not reproduce.
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8instance10CameraNode7vfunc_5Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8instance10CameraNode22SetWorldTransformDirtyEi()
 {
     ldr r2, [r0, #120]
     tst r2, #16

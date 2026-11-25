@@ -5,7 +5,7 @@
 // in the first word of the 0x38-byte work word and mirrors the result at +0x2c,
 // which marks the greeting as armed.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldMoveCodeNpcMeet7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel20FieldMoveCodeNpcMeet17SetupMoveCodeWorkEPv
 //
 // Lane: asm. The pin spells no parameters while the body takes the work pointer
 // from r1 and the header declares `void vfunc_2(void* pWork)`; the matching C++
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldMoveCodeNpcMeet7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel20FieldMoveCodeNpcMeet17SetupMoveCodeWorkEPv()
 {
     IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev
     IMPORT func_003aea3c

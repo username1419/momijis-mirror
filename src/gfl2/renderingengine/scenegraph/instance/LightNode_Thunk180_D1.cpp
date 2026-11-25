@@ -15,10 +15,10 @@ extern "C"
 {
 __asm void _ZThn180_N4gfl215renderingengine10scenegraph8instance9LightNodeD1Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNodeD1Ev
     push {r4, lr}
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     pop {r4, lr}
     sub r0, r0, #180
     b _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNodeD1Ev

@@ -7,16 +7,15 @@
 // and for the game manager to lose its base process; states 2 and 3 move to the
 // finished state, which returns true to retire the event.
 //
-// Image symbol: _ZN3app5event18FieldStrInputEvent7vfunc_4Ev
+// Image symbol: _ZN3app5event18FieldStrInputEvent6UpdateEPv
 //
-// Lane: asm. The header declares vfunc_4(void* pArg) but the image symbol takes
-// no argument (`...7vfunc_4Ev`), so a C++ definition carrying the argument would
-// respell the symbol, while retail's callers pass the game manager in r1. The
+// Lane: asm. The body reads the game manager from r1 (state 1 and state 2 pass
+// it to func_004bf518), so the slot is Update(void* pGameManager). The
 // body also inlines two compiled-out GFL_ASSERT argument setups, `mov r0..r3,#0`
 // followed by the `mov r0,r0` barrier, at 0x0031a86c and 0x0031a89c.
 //
 // C++ equivalent:
-//   bool app::event::FieldStrInputEvent::vfunc_4(void* pGameManager)
+//   bool app::event::FieldStrInputEvent::Update(void* pGameManager)
 //   {
 //       s32 state = dwUnk18;                     // +0x18 event state
 //       if (state == 0)
@@ -55,7 +54,7 @@
 
 extern "C"
 {
-__asm void _ZN3app5event18FieldStrInputEvent7vfunc_4Ev()
+__asm void _ZN3app5event18FieldStrInputEvent6UpdateEPv()
 {
     IMPORT func_00402c64
     IMPORT func_0010f0dc        // OnUnresolved

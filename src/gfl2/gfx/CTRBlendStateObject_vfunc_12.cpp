@@ -5,7 +5,7 @@
 // at +0x54, the slot CTRDepthStencilStateObject::vfunc_10 also clears; the pair
 // publishes a new value and marks it for the next flush.
 //
-// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject8vfunc_12Ev
+// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject8vfunc_12Ej
 //
 // Lane: asm. The first store is pre-indexed (`str r1, [r0, #8]!`), so the clear
 // at +0x54 is addressed off this + 0x8; armcc does not pick a writeback base for
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject8vfunc_12Ev()
+__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject8vfunc_12Ej()
 {
     str r1, [r0, #8]!
     mov r2, #0

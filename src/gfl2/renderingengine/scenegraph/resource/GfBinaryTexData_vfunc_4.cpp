@@ -6,7 +6,7 @@
 // packed headers plus the payload each declares in its +0x8 word - and the answer
 // is the +0x8 word of the header that was reached.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7vfunc_4Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData11GetDataSizeEj
 //
 // Lane: asm. The identical walk in this class's vfunc_3 (0x00335510) keeps its
 // asm body for a measured reason: armcc schedules `add r0,r0,#8` before
@@ -14,7 +14,7 @@
 // encode the loop-back as `cmp r2,r1; bcc` where retail has `cmp r1,r2; bhi`.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7vfunc_4Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData11GetDataSizeEj()
 {
     ldr r2, [r0, #12]
     cmp r2, r1

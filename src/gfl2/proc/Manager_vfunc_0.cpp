@@ -29,7 +29,7 @@
 // Retail span 0x0036324c..0x00363348 (252 bytes).
 extern "C"
 {
-__asm void _ZN4gfl24proc7Manager7vfunc_0Ev()
+__asm void _ZN4gfl24proc7Manager6UpdateEv()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

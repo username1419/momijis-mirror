@@ -25,7 +25,7 @@
 // below so the retail bytes of the span stay contiguous.
 extern "C"
 {
-__asm void _ZN6NetLib5Error23NijiNetworkErrorManager7vfunc_0Ev()
+__asm void _ZN6NetLib5Error23NijiNetworkErrorManagerD1Ev()
 {
     IMPORT _ZdaPv
     IMPORT _ZdlPv

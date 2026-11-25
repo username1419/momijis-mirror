@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent12MiracleTrade17MiracleTradeEvent7vfunc_8Ev()
+__asm void _ZN8NetEvent12MiracleTrade17MiracleTradeEvent7vfunc_8Eiii()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_0044ab80

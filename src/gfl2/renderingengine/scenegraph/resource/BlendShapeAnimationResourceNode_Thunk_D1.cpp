@@ -18,7 +18,7 @@ extern "C"
 {
 __asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource31BlendShapeAnimationResourceNodeD1Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev
     ldr r3, [pc, #80]
     push {r4, lr}
@@ -39,7 +39,7 @@ __asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource31BlendShapeAnimat
     str r0, [r4, #188]
 L_004d0834
     add r0, r4, #44
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     pop {r4, lr}
     sub r0, r0, #44
     b _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev

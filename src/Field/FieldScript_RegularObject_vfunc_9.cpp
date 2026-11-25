@@ -10,12 +10,12 @@
 
 extern "C"
 {
-__asm void _ZN5Field11FieldScript13RegularObject7vfunc_9Ev()
+__asm void _ZN5Field11FieldScript13RegularObject6UpdateEv()
 {
     IMPORT func_004b91a0
     IMPORT func_004b92dc
     IMPORT func_004b9128
-    IMPORT _ZN5Field11FieldScript12ScriptObject7vfunc_6Ev
+    IMPORT _ZN5Field11FieldScript12ScriptObject5SetupEPvi
     IMPORT func_00382bb0
     IMPORT func_003628fc
     IMPORT func_0038f73c
@@ -61,7 +61,7 @@ L_00382fdc
     str r0, [r5, #156]
     ldr r3, [r4, #24]
     mov r0, r5
-    bl _ZN5Field11FieldScript12ScriptObject7vfunc_6Ev
+    bl _ZN5Field11FieldScript12ScriptObject5SetupEPvi
     ldr r1, [r5, #156]
     mov r0, r5
     bl func_00382bb0

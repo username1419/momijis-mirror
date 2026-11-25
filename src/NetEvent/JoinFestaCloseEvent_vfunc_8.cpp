@@ -5,7 +5,7 @@
 // horror house) on the join-festa save data, so the next Plaza visit shows its opening
 // messages again.
 //
-// Image symbol: _ZN8NetEvent19JoinFestaCloseEvent7vfunc_8Ev
+// Image symbol: _ZN8NetEvent19JoinFestaCloseEvent11OnJumpStartEPv
 //
 // Lane: assembly. The last three instructions restore the frame, load `r1 = 0` and
 // fall through into the next function with a `mov r0, r0` interworking nop, i.e. retail
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent19JoinFestaCloseEvent7vfunc_8Ev()
+__asm void _ZN8NetEvent19JoinFestaCloseEvent11OnJumpStartEPv()
 {
     IMPORT func_003e3660
     IMPORT func_0043270c

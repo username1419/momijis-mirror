@@ -4,7 +4,7 @@
 // Retail span 0x0046a8d0 (4 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_14Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView4DrawEi()
 {
     IMPORT _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_14Ev
     b _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_14Ev

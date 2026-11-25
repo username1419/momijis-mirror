@@ -5,7 +5,7 @@
 // NetApplicationViewBase's complete destructor and hands the storage to
 // operator delete.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGUpperView7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGUpperViewD0Ev
 //
 // Lane: asm. Deleting destructor: the frame is `push {r4, lr}`, a
 // destructor call and `b _ZdlPv`. C++ emits the D0 label and a `_ZTV...`
@@ -16,7 +16,7 @@
 //   ~JoinFestaPlayerListBGUpperView() {}   // +0x18 deleting; base destructor, then delete
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGUpperView7vfunc_6Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGUpperViewD0Ev()
 {
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev
     IMPORT _ZdlPv

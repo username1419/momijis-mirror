@@ -7,7 +7,7 @@
 // StrBufs at +0xc8..+0x108 and chains NetApplicationViewBase, then deletes the
 // storage.
 //
-// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_1Ev
+// Image symbol: _ZThn160_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD0Ev
 //
 // Lane: adjustor thunk with vptr literals. Retail writes 0x0064dc98 at -0xa0 and
 // the two interface vptrs as `add r1,r2,#0x68` / `add r3,r2,#0x7c` of that same
@@ -16,7 +16,7 @@
 // so no definition carries the pinned `_ZThn160_` name and this body at once.
 extern "C"
 {
-__asm void _ZThn160_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView7vfunc_1Ev()
+__asm void _ZThn160_N9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerViewD0Ev()
 {
     IMPORT func_002ee5a8
     IMPORT _ZN4gfl23str6StrBufD1Ev

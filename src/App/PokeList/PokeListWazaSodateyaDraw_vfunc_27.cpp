@@ -7,7 +7,7 @@
 // it from the frame's resources, publishes it at +0xd0, starts it through
 // func_002e680c and hands its +0x20 word to the view at +0x48.
 //
-// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_27Ev
+// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw14CreateSubDrawsEv
 //
 // Lane: assembly. Retail carries an ARM nop (0xe320f000) at 0x002ebc94 and an
 // interworking pad (`mov r0,r0`, 0xe1a00000) at 0x002ebcd0, both emitted as
@@ -34,7 +34,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_27Ev()
+__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw14CreateSubDrawsEv()
 {
     IMPORT func_002dfd5c
     IMPORT func_002e7628

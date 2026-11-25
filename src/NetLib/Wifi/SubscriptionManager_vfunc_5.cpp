@@ -5,7 +5,7 @@
 // teardown at func_003ef724, asserts that the singleton at 0x006a3970 is still
 // set, clears it and frees the object.
 //
-// Image symbol: _ZN6NetLib4Wifi19SubscriptionManager7vfunc_5Ev
+// Image symbol: _ZN6NetLib4Wifi19SubscriptionManagerD0Ev
 //
 // Embedded asm: the two vptr stores are fixed literals of the raw data tail, and
 // C++ would reference _ZTV<SubscriptionManager>, which has no scatter region; a
@@ -14,7 +14,7 @@
 extern "C"
 {
 // C++ shape: destructor body, then `operator delete(this)`.
-__asm void _ZN6NetLib4Wifi19SubscriptionManager7vfunc_5Ev()
+__asm void _ZN6NetLib4Wifi19SubscriptionManagerD0Ev()
 {
     IMPORT func_003ef724
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_

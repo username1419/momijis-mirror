@@ -6,7 +6,7 @@
 // +0x74..+0xB8 list into the +0x340..+0x3A4 table, applies the material intensity
 // adjust, sets the transform, and spawns the move-code action object at +0x498.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_16Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel11CreateModelEPN4gfl24heap11CtrHeapBaseEjPvjS6_
 //
 // Lane: assembly. The span is padding-sensitive: armcc's four-zero-argument assert
 // stubs and `mov r0,r0` barriers are hand-placed, several slots are filled with ARM
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_16Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel11CreateModelEPN4gfl24heap11CtrHeapBaseEjPvjS6_()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_00100c48

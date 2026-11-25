@@ -5,7 +5,7 @@
 // the animation object at +0xa8, and for state 0 also its float parameter from
 // +0xac into +0x08. An unknown group leaves everything untouched and answers 1.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView8vfunc_22Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView17OnLayoutPaneEventEi
 //
 // Lane: asm. Each arm tests the animation object's current state with `cmn
 // r0,#1` and then carries retail's compiled-out assert block (`mov r0,#0` ..
@@ -34,7 +34,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView8vfunc_22Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI23JoinFestaAlertLowerView17OnLayoutPaneEventEi()
 {
     push {r4, r5, r6, lr}
     cmp r1, #0

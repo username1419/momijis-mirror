@@ -5,7 +5,7 @@
 // rest, with the three result words the packet carries, to the listener's slot
 // +0x1c.
 //
-// Image symbol: _ZN6NetApp3NBR6NBRNet7vfunc_0EPvS2_
+// Image symbol: _ZN6NetApp3NBR6NBRNet9OnReceiveEPN6NetLib3P2P17P2pPacketTransferE
 //
 // Lane: asm. Retail spills both incoming arguments into the frame at entry
 // (`push {r0, r1, ...}`) and reloads the transfer pointer from `[sp, #0x10]`
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp3NBR6NBRNet7vfunc_0EPvS2_()
+__asm void _ZN6NetApp3NBR6NBRNet9OnReceiveEPN6NetLib3P2P17P2pPacketTransferE()
 {
     IMPORT _ZdlPv
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

@@ -5,7 +5,7 @@
 // the cursor state at +0xac selects one of eight entries in the descriptor
 // table at 0x0061ce78 and the entry is called with the caller's argument.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc_28Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw19OnCursorPaneChangedEi
 //
 // Lane: asm. The pin declares no parameter although the body forwards r1 to the
 // callback, the descriptor table is copied to the stack with `vldmia`, and the
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_28Ev()
+__asm void _ZN3App8PokeList12PokeListDraw19OnCursorPaneChangedEi()
 {
     push {r4, r5, lr}
     mov r4, r0

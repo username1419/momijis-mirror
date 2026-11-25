@@ -5,7 +5,7 @@
 // +0x20 through their vtable slot +0x4 and clears the two flag bytes at +0x4/+0x5
 // before deleting the object.
 //
-// Image symbol: _ZN6NetLib4HTTP13NexHttpClient7vfunc_1Ev
+// Image symbol: _ZN6NetLib4HTTP13NexHttpClientD0Ev
 //
 // Lane: asm. The vptr store is a fixed literal (pool word 0x0064b4c8), the class
 // has no header for a destructor declaration, and one C++ destructor definition
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib4HTTP13NexHttpClient7vfunc_1Ev()
+__asm void _ZN6NetLib4HTTP13NexHttpClientD0Ev()
 {
     IMPORT _ZdlPv
     ldr     r1, [pc, #100]

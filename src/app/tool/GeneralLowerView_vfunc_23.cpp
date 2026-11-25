@@ -8,7 +8,7 @@
 // the matching action on the button manager at +0x10. Returns 0 when an action
 // started, otherwise the cursor result or 1.
 //
-// Image symbol: _ZN3app4tool16GeneralLowerView8vfunc_23EPvS2_S2_
+// Image symbol: _ZN3app4tool16GeneralLowerView11OnKeyActionEPvS2_S2_
 //
 // Lane: asm. Retail builds the six key/action pairs with twelve unrolled stores
 // (keys from 0x005bc418 + 0x40, actions from +0x120) and keeps a `nop` between the
@@ -39,7 +39,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool16GeneralLowerView8vfunc_23EPvS2_S2_()
+__asm void _ZN3app4tool16GeneralLowerView11OnKeyActionEPvS2_S2_()
 {
     IMPORT _ZN3app4tool16CursorController11OnKeyActionEPvS2_S2_
     IMPORT func_004b5064

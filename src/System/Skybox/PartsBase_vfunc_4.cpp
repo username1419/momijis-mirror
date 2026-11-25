@@ -5,7 +5,7 @@
 // unreferenced one-byte accessor at 0x003ff2fc (`ldrsb r0, [r0, #16]`, the
 // getter of m_nUnk10), which the image has no csv entry for.
 //
-// Image symbol: _ZN6System6Skybox9PartsBase7vfunc_4Ev
+// Image symbol: _ZN6System6Skybox9PartsBase6UpdateEPv
 //
 // C++ equivalents: void PartsBase::vfunc_4() {}
 //                  s8 PartsBase::GetUnk10() const { return m_nUnk10; }
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN6System6Skybox9PartsBase7vfunc_4Ev()
+__asm void _ZN6System6Skybox9PartsBase6UpdateEPv()
 {
     bx lr
 L_003ff2fc

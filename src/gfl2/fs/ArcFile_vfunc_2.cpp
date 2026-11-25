@@ -4,7 +4,7 @@
 // table at +0x14 through gfl2::heap::GflHeapFreeMemoryBlock, releases the accessor at +0x10 through
 // its virtual slot 1, then tail-calls the shared Result finish helper at 0x0034b72c.
 //
-// Image symbol: _ZN4gfl22fs7ArcFile7vfunc_2Ev
+// Image symbol: _ZN4gfl22fs7ArcFile5CloseEv
 //
 // Embedded asm: the result is a hidden sret pointer in r0 while the object arrives in r1, and the
 // finish helper is a `b` tail call.
@@ -13,7 +13,7 @@ extern "C"
 {
 // C++ shape: void ArcFile::vfunc_2(Result* pOut) releases the three members, then runs the Result
 // finish helper with pOut and this.
-__asm void _ZN4gfl22fs7ArcFile7vfunc_2Ev()
+__asm void _ZN4gfl22fs7ArcFile5CloseEv()
 {
     IMPORT _ZdaPv
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv

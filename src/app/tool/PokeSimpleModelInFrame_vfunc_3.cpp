@@ -3,7 +3,7 @@
 // app::tool::PokeSimpleModel::vfunc_3, hands the model viewer at +0x4c a NULL model through
 // func_003fa340, and returns the base call's result.
 //
-// Image symbol: _ZN3app4tool22PokeSimpleModelInFrame7vfunc_3Ev
+// Image symbol: _ZN3app4tool22PokeSimpleModelInFrame10IsFinishedEv
 //
 // Embedded asm: the base result is parked in a callee-saved register while the viewer at +0x4c
 // is reset, and a C++ definition of the override in this TU would emit the class's `_ZTV`,
@@ -13,7 +13,7 @@ extern "C"
 {
 // C++ shape: pResult = PokeSimpleModel::vfunc_3(); SetAndInitModel(&modelViewer, NULL);
 //            return pResult;
-__asm void _ZN3app4tool22PokeSimpleModelInFrame7vfunc_3Ev()
+__asm void _ZN3app4tool22PokeSimpleModelInFrame10IsFinishedEv()
 {
     IMPORT _ZN3app4tool15PokeSimpleModel7vfunc_3Ev
     IMPORT func_003fa340

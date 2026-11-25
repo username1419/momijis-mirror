@@ -3,7 +3,7 @@
 // Empty finish step: the script-side selection owns the list, so the event has
 // nothing to release.
 //
-// Image symbol: _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent6FinishEv
 //
 // Lane: asm. The class has no header in the tree; slot +0x14 needs the three
 // virtuals between it and the owned slot +0x8 declared first. The body is a bare
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent6FinishEv()
 {
     bx lr
 }

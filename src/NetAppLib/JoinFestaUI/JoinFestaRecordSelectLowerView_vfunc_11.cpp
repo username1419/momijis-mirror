@@ -4,7 +4,7 @@
 // Vtable slot +0x2c: sets the enabled flag at +0xe4 and enables input on the pane
 // list reached through the view at +0xd4, when that view and its list both exist.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_11Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView13OnRemoveChildEv
 //
 // Lane: asm. The input target is the list pointer at +0x88 of the view at +0xd4,
 // which only app::tool::PaneListView::m_pPaneList holds; that member is private
@@ -24,7 +24,7 @@
 //     }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_11Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView13OnRemoveChildEv()
 {
     IMPORT func_0030a0c8
     mov r1, r0

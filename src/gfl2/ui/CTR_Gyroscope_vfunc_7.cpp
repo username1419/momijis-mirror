@@ -4,7 +4,7 @@
 // device state (pDevice + 0x14b0..0x14b8, as three f32).
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope7vfunc_7Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope13SetGainVectorEPf()
 {
     ldm r1, {r2, r3, ip}
     str ip, [r0, #20]

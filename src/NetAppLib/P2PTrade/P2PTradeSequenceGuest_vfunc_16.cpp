@@ -6,7 +6,7 @@
 // listener that the trade is confirmed and, once the follow-up step arrives,
 // tears the connection down.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest8vfunc_16Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest18UpdateTradeConfirmEP24P2PTradeResponseListener
 //
 // Lane: asm. Retail reads the response listener in r1 while the pin spells the
 // slot arity-less, and the listener is `P2PTradeResponseListener`, an interface
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest8vfunc_16Ev()
+__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest18UpdateTradeConfirmEP24P2PTradeResponseListener()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib3P2P20P2pConnectionManagerEE11GetInstanceEv
     IMPORT func_003e856c

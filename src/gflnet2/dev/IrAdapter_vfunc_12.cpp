@@ -4,7 +4,7 @@
 // vtable slot 0x30. It puts the IR session down when the state byte at +0x65 has not
 // gone past 1, then reports success.
 //
-// Image symbol: _ZN7gflnet23dev9IrAdapter8vfunc_12Ev
+// Image symbol: _ZN7gflnet23dev9IrAdapter4StopEv
 //
 // Lane: asm. gflnet2::dev::IrAdapter has no header in this tree (there is no
 // include/gflnet2/dev/), so the class, the byte at +0x65 and the callee
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet23dev9IrAdapter8vfunc_12Ev()
+__asm void _ZN7gflnet23dev9IrAdapter4StopEv()
 {
     IMPORT func_0016fe40
     push {r4, lr}

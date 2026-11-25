@@ -3,6 +3,8 @@
 
 #include <nn/types.h>
 
+class CtrHeapBase;
+
 // poke_3d::model::BaseModel: one renderable model instance, 0xd8 bytes.
 //
 // The size comes from the child array DressUpModel keeps at +0x114
@@ -36,24 +38,24 @@ namespace model
         virtual void vfunc_5();                                                    // +0x14
         virtual void vfunc_6();                                                    // +0x18
         virtual void vfunc_7();                                                    // +0x1c
-        virtual void vfunc_8();                                                    // +0x20
-        virtual void vfunc_9();                                                    // +0x24
-        virtual void vfunc_10();                                                   // +0x28
-        virtual void vfunc_11();                                                   // +0x2c
-        virtual void vfunc_12();                                                   // +0x30
-        virtual void vfunc_13(u32 animId, u32 blendFrame, u32 animIndex, u32 bits); // +0x34
+        virtual void ChangeAnimationSmoothById(CtrHeapBase*, u32, u32, u32, u32);  // +0x20
+        virtual void ChangeAnimationSmoothByResourceNode(void*, u32, void*, u32, u32); // +0x24
+        virtual void ClearAnimation(u32, u32);                                     // +0x28
+        virtual void SetAnimationId(u32, u32, u32);                                // +0x2c
+        virtual void IsAnimationIdValid(u32);                                      // +0x30
+        virtual void ChangeAnimationById(u32, u32, u32, u32);                      // +0x34
         virtual void vfunc_14();                                                   // +0x38
-        virtual void vfunc_15();                                                   // +0x3c
+        virtual void ChangeAnimation(void*, u32, u32, u32);                        // +0x3c
         virtual void vfunc_16();                                                   // +0x40
         virtual void vfunc_17();                                                   // +0x44
         virtual void vfunc_18();                                                   // +0x48
-        virtual void vfunc_19();                                                   // +0x4c
-        virtual void vfunc_20();                                                   // +0x50
-        virtual void vfunc_21();                                                   // +0x54
-        virtual void vfunc_22();                                                   // +0x58
-        virtual void vfunc_23();                                                   // +0x5c
-        virtual void vfunc_24();                                                   // +0x60
-        virtual void vfunc_25();                                                   // +0x64
+        virtual void vfunc_19(u32, u32, f32);                                      // +0x4c
+        virtual void vfunc_20(u32, u32, f32);                                      // +0x50
+        virtual void SetUpdateEnableA(u8);                                         // +0x54
+        virtual void IsUpdateEnabledA();                                           // +0x58
+        virtual void SetUpdateEnableB(u8);                                         // +0x5c
+        virtual void IsUpdateEnabledB();                                           // +0x60
+        virtual void UpdateInterest();                                             // +0x64
         virtual void vfunc_26();                                                   // +0x68
 
     private:

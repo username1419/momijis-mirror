@@ -4,7 +4,7 @@
 // may advance, then forwards the caller's three arguments plus the word at
 // +0x84 to app::util::G2DUtil at 0x00318c54.
 //
-// Image symbol: _ZN3app4tool18InfoWindowBookType8vfunc_27Ev
+// Image symbol: _ZN3app4tool18InfoWindowBookType9DrawLytWkEiii
 //
 // Lane: asm. Two blockers: no header declares app::tool::InfoWindowBookType,
 // and the pin is `...vfunc_27Ev` while retail reads r1, r2 and r3 and passes
@@ -17,7 +17,7 @@
 //   G2DUtil(..., this+0x84, arg1, arg2, arg3, 0);
 extern "C"
 {
-__asm void _ZN3app4tool18InfoWindowBookType8vfunc_27Ev()
+__asm void _ZN3app4tool18InfoWindowBookType9DrawLytWkEiii()
 {
     IMPORT func_00318c54
     push {r4, r5, r6, r7, lr}

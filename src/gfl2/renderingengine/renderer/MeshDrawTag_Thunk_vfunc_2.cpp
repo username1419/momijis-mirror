@@ -6,7 +6,7 @@
 // 0x0033e0f4, which is the next function in the image. The trailing `mov r0,r0`
 // is the interworking padding retail leaves between the two.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine8renderer11MeshDrawTag7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine8renderer11MeshDrawTag4DrawEPv
 //
 // Lane: asm. A pointer-adjustor thunk with the `mov r0,r0` interworking pad;
 // C++ emits neither the offset subtraction in this form nor the pad, and the
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine8renderer11MeshDrawTag7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine8renderer11MeshDrawTag4DrawEPv()
 {
     sub r0, r0, #8
     mov r0, r0

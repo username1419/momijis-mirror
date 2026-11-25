@@ -5,7 +5,7 @@
 // asked to tear itself down through its vtable slot +0x10, and the manager's
 // pointer to it is cleared.
 //
-// Image symbol: _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_4Ev
+// Image symbol: _ZN9NetAppLib4Util30NetAppPokemonValidationUtilityD1Ev
 //
 // C++ equivalent: `m_pHelper = NULL;` after `pHelper->Release()`, with the vptr
 // store in front of both.
@@ -15,7 +15,7 @@
 // (notes/asm_to_cpp.md).
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_4Ev()
+__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtilityD1Ev()
 {
 
     push {r4, lr}

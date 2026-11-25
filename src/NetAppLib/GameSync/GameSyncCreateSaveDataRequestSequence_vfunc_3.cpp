@@ -6,7 +6,7 @@
 // object at +0x24 is either torn down and cleared, or created on heap 39 with
 // mode 0x2000, which reports "started".
 //
-// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_3Ev
+// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence12UpdateCancelEv
 //
 // Lane: asm. Four `nop` pads sit between the intervening calls (the elided
 // assert sites) and the create path ends with `mov r0, r0` before its return;
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_3Ev()
+__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence12UpdateCancelEv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT func_003ea138

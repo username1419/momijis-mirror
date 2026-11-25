@@ -5,7 +5,7 @@
 // shared-resource release to BaseModel::Destroy at 0x0042b0b8, which retail laid out
 // immediately after this span and falls into.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel7vfunc_2Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel7DestroyEv
 //
 // Lane: asm. The span ends in construction C++ does not emit: `pop {r4,r5,r6,lr}`
 // followed by an interworking `mov r0, r0`, so the tail call into BaseModel::Destroy
@@ -25,7 +25,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel7vfunc_2Ev()
+__asm void _ZN7poke_3d5model12DressUpModel7DestroyEv()
 {
     IMPORT func_0042b188
     IMPORT func_004c239c

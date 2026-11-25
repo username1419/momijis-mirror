@@ -5,7 +5,7 @@
 // request and clears the connected flag at +0x49 of the object at +0x20. Any
 // other state reports failure.
 //
-// Image symbol: _ZN7gflnet23p2p4proc24P2pDisconnectionWireless7vfunc_3Ev
+// Image symbol: _ZN7gflnet23p2p4proc24P2pDisconnectionWireless6UpdateEPN4gfl24proc7ManagerE
 //
 // Lane: asm. include/gflnet2/p2p/proc/P2pDisconnectionWireless.h declares no
 // data members (the layout is a comment block), so the step word at +0x4 and the
@@ -34,7 +34,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc24P2pDisconnectionWireless7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc24P2pDisconnectionWireless6UpdateEPN4gfl24proc7ManagerE()
 {
     IMPORT func_004166ac
     IMPORT func_0041670c

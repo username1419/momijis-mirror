@@ -5,7 +5,7 @@
 // byte of the pane draw, adjusts `this` by the table's half-word offset and
 // calls the resulting direct or virtual function with the caller's argument.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc2_0Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc2_0EPv
 //
 // Lane: asm. The body is armcc's virtual-base call sequence for a call through
 // an *unknown* base at run time: it copies the 32-byte dispatch table at
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc2_0Ev()
+__asm void _ZN3App8PokeList12PokeListDraw8vfunc2_0EPv()
 {
     push {r4, r5, lr}
     sub r4, r0, #128

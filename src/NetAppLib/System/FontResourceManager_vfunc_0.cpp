@@ -5,7 +5,7 @@
 // (3 words each, the callables at +0x10 and +0x14), releases both of them and
 // clears the two flag bytes this manager keeps for that index at +8 and +9.
 //
-// Image symbol: _ZN9NetAppLib6System19FontResourceManager7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib6System19FontResourceManagerD1Ev
 //
 // C++ equivalent, apart from the vptr store:
 //     for (u32 i = 0; i < 2; ++i)
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System19FontResourceManager7vfunc_0Ev()
+__asm void _ZN9NetAppLib6System19FontResourceManagerD1Ev()
 {
     push {r4, r5, r6, r7, r8, lr}
     mov r6, r0

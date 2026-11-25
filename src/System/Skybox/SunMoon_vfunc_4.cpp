@@ -4,7 +4,7 @@
 // second part is drawn, with argument 2; with +0x10 set the blend amount at +0x14 goes into
 // both parts through slot 0x44 first, both draw with argument 3, and the +0x11 flag clears.
 //
-// Image symbol: _ZN6System6Skybox7SunMoon7vfunc_4EPv
+// Image symbol: _ZN6System6Skybox7SunMoon6UpdateEPN4gfl24math7Vector3E
 //
 // Embedded asm: the three slot 0x44 blend calls, the two positioning calls and the two draws
 // keep retail's interleaving, and the second path leaves through the register restores into a
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: if (bBlendPending) push the blend into both parts, then for each part
 //            { Position(pCtx); Draw(3); } - the other path positions both, draws parts[1].
-__asm void _ZN6System6Skybox7SunMoon7vfunc_4EPv()
+__asm void _ZN6System6Skybox7SunMoon6UpdateEPN4gfl24math7Vector3E()
 {
     IMPORT func_00429c50
     push {r4, r5, r6, lr}

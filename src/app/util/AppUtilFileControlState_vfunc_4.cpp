@@ -5,7 +5,7 @@
 // util::FileAccessor::FileOpen(id, heap, absolute flag at +0x1a, priority tag at
 // +0x18) and answers 1; an id of -1 takes the failure path and answers 0.
 //
-// Image symbol: _ZN3app4util23AppUtilFileControlState7vfunc_4Ev
+// Image symbol: _ZN3app4util23AppUtilFileControlState8FileOpenEv
 //
 // Lane: asm. The failure path carries the zeroed argument setup and `mov r0,r0`
 // barrier of an assertion armcc compiled out, plus the `cmn ip,#1` spelling of
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4util23AppUtilFileControlState7vfunc_4Ev()
+__asm void _ZN3app4util23AppUtilFileControlState8FileOpenEv()
 {
     IMPORT func_0030e528
     push {r4, lr}

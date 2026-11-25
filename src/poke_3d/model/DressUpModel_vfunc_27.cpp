@@ -5,7 +5,7 @@
 // created, with blend 2, and does nothing otherwise. Slot +0x6c of the vtable at
 // 0x0064c34c.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_27Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel23ChangeMaterialAnimationEPvj
 //
 // Lane: asm. The pinned symbol spells no parameters while the body reads r1 and
 // r2, and the call is a `pop` + indirect `bx ip` tail branch into slot +0x38.
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_27Ev()
+__asm void _ZN7poke_3d5model12DressUpModel23ChangeMaterialAnimationEPvj()
 {
     IMPORT func_004c239c
     push {r4, r5, r6, lr}

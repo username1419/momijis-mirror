@@ -4,7 +4,7 @@
 // current key, or -1 when no frame is due yet. Running off the end of the key
 // list moves the channel to the finished state (5).
 //
-// Image symbol: _ZN5Field9MoveModel20FieldFacialAnimeBase7vfunc_5Ev
+// Image symbol: _ZN5Field9MoveModel20FieldFacialAnimeBase10GetNextKeyEv
 //
 // Lane: asm-alloc. Retail keeps the whole body in r0..r3 + ip with no stack
 // frame: it reads {m_keyIndex, m_frame} with one `ldrd` at +0x8, keeps the key
@@ -43,7 +43,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldFacialAnimeBase7vfunc_5Ev()
+__asm void _ZN5Field9MoveModel20FieldFacialAnimeBase10GetNextKeyEv()
 {
     ldrb r1, [r0, #4]
     cmp r1, #4

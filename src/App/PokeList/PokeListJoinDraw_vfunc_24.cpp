@@ -2,7 +2,7 @@
 // forwards to the shared tail at 0x002df970.
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_24Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw8DrawListEi()
 {
     IMPORT func_004a8ba4
     IMPORT func_00318c54

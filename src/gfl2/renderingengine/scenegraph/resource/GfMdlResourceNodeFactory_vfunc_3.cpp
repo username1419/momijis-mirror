@@ -4,19 +4,19 @@
 // function-local static behind __cxa_guard_acquire and compares all eight bytes
 // with the two words the manager passes in r2/r3, answering 1 on a match.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource24GfMdlResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource24GfMdlResourceNodeFactory13IsFactoryTypeEijj
 //
-// Lane: asm. The pin has no parameters while the body reads r2 and r3 as the two
-// tag words, so a C++ definition mangles `...vfunc_3Ejj` and stops binding the
-// pinned symbol. The guard and tag it uses also sit in the raw data tail at
-// 0x00690678/0x00690680, so a source-level static would add new ZI bytes.
+// Lane: asm. The symbol spells IsFactoryType(s32, u32, u32): the body reads r2 and
+// r3 as the two tag words and never touches r1, so the first argument is unused but
+// kept to match the slot. The guard and tag it uses also sit in the raw data tail
+// at 0x00690678/0x00690680, so a source-level static would add new ZI bytes.
 //
 // C++ equivalent:
-//   bool vfunc_3(u32 low, u32 high) const
+//   bool GfMdlResourceNodeFactory::IsFactoryType(s32 unused, u32 low, u32 high) const
 //   { static ExtendedDataTag sTag("gfmodel"); return sTag == (low, high); }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource24GfMdlResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource24GfMdlResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

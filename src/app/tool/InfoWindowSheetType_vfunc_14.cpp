@@ -5,7 +5,7 @@
 // its own r1 argument through with 128 and 0 as the other two arguments, as a
 // tail call through the vtable.
 //
-// Image symbol: _ZN3app4tool19InfoWindowSheetType8vfunc_14Ev
+// Image symbol: _ZN3app4tool19InfoWindowSheetType4DrawEi
 //
 // Lane: asm. app::tool::InfoWindowSheetType has no header in include/, so there
 // is no class to declare the override in, and the call is a register-indirect
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool19InfoWindowSheetType8vfunc_14Ev()
+__asm void _ZN3app4tool19InfoWindowSheetType4DrawEi()
 {
     ldr r2, [r0]
     mov r3, #0

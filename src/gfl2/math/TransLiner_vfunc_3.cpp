@@ -1,4 +1,4 @@
-// gfl2::math::TransLiner<float>::vfunc_3 @ 0x005a272c (retail span
+// gfl2::math::TransLiner<float>::Update @ 0x005a272c (retail span
 // 0x005a272c..0x005a2798, 108 bytes).
 //
 // vtable slot 3: advances the interpolation one frame while it is still running,
@@ -6,7 +6,7 @@
 // reached the finished flag at +0x18 is set and the current value is pinned to the
 // `to` endpoint at +0x8; every exit returns `this + 0xc`.
 //
-// Image symbol: _ZN4gfl24math10TransLinerIfE7vfunc_3Ev
+// Image symbol: _ZN4gfl24math10TransLinerIfE6UpdateEv
 //
 // Lane: asm. include/gfl2/math/TransLiner_float_.h declares a 4-byte,
 // non-polymorphic `TransLiner_float_` with no members, so the fields this body reads
@@ -15,7 +15,7 @@
 // image symbol names is not declared at all.
 //
 // C++ equivalent:
-//   const f32* TransLiner<float>::vfunc_3()
+//   const f32* TransLiner<float>::Update()
 //   {
 //       if (bUnk18 == 0)
 //       {
@@ -32,7 +32,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl24math10TransLinerIfE7vfunc_3Ev()
+__asm void _ZN4gfl24math10TransLinerIfE6UpdateEv()
 {
     ldrb r1, [r0, #0x18]
     cmp r1, #1

@@ -8,7 +8,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_5Ev()
+__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence14SetNoRegistPglEb()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_0044e2e8

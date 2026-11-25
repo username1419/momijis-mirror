@@ -8,7 +8,7 @@
 // position, flushes it through slot 0x1c with argument 2 and clears +0x11; while
 // +0x11 is clear it only positions the part.
 //
-// Image symbol: _ZN6System6Skybox3Sky7vfunc_4EPv
+// Image symbol: _ZN6System6Skybox3Sky6UpdateEPN4gfl24math7Vector3E
 //
 // Lane: asm. The inactive path never returns: it pops lr, runs the `mov r0, r0`
 // interworking pad and falls through into poke_3d::model::BaseModel::SetPosition at
@@ -17,7 +17,7 @@
 // both dispatches are hand-loaded vptr calls.
 //
 // C++ equivalent:
-//   void System::Skybox::Sky::vfunc_4(void* pDrawContext)
+//   void System::Skybox::Sky::Update(gfl2::math::Vector3* pPosition)
 //   {
 //       // r1 is the draw context: the image pins the parameter as void* and the
 //       // inactive path passes it straight to func_00429c50.
@@ -38,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN6System6Skybox3Sky7vfunc_4EPv()
+__asm void _ZN6System6Skybox3Sky6UpdateEPN4gfl24math7Vector3E()
 {
     IMPORT func_00429c50 // poke_3d::model::BaseModel::SetPosition
     push {r4, r5, r6, lr}

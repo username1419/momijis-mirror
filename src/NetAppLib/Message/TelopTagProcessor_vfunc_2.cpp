@@ -6,7 +6,7 @@
 // derived class owns nothing (two floats), so the only work left is
 // `operator delete(this)`.
 //
-// Image symbol: _ZN9NetAppLib7Message17TelopTagProcessor7vfunc_2Ev
+// Image symbol: _ZN9NetAppLib7Message17TelopTagProcessorD0Ev
 //
 // Lane: asm. This is the class's deleting destructor, and its body is a lone
 // operator delete reached across the `mov r0, r0` barrier with no destructor body
@@ -21,7 +21,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib7Message17TelopTagProcessor7vfunc_2Ev()
+__asm void _ZN9NetAppLib7Message17TelopTagProcessorD0Ev()
 {
     IMPORT _ZdlPv
     push {r4, lr}

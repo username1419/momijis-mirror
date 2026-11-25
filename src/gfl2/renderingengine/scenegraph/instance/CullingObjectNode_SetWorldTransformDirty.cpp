@@ -6,7 +6,7 @@
 // bit 1 otherwise, then falls through into SetMoved at 0x00331220 so the parent chain is
 // refreshed in the same call.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNode22SetWorldTransformDirtyEib
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNode22SetWorldTransformDirtyEi
 //
 // Lane: asm. The trailing `mov r0, r0` is the barrier armlink left where the tail branch
 // to SetMoved (0x00331220, the next function) was relaxed, so there is no return to
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNode22SetWorldTransformDirtyEib()
+__asm void _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNode22SetWorldTransformDirtyEi()
 {
     ldr r2, [r0, #0x78]
     tst r2, #0x10

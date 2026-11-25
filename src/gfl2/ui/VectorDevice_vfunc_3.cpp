@@ -5,7 +5,7 @@
 // previous one at +0x28, and answers false for an all-zero sample so a centred stick
 // never counts as a repeat.
 //
-// Image symbol: _ZN4gfl22ui12VectorDevice7vfunc_3Ev
+// Image symbol: _ZN4gfl22ui12VectorDevice14RawStateEqualsEv
 //
 // Embedded asm: the zero test and the comparison share one VFP compare chain with
 // conditionally executed vector loads, and 0.0f sits in the literal pool.
@@ -14,7 +14,7 @@
 // `return (cur[0] != 0.0f || cur[1] != 0.0f) && cur[0] == prev[0] && cur[1] == prev[1];`
 extern "C"
 {
-__asm void _ZN4gfl22ui12VectorDevice7vfunc_3Ev()
+__asm void _ZN4gfl22ui12VectorDevice14RawStateEqualsEv()
 {
     ldr r1, [r0, #36]
     vldr s0, [pc, #76]

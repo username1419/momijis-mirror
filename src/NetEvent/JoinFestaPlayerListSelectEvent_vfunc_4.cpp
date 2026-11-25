@@ -4,7 +4,7 @@
 // vtable slot +0x10: compares the context's +0x14 word with this object's +0x28
 // word through func_004b78e4 and reports true when the call returns 0.
 //
-// Image symbol: _ZN8NetEvent25JoinFestaPlayerListSelect30JoinFestaPlayerListSelectEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent25JoinFestaPlayerListSelect30JoinFestaPlayerListSelectEvent6UpdateEPv
 //
 // Lane: asm. The class has no header, so the +0x28 slot has no name and the
 // context's +0x14 word has no owner; the body also reshuffles the two loaded
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent25JoinFestaPlayerListSelect30JoinFestaPlayerListSelectEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent25JoinFestaPlayerListSelect30JoinFestaPlayerListSelectEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     push {r4, lr}

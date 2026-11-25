@@ -1,12 +1,14 @@
-// gfl2::renderingengine::scenegraph::resource::GfBinaryCollisionMdlData -- vtable slot 6 (own tag).
+// gfl2::renderingengine::scenegraph::resource::GfBinaryCollisionMdlData -- vtable slot 6 (GetOwnTag).
 //
-// C++: void vfunc_6(ExtendedDataTag *out) const { *out = ExtendedDataTag("gfbcol"); }
+// C++: ExtendedDataTag GetOwnTag() const { return ExtendedDataTag("gfbcol"); }
+// The 8-byte struct is returned through the caller's buffer in r0 (r1 is never
+// read: the slot owns no state), so the C++ parameter list is empty.
 // The tag bytes are inline code data ("gfbcol"), not a literal pool word.
 //
 // Retail span 0x00338ffc..0x0033903c (64 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource24GfBinaryCollisionMdlData7vfunc_6Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource24GfBinaryCollisionMdlData9GetOwnTagEv()
 {
     mov r1, #0
     mov r3, r1

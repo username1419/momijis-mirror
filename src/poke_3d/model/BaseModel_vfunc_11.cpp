@@ -5,7 +5,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_11Ev()
+__asm void _ZN7poke_3d5model9BaseModel14SetAnimationIdEjjj()
 {
     IMPORT func_0036a4f0
     push {r4, r5, r6, r7, r8, lr}

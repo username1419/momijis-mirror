@@ -3,7 +3,7 @@
 // Clears the failure flag at +0x27 and, when the object at +0x18 is bound, reports the
 // delivery error result 0xe7e3ffff to that object's slot 0xc.
 //
-// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem8vfunc_16Ev
+// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem13ReportFailureEv
 //
 // Embedded asm: the error result is a fixed pool constant staged in the 8-byte frame before
 // the indirect `blx`, so the word has no relocatable symbol to reference.
@@ -13,7 +13,7 @@
 extern "C"
 {
 // C++ shape: m_bFailed27 = false; if (m_p18 != NULL) m_p18->vfunc_3(g_errorResult, 0);
-__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem8vfunc_16Ev()
+__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem13ReportFailureEv()
 {
     mov r1, r0
     push {r3, lr}

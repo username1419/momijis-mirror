@@ -4,7 +4,7 @@
 // listener installed at +0x84, and does nothing at all when no listener is
 // registered (the null test is made twice around a compiled-out assertion).
 //
-// Image symbol: _ZN6NetLib3P2P20P2pConnectionManager7vfunc_3Ev
+// Image symbol: _ZN6NetLib3P2P20P2pConnectionManager7vfunc_3EPvS2_
 //
 // Lane: asm. retail reads r2 as the event argument although the pin spells the
 // slot as taking none, and its null test is armcc's four-zero-argument assert
@@ -14,7 +14,7 @@
 // (notes/source_style.md §9, the compiled-out assert pairs).
 extern "C"
 {
-__asm void _ZN6NetLib3P2P20P2pConnectionManager7vfunc_3Ev()
+__asm void _ZN6NetLib3P2P20P2pConnectionManager7vfunc_3EPvS2_()
 {
     push    {r4, r5, r6, lr}
     mov     r4, r0

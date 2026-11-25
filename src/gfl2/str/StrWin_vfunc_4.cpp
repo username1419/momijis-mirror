@@ -2,7 +2,7 @@
 // 40 bytes): resolves the text-box pane the caller names and tail-calls the
 // registration helper at 0x0035d760 with it and the caller's buffer length.
 //
-// Image symbol: _ZN4gfl23str6StrWin7vfunc_4Ev
+// Image symbol: _ZN4gfl23str6StrWin15RegisterTextBoxEjj
 //
 // Lane: the body ends in a `mov r0, r0` interworking barrier and falls through
 // into the neighbouring helper at 0x0035d760, which code_bin_functions.csv never
@@ -11,7 +11,7 @@
 // come out of a C++ call.
 extern "C"
 {
-__asm void _ZN4gfl23str6StrWin7vfunc_4Ev()
+__asm void _ZN4gfl23str6StrWin15RegisterTextBoxEjj()
 {
     IMPORT func_004b5730
     push {r4, r5, r6, lr}

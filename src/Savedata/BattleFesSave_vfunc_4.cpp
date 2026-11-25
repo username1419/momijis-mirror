@@ -6,14 +6,14 @@
 // call, copies them into the payload and resets the payload's flag word at +0x360
 // before the two copy passes.
 //
-// Image symbol: _ZN8Savedata13BattleFesSave5ResetEPv
+// Image symbol: _ZN8Savedata13BattleFesSave4InitEPv
 //
 // Lane: asm. The pin now carries the source object retail reads in r1; the body
 // tail-branches into 0x0044f644 with the frame already unwound, which keeps it a
 // transcription.
 //
 // C++ equivalent:
-//   void BattleFesSave::Reset(BattleFesSave* pSrc)
+//   void BattleFesSave::Init(BattleFesSave* pSrc)
 //   {
 //       memset(m_payload04, 0, kPayloadSize);
 //       u32 size = pSrc->vfunc_3();
@@ -28,7 +28,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8Savedata13BattleFesSave5ResetEPv()
+__asm void _ZN8Savedata13BattleFesSave4InitEPv()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_004d1b9c

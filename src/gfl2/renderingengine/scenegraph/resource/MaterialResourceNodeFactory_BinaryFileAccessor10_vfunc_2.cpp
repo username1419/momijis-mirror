@@ -11,7 +11,7 @@
 // 16-byte boundary and reads the trailing block header into the record.
 //
 // Image symbol:
-//   _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor107vfunc_2Ev
+//   _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor1016ReadMaterialDataEP12IGLAllocatorP12MaterialDataPv
 //
 // Lane: asm. Every float is spilled to the stack and reloaded before it is used (`str r0, [sp]`
 // then `vldr s0, [sp]`, and `vmov s2, r2` alongside both), because armcc's VFP allocator runs out
@@ -19,7 +19,7 @@
 // No header declares the nested BinaryFileAccessor10 to take the definition either.
 //
 // C++ equivalent:
-//   void BinaryFileAccessor10::vfunc_2(void* pAllocator, void* pRecord, const u8* pChunk)
+//   void BinaryFileAccessor10::ReadMaterialData(IGLAllocator* pAllocator, MaterialData* pRecord, void* pChunk)
 //   {
 //       memset(pRecord, 0, 0xcc);                       // __aeabi_memclr4, 204 bytes
 //       ...
@@ -34,7 +34,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor107vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource27MaterialResourceNodeFactory20BinaryFileAccessor1016ReadMaterialDataEP12IGLAllocatorP12MaterialDataPv()
 {
     IMPORT __aeabi_memclr4
     IMPORT __aeabi_memcpy

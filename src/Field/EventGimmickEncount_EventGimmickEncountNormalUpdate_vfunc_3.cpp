@@ -4,7 +4,7 @@
 // encount effect, waits for it to report completion and releases it, holding the
 // step counter at +0x14.
 //
-// Image symbol: _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate7vfunc_3Ev
+// Image symbol: _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate5StartEv
 //
 // Lane: asm. The class header carries no layout at all, so the three fields the
 // body drives (+0x04, +0x08 and the step word at +0x14) have no typed member and
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate7vfunc_3Ev()
+__asm void _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate5StartEv()
 {
     IMPORT func_0010f344
     IMPORT func_0010f2d4

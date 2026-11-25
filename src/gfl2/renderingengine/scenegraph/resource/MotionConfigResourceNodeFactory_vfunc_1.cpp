@@ -4,7 +4,7 @@
 // Table slot 1: passes this to the allocator pointer at +0x4 and calls that
 // allocator's slot 4, leaving the object's memory to its owner.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory7vfunc_1Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactoryD0Ev
 //
 // Embedded asm: the release is an indirect dispatch through the +0x4 allocator's
 // slot 4 rather than a direct operator delete, and the class has no header in
@@ -13,7 +13,7 @@
 // C++ shape: m_pOwner->Release(this);
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory7vfunc_1Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactoryD0Ev()
 {
     mov r1, r0
     ldr r0, [r0, #4]

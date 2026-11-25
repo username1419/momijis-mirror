@@ -5,7 +5,7 @@
 // word; when it has and the byte at +0x28 is 3, byte +0x30 is cleared and handed
 // to 0x004328b0, and the state moves to 1. States 1 and 2 report done.
 //
-// Image symbol: _ZN8NetEvent20BattleVideoRecording5Event7vfunc_4Ev
+// Image symbol: _ZN8NetEvent20BattleVideoRecording5Event6UpdateEPv
 //
 // Lane: asm. The pin spells no parameters while the body reads r1 (the manager)
 // and r3, which is copied into the outgoing argument word; the state-0 arm also
@@ -41,7 +41,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent20BattleVideoRecording5Event7vfunc_4Ev()
+__asm void _ZN8NetEvent20BattleVideoRecording5Event6UpdateEPv()
 {
     IMPORT func_004328b0
     IMPORT func_004b78e4

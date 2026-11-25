@@ -7,9 +7,9 @@
 // comparison said, the function then tail-branches through slot 3 of the
 // connection object at +0x20.
 //
-// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi7vfunc_9Ev
+// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi17OnMatchmakeResultEi
 //
-// Lane: asm. The body consumes r1 although the symbol has no parameter list, and
+// Lane: asm. The body consumes r1, so the pin now declares that one int event id, and
 // it ends in `bx` through a vtable slot after popping the frame, so neither half
 // has a C++ statement shape; the class stem is also shared with batch_38, which
 // owns that header.
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc11P2pMainWifi7vfunc_9Ev()
+__asm void _ZN7gflnet23p2p4proc11P2pMainWifi17OnMatchmakeResultEi()
 {
     IMPORT func_00288464
     push    {r4, r5, r6, lr}

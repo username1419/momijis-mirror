@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent17JoinFestaOpenList22JoinFestaOpenListEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent17JoinFestaOpenList22JoinFestaOpenListEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     push {r4, lr}

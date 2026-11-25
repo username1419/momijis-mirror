@@ -5,7 +5,7 @@
 // rejected with the 13-byte command buffer at 0x0061c468. The worker exits after killing its
 // thread.
 //
-// Image symbol: _ZN7gflnet23p2p17P2pAutoScanThread7vfunc_2Ev
+// Image symbol: _ZN7gflnet23p2p17P2pAutoScanThread3RunEv
 //
 // Lane: asm. Retail interleaves an interworking `nop` into every branch arm
 // (`cmp r0,#0; nop; beq`, `movs r7,r0; nop; beq`), a schedule no C++ statement produces, and
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet23p2p17P2pAutoScanThread7vfunc_2Ev()
+__asm void _ZN7gflnet23p2p17P2pAutoScanThread3RunEv()
 {
     IMPORT func_0035fd80
     IMPORT func_00367430

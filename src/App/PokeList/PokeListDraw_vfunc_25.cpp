@@ -5,7 +5,7 @@
 // manager, the cursor object, the two mode drawables and the two SE handles.
 // Runs once per list view; the two SE ids come from the table at 0x0061ce70.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc_25Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw11CreateDrawsEv
 //
 // Lane: asm. Every failed allocation is followed by a `mov r0, r0` interworking
 // barrier, which C++ cannot emit, and the two SE ids are read from a literal
@@ -44,7 +44,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_25Ev()
+__asm void _ZN3App8PokeList12PokeListDraw11CreateDrawsEv()
 {
     IMPORT func_004a8b54
     IMPORT func_004a8ea4

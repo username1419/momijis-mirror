@@ -4,7 +4,7 @@
 // Retail span 0x004cbe34 (4 bytes).
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView7vfunc_1Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView23CallBack_CursorOffThunkEPvP9PANE_DATAjj()
 {
     bx lr
 }

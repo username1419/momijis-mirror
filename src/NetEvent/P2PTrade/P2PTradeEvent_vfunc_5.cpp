@@ -3,7 +3,7 @@
 // Releases the three objects at +0x30, +0x2c and +0x28 through their slot 0x8 and clears each
 // pointer, so a repeated call finds nothing left to release.
 //
-// Image symbol: _ZN8NetEvent8P2PTrade13P2PTradeEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent8P2PTrade13P2PTradeEvent6FinishEv
 //
 // Embedded asm: one zero register serves all three storebacks, and each release is an indirect
 // `blx` through the callee's +0x8 slot with the clear in the same block; that schedule is
@@ -12,7 +12,7 @@
 extern "C"
 {
 // C++ shape: for each of the three pointers, call its slot 0x8 release, then set it to NULL.
-__asm void _ZN8NetEvent8P2PTrade13P2PTradeEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent8P2PTrade13P2PTradeEvent6FinishEv()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

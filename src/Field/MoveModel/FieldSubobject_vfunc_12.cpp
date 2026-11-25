@@ -4,7 +4,7 @@
 // +0x20 of the model's instance node, or 0 while either the model at +0xa0 or its
 // node is still missing. Both of those cases first fall through retail's assert.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldSubobject8vfunc_12Ev
+// Image symbol: _ZN5Field9MoveModel14FieldSubobject11GetPositionEv
 //
 // Lane: assembly. Both null checks fall into armcc's four-zero-argument assert stub
 // (`mov r3,#0` / `mov r2,r3` / `mov r1,r3` / `mov r0,r3` and a `mov r0,r0` barrier)
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldSubobject8vfunc_12Ev()
+__asm void _ZN5Field9MoveModel14FieldSubobject11GetPositionEv()
 {
     push {r4, lr}
     mov r4, r0

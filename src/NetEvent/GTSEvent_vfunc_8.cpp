@@ -6,7 +6,7 @@
 // other arm, which asks the GameManager for the GTS manager and queues/plays the
 // request through the +0x48 interface. Request 0xfe arms the event and stops.
 //
-// Image symbol: _ZN8NetEvent3GTS8GTSEvent7vfunc_8Ev
+// Image symbol: _ZN8NetEvent3GTS8GTSEvent7vfunc_8Eiii
 //
 // Lane: asm. Retail carries two literal `nop` (0xe320f000) instructions inside
 // the body at +0x80 (before the first GameManager call of the 0xff arm) and
@@ -38,7 +38,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent3GTS8GTSEvent7vfunc_8Ev()
+__asm void _ZN8NetEvent3GTS8GTSEvent7vfunc_8Eiii()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_003270e0

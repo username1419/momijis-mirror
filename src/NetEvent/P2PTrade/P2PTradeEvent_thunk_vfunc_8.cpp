@@ -7,7 +7,7 @@
 // Retail span 0x004cdeb8 (224 bytes).
 extern "C"
 {
-__asm void _ZThn32_N8NetEvent8P2PTrade13P2PTradeEvent7vfunc_8Ev()
+__asm void _ZThn32_N8NetEvent8P2PTrade13P2PTradeEvent7vfunc_8Eiii()
 {
     IMPORT _ZN3pml8pokepara9CoreParamD1Ev
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv

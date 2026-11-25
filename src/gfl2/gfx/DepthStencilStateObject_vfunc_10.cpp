@@ -17,7 +17,7 @@
 // selection (the instruction-fusion class of notes/asm_to_cpp.md).
 extern "C"
 {
-__asm void _ZN4gfl23gfx23DepthStencilStateObject8vfunc_10Ev()
+__asm void _ZN4gfl23gfx23DepthStencilStateObject14SetStencilFuncEjhhh()
 {
     str r4, [sp, #-4]!
     and r1, r1, #255

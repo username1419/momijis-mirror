@@ -8,7 +8,7 @@
 // base destructor. The negative displacements are the sub-object destructor
 // calls reusing the previous call's returned this.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperViewD1Ev
 //
 // Lane: asm. A complete destructor body with a fixed vptr literal store
 // (0x0064dd28); C++ would store `_ZTV<Class>` and would also emit the `D0` body.
@@ -26,12 +26,12 @@
 //     }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView7vfunc_5Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperViewD1Ev()
 {
     IMPORT func_004755ac
     IMPORT _ZN9NetAppLib2UI36NetAppCommonMessageWindowManipulatorD1Ev
     IMPORT _ZN4gfl23str6StrBufD1Ev
-    IMPORT _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_0Ev
+    IMPORT _ZN9NetAppLib2UI21NetAppPokeparaUtilityD1Ev
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev
     push {r4, lr}
     mov r4, r0
@@ -54,7 +54,7 @@ __asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView7
     bl _ZN4gfl23str6StrBufD1Ev
     sub r0, r0, #0x1fc
     nop
-    bl _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_0Ev
+    bl _ZN9NetAppLib2UI21NetAppPokeparaUtilityD1Ev
     pop {r4, lr}
     sub r0, r0, #0xa4
     b _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev

@@ -4,7 +4,7 @@
 // Reports the signed byte flag at +0x49 of the accelerometer source record the
 // implementer holds at +0x04.
 //
-// Image symbol: _ZN4gfl22ui17CTR_Accelerometer8vfunc_18Ev
+// Image symbol: _ZN4gfl22ui17CTR_Accelerometer18IsTransformEnabledEv
 //
 // Embedded asm: retail keeps a `mov r0,r0` interworking barrier between the
 // source load and the signed byte load. C++ emits the two loads back to back, so
@@ -14,7 +14,7 @@
 //   s8 CTR_Accelerometer::vfunc_18() { return this->pInputSource->bUnk49; }
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_18Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer18IsTransformEnabledEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

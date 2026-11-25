@@ -6,7 +6,7 @@
 // pointer at +0x20 to 0x0043898c and moves the phase to 1, reporting 0; a second
 // call reports 1 without doing anything, and any other phase value reports 0.
 //
-// Image symbol: _ZN3App5Event32EventBattleInstBattleVideoRecord7vfunc_4Ev
+// Image symbol: _ZN3App5Event32EventBattleInstBattleVideoRecord6UpdateEPv
 //
 // Lane: asm. The pinned symbol carries no parameters while the header declares
 // vfunc_4(void* pArg), so a matching definition would be mangled differently; the
@@ -34,7 +34,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event32EventBattleInstBattleVideoRecord7vfunc_4Ev()
+__asm void _ZN3App5Event32EventBattleInstBattleVideoRecord6UpdateEPv()
 {
     IMPORT func_0043898c
     push {r4, lr}

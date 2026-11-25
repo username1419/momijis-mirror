@@ -5,7 +5,7 @@
 // nn::os::LightEvent at +0x30, which is how the delivery transport wakes its
 // waiting thread without a payload.
 //
-// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem7vfunc_8Ev
+// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem11ClearResultEv
 //
 // Lane: asm. The event address is formed by `add r0, r0, #48` and the body is a
 // plain `b _ZN2nn2os10LightEvent6SignalEv` tail; neither +0x30 nor +0x38 has a
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem7vfunc_8Ev()
+__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem11ClearResultEv()
 {
     IMPORT _ZN2nn2os10LightEvent6SignalEv
     mov r1, #0

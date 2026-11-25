@@ -7,7 +7,7 @@
 // merges the Result into the request record before signalling its completion
 // Event. notes/arcfile_requests.md has the element layout.
 //
-// Image symbol: _ZN4gfl22fs11OtherThread7vfunc_2Ev
+// Image symbol: _ZN4gfl22fs11OtherThread3RunEv
 //
 // Lane: asm, register allocation. Retail keeps the element in r4 across the whole
 // loop, marshals the five arguments of func_00343cac through a four-word
@@ -31,7 +31,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs11OtherThread7vfunc_2Ev()
+__asm void _ZN4gfl22fs11OtherThread3RunEv()
 {
     IMPORT func_001677a0
     IMPORT func_003421a8

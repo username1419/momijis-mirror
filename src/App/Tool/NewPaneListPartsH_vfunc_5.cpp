@@ -5,7 +5,7 @@
 // row) and returns the index of the item pane that sits exactly on it, or the
 // stored index at +0x20 when no pane matches.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH7vfunc_5Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH14FindIndexAtRowEi
 //
 // Lane: asm. The pin spells `Ev`, but retail converts the row index from r1
 // (`vmov s0, r1`, then `vcvt.f32.s32`), so a plain C++ definition would need a
@@ -14,7 +14,7 @@
 // NewPaneListPartsH, so the item table at +0x8 is reached through raw offsets.
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH7vfunc_5Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH14FindIndexAtRowEi()
 {
     vmov s0, r1
     push {r4, lr}

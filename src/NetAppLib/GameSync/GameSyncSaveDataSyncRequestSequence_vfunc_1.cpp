@@ -4,7 +4,7 @@
 // pointers, drops the texture block, tears the PGL connector down, frees the
 // three heap blocks and then releases the object itself.
 //
-// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_1Ev
+// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequenceD0Ev
 //
 // Lane: asm. Retail stores the fixed vtable words 0x0064e288 and 0x0064e2b8 and
 // ends in a tail `b _ZdlPv`; the C++ spelling is `delete this` in a destructor,
@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_1Ev()
+__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequenceD0Ev()
 {
     IMPORT _ZdlPv
     IMPORT func_003058d0

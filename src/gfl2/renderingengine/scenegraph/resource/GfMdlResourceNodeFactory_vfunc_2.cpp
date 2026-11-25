@@ -10,7 +10,7 @@
 // (SceneGraphManager::AddChild, 0x0032c0a0). Retail has no allocation-failure
 // path: the block goes straight into the constructor.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource24GfMdlResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource24GfMdlResourceNodeFactory18CreateResourceNodeEP12IGLAllocatorPvi
 //
 // Embedded asm: the inlined GFL_ASSERT checks survive as bare zeroed argument
 // setups followed by a `mov r0,r0` barrier with no call between them, and the
@@ -20,7 +20,7 @@
 // then hand the node to the scene graph.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource24GfMdlResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource24GfMdlResourceNodeFactory18CreateResourceNodeEP12IGLAllocatorPvi()
 {
     IMPORT func_00337774
     IMPORT func_00336df8

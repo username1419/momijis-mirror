@@ -6,7 +6,7 @@
 // (0xff means none) sets the flag at +0x188, the slot and its extra word land at
 // +0x18c/+0x190, the serialized core goes to +0x11c8 and the sequence moves to step 1.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost7vfunc_4Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost10BeginTradeEP9CoreParamij
 //
 // Embedded asm: the two field offsets are literal-pool words added to `this` instead of
 // symbol references, and the step post is a `pop {r4, lr}` plus `b` tail branch after
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost7vfunc_4Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost10BeginTradeEP9CoreParamij()
 {
     IMPORT func_0047ed44
     IMPORT func_0047ed88

@@ -3,7 +3,7 @@
 //
 // Vtable slot +0x34: the end notification, with nothing to do in the base frame.
 //
-// Image symbol: _ZN9NetAppLib6System15NetAppFrameBase8vfunc_13Ev
+// Image symbol: _ZN9NetAppLib6System15NetAppFrameBase5OnEndEv
 //
 // Lane: asm. The header names this slot OnEnd, so a C++ definition mangles
 // _ZN9NetAppLib6System15NetAppFrameBase5OnEndEv while the image pins vfunc_13;
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System15NetAppFrameBase8vfunc_13Ev()
+__asm void _ZN9NetAppLib6System15NetAppFrameBase5OnEndEv()
 {
     bx lr
 }

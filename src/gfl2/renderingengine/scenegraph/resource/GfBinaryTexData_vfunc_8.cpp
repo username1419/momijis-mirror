@@ -4,7 +4,7 @@
 // Vtable slot 8 returns the constant 0. Every sibling node class carries the same
 // slot, so it is the class's fixed answer to whatever the slot asks, not a field read.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7vfunc_8Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData17GetDataHeaderWordEv
 //
 // Lane: asm. The slot returns a value in r0, so the declaration cannot be the `void`
 // the tree's other vfunc stubs assume (that body is 4 bytes, `bx lr`, against retail's
@@ -17,7 +17,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7vfunc_8Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData17GetDataHeaderWordEv()
 {
     mov r0, #0
     bx lr

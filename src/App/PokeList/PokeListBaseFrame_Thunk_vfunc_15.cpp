@@ -6,7 +6,7 @@
 // view update. Same body as vfunc_15 at 0x002e9870, reached through the
 // adjusted `this`.
 //
-// Image symbol: _ZThn24_N3App8PokeList17PokeListBaseFrame8vfunc_15Ev
+// Image symbol: _ZThn24_N3App8PokeList17PokeListBaseFrame7VFunc15Ei
 //
 // Lane: asm. It is a `_ZThn24_` pointer-adjustor thunk, so `this` really is the
 // primary object minus 24 bytes, and the pin declares no parameter although the
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZThn24_N3App8PokeList17PokeListBaseFrame8vfunc_15Ev()
+__asm void _ZThn24_N3App8PokeList17PokeListBaseFrame7VFunc15Ei()
 {
     IMPORT func_002e0dc4
     IMPORT func_004a8df8

@@ -6,7 +6,7 @@
 // Retail span 0x00443e90 (400 bytes; 0x006a3958 is the CTRGL singleton).
 extern "C"
 {
-__asm void _ZN8PokeTool17ViewportResetPath7vfunc_3Ev()
+__asm void _ZN8PokeTool17ViewportResetPath7ExecuteEPv()
 {
     IMPORT func_003522dc
     IMPORT func_0035237c

@@ -6,7 +6,7 @@
 // listener at +0x20 gets the raw code or whether a full result record is built
 // and sent, after which the reported flag at +0x10 is raised.
 //
-// Image symbol: _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_6Ev
+// Image symbol: _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence23OnPgl5xxResult_ListenerEjj
 //
 // C++ equivalent: the same body with `this` rebased by 0x18 first; the
 // subobject fields are then at 0x18-relative offsets.
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_6Ev()
+__asm void _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence23OnPgl5xxResult_ListenerEjj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f04f4

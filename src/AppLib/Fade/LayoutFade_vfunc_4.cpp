@@ -10,7 +10,7 @@
 // publishes the quads with func_00317110 and starts the same way; any other result packs the
 // argument's four floats into one colour word for func_00318e34 and starts the same way.
 //
-// Image symbol: _ZN6AppLib4Fade10LayoutFade7vfunc_4Ev
+// Image symbol: _ZN6AppLib4Fade10LayoutFade9RequestInEij
 //
 // C++ equivalent:
 //   void LayoutFade::vfunc_4(s32 fadeType, s32 frameCount)
@@ -53,7 +53,7 @@
 
 extern "C"
 {
-__asm void _ZN6AppLib4Fade10LayoutFade7vfunc_4Ev()
+__asm void _ZN6AppLib4Fade10LayoutFade9RequestInEij()
 {
     IMPORT func_00317110
     IMPORT func_003175d8

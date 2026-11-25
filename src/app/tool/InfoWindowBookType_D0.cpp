@@ -3,7 +3,7 @@
 //
 // Restores the class vptr, runs the window's cleanup slot (InfoWindowBase slot
 // +0x74), chains to app::tool::InfoWindowBase::~InfoWindowBase with a tail branch
-// and frees the object through func_00301810.
+// and frees the object through _ZdlPv.
 //
 // Image symbol: _ZN3app4tool18InfoWindowBookTypeD0Ev
 //
@@ -15,26 +15,26 @@
 //   {
 //       this->vfunc_29();                        // InfoWindowBase slot +0x74
 //       app::tool::InfoWindowBase::~InfoWindowBase();
-//       func_00301810(this);                     // free the object
+//       _ZdlPv(this);                     // free the object
 //   }
 
 extern "C"
 {
 __asm void _ZN3app4tool18InfoWindowBookTypeD0Ev()
 {
-    IMPORT _ZN3app4tool14InfoWindowBase8vfunc_29Ev
+    IMPORT _ZN3app4tool14InfoWindowBase14WaitForReleaseEv
     IMPORT _ZN3app4tool14InfoWindowBaseD1Ev
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, lr}
     mov r4, r0
     ldr r0, [pc, #24]
     str r0, [r4]
     mov r0, r4
-    bl _ZN3app4tool14InfoWindowBase8vfunc_29Ev
+    bl _ZN3app4tool14InfoWindowBase14WaitForReleaseEv
     mov r0, r4
     bl _ZN3app4tool14InfoWindowBaseD1Ev
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
     DCD 0x00646d74
 }
 }

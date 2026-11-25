@@ -4,7 +4,7 @@
 // (vfunc_9, which clears the managed-singleton pointer) and tail-calls operator
 // delete on the object.
 //
-// Image symbol: _ZN6NetLib3P2P20P2pConnectionManager8vfunc_10Ev
+// Image symbol: _ZN6NetLib3P2P20P2pConnectionManagerD0Ev
 //
 // Lane: asm. This is the D0 body of the class, pinned under the vtable's own
 // `vfunc_10` spelling: C++ writes it as `~P2pConnectionManager()` and emits it as
@@ -18,12 +18,12 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib3P2P20P2pConnectionManager8vfunc_10Ev()
+__asm void _ZN6NetLib3P2P20P2pConnectionManagerD0Ev()
 {
-    IMPORT _ZN6NetLib3P2P20P2pConnectionManager7vfunc_9Ev
+    IMPORT _ZN6NetLib3P2P20P2pConnectionManagerD1Ev
     IMPORT _ZdlPv
     push    {r4, lr}
-    bl      _ZN6NetLib3P2P20P2pConnectionManager7vfunc_9Ev
+    bl      _ZN6NetLib3P2P20P2pConnectionManagerD1Ev
     pop     {r4, lr}
     b       _ZdlPv
 }

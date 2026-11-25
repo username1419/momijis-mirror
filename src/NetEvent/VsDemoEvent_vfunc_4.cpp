@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent11VsDemoEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent11VsDemoEvent6UpdateEPv()
 {
     IMPORT func_00403504
     IMPORT func_004bf518

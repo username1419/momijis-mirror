@@ -7,7 +7,7 @@
 // element's completion event is signalled. The thread returns once the stop byte at +0x8 is set,
 // leaving +0x9 set.
 //
-// Image symbol: _ZN4gfl22fs10FileThread7vfunc_2Ev
+// Image symbol: _ZN4gfl22fs10FileThread3RunEv
 //
 // Embedded asm: the two dispatches are jump tables of absolute targets, and the Result merges are
 // hand-scheduled OR chains over the two status words.
@@ -17,7 +17,7 @@ extern "C"
 // C++ shape: loop on the request event, pop one element, switch on its tag, run the matching File
 // operation, merge its Result, signal the completion event, and stop when the stop flag is set.
 // notes/arcfile_requests.md describes the element and request layouts.
-__asm void _ZN4gfl22fs10FileThread7vfunc_2Ev()
+__asm void _ZN4gfl22fs10FileThread3RunEv()
 {
     IMPORT func_00342374
     IMPORT func_0034252c
@@ -26,7 +26,7 @@ __asm void _ZN4gfl22fs10FileThread7vfunc_2Ev()
     IMPORT func_0034888c
     IMPORT func_00348f70
     IMPORT func_00348fa4
-    IMPORT _ZN4gfl22fs4File7vfunc_3Ev
+    IMPORT _ZN4gfl22fs4File4OpenEPvS2_Pci
     IMPORT func_0034a16c
     IMPORT func_0034a1d0
     IMPORT _ZN4gfl22fs4FileD1Ev
@@ -35,7 +35,7 @@ __asm void _ZN4gfl22fs10FileThread7vfunc_2Ev()
     IMPORT func_0034a8a0
     IMPORT func_0034a960
     IMPORT func_0034af28
-    IMPORT _ZN4gfl22fs4File7vfunc_2Ev
+    IMPORT _ZN4gfl22fs4File5CloseEv
     IMPORT _ZN4gfl26thread5Event4WaitEv
     IMPORT _ZN4gfl26thread5Event5ClearEv
     IMPORT _ZN4gfl26thread5Event6SignalEv
@@ -98,7 +98,7 @@ L_00342b68
     stm sp, {r1, r7}
     ldr r2, [r6, #16]
     add r1, sp, #40
-    bl _ZN4gfl22fs4File7vfunc_3Ev
+    bl _ZN4gfl22fs4File4OpenEPvS2_Pci
     ldr r1, [sp, #16]
     ldr r2, [sp, #8]
     ldr r0, [sp, #20]
@@ -126,7 +126,7 @@ L_00342b68
     str r0, [sp, #12]
     add r1, sp, #40
     mov r0, sp
-    bl _ZN4gfl22fs4File7vfunc_2Ev
+    bl _ZN4gfl22fs4File5CloseEv
     ldm sp, {r0, r1, r2}
     orr r0, r0, r2
     str r0, [sp, #8]

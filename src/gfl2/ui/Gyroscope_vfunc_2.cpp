@@ -5,7 +5,7 @@
 // Device's complete-object destructor followed by operator delete, which is the
 // sequence an object deleted through a gfl2::ui::Device pointer runs.
 //
-// Image symbol: _ZN4gfl22ui9Gyroscope7vfunc_2Ev
+// Image symbol: _ZN4gfl22ui9GyroscopeD0Ev
 //
 // Lane: asm. Deleting destructor, and ~Gyroscope is Gyroscope's key function
 // (declared first in gfl2/ui/Gyroscope.h), so a C++ definition would emit
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22ui9Gyroscope7vfunc_2Ev()
+__asm void _ZN4gfl22ui9GyroscopeD0Ev()
 {
     IMPORT _ZdlPv
     IMPORT _ZN4gfl22ui6DeviceD1Ev

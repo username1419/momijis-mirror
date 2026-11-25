@@ -5,7 +5,7 @@
 // response listener in the order the host expects, and disconnects the peer
 // once both sides reported the finish.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest8vfunc_17Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest17UpdateTradeFinishEP24P2PTradeResponseListener
 //
 // Lane: asm. Same two constructs as the confirmation stage beside it: the pin
 // is arity-less while retail reads the listener from r1, and the listener's
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest8vfunc_17Ev()
+__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest17UpdateTradeFinishEP24P2PTradeResponseListener()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib3P2P20P2pConnectionManagerEE11GetInstanceEv
     IMPORT func_003e856c

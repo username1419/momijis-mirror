@@ -6,7 +6,7 @@
 // NijiNetworkErrorManager singleton (0x003f1398), notifies the callback at +0x20
 // through its slot +0x04 and sets the done byte at +0x10.
 //
-// Image symbol: _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_8Ev
+// Image symbol: _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence22OnErrorResult_ListenerEjjj
 //
 // Lane: asm. The pin spells the slot `Ev` while the body rewinds `this` by 0x18
 // itself and runs inline, reading the error code from r3; armcc's adjustor thunk
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_8Ev()
+__asm void _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence22OnErrorResult_ListenerEjjj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f07f8

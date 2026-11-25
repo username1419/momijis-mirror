@@ -8,7 +8,7 @@
 // the pending message and either kills the thread on a fatal error or sends the
 // record through func_003f4f44.
 //
-// Image symbol: _ZN6NetLib8Delivery26DeliveryWirelessSendThread7vfunc_2Ev
+// Image symbol: _ZN6NetLib8Delivery26DeliveryWirelessSendThread10ThreadMainEv
 //
 // Lane: exact bytes only reachable from asm. The body inlines the supervisor call
 // behind nn::os::GetSystemTick twice (`svc 0x28`) and armcc's 64-bit
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery26DeliveryWirelessSendThread7vfunc_2Ev()
+__asm void _ZN6NetLib8Delivery26DeliveryWirelessSendThread10ThreadMainEv()
 {
     IMPORT func_00260e40
     IMPORT func_0026115c

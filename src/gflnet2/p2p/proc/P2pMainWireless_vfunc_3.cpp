@@ -5,7 +5,7 @@
 // driven forward, and the result of the connect routine at 0x0040876c selects
 // the shutdown, the error and the success arms.
 //
-// Image symbol: _ZN7gflnet23p2p4proc15P2pMainWireless7vfunc_3Ev
+// Image symbol: _ZN7gflnet23p2p4proc15P2pMainWireless6UpdateEPN4gfl24proc7ManagerE
 //
 // Lane: asm. Four `nop` patch words sit inside live code: one before the first
 // `beq`, one between the second readiness call and the branch that tests it, and
@@ -34,7 +34,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc15P2pMainWireless7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc15P2pMainWireless6UpdateEPN4gfl24proc7ManagerE()
 {
     IMPORT func_0023b3c8
     IMPORT func_0023c67c

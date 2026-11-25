@@ -33,8 +33,8 @@ namespace System
     {
     public:
         virtual ~MotionBlur();  // +0x00 complete, +0x04 deleting
-        virtual void vfunc_2(void* pDrawContext);  // +0x08
-        virtual void vfunc_3(void* pDrawContext);  // +0x0c
+        virtual void Update(void* pDrawContext);  // +0x08
+        virtual void Execute(void* pDrawContext);  // +0x0c
         virtual void vfunc_4();                    // +0x10
         virtual void* vfunc_6();                   // +0x18
         virtual void vfunc_8();                    // +0x20

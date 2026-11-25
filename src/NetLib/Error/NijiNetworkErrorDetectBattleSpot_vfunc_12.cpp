@@ -5,7 +5,7 @@
 // result 4 and the "not an error" marker on it, and hands it to the manager;
 // otherwise it raises the session-left flag of NetEvent::BattleSpot::BattleSpotEvent.
 //
-// Image symbol: _ZN6NetLib5Error32NijiNetworkErrorDetectBattleSpot8vfunc_12Ev
+// Image symbol: _ZN6NetLib5Error32NijiNetworkErrorDetectBattleSpot13ReportResult4Ev
 //
 // Lane: asm. The body itself is ordinary C++, but retail pads it with `nop;
 // mov r0, r0` before the epilogue (the address of the stack error is left in r0),
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib5Error32NijiNetworkErrorDetectBattleSpot8vfunc_12Ev()
+__asm void _ZN6NetLib5Error32NijiNetworkErrorDetectBattleSpot13ReportResult4Ev()
 {
     IMPORT func_003f0330
     IMPORT func_003f0bf0

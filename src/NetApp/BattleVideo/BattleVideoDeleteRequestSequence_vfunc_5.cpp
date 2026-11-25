@@ -9,7 +9,7 @@
 // func_003da3b8 length is under 10 through func_003da218, and parks the sequence
 // in state 2.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence7vfunc_5EPv
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence14OnDeleteResultEPv
 //
 // Lane: asm. Both `func_0049fd24` results are tested with `cmp r0, #0` followed
 // by an ARMv6 nop before the branch; armcc leaves no nop in a compare/branch pair
@@ -53,7 +53,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence7vfunc_5EPv()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoDeleteRequestSequence14OnDeleteResultEPv()
 {
     IMPORT func_003da218
     IMPORT func_003da3b8

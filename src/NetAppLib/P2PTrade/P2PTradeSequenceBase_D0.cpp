@@ -41,7 +41,7 @@ __asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceBaseD0Ev()
 {
     IMPORT _ZN3pml8pokepara12PokemonParamD1Ev
     IMPORT _ZN9NetAppLib4Util23NetAppCommonSaveUtilityD1Ev
-    IMPORT _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_4Ev
+    IMPORT _ZN9NetAppLib4Util30NetAppPokemonValidationUtilityD1Ev
     IMPORT _ZdlPv
     IMPORT func_0047eba0
     ldr r2, [pc, #68]
@@ -59,7 +59,7 @@ __asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceBaseD0Ev()
     sub r0, r0, #92
     bl _ZN9NetAppLib4Util23NetAppCommonSaveUtilityD1Ev
     sub r0, r0, #300
-    bl _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_4Ev
+    bl _ZN9NetAppLib4Util30NetAppPokemonValidationUtilityD1Ev
     pop {r4, lr}
     sub r0, r0, #12
     b _ZdlPv

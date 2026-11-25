@@ -20,7 +20,7 @@
 // --- callees that are still raw stubs in this tree --------------------------
 // print::SystemFont's constructor pin has no parameter list, so retail's three
 // arguments are passed through the image symbol.
-extern "C" print::SystemFont* _ZN5print10SystemFontC1Ev(void* pThis, void* pFontHeap, void* pLayoutHeap, u32 japanese);
+extern "C" print::SystemFont* _ZN5print10SystemFontC1EPN4gfl24heap11CtrHeapBaseEPvi(void* pThis, void* pFontHeap, void* pLayoutHeap, u32 japanese);
 // gfl2::heap::NwAllocator's constructor takes a gfl2::heap::CtrHeapBase pointer,
 // as the image symbol encodes it.
 extern "C" gfl2::heap::NwAllocator* _ZN4gfl24heap11NwAllocatorC1EPNS0_11CtrHeapBaseE(void* pThis, void* pHeapBase);
@@ -132,7 +132,7 @@ namespace detail
             return 0;
         }
         u8 region = ctr::cfgu::GetRegion();
-        return _ZN5print10SystemFontC1Ev(pMemory, pFontHeap, pLayoutHeap, region != 5 && region != 4 && region != 6);
+        return _ZN5print10SystemFontC1EPN4gfl24heap11CtrHeapBaseEPvi(pMemory, pFontHeap, pLayoutHeap, region != 5 && region != 4 && region != 6);
     }
 
     // gfl2::heap::NwAllocator (0xc bytes), constructed through its image symbol: the

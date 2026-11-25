@@ -6,7 +6,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel7vfunc_5Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel10SetVisibleEb()
 {
     ldr r0, [r0, #248]
     cmp r0, #0

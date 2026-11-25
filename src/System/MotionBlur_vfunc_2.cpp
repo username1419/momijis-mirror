@@ -1,10 +1,10 @@
-// System::MotionBlur::vfunc_2 @ 0x003f5ccc (retail span 0x003f5ccc..0x003f5d44, 120 bytes).
+// System::MotionBlur::Update @ 0x003f5ccc (retail span 0x003f5ccc..0x003f5d44, 120 bytes).
 // Vtable slot +0x08, the per-frame step with `this` as the render path: when the flag byte at
 // +0xc1 is set it refreshes the two animation packs, starts the model animation with id 31 when
 // the model at +0xe0 has a controller and traverses the scene graph from +0xdc; then it runs the
 // inherited SetCamera/SetDrawableNode and updates the DrawManager.
 //
-// Image symbol: _ZN6System10MotionBlur7vfunc_2Ev
+// Image symbol: _ZN6System10MotionBlur6UpdateEPv
 //
 // Embedded asm: retail keeps a `nop` interworking pad between the second `mov r0, r4` and the
 // next call, and pops the frame before the DrawManager::Update tail branch.
@@ -16,7 +16,7 @@ extern "C"
 // C++ shape: if (m_bEnabledC1) { refresh both packs; if (m_pModelE0->hasController())
 // m_pModelE0->vfunc_7(31); traverse from m_pRootDc; } SetCamera; SetDrawableNode;
 // DrawManager::Update(m_pDrawManager04);
-__asm void _ZN6System10MotionBlur7vfunc_2Ev()
+__asm void _ZN6System10MotionBlur6UpdateEPv()
 {
     IMPORT func_0032bc20
     IMPORT func_0033cf40

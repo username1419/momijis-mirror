@@ -7,7 +7,7 @@
 // Retail span 0x003351cc..0x0033524c (128 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMotData7vfunc_5Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMotData10GetDataTagEj()
 {
     IMPORT __cxa_guard_acquire
     push {r4, r5, r6, lr}

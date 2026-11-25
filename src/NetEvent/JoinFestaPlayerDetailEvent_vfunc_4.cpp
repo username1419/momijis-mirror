@@ -4,7 +4,7 @@
 // the +0x14 word of the second argument to 0x004b78e4 and returns true when that test
 // answers zero.
 //
-// Image symbol: _ZN8NetEvent21JoinFestaPlayerDetail26JoinFestaPlayerDetailEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent21JoinFestaPlayerDetail26JoinFestaPlayerDetailEvent6UpdateEPv
 //
 // Embedded asm: the boolean is the inverted test through a `moveq` on a register that
 // starts at zero, with both arguments swapped into place by hand.
@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent21JoinFestaPlayerDetail26JoinFestaPlayerDetailEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent21JoinFestaPlayerDetail26JoinFestaPlayerDetailEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     push {r4, lr}

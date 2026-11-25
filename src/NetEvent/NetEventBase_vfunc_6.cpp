@@ -5,7 +5,7 @@
 // answers true at 0x00407024). Every NetEvent event class inherits this answer;
 // no state is read.
 //
-// Image symbol: _ZN8NetEvent12NetEventBase7vfunc_6Ev
+// Image symbol: _ZN8NetEvent12NetEventBase6VFunc6Ev
 //
 // Lane: asm. The bytes are the plain leaf (`mov r0, #0` / `bx lr`) that
 // `return false;` gives, so what blocks a conversion is only that NetEventBase has
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent12NetEventBase7vfunc_6Ev()
+__asm void _ZN8NetEvent12NetEventBase6VFunc6Ev()
 {
     mov r0, #0
     bx lr

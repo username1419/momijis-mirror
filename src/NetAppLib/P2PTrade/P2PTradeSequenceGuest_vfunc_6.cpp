@@ -3,7 +3,7 @@
 // Moves the guest sequence to step 0xb: it reads the current step from +0x12f8
 // (0x0047ed44) and then unconditionally posts 0xb through 0x0047ed88.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest18AdvanceToTradeStepEv
 //
 // Embedded asm: the step read only feeds a compiled-out GFL_ASSERT, which retail inlines
 // as bare `mov r0..r3,#0` argument setup with no call and a `mov r0, r0` barrier, and
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest7vfunc_6Ev()
+__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest18AdvanceToTradeStepEv()
 {
     IMPORT func_0047ed44
     IMPORT func_0047ed88

@@ -5,7 +5,7 @@
 // Result when the close reports status 2, then releases the handle at +0x18,
 // panicking on an odd handle value, and returns the Result in r0/r1.
 //
-// Image symbol: _ZN4gfl22fs14CtrRomFileCore7vfunc_3Ev
+// Image symbol: _ZN4gfl22fs14CtrRomFileCore5CloseEv
 //
 // Lane: asm. gfl2::fs::Result has no constructor to call (Result.h explains why),
 // so a C++ body cannot reproduce the ResultC1Ev call, and the handle-release
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22fs14CtrRomFileCore7vfunc_3Ev()
+__asm void _ZN4gfl22fs14CtrRomFileCore5CloseEv()
 {
     IMPORT nndbgPanic
     IMPORT func_0016a9d4

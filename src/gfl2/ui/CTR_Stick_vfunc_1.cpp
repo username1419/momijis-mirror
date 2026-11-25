@@ -5,7 +5,7 @@
 // Retail span 0x0034fae0..0x0034faf0 (16 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22ui9CTR_Stick7vfunc_1Ev()
+__asm void _ZN4gfl22ui9CTR_StickD0Ev()
 {
     IMPORT _ZdlPv
     push {r4, lr}

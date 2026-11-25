@@ -6,7 +6,7 @@
 // event to that view's handler at +0x10c. The count comes from the interface
 // subobject's +0x7c and the array from the view's +0x118.
 //
-// Image symbol: _ZThn160_N9NetAppLib2UI16NetAppCursorView29OnLayoutPaneTouchTriggerEventEv
+// Image symbol: _ZThn160_N9NetAppLib2UI16NetAppCursorView29OnLayoutPaneTouchTriggerEventEj
 //
 // Lane: asm. The pinned name is a pointer-adjustor thunk, which armcc emits only
 // beside a secondary base's vtable, and the body keeps the `sub r12, r0, #0xa0`
@@ -29,7 +29,7 @@
 //     }
 extern "C"
 {
-__asm void _ZThn160_N9NetAppLib2UI16NetAppCursorView29OnLayoutPaneTouchTriggerEventEv()
+__asm void _ZThn160_N9NetAppLib2UI16NetAppCursorView29OnLayoutPaneTouchTriggerEventEj()
 {
     IMPORT func_002fa28c
     sub r12, r0, #0xa0

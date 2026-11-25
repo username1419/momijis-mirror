@@ -3,7 +3,7 @@
 // Primary vtable slot 0x6c: shifts the model position by the vector argument and
 // stores the result through the model.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_27Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel18ApplyNodeTransformEi
 //
 // Lane: assembly, arity. Retail reads both the slot index and the vector from
 // r1, and the class header declares `vfunc_27(void* pVec)`, but the image symbol
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_27Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel18ApplyNodeTransformEi()
 {
     IMPORT func_00429c50
     IMPORT func_0042a1d4

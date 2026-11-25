@@ -5,7 +5,7 @@
 // the Nex matchmaking client singleton exists, publishes the listener subobject
 // at +0x24 into the client's +0x14 slot. The result is always true.
 //
-// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi7vfunc_2Ev
+// Image symbol: _ZN7gflnet23p2p4proc11P2pMainWifi10InitializeEPN4gfl24proc7ManagerE
 //
 // Lane: asm. P2pMainWifi.h describes the object layout only in its comment (the
 // class body declares the virtuals and no data), so the +0x28 store and the
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc11P2pMainWifi7vfunc_2Ev()
+__asm void _ZN7gflnet23p2p4proc11P2pMainWifi10InitializeEPN4gfl24proc7ManagerE()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex20NexMatchMakingClientEE11GetInstanceEv
     push    {r4, lr}

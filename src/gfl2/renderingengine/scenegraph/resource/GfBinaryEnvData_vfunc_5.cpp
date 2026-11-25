@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData::vfunc_5 @
+// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData::GetDataTag @
 // 0x00334cac (retail span 0x00334cac..0x00334e1c, 368 bytes, plus the 20-byte
 // literal pool at 0x00334e08).
 //
@@ -12,7 +12,7 @@
 // NUL or at 8 bytes. The five name strings are the pool addresses
 // 0x005bb3d0..0x005bb3f4, held in the data image rather than in this section.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_5Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData10GetDataTagEj
 //
 // Lane: asm. The result is an 8-byte struct returned through r0, and the five
 // selections all jump into the tail of a single copy loop, so the body ends with
@@ -22,7 +22,7 @@
 // constant to return.
 //
 // C++ equivalent:
-//   Tag GfBinaryEnvData::vfunc_5(u32 id) const
+//   Tag GfBinaryEnvData::GetDataTag(u32 id) const
 //   {
 //       u32 index = id;
 //       if (index != 0)
@@ -47,7 +47,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_5Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData10GetDataTagEj()
 {
     add r1, r1, #4
     mov r0, r0

@@ -3,7 +3,7 @@
 // Primary vtable slot 0x20, one frame tick: increments the counter at +0x90 while both
 // +0x88 and +0x8c hold a pointer.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldSubobject7vfunc_8Ev
+// Image symbol: _ZN5Field9MoveModel14FieldSubobject11UpdateFrameEv
 //
 // Embedded asm: the two pointer tests are a chained `ldrne`/`cmpne` pair sharing one exit
 // label, which the C++ condition does not lay out the same way.
@@ -13,7 +13,7 @@
 extern "C"
 {
 // C++ shape: if both pointers at +0x88 and +0x8c are set, increment the counter at +0x90.
-__asm void _ZN5Field9MoveModel14FieldSubobject7vfunc_8Ev()
+__asm void _ZN5Field9MoveModel14FieldSubobject11UpdateFrameEv()
 {
     ldr r1, [r0, #136]
     cmp r1, #0

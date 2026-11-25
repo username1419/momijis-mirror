@@ -4,7 +4,7 @@
 // +0xc) to the file accessor and reports success, otherwise it takes the assert arm
 // and returns 0. It runs for the state machine's close step.
 //
-// Image symbol: _ZN3app4util23AppUtilFileControlState7vfunc_6Ev
+// Image symbol: _ZN3app4util23AppUtilFileControlState9FileCloseEv
 //
 // Lane: asm-regalloc. The invalid-id arm carries the compiled-out GFL_ASSERT
 // argument setup as five moves (`mov r3,#0` / `mov r2,r3` / `mov r1,r3` /
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4util23AppUtilFileControlState7vfunc_6Ev()
+__asm void _ZN3app4util23AppUtilFileControlState9FileCloseEv()
 {
     IMPORT func_0030e5e0
     push {r4, lr}

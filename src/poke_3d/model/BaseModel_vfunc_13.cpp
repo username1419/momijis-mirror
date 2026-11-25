@@ -5,7 +5,7 @@
 // into the five per-track flag words at +0x2c + track * 0x14. When the resource
 // lookup returns NULL every set flag is cleared to -1 instead.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_13Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel19ChangeAnimationByIdEjjjj
 //
 // Lane: asm. The pin spells the slot with no parameter list (`...vfunc_13Ev`), but
 // retail reads r1 (the packed id pair), r2, r3 (the track index) and one caller
@@ -28,7 +28,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_13Ev()
+__asm void _ZN7poke_3d5model9BaseModel19ChangeAnimationByIdEjjjj()
 {
     IMPORT func_0036a4f0
     push {r3, r4, r5, r6, r7, r8, r9, lr}

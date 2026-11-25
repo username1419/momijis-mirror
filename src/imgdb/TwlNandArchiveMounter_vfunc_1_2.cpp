@@ -6,7 +6,7 @@
 // pre-indexed store that writes the vptr literal 0x0064ae68 there, then
 // tail-calls operator delete (0x00301810) on the adjusted pointer.
 //
-// Image symbol: _ZN5imgdb21TwlNandArchiveMounter9vfunc_1_2Ev
+// Image symbol: _ZN5imgdb21TwlNandArchiveMounter4D0_2Ev
 //
 // Lane: asm. The body is a compiler-generated adjustor entry point: the
 // `str r1, [r0, #-4]!` writeback is both the this-adjustment and the vptr store,
@@ -17,12 +17,12 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21TwlNandArchiveMounter9vfunc_1_2Ev()
+__asm void _ZN5imgdb21TwlNandArchiveMounter4D0_2Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     ldr      r1, [pc, #4]
     str      r1, [r0, #-4]!
-    b        func_00301810
+    b        _ZdlPv
     DCD 0x0064ae68
 }
 }

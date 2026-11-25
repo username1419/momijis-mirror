@@ -7,7 +7,7 @@
 // Retail span 0x0034be34..0x0034be44 (16 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22qr3ctr13CTR_QREncoder7vfunc_5Ev()
+__asm void _ZN4gfl22qr3ctr13CTR_QREncoder9IsRunningEv()
 {
     ldr r0, [r0, #20]
     cmp r0, #0

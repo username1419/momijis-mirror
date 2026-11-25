@@ -6,7 +6,7 @@
 // sound id in m_soundHandle first. Returns true only while a sound is still
 // playing.
 //
-// Image symbol: _ZN3App4Tool10TalkWindow8vfunc_26Ei
+// Image symbol: _ZN3App4Tool10TalkWindow19ProcessMessageSoundEi
 //
 // Lane: asm. Retail carries four `nop` words (0xe320f000) inside basic blocks:
 // one between each `cmp r0, #0` result test and its conditional branch after the
@@ -44,7 +44,7 @@
 //
 // Note: m_soundHandle is the header's +0xc4 by declaration, but retail's offset
 // is 0xc0 (the byte-array members are written without the implicit vptr).
-__asm bool App::Tool::TalkWindow::vfunc_26(int mode)
+__asm bool App::Tool::TalkWindow::ProcessMessageSound(int mode)
 {
     IMPORT func_003b9d84
     IMPORT func_003b9d18

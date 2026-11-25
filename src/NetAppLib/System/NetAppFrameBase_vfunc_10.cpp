@@ -4,7 +4,7 @@
 // Vtable slot +0x28: reports that the frame's work has finished initialising,
 // always true for the base frame.
 //
-// Image symbol: _ZN9NetAppLib6System15NetAppFrameBase8vfunc_10Ev
+// Image symbol: _ZN9NetAppLib6System15NetAppFrameBase14IsInitCompleteEv
 //
 // Lane: asm. The header names this slot IsInitComplete, so a C++ definition
 // mangles _ZN9NetAppLib6System15NetAppFrameBase14IsInitCompleteEv while the image
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System15NetAppFrameBase8vfunc_10Ev()
+__asm void _ZN9NetAppLib6System15NetAppFrameBase14IsInitCompleteEv()
 {
     mov r0, #1
     bx lr

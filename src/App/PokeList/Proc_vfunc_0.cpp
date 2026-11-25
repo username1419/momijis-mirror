@@ -5,7 +5,7 @@
 // owns (+0x50, +0x54, +0x58, +0x5c) when it matches the argument, and leaves
 // the rest untouched.
 //
-// Image symbol: _ZN3App8PokeList4Proc7vfunc_0Ev
+// Image symbol: _ZN3App8PokeList4Proc13NotifyDeletedEPv
 //
 // Lane: asm. The pin declares no parameter while the body compares r1 against
 // each of the four members, so a C++ definition would mangle as
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList4Proc7vfunc_0Ev()
+__asm void _ZN3App8PokeList4Proc13NotifyDeletedEPv()
 {
     ldr r3, [r0, #0x50]
     mov r2, #0

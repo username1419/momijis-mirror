@@ -5,7 +5,7 @@
 // Table slot 3: returns the class descriptor at 0x006a3938, the tag the resource
 // loader compares to recognise a motion-config node.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource24MotionConfigResourceNode7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource24MotionConfigResourceNode14GetInheritanceEv
 //
 // Embedded asm: the descriptor is read from a word sitting inside the code section
 // (the word after `bx lr` reads as an instruction here), so the return is a
@@ -15,7 +15,7 @@
 // C++ shape: return the address of the MotionConfigResourceNode type descriptor.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource24MotionConfigResourceNode7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource24MotionConfigResourceNode14GetInheritanceEv()
 {
     ldr r0, [pc]
     bx lr

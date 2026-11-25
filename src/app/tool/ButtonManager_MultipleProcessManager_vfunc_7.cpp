@@ -3,7 +3,7 @@
 // +0x4d set, else -1.
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager7vfunc_7Ev()
+__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager22GetLongPressedButtonIdEv()
 {
     ldr r1, [r0, #8]
     ldr r3, [r1]

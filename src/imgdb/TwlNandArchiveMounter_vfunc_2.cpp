@@ -6,7 +6,7 @@
 // reading the archive owner out of the global mounter at 0x0069ce54+8, caches
 // the outcome as a boolean in the flag at +0x8 and returns that value.
 //
-// Image symbol: _ZN5imgdb21TwlNandArchiveMounter7vfunc_2Ev
+// Image symbol: _ZN5imgdb21TwlNandArchiveMounter5MountEv
 //
 // C++ equivalent:
 //   bool TwlNandArchiveMounter::vfunc_2()
@@ -29,7 +29,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21TwlNandArchiveMounter7vfunc_2Ev()
+__asm void _ZN5imgdb21TwlNandArchiveMounter5MountEv()
 {
     IMPORT func_001689fc
     push     {r4, lr}

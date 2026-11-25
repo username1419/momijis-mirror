@@ -4,7 +4,7 @@
 // Retail span 0x004709a0 (12 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence7vfunc_8Ev()
+__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence13ReportFailureEv()
 {
     mov r1, #4
     str r1, [r0, #0x1c]

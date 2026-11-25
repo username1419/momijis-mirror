@@ -5,7 +5,7 @@
 // (flags at +0x1f/+0x21/+0x29/+0x2d/+0x94). The tail branch hands the finished
 // buffer to the printer.
 //
-// Image symbol: _ZN4gfl23str6StrWin7vfunc_6Ev
+// Image symbol: _ZN4gfl23str6StrWin7SetTextEPNS0_6StrBufE
 //
 // Lane: asm. Three `mov r0,r0` interworking barriers mark calls that retail
 // compiled out (the GFL_ASSERT arguments are set up and then dropped), and armcc
@@ -58,7 +58,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23str6StrWin7vfunc_6Ev()
+__asm void _ZN4gfl23str6StrWin7SetTextEPNS0_6StrBufE()
 {
     IMPORT func_004b69f0
     IMPORT func_004b69c0

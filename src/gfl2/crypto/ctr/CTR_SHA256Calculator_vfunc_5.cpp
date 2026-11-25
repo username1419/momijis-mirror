@@ -6,13 +6,12 @@
 // passed to func_0036705c, and it is returned only when that call reports the
 // hash complete. Callers use the NULL answer to keep waiting.
 //
-// Image symbol: _ZN4gfl26crypto3ctr20CTR_SHA256Calculator7vfunc_5Ev
+// Image symbol: _ZN4gfl26crypto3ctr20CTR_SHA256Calculator15CalculateSha256EPKvj
 //
-// Lane: asm. The pinned symbol takes no argument beyond `this`, while
-// CTR_SHA256Calculator.h declares CalculateSha256(const void *pData, u32 size);
-// a C++ definition with those parameters mangles to a different name and would
-// leave the retail symbol undefined. The readiness test is also the unresolved
-// import func_0036705c, whose identity no table in the tree proves.
+// Lane: asm. The slot is pinned with the signature CTR_SHA256Calculator.h
+// declares, CalculateSha256(const void *pData, u32 size), even though the body
+// never reads r1/r2; the readiness test is also the unresolved import
+// func_0036705c, whose identity no table in the tree proves.
 //
 // C++ equivalent:
 //   TemporaryBuffer* gfl2::crypto::ctr::CTR_SHA256Calculator::CalculateSha256()
@@ -25,7 +24,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl26crypto3ctr20CTR_SHA256Calculator7vfunc_5Ev()
+__asm void _ZN4gfl26crypto3ctr20CTR_SHA256Calculator15CalculateSha256EPKvj()
 {
     IMPORT func_0036705c
     push {r4, lr}

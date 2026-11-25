@@ -6,7 +6,7 @@
 // vtable's vfunc_3, reached through the +8 CullingObjectNode/NodeTrait
 // sub-object. Returns the class descriptor at 0x006a3890 and ignores `this`.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance29EffectNodeLocatorInstanceNode7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8instance29EffectNodeLocatorInstanceNode14GetInheritanceEv
 //
 // Lane: asm. A pointer-adjustor thunk whose body is a literal-pool load of the
 // descriptor address: `_ZThn8_` is a name only the compiler emits, as the extra
@@ -16,7 +16,7 @@
 // C++ shape: returns the static type descriptor; the sub-object offset is not used.
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance29EffectNodeLocatorInstanceNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8instance29EffectNodeLocatorInstanceNode14GetInheritanceEv()
 {
     ldr r0, [pc, #0]
     bx lr

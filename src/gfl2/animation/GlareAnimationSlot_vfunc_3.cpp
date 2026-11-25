@@ -8,7 +8,7 @@
 // __aeabi_vec_ctor_nocookie_nodtor, and publishes the pointer it gets back (less
 // four) at +0x34.
 //
-// Image symbol: _ZN4gfl29animation18GlareAnimationSlot7vfunc_3Ev
+// Image symbol: _ZN4gfl29animation18GlareAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE
 //
 // Lane: asm. The array construction is driven by the raw initialiser address
 // 0x00368994 through __aeabi_vec_ctor_nocookie_nodtor and the result is
@@ -30,7 +30,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl29animation18GlareAnimationSlot7vfunc_3Ev()
+__asm void _ZN4gfl29animation18GlareAnimationSlot14CreateWorkDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT __aeabi_vec_ctor_nocookie_nodtor

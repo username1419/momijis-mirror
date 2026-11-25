@@ -10,7 +10,7 @@
 // and its clone at +0x44 written back. Every path that reaches the shared tail
 // asks heap 39 for 0x2000 bytes and answers 1; the early exits answer 0.
 //
-// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_3Ev
+// Image symbol: _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence12UpdateCancelEv
 //
 // Lane: asm. Retail pads between the calls with `nop` fillers and keeps the
 // `ldr r0, [r4, #36]` and `ldrb r0, [sp]` reloads that armcc only emits for this
@@ -71,7 +71,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence7vfunc_3Ev()
+__asm void _ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence12UpdateCancelEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

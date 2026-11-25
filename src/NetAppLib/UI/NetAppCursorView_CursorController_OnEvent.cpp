@@ -5,7 +5,7 @@
 // zero or not above that index. Otherwise it tail calls func_002f326c with the
 // object at +0x10 and the pane pointer from the array at +0x118.
 //
-// Image symbol: _ZN9NetAppLib2UI16NetAppCursorView24CursorController_OnEventEv
+// Image symbol: _ZN9NetAppLib2UI16NetAppCursorView24CursorController_OnEventEP16CursorControllerh
 //
 // Embedded asm: the miss path is a conditional `bxne lr` taken before the frame
 // exists, and the hit path leaves through a `b` after popping that frame, so both
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI16NetAppCursorView24CursorController_OnEventEv()
+__asm void _ZN9NetAppLib2UI16NetAppCursorView24CursorController_OnEventEP16CursorControllerh()
 {
     IMPORT func_002f326c
     cmp r2, #1

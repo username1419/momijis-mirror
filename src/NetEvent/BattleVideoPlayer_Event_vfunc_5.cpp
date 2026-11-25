@@ -5,7 +5,7 @@
 // +0x3c through their vtables, and releases the heap at +0x68 through
 // 0x003608b8. Each slot is cleared after it is released.
 //
-// Image symbol: _ZN8NetEvent17BattleVideoPlayer5Event7vfunc_5Ev
+// Image symbol: _ZN8NetEvent17BattleVideoPlayer5Event6FinishEv
 //
 // Lane: asm. Two releases are virtual calls through pointer members (+0x50 slot
 // +0x4, +0x3c slot +0x2c) whose classes the header does not name, and the first
@@ -39,7 +39,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent17BattleVideoPlayer5Event7vfunc_5Ev()
+__asm void _ZN8NetEvent17BattleVideoPlayer5Event6FinishEv()
 {
     IMPORT func_0043e9e8
     IMPORT _ZdlPv

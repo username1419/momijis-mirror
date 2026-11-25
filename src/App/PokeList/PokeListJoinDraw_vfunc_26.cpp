@@ -4,7 +4,7 @@
 // Draw slot 0x68: configures key entries 8, 9, 6 and 7 of the button manager the
 // caller passes, and enables the 7 entry when the cursor selector at +0xa8 is 0.
 //
-// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc_26Ev
+// Image symbol: _ZN3App8PokeList16PokeListJoinDraw12SetupButtonsEPN3app4tool13ButtonManagerE
 //
 // Lane: asm. The pin declares no parameter while the button manager arrives in
 // r1 and is the receiver of all five calls; the tail branch also forwards r0.
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_26Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw12SetupButtonsEPN3app4tool13ButtonManagerE()
 {
     IMPORT func_002f3468
     IMPORT func_002f2ffc

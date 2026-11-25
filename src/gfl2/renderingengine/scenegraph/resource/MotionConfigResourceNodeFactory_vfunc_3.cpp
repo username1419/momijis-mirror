@@ -6,7 +6,7 @@
 // __cxa_guard_acquire guarded function-local static, then reports whether the two
 // words it is asked about equal it.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory13IsFactoryTypeEijj
 //
 // Embedded asm: the tag bytes, the static's storage and its guard word are fixed
 // image addresses named by this section's literal pool, so a C++ static would
@@ -15,7 +15,7 @@
 // C++: bool vfunc_3(u64 tag) const;  // compares against the guarded "mcnf" tag
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource31MotionConfigResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

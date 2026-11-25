@@ -5,7 +5,7 @@
 // state returns 0. The body also reads a context pointer from r1, which the empty parameter
 // list of the image symbol does not describe.
 //
-// Image symbol: _ZN3app5event11ConfigEvent7vfunc_4Ev
+// Image symbol: _ZN3app5event11ConfigEvent6UpdateEPv
 //
 // Embedded asm: the state word is stored in the shared exit block after the call, and the
 // state register stays live across both calls; the C++ form assigns the state at each
@@ -14,7 +14,7 @@
 extern "C"
 {
 // C++ shape: nState (+0x8) selects one of three blocks; only state 2 reports finished.
-__asm void _ZN3app5event11ConfigEvent7vfunc_4Ev()
+__asm void _ZN3app5event11ConfigEvent6UpdateEPv()
 {
     IMPORT func_00402344
     IMPORT func_004b78e4

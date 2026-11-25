@@ -6,7 +6,7 @@
 // stack and the body returns its 64 x 32 bit product, throwing a fatal error
 // through nn::err::CTR::ThrowFatalErrAll on a negative nn::Result.
 //
-// Image symbol: _ZN5imgdb21CtrNandArchiveMounter7vfunc_5Ev
+// Image symbol: _ZN5imgdb21CtrNandArchiveMounter12GetTotalSizeEv
 //
 // Embedded asm: the stack record func_00168eec writes in place and the
 // interleaved `umull`/`mla` 64 x 32 multiply are a schedule C++ does not keep.
@@ -17,7 +17,7 @@
 // the size record and return its 64-bit count times its 32-bit element size.
 extern "C"
 {
-__asm void _ZN5imgdb21CtrNandArchiveMounter7vfunc_5Ev()
+__asm void _ZN5imgdb21CtrNandArchiveMounter12GetTotalSizeEv()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT func_00168eec

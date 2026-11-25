@@ -5,7 +5,7 @@
 // the peer data and sets the host flag for that packet. Ids the host does not
 // expect fall through to the assertion path.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost10OnRecvDataEPvj
 //
 // Lane: asm. Same shape as the guest's handler: retail reads the data pointer
 // (r1) and packet id (r2) although the pin is arity-less, and the switch is a
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost7vfunc_0Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost10OnRecvDataEPvj()
 {
     IMPORT _ZN3pml8pokepara12PokemonParam7vfunc_0EPv
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_

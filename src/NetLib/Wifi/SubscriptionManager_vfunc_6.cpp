@@ -2,7 +2,7 @@
 // Notification poll: it runs the NEX message pump on this manager and then
 // releases the changed-friend-id list hung off +0x18.
 //
-// Image symbol: _ZN6NetLib4Wifi19SubscriptionManager7vfunc_6Ev
+// Image symbol: _ZN6NetLib4Wifi19SubscriptionManager20ProcessNotificationsEv
 //
 // Lane: asm. The C++ spelling of the body
 // (`func_003ed2a8(this); func_005a7cdc(m_pFriendIdList18);`) reaches the same
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib4Wifi19SubscriptionManager7vfunc_6Ev()
+__asm void _ZN6NetLib4Wifi19SubscriptionManager20ProcessNotificationsEv()
 {
     IMPORT func_003ed2a8
     IMPORT func_005a7cdc

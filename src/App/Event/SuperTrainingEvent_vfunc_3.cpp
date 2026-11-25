@@ -5,7 +5,7 @@
 // both modules and records their handles in the two slots of the process's module array at
 // +0x14/+0x18, asserting through GFLassertStop when no slot is free.
 //
-// Image symbol: _ZN3App5Event18SuperTrainingEvent7vfunc_3Ev
+// Image symbol: _ZN3App5Event18SuperTrainingEvent5StartEPv
 //
 // Embedded asm: the three CRO names are PC-relative pointers into the literal pool this body embeds,
 // and each slot scan re-reads the process pointer after every store.
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event18SuperTrainingEvent7vfunc_3Ev()
+__asm void _ZN3App5Event18SuperTrainingEvent5StartEPv()
 {
     IMPORT _ZNK7GameSys11GameManager19GetAsyncFileManagerEv
     IMPORT func_0034cb40

@@ -6,7 +6,7 @@
 // manager in r0 and the error object in r1 - the following function is the body
 // of this one's tail.
 //
-// Image symbol: _ZN6NetLib5Error29NijiNetworkErrorDetectDefault7vfunc_5Ev
+// Image symbol: _ZN6NetLib5Error29NijiNetworkErrorDetectDefault17ReportErrorType12Ej
 //
 // Lane: asm. Retail's last instruction is `mov r0, r0` and there is no branch:
 // the function falls through into the neighbouring SetNetworkError at
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault7vfunc_5Ev()
+__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault17ReportErrorType12Ej()
 {
     IMPORT func_003f0824
     push    {r4, lr}

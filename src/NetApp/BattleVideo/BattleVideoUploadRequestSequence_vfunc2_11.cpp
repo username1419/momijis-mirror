@@ -4,7 +4,7 @@
 // at +0x18. Walks the caller's 24-byte-element record list, posts each record
 // through 0x003da218, then finishes the request and picks state 5 or 6.
 //
-// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence9vfunc2_11EPvS2_S2_
+// Image symbol: _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence18OnUploadResult_NexEPvjS2_
 //
 // Lane: assembly, arity. The pinned symbol spells its three pointer parameters
 // `PvS2_S2_`, which is not what the header's `vfunc2_11(void*, void*, void*)`
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence9vfunc2_11EPvS2_S2_()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence18OnUploadResult_NexEPvjS2_()
 {
     IMPORT func_003da1c4
     IMPORT func_003da218

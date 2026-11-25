@@ -5,7 +5,7 @@
 // the peer data and sets the guest flag that says the packet arrived. Ids the
 // guest does not expect fall through to the assertion path.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest10OnRecvDataEPvj
 //
 // Lane: asm. Retail reads the data pointer (r1) and the packet id (r2) while
 // the image pins the slot with no parameters, and the switch is a 16-entry jump
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest7vfunc_0Ev()
+__asm void _ZN9NetAppLib8P2PTrade21P2PTradeSequenceGuest10OnRecvDataEPvj()
 {
     IMPORT _ZN3pml8pokepara12PokemonParam7vfunc_0EPv
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_

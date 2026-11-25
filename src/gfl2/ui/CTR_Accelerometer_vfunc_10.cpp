@@ -4,7 +4,7 @@
 // implementer holds at +0x4. The device manager calls it when a client
 // subscribes to the accelerometer.
 //
-// Image symbol: _ZN4gfl22ui17CTR_Accelerometer8vfunc_10Ev
+// Image symbol: _ZN4gfl22ui17CTR_Accelerometer12EnableOffsetEv
 //
 // Lane: asm, register allocation. Retail keeps a `mov r0, r0` scheduling nop
 // between the source load and the `mov r1, #1`; armcc drops it, so an equivalent
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_10Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer12EnableOffsetEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

@@ -3,7 +3,7 @@
 // Empty slot +0x00 of the survey view's third base vtable at +0xc8: the body is
 // one `bx lr`, so a call through that table does nothing.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView7vfunc_0Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView24CallBack_CursorMoveThunkEPvP9PANE_DATAjj
 //
 // Lane: asm. The pin is a non-virtual thunk symbol (`_ZThn200_`), which armcc
 // emits only as a vtable entry of a class that really derives from the +0xc8
@@ -11,7 +11,7 @@
 // image pins elsewhere.
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView7vfunc_0Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView24CallBack_CursorMoveThunkEPvP9PANE_DATAjj()
 {
     bx lr
 }

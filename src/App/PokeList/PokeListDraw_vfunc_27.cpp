@@ -5,7 +5,7 @@
 // allocates and links the sub bar at +0x100 (0x74 bytes) unless one already
 // exists. Both constructors are operator new overloads taking the heap at +0xa4.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc_27Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw14CreateSubDrawsEv
 //
 // Embedded asm: both constructor failure arms clear r0..r3 and carry a
 // `mov r0, r0` interworking pad, and the +0x100 publish path reloads the pair at
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc_27Ev()
+__asm void _ZN3App8PokeList12PokeListDraw14CreateSubDrawsEv()
 {
     IMPORT func_002dfd5c
     IMPORT func_002e7628

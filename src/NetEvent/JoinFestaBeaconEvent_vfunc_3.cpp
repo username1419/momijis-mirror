@@ -3,7 +3,7 @@
 // Start step: clears byte +1 of the object the global 0x006914b4 points at, then
 // calls 0x004042f4 with that pointee still in r0 and stores the result at +0x20.
 //
-// Image symbol: _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent5StartEv
 //
 // Lane: asm. The class has no header, so +0x20 has no member, and the global
 // 0x006914b4 is a pointer word whose pointee's byte +1 is written before the call
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent5StartEv()
 {
     IMPORT func_004042f4
     push {r4, lr}

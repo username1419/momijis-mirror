@@ -8,7 +8,7 @@
 // lose its base process; state 3 builds the 0xa4-byte sub-event, copies the
 // location record at +0x18 into it and starts it; state 4 reports done.
 //
-// Image symbol: _ZN3App5Event14StaffrollEvent7vfunc_4Ev
+// Image symbol: _ZN3App5Event14StaffrollEvent6UpdateEPv
 //
 // Lane: asm, repin-needed. The pin spells no parameters while the body reads the
 // caller's r1 as the game manager (`mov r0, r1` then `ldr r6, [r0, #0x20]`) and
@@ -80,7 +80,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event14StaffrollEvent7vfunc_4Ev()
+__asm void _ZN3App5Event14StaffrollEvent6UpdateEPv()
 {
     IMPORT func_00402e30 // GameSys::GameEventManager::GetHeap
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

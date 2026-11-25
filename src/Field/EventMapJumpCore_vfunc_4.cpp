@@ -5,7 +5,7 @@
 // zone transition (fade, async load, player reposition, map id swap) against
 // the game manager and the map ids at +0x18/+0x1c, then advances the state.
 //
-// Image symbol: _ZN5Field16EventMapJumpCore7vfunc_4Ev
+// Image symbol: _ZN5Field16EventMapJumpCore6UpdateEPv
 //
 // Lane: asm. The span is retail's words verbatim: 417 DCD entries carry the
 // state jump table, the transition constants and parts of the state bodies. The
@@ -18,7 +18,7 @@ extern "C"
 {
 // C++ equivalent: switch on m_state8; each arm drives one step of the zone
 // transition and stores the next state.
-__asm void _ZN5Field16EventMapJumpCore7vfunc_4Ev()
+__asm void _ZN5Field16EventMapJumpCore6UpdateEPv()
 {
     push	{r4, r5, r6, r7, r8, r9, sl, lr}
     mov	r4, r0

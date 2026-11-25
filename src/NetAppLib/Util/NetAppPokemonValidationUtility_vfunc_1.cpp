@@ -7,7 +7,7 @@
 // +0x124 gets its first virtual call, and both the word at +0x0c (through
 // func_004d1c9c) and the byte at +0x18 are written as 2.
 //
-// Image symbol: _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_1Ev
+// Image symbol: _ZN9NetAppLib4Util30NetAppPokemonValidationUtility12SetResult5xxEj
 //
 // Lane: asm. The pin spells the slot `...7vfunc_1Ev`, but retail consumes r1 as
 // the argument it copies at 0x00479610, so a C++ definition would have to
@@ -31,7 +31,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_1Ev()
+__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtility12SetResult5xxEj()
 {
     IMPORT func_003f0cbc
     IMPORT func_003f0aa0

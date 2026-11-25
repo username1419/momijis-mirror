@@ -5,7 +5,7 @@
 // at +0x3c and the window size at +0x4c to the shared transfer helper. The device
 // manager calls it once per receive.
 //
-// Image symbol: _ZN7gflnet23dev9IrAdapter8vfunc_10Ev
+// Image symbol: _ZN7gflnet23dev9IrAdapter7ReceiveEPvj
 //
 // Lane: asm, arity. The slot's real arguments arrive in r1/r2 while the pin is the
 // no-parameter `...8vfunc_10Ev`; declaring them in C++ renames the symbol and
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23dev9IrAdapter8vfunc_10Ev()
+__asm void _ZN7gflnet23dev9IrAdapter7ReceiveEPvj()
 {
     IMPORT func_00409404
     push {lr}

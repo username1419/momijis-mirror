@@ -6,7 +6,7 @@
 // 0x00486980 and 0x0048ea78. Returns the DressUpParamSaveData the packet carries
 // (record + 0x3c) and leaves it empty whenever a lookup or packet check fails.
 //
-// Image symbol: _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager17SendDressUpPacketEPvjii
 //
 // Embedded asm: the stores that build the packet header interleave with the
 // DressUpParamSaveData construction, and the record is reached as the
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_5Ev()
+__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager17SendDressUpPacketEPvjii()
 {
     IMPORT __aeabi_memclr4
     IMPORT _ZN7gflnet27friends13FriendManager11GetInstanceEv

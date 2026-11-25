@@ -6,7 +6,7 @@
 // flag, pushes m_fValue14 into the part through vtable slot 0x44 and clears it
 // (src/System/Skybox/Sky_vfunc_4.cpp; Cloud and SunMoon take the same shape).
 //
-// Image symbol: _ZN6System6Skybox9PartsBase7vfunc_5Ef
+// Image symbol: _ZN6System6Skybox9PartsBase8SetValueEf
 //
 // The slot holds this address in five vtables: PartsBase's own and those of the
 // four parts that copy its field block (Sky, Cloud, SunMoon, CloudySky).
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6System6Skybox9PartsBase7vfunc_5Ef()
+__asm void _ZN6System6Skybox9PartsBase8SetValueEf()
 {
     vstr s0, [r0, #20]
     mov r1, #1

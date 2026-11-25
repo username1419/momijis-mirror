@@ -7,7 +7,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem8vfunc_11Ev()
+__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem11ReportErrorEv()
 {
     push {r3, lr}
     ldr r0, [r0, #24]

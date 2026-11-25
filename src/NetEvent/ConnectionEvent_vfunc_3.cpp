@@ -3,7 +3,7 @@
 // Registers the event: 0x004035dc is handed the +0x20 node, its answer is stored at
 // +0x28, and the +0x24 word of this object is copied into that answer's +0x24 word.
 //
-// Image symbol: _ZN8NetEvent10Connection15ConnectionEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent10Connection15ConnectionEvent5StartEv
 //
 // Embedded asm: the store target is loaded from +0x28 only after the call and then
 // written through the returned pointer, a schedule armcc rewrites into another
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10Connection15ConnectionEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent10Connection15ConnectionEvent5StartEv()
 {
     IMPORT func_004035dc
     push {r4, lr}

@@ -40,7 +40,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent3GTS8GTSEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent3GTS8GTSEvent6FinishEv()
 {
     IMPORT func_0034d104
     IMPORT func_0035fe50

@@ -4,7 +4,7 @@
 // thunk spelling, but the body never touches `this`: it returns
 // (u16)(pData + 1), the id the original-data interface reports.
 //
-// Image symbol: _ZThn4292_N8PokeTool12PersonalSort8vfunc_12Ev
+// Image symbol: _ZThn4292_N8PokeTool12PersonalSort15GetMonsNo_ThunkEj
 //
 // Embedded asm: the symbol is a _ZThn adjustor thunk, which only armcc's thunk
 // emission produces, and the pinned parameter list is empty while the body reads
@@ -12,7 +12,7 @@
 extern "C"
 {
 // C++ shape: `return (u16)(id + 1);` reached as the +0x10c4 sub-object's slot 0.
-__asm void _ZThn4292_N8PokeTool12PersonalSort8vfunc_12Ev()
+__asm void _ZThn4292_N8PokeTool12PersonalSort15GetMonsNo_ThunkEj()
 {
     add r0, r1, #1
     uxth r0, r0

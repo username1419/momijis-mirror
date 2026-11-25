@@ -28,11 +28,11 @@ public:
     // thunks into vfunc_21..vfunc_24 and are not redeclared here.
     virtual ~ScrollPaneManager();                // +0x14 complete / +0x18 deleting
     virtual void Update();                       // +0x34 0x002fd344 _ZN3app4tool17ScrollPaneManager6UpdateEv
-    virtual void Draw(s32 display);              // +0x38 0x002fd340 _ZN3app4tool17ScrollPaneManager8vfunc_14Ev
-    virtual void vfunc_21();                     // +0x54 0x002fcde4 _ZN3app4tool17ScrollPaneManager8vfunc_21Ev
-    virtual void vfunc_22();                     // +0x58 0x002fb704 _ZN3app4tool17ScrollPaneManager8vfunc_22Ev
-    virtual void vfunc_23();                     // +0x5c 0x002fb7e4 _ZN3app4tool17ScrollPaneManager8vfunc_23Ev
-    virtual void vfunc_24();                     // +0x60 0x002fd0b8 _ZN3app4tool17ScrollPaneManager8vfunc_24Ev
+    virtual void Draw(s32 display);              // +0x38 0x002fd340 _ZN3app4tool17ScrollPaneManager4DrawEv
+    virtual void vfunc_21();                     // +0x54 0x002fcde4 _ZN3app4tool17ScrollPaneManager10SelectItemEi
+    virtual void vfunc_22();                     // +0x58 0x002fb704 _ZN3app4tool17ScrollPaneManager17SetCursorPositionEii
+    virtual void vfunc_23();                     // +0x5c 0x002fb7e4 _ZN3app4tool17ScrollPaneManager13OnTouchActionEPvi
+    virtual void vfunc_24();                     // +0x60 0x002fd0b8 _ZN3app4tool17ScrollPaneManager12DeselectItemEi
     void SetInputEnabled(u8);                    // 0x002fc470
     void FUN_002fc4a0(void);                     // 0x002fc4a0
     u32 FUN_002fc618(void);                      // 0x002fc618

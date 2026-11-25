@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel16SetAnimationLoopEv()
+__asm void _ZN7poke_3d5model9BaseModel16SetAnimationLoopEj()
 {
     IMPORT func_004253ac
     IMPORT func_004255a0

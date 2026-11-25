@@ -23,7 +23,7 @@
 // Retail span 0x002f1514..0x002f1580 (108 bytes).
 extern "C"
 {
-__asm void _ZN3app4tool10MenuWindow8vfunc_13Ev()
+__asm void _ZN3app4tool10MenuWindow6UpdateEv()
 {
     IMPORT _ZN3app2ui6UIView6UpdateEv
     IMPORT func_002f0b8c

@@ -9,7 +9,7 @@
 // components of the difference survive, because both y operands are the same
 // 0.0f pool word.
 //
-// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_5Ev
+// Image symbol: _ZN5Field9MoveModel21FieldMoveModelManager16HideNearbyModelsEv
 //
 // Lane: asm. FieldMoveModelManager.h carries no member layout, so the 35 slots
 // at +0x0c and the model's vector virtual (slot 0x20) are untyped here; retail
@@ -41,7 +41,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_5Ev()
+__asm void _ZN5Field9MoveModel21FieldMoveModelManager16HideNearbyModelsEv()
 {
     push {r4, r5, r6, r7, r8, lr}
     mov r5, r0

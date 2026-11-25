@@ -4,7 +4,7 @@
 // and, when the mounted flag at +0x4 is set, unmounts the database through
 // 0x003cc218 and clears the flag.
 //
-// Image symbol: _ZN4gfl27imagedb15ImageDBSearcher7vfunc_0Ev
+// Image symbol: _ZN4gfl27imagedb15ImageDBSearcherD1Ev
 //
 // Lane: asm. The vptr is a fixed literal (the `ltorg` word 0x00649618), and the
 // class's table is not exported out of the raw data tail, so C++ can only spell
@@ -15,7 +15,7 @@
 //   ImageDBSearcher::~ImageDBSearcher() { pVptr = 0x00649618; if (m_bMounted) { Unmount(); m_bMounted = 0; } }
 extern "C"
 {
-__asm void _ZN4gfl27imagedb15ImageDBSearcher7vfunc_0Ev()
+__asm void _ZN4gfl27imagedb15ImageDBSearcherD1Ev()
 {
     IMPORT func_003cc218
     push {r4, lr}

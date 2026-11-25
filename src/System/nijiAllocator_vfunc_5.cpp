@@ -6,7 +6,7 @@
 // of the two heaps at +0x08 by the mode byte at +0x29; every other type, and a
 // mode that does not allow the request, ends in GFLassertStop.
 //
-// Image symbol: _ZN6System13nijiAllocator7vfunc_5Ev
+// Image symbol: _ZN6System13nijiAllocator7vfunc_5Ehjj
 //
 // Lane: asm. The last exit ends in a `mov r0, r0` interworking barrier after the
 // zeroed GFLassertStop argument setup, a shape C++ cannot emit and one that
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN6System13nijiAllocator7vfunc_5Ev()
+__asm void _ZN6System13nijiAllocator7vfunc_5Ehjj()
 {
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_
     IMPORT func_003f6dd4

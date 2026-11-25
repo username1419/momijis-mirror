@@ -4,7 +4,7 @@
 // and the two integer arguments, then applies the float frame argument through it.
 // The record never leaves the frame, so the two helpers see a stack address.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_19Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_19Ejjf
 //
 // Lane: asm. The pin spells the slot with no parameters (`...vfunc_19Ev`), while
 // retail reads r1, r2 and the float argument in s0; a C++ definition needs all
@@ -21,7 +21,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_19Ev()
+__asm void _ZN7poke_3d5model9BaseModel8vfunc_19Ejjf()
 {
     IMPORT func_00424ee8
     IMPORT func_004255a0

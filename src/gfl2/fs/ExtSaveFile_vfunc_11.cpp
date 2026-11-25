@@ -11,7 +11,7 @@
 // Retail span 0x004b2970..0x004b29c4 (84 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs11ExtSaveFile8vfunc_11Ev()
+__asm void _ZN4gfl22fs11ExtSaveFile11IsWriteModeEv()
 {
     push {r4, lr}
     mov r4, r0

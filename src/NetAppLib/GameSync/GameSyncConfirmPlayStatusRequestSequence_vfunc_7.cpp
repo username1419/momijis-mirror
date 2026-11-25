@@ -6,7 +6,7 @@
 // submits it to the NijiNetworkErrorManager and notifies the listener through
 // slot +0x4. Both paths set the done flag at +0x10.
 //
-// Image symbol: _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_7Ev
+// Image symbol: _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence11OnPglResultEjj
 //
 // Embedded asm: the pinned symbol declares no parameter while retail takes the
 // result from r2, so a C++ definition of the slot cannot name its argument.
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_7Ev()
+__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence11OnPglResultEjj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f0390

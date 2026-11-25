@@ -14,7 +14,7 @@
 // Retail span 0x004b29cc..0x004b2a64 (152 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs12CtrRomDevice7vfunc_4Ev()
+__asm void _ZN4gfl22fs12CtrRomDevice9BuildPathEPvS2_jS2_()
 {
     IMPORT func_00349f90
     IMPORT _ZN4gfl22fs6ResultC1Ev

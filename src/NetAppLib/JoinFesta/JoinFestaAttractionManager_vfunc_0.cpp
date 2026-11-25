@@ -8,7 +8,7 @@
 // func_0048ccc4, records the id at +0x2c and finally enters the broadcast helper
 // at 0x00486618 with the packet-manager singleton and `this + 0x04`.
 //
-// Image symbol: _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager14OpenAttractionEj
 //
 // Lane: asm, repin-needed. The pin spells no parameters but the body reads the
 // attraction id from r1, and the tail has no branch: it pops and falls through
@@ -37,7 +37,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager7vfunc_0Ev()
+__asm void _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager14OpenAttractionEj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta22JoinFestaPacketManagerEE11GetInstanceEv
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta28JoinFestaPersonalDataManagerEE11GetInstanceEv

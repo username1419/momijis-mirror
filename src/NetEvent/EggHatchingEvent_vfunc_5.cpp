@@ -4,7 +4,7 @@
 // slot +0x8 and clears both words, runs 0x003b9aa4 with (10, 60), shuts the +0x18
 // subobject down through 0x00479264 and tail calls 0x0045bcac with 8.
 //
-// Image symbol: _ZN8NetEvent11EggHatching16EggHatchingEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent11EggHatching16EggHatchingEvent6FinishEv
 //
 // Embedded asm: the two releases come from raw slot fetches guarded by their own null
 // tests, and the body ends in a `b` after the frame is popped, which the equivalent
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent11EggHatching16EggHatchingEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent11EggHatching16EggHatchingEvent6FinishEv()
 {
     IMPORT func_003b9aa4
     IMPORT func_00479264

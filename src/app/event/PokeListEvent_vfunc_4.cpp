@@ -7,17 +7,16 @@
 // (func_004bf518) and moves to state 2 when it has finished, 2 calls
 // func_00319d50, 3 finishes the event. Returns 1 only from the finishing step.
 //
-// Image symbol: _ZN3app5event13PokeListEvent7vfunc_4Ev
+// Image symbol: _ZN3app5event13PokeListEvent6UpdateEPv
 //
-// Lane: asm. The image symbol pins an empty parameter list, but the body reads
-// the second argument register (`mov r6, r1` on entry, then `[r6,#36]` and
-// `[r6,#12]` for the context and `mov r1, r6` into func_002ec390), so the C++
-// definition would need a parameter and that renames the symbol. The state word
+// Lane: asm. The body reads the context from r1 (`mov r6, r1` on entry, then
+// `[r6,#36]` and `[r6,#12]` for the context and `mov r1, r6` into func_002ec390),
+// so the slot is Update(void* pContext). The state word
 // is also read once into r0 before the dispatch and re-stored from a shared exit
 // block, which the C++ form does not schedule.
 //
 // C++ equivalent:
-//   s32 app::event::PokeListEvent::vfunc_4(void* pContext)   // r1, not in the pin
+//   s32 app::event::PokeListEvent::Update(void* pContext)
 //   {
 //       switch (m_nState18) {
 //       case 0: Start(pContext); m_nState18 = 1; break;
@@ -29,7 +28,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app5event13PokeListEvent7vfunc_4Ev()
+__asm void _ZN3app5event13PokeListEvent6UpdateEPv()
 {
     IMPORT func_0043d4f4
     IMPORT func_002ec390

@@ -7,7 +7,7 @@
 // Retail span 0x00409734..0x00409758 (36 bytes).
 extern "C"
 {
-__asm void _ZN7gflnet23dev9IrAdapter7vfunc_5Ev()
+__asm void _ZN7gflnet23dev9IrAdapter4SendEPvj()
 {
     IMPORT func_00409404
     push {lr}

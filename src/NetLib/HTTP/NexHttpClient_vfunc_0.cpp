@@ -5,7 +5,7 @@
 // +0x20 through their vtable slot 0x04, clears the initialised and +0x05 flags
 // and returns the object.
 //
-// Image symbol: _ZN6NetLib4HTTP13NexHttpClient7vfunc_0Ev
+// Image symbol: _ZN6NetLib4HTTP13NexHttpClientD1Ev
 //
 // Lane: asm. The first store is the fixed vptr literal 0x0064b4c8, which C++ can
 // only spell as `_ZTV<Class> + 8`; the string `DirectStream` that names this type
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib4HTTP13NexHttpClient7vfunc_0Ev()
+__asm void _ZN6NetLib4HTTP13NexHttpClientD1Ev()
 {
     push    {r4, r5, r6, lr}
     mov     r4, r0

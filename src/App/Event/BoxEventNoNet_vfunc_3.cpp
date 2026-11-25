@@ -3,7 +3,7 @@
 // Allocates the event's working objects from heap 5: a pml::PokeParty at +0x194 and a
 // gfl2::str::StrBuf of 100 bytes at +0x1c, and sets the ready flag at +0x18.
 //
-// Image symbol: _ZN3App5Event13BoxEventNoNet7vfunc_3Ev
+// Image symbol: _ZN3App5Event13BoxEventNoNet5StartEv
 //
 // Embedded asm: both allocations test the `new` result with a conditional call in the same frame,
 // and the StrBuf pointer is stored through the flag word's write-back (`str r1, [r4, #24]!`).
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event13BoxEventNoNet7vfunc_3Ev()
+__asm void _ZN3App5Event13BoxEventNoNet5StartEv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

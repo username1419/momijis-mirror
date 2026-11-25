@@ -6,7 +6,7 @@
 // manager, waits for it and for the worker to finish, and reports the process
 // still running until both are done.
 //
-// Image symbol: _ZN3App8PokeList4Proc7vfunc_3Ev
+// Image symbol: _ZN3App8PokeList4Proc8InitFuncEv
 //
 // Lane: assembly. The pin's arity is not the blocker (the body reads only r0),
 // and the five creation steps are each an `operator new` + `cmp r0,#0` +
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList4Proc7vfunc_3Ev()
+__asm void _ZN3App8PokeList4Proc8InitFuncEv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZN4gfl24heap7Manager10CreateHeapEPNS0_11CtrHeapBaseEiiibPKc

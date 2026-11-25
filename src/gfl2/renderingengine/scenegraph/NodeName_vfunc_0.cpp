@@ -8,7 +8,7 @@
 // string argument the pin declares is never read, which is why the node
 // classes' destructor thunks call it to reset a NodeName member.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
 //
 // Lane: asm. The length check is a compiled-out GFL_ASSERT, which retail leaves
 // as the four zeroed argument registers plus the `mov r0, r0` barrier before the
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc()
+__asm void _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev()
 {
     IMPORT strlen
     IMPORT strcpy

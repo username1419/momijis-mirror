@@ -3,7 +3,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System15NetAppFrameBase7vfunc_7Ev()
+__asm void _ZN9NetAppLib6System15NetAppFrameBase7SuspendEv()
 {
     bx lr
 }

@@ -7,7 +7,7 @@
 // at +0xcc of that state in r8, so the handlers never re-read the chain. One call runs exactly one state, and every
 // handler leaves through the same epilogue with 0 or 1 in r0.
 //
-// Image symbol: _ZN5Field18EventFishingAction7vfunc_4Ev
+// Image symbol: _ZN5Field18EventFishingAction6UpdateEPv
 //
 // Lane: asm. Four kilobytes of body: a twenty-way `ldrcc pc, [pc, r0, lsl #2]` table, 58 imported stubs, a cached
 // owner pointer in r8 that stays live across every handler, and two `mov r0..r3, #0` plus `mov r0, r0` blocks (at
@@ -33,7 +33,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field18EventFishingAction7vfunc_4Ev()
+__asm void _ZN5Field18EventFishingAction6UpdateEPv()
 {
     IMPORT func_003b2b54
     IMPORT func_004c1070

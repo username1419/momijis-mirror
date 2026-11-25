@@ -7,7 +7,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_8Ev()
+__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager15NotifyListenersEPv()
 {
     push {r4, r5, r6, lr}
     mov r6, r1

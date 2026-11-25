@@ -10,7 +10,7 @@
 // Retail span 0x00342324..0x00342348 (36 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs10DeviceBase7vfunc_3Ev()
+__asm void _ZN4gfl22fs10DeviceBase5CloseEv()
 {
     IMPORT _ZN4gfl22fs6ResultC1Ev
     push {r4, lr}

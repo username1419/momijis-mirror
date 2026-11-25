@@ -3,7 +3,7 @@
 // Writes the two gyroscope correction constants to +0x868 / +0x86c of the source
 // record. The device manager calls it once when it builds the source.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_37Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope21ResetCorrectionParamsEv
 //
 // Lane: asm, register allocation. Retail's `mov r0, r0` after the source load is
 // a scheduling nop armcc never emits, and the two `vldr`s read a pool the C++
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_37Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope21ResetCorrectionParamsEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

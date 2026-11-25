@@ -5,7 +5,7 @@
 // window once it does, state 2 waits for the closing prompt and then reports the
 // event finished. The caller advances the counter at +0x8 between steps.
 //
-// Image symbol: _ZN3App5Event12ShopBuyEvent7vfunc_4Ev
+// Image symbol: _ZN3App5Event12ShopBuyEvent6UpdateEv
 //
 // Lane: asm, register allocation. The C++ form is 140 bytes against the 152-byte
 // span: retail materialises the window flag with `moveq r0,#0; strbeq r0`, keeps
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event12ShopBuyEvent7vfunc_4Ev()
+__asm void _ZN3App5Event12ShopBuyEvent6UpdateEv()
 {
     IMPORT func_002da364
     IMPORT func_00400050

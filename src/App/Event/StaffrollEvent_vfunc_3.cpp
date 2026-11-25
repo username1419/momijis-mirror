@@ -4,7 +4,7 @@
 // AppInit-1 block into the event, taking the alternate copy at +0x15c8 when the
 // block's flag at +0x124 is raised.
 //
-// Image symbol: _ZN3App5Event14StaffrollEvent7vfunc_3Ev
+// Image symbol: _ZN3App5Event14StaffrollEvent5StartEPv
 //
 // Lane: asm, codegen shape. The C++ form is a field-by-field copy of
 // StaffrollLocation out of `pAppInit + 0x60` or `pAppInit + 0x15c8`, selected by
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event14StaffrollEvent7vfunc_3Ev()
+__asm void _ZN3App5Event14StaffrollEvent5StartEPv()
 {
     ldr r2, [r1, #36]
     add r1, r0, #24

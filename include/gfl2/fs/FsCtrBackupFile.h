@@ -14,16 +14,16 @@ namespace fs
     {
     public:
         virtual ~FsCtrBackupFile();  // +0x00 0x00346df4 _ZN4gfl22fs15FsCtrBackupFileD1Ev
-        virtual void Open(void);     // +0x08 0x00346acc _ZN4gfl22fs15FsCtrBackupFile7vfunc_2Ev
-        virtual void Close(void);    // +0x0c 0x00346c70 _ZN4gfl22fs15FsCtrBackupFile7vfunc_3Ev
-        virtual void Read(void);     // +0x10 0x00346b8c _ZN4gfl22fs15FsCtrBackupFile7vfunc_4Ev
-        virtual void Write(void);    // +0x14 0x00346ca8 _ZN4gfl22fs15FsCtrBackupFile7vfunc_5Ev
-        virtual void Seek(void);     // +0x18 0x00346bf8 _ZN4gfl22fs15FsCtrBackupFile7vfunc_6Ev
-        virtual void GetSize(void);  // +0x1c 0x004b2cfc _ZN4gfl22fs15FsCtrBackupFile7vfunc_7Ev
-        virtual void vfunc_8(void);  // +0x20 0x004b2c6c _ZN4gfl22fs15FsCtrBackupFile7vfunc_8Ev
+        virtual void Open(void);     // +0x08 0x00346acc _ZN4gfl22fs15FsCtrBackupFile4OpenEv
+        virtual void Close(void);    // +0x0c 0x00346c70 _ZN4gfl22fs15FsCtrBackupFile5CloseEv
+        virtual void Read(void);     // +0x10 0x00346b8c _ZN4gfl22fs15FsCtrBackupFile4ReadEv
+        virtual void Write(void);    // +0x14 0x00346ca8 _ZN4gfl22fs15FsCtrBackupFile5WriteEv
+        virtual void Seek(void);     // +0x18 0x00346bf8 _ZN4gfl22fs15FsCtrBackupFile4SeekEv
+        virtual void GetSize(void);  // +0x1c 0x004b2cfc _ZN4gfl22fs15FsCtrBackupFile7GetSizeEv
+        virtual void vfunc_8(void);  // +0x20 0x004b2c6c _ZN4gfl22fs15FsCtrBackupFile11GetPositionEv
         virtual bool vfunc_9(void);  // +0x24 0x004b2c90 _ZN4gfl22fs15FsCtrBackupFile7vfunc_9Ev, IsOpen
-        virtual void vfunc_10(void); // +0x28 0x004b2ca0 _ZN4gfl22fs15FsCtrBackupFile8vfunc_10Ev
-        virtual void vfunc_11(void); // +0x2c 0x004b2d50 _ZN4gfl22fs15FsCtrBackupFile8vfunc_11Ev
+        virtual void vfunc_10(void); // +0x28 0x004b2ca0 _ZN4gfl22fs15FsCtrBackupFile10IsReadModeEv
+        virtual void vfunc_11(void); // +0x2c 0x004b2d50 _ZN4gfl22fs15FsCtrBackupFile11IsWriteModeEv
         virtual void vfunc_12(void); // +0x30 0x003468d8 _ZN4gfl22fs15FsCtrBackupFile8vfunc_12Ev
 
         // The error byte written by the open/copy/close slots and read by every

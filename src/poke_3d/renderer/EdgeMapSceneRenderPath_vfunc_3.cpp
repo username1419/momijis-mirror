@@ -3,15 +3,15 @@
 // Draw slot: when the path is enabled (+0x9c) it runs the shared draw preparation on
 // this path and then submits the frame through the base path, in tail position.
 //
-// Image symbol: _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7vfunc_3Ev
+// Image symbol: _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7ExecuteEPv
 //
 // Lane: asm. func_0033f29c is called with r1 exactly as the caller left it: it is the
-// draw context the pin has no name for (`...vfunc_3Ev`), so a C++ definition with the
-// parameter mangles as `...vfunc_3EPv`. The enable word it tests is also at +0x9c, one
-// word past this class's 0x9c-byte layout.
+// draw context (the depot pin now carries it as `...7ExecuteEPv`), so a C++ definition
+// would have to name the parameter and still match the compiler's register use. The
+// enable word it tests is also at +0x9c, one word past this class's 0x9c-byte layout.
 //
 // C++ equivalent:
-//   void EdgeMapSceneRenderPath::vfunc_3()
+//   void EdgeMapSceneRenderPath::Execute(void* pDrawContext)
 //   {
 //       if (m_bUnk9c == 0)                  // +0x9c
 //           return;
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7vfunc_3Ev()
+__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7ExecuteEPv()
 {
     IMPORT func_0033eb1c
     IMPORT func_0033f29c

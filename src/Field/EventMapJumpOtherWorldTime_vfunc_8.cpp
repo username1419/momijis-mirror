@@ -4,7 +4,7 @@
 // GameSys::AlolaTime whether the jump crosses into the other world and either
 // applies the time shift or records the pending time value in the event work.
 //
-// Image symbol: _ZN5Field26EventMapJumpOtherWorldTime7vfunc_8Ev
+// Image symbol: _ZN5Field26EventMapJumpOtherWorldTime11OnJumpStartEPv
 //
 // Lane: the body carries two `mov r0, r0` interworking barriers in place of the
 // inlined GFL_ASSERT's four zero-argument setup (notes/source_style.md §2 cites
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field26EventMapJumpOtherWorldTime7vfunc_8Ev()
+__asm void _ZN5Field26EventMapJumpOtherWorldTime11OnJumpStartEPv()
 {
     IMPORT func_00406b2c
     IMPORT func_00406c34

@@ -6,7 +6,7 @@
 // panes with that row's draw arguments through 0x00318a78. Slot +0x68, called
 // once per visible row.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_26Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView18CallBack_ListWriteEPvS2_jj
 //
 // Lane: asm. The span opens with a dead load - `mov r0, r4; ldr r0, [r0, #0x60]`
 // overwritten two instructions later by `add r0, r6, r6, lsl #1` - which no C++
@@ -16,7 +16,7 @@
 // (notes/asm_to_cpp.md, "What blocks the rest").
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_26Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView18CallBack_ListWriteEPvS2_jj()
 {
     IMPORT func_00318a78
     push {r4, r5, r6, lr}

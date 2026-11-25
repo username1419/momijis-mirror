@@ -14,7 +14,7 @@ namespace P2PTrade
 {
     void P2PTradeSequenceHost::vfunc_14()
     {
-        P2PTradeSequenceBase::vfunc_14();
+        P2PTradeSequenceBase::ClearStepFlags();
 
         m_flag12f9 = 0;
         m_flag12fa = 0;

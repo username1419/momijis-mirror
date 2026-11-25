@@ -3,7 +3,7 @@
 // Reports whether the join draw has a scene owner, i.e. whether a row is
 // currently shown and can take button input. Called from slot 0x70.
 //
-// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc_28Ev
+// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8IsActiveEv
 //
 // Lane: asm. The C++ form is `return m_pSceneOwner != NULL;`, and that is all
 // Ghidra recovers, but retail's body also performs a load whose value nothing
@@ -17,7 +17,7 @@
 // so the two instructions cannot be reproduced from source.
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_28Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw8IsActiveEv()
 {
     push {r4, lr}
     ldr r1, [r0, #136]

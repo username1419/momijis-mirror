@@ -6,7 +6,7 @@
 // the pane's draw state, dispatches the frame's slot 0xc, and finally either
 // starts the event process or returns.
 //
-// Image symbol: _ZThn24_N3App8PokeList17PokeListBaseFrame8vfunc_14Ev
+// Image symbol: _ZThn24_N3App8PokeList17PokeListBaseFrame7VFunc14Ei
 //
 // Lane: asm, adjustor thunk. Retail is a full duplicate of vfunc_14 with
 // `sub r4, r0, #24` at the top, not an adjustor that jumps to the primary body;
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZThn24_N3App8PokeList17PokeListBaseFrame8vfunc_14Ev()
+__asm void _ZThn24_N3App8PokeList17PokeListBaseFrame7VFunc14Ei()
 {
     IMPORT func_004a8df8
     IMPORT func_002e7f1c

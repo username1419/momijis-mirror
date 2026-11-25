@@ -1,9 +1,10 @@
-// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData vfunc_6 @ 0x00334b94 (retail span
+// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData GetOwnTag @ 0x00334b94 (retail span
 // 0x00334b94..0x00334bd4, 64 bytes, last two words are the tag literal).
 // Vtable slot 6: writes the tag "gfbenv" into the descriptor passed in r0, stopping at the
-// terminating NUL, after zeroing its first two words. `this` is unused.
+// terminating NUL, after zeroing its first two words. `this` is unused, so the C++ parameter list
+// is empty (the 8-byte tag comes back through the caller's buffer).
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_6Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData9GetOwnTagEv
 //
 // Embedded asm: the tag is a literal-pool word pair read pc-relative, and the copy keeps retail's
 // byte-at-a-time loop with its eight-byte limit.
@@ -11,7 +12,7 @@
 // C++ shape: writes the tag "gfbenv" into the descriptor in r0; `this` is unused.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_6Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData9GetOwnTagEv()
 {
     mov r1, #0
     mov r3, r1

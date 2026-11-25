@@ -3,7 +3,7 @@
 // Retail span 0x00475940 (4 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI21NetAppTypeIconUtility7vfunc_1Ev()
+__asm void _ZN9NetAppLib2UI21NetAppTypeIconUtilityD0Ev()
 {
 
     IMPORT _ZdlPv

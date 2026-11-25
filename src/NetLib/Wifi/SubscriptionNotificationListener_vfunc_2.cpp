@@ -5,7 +5,7 @@
 // copies the event's flag, four words, string and trailing word into the node and links it in
 // at the head. The count at +0x18 then goes up by one.
 //
-// Image symbol: _ZN6NetLib4Wifi32SubscriptionNotificationListener7vfunc_2Ev
+// Image symbol: _ZN6NetLib4Wifi32SubscriptionNotificationListener19OnNotificationEventEPN2nn3nex17NotificationEventE
 //
 // Embedded asm: both node vptrs are fixed pool literals with no relocatable _ZTV, and the
 // pool growth sizes its block with the 1.625x-or-plus-32 comparison retail keeps.
@@ -14,7 +14,7 @@ extern "C"
 {
 // C++ shape: take a node from the free list (growing the pool when it is empty), copy the
 // event into it, link it at the head and bump the count.
-__asm void _ZN6NetLib4Wifi32SubscriptionNotificationListener7vfunc_2Ev()
+__asm void _ZN6NetLib4Wifi32SubscriptionNotificationListener19OnNotificationEventEPN2nn3nex17NotificationEventE()
 {
     IMPORT func_00192234
     IMPORT func_002384ec

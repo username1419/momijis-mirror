@@ -7,9 +7,11 @@
 //   void CTR_QREncodeExecutor::D0() { operator delete(this); }
 //
 // Retail span 0x0034c418..0x0034c41c (4 bytes).
+//
+// Image symbol: _ZN4gfl22qr3ctr20CTR_QREncodeExecutorD0Ev
 extern "C"
 {
-__asm void _ZN4gfl22qr3ctr20CTR_QREncodeExecutor7vfunc_1Ev()
+__asm void _ZN4gfl22qr3ctr20CTR_QREncodeExecutorD0Ev()
 {
     IMPORT _ZdlPv
     b _ZdlPv

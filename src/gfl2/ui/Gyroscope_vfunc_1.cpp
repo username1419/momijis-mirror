@@ -5,7 +5,7 @@
 // chain is Device alone, so destruction is Device's complete-object destructor
 // and the whole body is the tail branch into it.
 //
-// Image symbol: _ZN4gfl22ui9Gyroscope7vfunc_1Ev
+// Image symbol: _ZN4gfl22ui9GyroscopeD1Ev
 //
 // Lane: asm. Retail's body is one `b _ZN4gfl22ui6DeviceD1Ev`. A C++ destructor
 // definition would spell the same code under the D1 name instead of the pinned
@@ -18,7 +18,7 @@
 //   Gyroscope::~Gyroscope() {}   // the base destructor call is the whole body
 extern "C"
 {
-__asm void _ZN4gfl22ui9Gyroscope7vfunc_1Ev()
+__asm void _ZN4gfl22ui9GyroscopeD1Ev()
 {
     IMPORT _ZN4gfl22ui6DeviceD1Ev
     b _ZN4gfl22ui6DeviceD1Ev

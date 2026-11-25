@@ -16,7 +16,7 @@
 // Retail span 0x003fa4e8..0x003fa544 (92 bytes).
 extern "C"
 {
-__asm void _ZN3app4tool22PokeSimpleModelInFrame7vfunc_4Ei()
+__asm void _ZN3app4tool22PokeSimpleModelInFrame12SetOnDisplayEi()
 {
     IMPORT _ZN3app4tool15PokeSimpleModel7vfunc_4Ei
     IMPORT func_004bf2f8

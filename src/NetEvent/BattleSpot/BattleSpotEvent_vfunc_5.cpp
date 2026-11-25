@@ -7,7 +7,7 @@
 // PokeDiary: func_00490060 receives 0x213 plus the three halfwords at +0x20a,
 // +0x20c and +0x20e.
 //
-// Image symbol: _ZN8NetEvent10BattleSpot15BattleSpotEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent10BattleSpot15BattleSpotEvent6FinishEPv
 //
 // Lane: asm. The pin spells the slot `...7vfunc_5Ev`, but retail reads r1 at
 // 0x00431c1c, so a C++ definition needs a parameter and a different mangled
@@ -27,7 +27,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent10BattleSpot15BattleSpotEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent10BattleSpot15BattleSpotEvent6FinishEPv()
 {
     IMPORT func_0037cd20
     IMPORT func_003b9a68

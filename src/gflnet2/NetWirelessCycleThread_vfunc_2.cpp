@@ -10,7 +10,7 @@
 // cancel path tail-calls func_00367acc, gfl2::thread::Thread::Kill, on the handle at
 // +0x8.
 //
-// Image symbol: _ZN7gflnet222NetWirelessCycleThread7vfunc_2Ev
+// Image symbol: _ZN7gflnet222NetWirelessCycleThread3RunEv
 //
 // Embedded asm: the body interleaves the nn::os critical-section calls with a
 // hand-scheduled 64-bit tick multiply and the inlined `nop; svc 0x28; nop` system
@@ -20,7 +20,7 @@
 // rounds into the ring, kill the thread when the cancel byte at +0x4 is set.
 extern "C"
 {
-__asm void _ZN7gflnet222NetWirelessCycleThread7vfunc_2Ev()
+__asm void _ZN7gflnet222NetWirelessCycleThread3RunEv()
 {
     IMPORT func_00260e40
     IMPORT func_00408060

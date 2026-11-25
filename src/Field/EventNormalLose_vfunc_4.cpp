@@ -5,7 +5,7 @@
 // to the field-event driver; phase 2 reports the event as finished. Runs once per
 // frame while the field is playing.
 //
-// Image symbol: _ZN5Field15EventNormalLose7vfunc_4Ev
+// Image symbol: _ZN5Field15EventNormalLose6UpdateEPv
 //
 // Lane: exact source does not survive armcc's register allocation. The body is
 // three compares over the phase word plus one duplicated call to
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field15EventNormalLose7vfunc_4Ev()
+__asm void _ZN5Field15EventNormalLose6UpdateEPv()
 {
     IMPORT func_0031a2f0
     IMPORT func_0038da28

@@ -6,7 +6,7 @@
 // +0x14 slot table, growing it by one word first when it is still empty. Runs
 // once, when the event is created.
 //
-// Image symbol: _ZN3App5Event12KisekaeEvent7vfunc_3Ev
+// Image symbol: _ZN3App5Event12KisekaeEvent5StartEPv
 //
 // Lane: assembly. The pin spells `Ev` while the body reads r1, so the arity form
 // applies, but the span itself cannot be filled from C++: the two file names are
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event12KisekaeEvent7vfunc_3Ev()
+__asm void _ZN3App5Event12KisekaeEvent5StartEPv()
 {
     IMPORT _ZNK7GameSys11GameManager19GetAsyncFileManagerEv
     IMPORT func_0034cb40

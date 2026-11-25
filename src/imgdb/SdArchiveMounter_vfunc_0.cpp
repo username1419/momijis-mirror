@@ -4,7 +4,7 @@
 // Complete-object destructor, empty: the mounter owns nothing, so the slot only
 // installs the vptr 0x0064ae48. Slot +0x0 of the vtable at 0x0064acc8.
 //
-// Image symbol: _ZN5imgdb16SdArchiveMounter7vfunc_0Ev
+// Image symbol: _ZN5imgdb16SdArchiveMounterD1Ev
 //
 // Lane: asm. Fixed vptr literal 0x0064ae48 and a destructor pin; one C++
 // destructor definition would emit the D0/D1/D2 group and reference _ZTV.
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb16SdArchiveMounter7vfunc_0Ev()
+__asm void _ZN5imgdb16SdArchiveMounterD1Ev()
 {
     ldr r1, [pc, #4]
     str r1, [r0]

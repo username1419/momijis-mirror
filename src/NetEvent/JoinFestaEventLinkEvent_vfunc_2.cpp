@@ -13,7 +13,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent23JoinFestaEventLinkEvent7vfunc_2Ev()
+__asm void _ZN8NetEvent23JoinFestaEventLinkEvent7IsReadyEv()
 {
     mov r0, #1
     bx lr

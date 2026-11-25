@@ -3,7 +3,7 @@
 // Binds the character model into +0x114 and starts the facial channel through
 // the object's own vtable slot +0x2c with argument 1.
 //
-// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye7vfunc_8Ev
+// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye8SetModelEPN7poke_3d5model10CharaModelE
 //
 // Lane: asm. Arity: the model pointer arrives in the second register and is
 // stored straight into +0x114, while the pin spells the slot `Ev`; declaring the
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye7vfunc_8Ev()
+__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye8SetModelEPN7poke_3d5model10CharaModelE()
 {
     str r1, [r0, #276]
     ldr r1, [r0]

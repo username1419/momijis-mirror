@@ -5,7 +5,7 @@
 // a tail branch, so the work is the callee's and this frame is gone before it
 // runs.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_25Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope16DisableTransformEv
 //
 // Lane: asm. The body is a load plus `b func_00179364`, a tail branch no source
 // call produces without a frame; the callee has no proven identity and no
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_25Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope16DisableTransformEv()
 {
     IMPORT func_00179364
     ldr r0, [r0, #4]

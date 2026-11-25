@@ -3,7 +3,7 @@
 // FUN_00314744(this, 1) and returns 1. Any other combination returns 0.
 extern "C"
 {
-__asm void _ZN3app4util23AppUtilFileControlState7vfunc_2Ev()
+__asm void _ZN3app4util23AppUtilFileControlState4OpenEv()
 {
     IMPORT func_00314744
     push {r4, lr}

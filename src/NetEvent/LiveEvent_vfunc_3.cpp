@@ -6,7 +6,7 @@
 // Retail span 0x0043c300 (652 bytes).
 extern "C"
 {
-__asm void _ZN8NetEvent4Live9LiveEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent4Live9LiveEvent5StartEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_003b8e7c

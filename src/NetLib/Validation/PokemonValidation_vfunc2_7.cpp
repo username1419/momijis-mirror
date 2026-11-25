@@ -10,7 +10,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib10Validation17PokemonValidation8vfunc2_7Ev()
+__asm void _ZN6NetLib10Validation17PokemonValidation7vfunc_7Ev()
 {
     IMPORT _ZN2nn2os6Thread9SleepImplENS_3fnd8TimeSpanE
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex10NexManagerEE11GetInstanceEv

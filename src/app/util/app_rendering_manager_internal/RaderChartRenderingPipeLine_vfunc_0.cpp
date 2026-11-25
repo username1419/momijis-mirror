@@ -1,7 +1,7 @@
 // slot 0: complete-object teardown of the radar-chart pipeline.
 extern "C"
 {
-__asm void _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7vfunc_0Ev()
+__asm void _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7ReleaseEv()
 {
     IMPORT _ZN4gfl215renderingengine8renderer17RenderingPipeLineD1Ev
     push {r4, lr}

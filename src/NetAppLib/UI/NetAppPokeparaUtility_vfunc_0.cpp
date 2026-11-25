@@ -5,7 +5,7 @@
 // of 0x0c at +0x34), released the blocks at +0x1c and +0x18 and cleared the list
 // at +0x18..+0x28. Returns this in r0. Runs when the pokepara helper is freed.
 //
-// Image symbol: _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib2UI21NetAppPokeparaUtilityD1Ev
 //
 // Lane: asm, destructor pair. The shipped spelling is `vfunc_0`, but the body is
 // a complete-object destructor: fixed vptr literal 0x0064df80, two
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_0Ev()
+__asm void _ZN9NetAppLib2UI21NetAppPokeparaUtilityD1Ev()
 {
     IMPORT func_004755ac
     IMPORT __aeabi_vec_dtor

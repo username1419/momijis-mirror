@@ -5,7 +5,7 @@
 // the fade weights of the entries that carry no animation of their own, applies
 // the resulting step to every child, and publishes the update flag at +0x14.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_25Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel14UpdateInterestEv
 //
 // Lane: asm. The body opens with the `mov r0, r0` interworking barrier of an
 // inlined call, and the frame comparison uses a function-local static whose guard
@@ -38,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_25Ev()
+__asm void _ZN7poke_3d5model9BaseModel14UpdateInterestEv()
 {
     IMPORT __cxa_guard_acquire
     IMPORT func_00371354

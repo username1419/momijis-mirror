@@ -9,7 +9,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field10EventXMenu7vfunc_3Ev()
+__asm void _ZN5Field10EventXMenu5StartEPv()
 {
     IMPORT func_0010f1ec
     IMPORT func_0010f1f4

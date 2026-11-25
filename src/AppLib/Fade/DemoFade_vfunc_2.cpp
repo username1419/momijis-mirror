@@ -4,7 +4,7 @@
 // playback block at +0x4 exists, tail-branches to the shared OnUnresolved entry
 // at 0x0010fb5c; otherwise it returns without doing anything.
 //
-// Image symbol: _ZN6AppLib4Fade8DemoFade7vfunc_2Ev
+// Image symbol: _ZN6AppLib4Fade8DemoFade4DrawEj
 //
 // Lane: asm. The body is reachable in C++ except for its tail branch, which
 // leaves the span ten bytes into func_0010fb4c (callee_identities.tsv maps the
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN6AppLib4Fade8DemoFade7vfunc_2Ev()
+__asm void _ZN6AppLib4Fade8DemoFade4DrawEj()
 {
     IMPORT func_0010fb4c
     ldrb     r2, [r0, #12]

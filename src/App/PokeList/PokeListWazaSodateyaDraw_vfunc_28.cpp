@@ -5,7 +5,7 @@
 // cancel path, which asks the view for slot 1(5) and then reports 5 to the
 // worker before returning 0.
 //
-// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_28Ev
+// Image symbol: _ZN3App8PokeList24PokeListWazaSodateyaDraw19OnCursorPaneChangedEi
 //
 // Lane: asm-regalloc. Retail dispatches through an absolute-address jump table
 // (`ldrcc pc,[pc,r1,lsl #2]` over eight DCDs) whose entries straddle the case
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_28Ev()
+__asm void _ZN3App8PokeList24PokeListWazaSodateyaDraw19OnCursorPaneChangedEi()
 {
     IMPORT func_002df648
     IMPORT func_004a8d94

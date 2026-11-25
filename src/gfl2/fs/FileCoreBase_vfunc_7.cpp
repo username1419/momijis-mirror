@@ -6,7 +6,7 @@
 // Retail span 0x0034477c..0x003447a0 (36 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs12FileCoreBase7vfunc_7Ev()
+__asm void _ZN4gfl22fs12FileCoreBase4SeekEji()
 {
     IMPORT _ZN4gfl22fs6ResultC1Ev
     push {r4, lr}

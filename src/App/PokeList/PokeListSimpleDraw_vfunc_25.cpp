@@ -6,7 +6,7 @@
 // +0x28 of the object held at +0xa8 selects the plate action and the SE ids,
 // which come from the table at 0x005e6e60.
 //
-// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw8vfunc_25Ev
+// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw11CreateDrawsEv
 //
 // Lane: asm. Every failed allocation is followed by a `mov r0, r0` interworking
 // barrier, which C++ cannot emit, and the two SE ids are read from a literal
@@ -50,7 +50,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList18PokeListSimpleDraw8vfunc_25Ev()
+__asm void _ZN3App8PokeList18PokeListSimpleDraw11CreateDrawsEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_004a8b54

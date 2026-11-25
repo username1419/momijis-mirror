@@ -3,7 +3,7 @@
 // Deleting destructor body, vtable slot 0x04: frees the object and nothing else
 // (the class has no members to release).
 //
-// Image symbol: _ZN6NetLib3P2P10P2pTimeout7vfunc_1Ev
+// Image symbol: _ZN6NetLib3P2P10P2pTimeoutD0Ev
 //
 // Lane: asm. The whole slot is `b _ZdlPv`, the D0 body pinned under the vtable's
 // own spelling: C++ writes it as `~P2pTimeout()` and emits `_ZN...D0Ev`, and the
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib3P2P10P2pTimeout7vfunc_1Ev()
+__asm void _ZN6NetLib3P2P10P2pTimeoutD0Ev()
 {
     IMPORT _ZdlPv
     b _ZdlPv

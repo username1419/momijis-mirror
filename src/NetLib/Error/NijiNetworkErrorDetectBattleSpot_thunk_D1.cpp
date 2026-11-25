@@ -10,8 +10,8 @@ extern "C"
 {
 __asm void _ZThn20_N6NetLib5Error32NijiNetworkErrorDetectBattleSpotD1Ev()
 {
-    IMPORT _ZN6NetLib5Error29NijiNetworkErrorDetectDefault7vfunc_1Ev
+    IMPORT _ZN6NetLib5Error29NijiNetworkErrorDetectDefaultD1Ev
     sub r0, r0, #20
-    b _ZN6NetLib5Error29NijiNetworkErrorDetectDefault7vfunc_1Ev
+    b _ZN6NetLib5Error29NijiNetworkErrorDetectDefaultD1Ev
 }
 }

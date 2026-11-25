@@ -3,7 +3,7 @@
 // Retail span 0x0034fbf8..0x0034fc14 (28 bytes).
 extern "C"
 {
-__asm void _ZN4gfl23gfx16BlendStateObject8vfunc_11Ev()
+__asm void _ZN4gfl23gfx16BlendStateObject12SetBlendFuncEhh()
 {
     push {r3, lr}
     mov r3, r1

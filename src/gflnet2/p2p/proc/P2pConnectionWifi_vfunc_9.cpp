@@ -5,7 +5,7 @@
 // second field is copied verbatim. Setting the byte at +0x199 latches the step
 // and clears the shared P2P notification byte at 0x0066ecf6.
 //
-// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi7vfunc_9Ev
+// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi15OnCommunityInfoEPv
 //
 // Lane: asm. The four stores are plain C++ (`**(u32**)((u8*)pInfo + 0x10) + 8`,
 // `*(u32*)((u8*)pInfo + 0x14)`, `1`, and `*(u8*)0x0066ecf6 = 0`), but no
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi7vfunc_9Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi15OnCommunityInfoEPv()
 {
     ldr	r2, [r1, #16]
     mov	r3, #0

@@ -4,7 +4,7 @@
 // vtable slot +0xc: func_00404cac is asked about the +0x18 member and the answer
 // is recorded at +0x268. The object is otherwise untouched.
 //
-// Image symbol: _ZN8NetEvent25JoinFestaAttractionResult30JoinFestaAttractionResultEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent25JoinFestaAttractionResult30JoinFestaAttractionResultEvent5StartEv
 //
 // Lane: asm. The class has no header, so the +0x18 and +0x268 slots have no
 // names, and the call passes the address of the +0x18 member (`add r0, r0, #24`)
@@ -17,7 +17,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent25JoinFestaAttractionResult30JoinFestaAttractionResultEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent25JoinFestaAttractionResult30JoinFestaAttractionResultEvent5StartEv()
 {
     IMPORT func_00404cac
     push {r4, lr}

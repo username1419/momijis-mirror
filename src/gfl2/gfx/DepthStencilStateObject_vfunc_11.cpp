@@ -4,7 +4,7 @@
 // Stores the low byte of the caller's word into the byte at +0x18, the state
 // byte the descriptor carries alongside its words.
 //
-// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject8vfunc_11Ev
+// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject14SetStencilMaskEh
 //
 // Lane: asm. The pinned symbol spells no parameters, so the C++ definition that
 // keeps the mangled name is `void vfunc_11()` and cannot receive the byte the
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx23DepthStencilStateObject8vfunc_11Ev()
+__asm void _ZN4gfl23gfx23DepthStencilStateObject14SetStencilMaskEh()
 {
     strb r1, [r0, #24]
     bx lr

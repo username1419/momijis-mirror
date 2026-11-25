@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::GfBinaryMcnfData::vfunc_5 @
+// gfl2::renderingengine::scenegraph::resource::GfBinaryMcnfData::GetDataTag @
 // 0x00336280 (128-byte retail span, 0x00336280..0x00336300; the last 12 bytes
 // are the two pool words and the "mcnf" literal the copy loop walks).
 //
@@ -8,23 +8,24 @@
 // so the tag is that word pair exactly. The built tag is then written out with
 // ldrd/strd to the address in r0, which is the storage the caller handed in.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource16GfBinaryMcnfData7vfunc_5Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource16GfBinaryMcnfData10GetDataTagEj
 //
 // Lane: asm. The tag object and its guard word are two slots of retail's static
 // data tail. A function-local `static` puts its guard and storage in this TU's
 // own .bss sections, which have no scatter region, so the pool words would point
-// somewhere else and the link would move. The `Ev` pin also leaves no way to
-// name the output buffer the body writes through r0.
+// somewhere else and the link would move. The symbol spells GetDataTag(u32), the
+// index arriving in r2 behind the r0 result buffer; this container answers with
+// its own tag whatever the index is, so the body never reads it.
 //
 // C++ equivalent:
-//   void GfBinaryMcnfData::vfunc_5()      // writes the tag to the storage in r0
+//   ExtendedDataTag GfBinaryMcnfData::GetDataTag(u32 index)
 //   {
 //       static const ExtendedDataTag s_tag = "mcnf";    // 0x00690660, guard 0x00690658
-//       tag = s_tag;
+//       return s_tag;
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource16GfBinaryMcnfData7vfunc_5Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource16GfBinaryMcnfData10GetDataTagEj()
 {
     IMPORT __cxa_guard_acquire
     push {r4, r5, r6, lr}

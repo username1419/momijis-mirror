@@ -6,7 +6,7 @@
 // pawn's own memcpy/memset slots, and finally adopts the source's file handle
 // and size.
 //
-// Image symbol: _ZN4gfl24pawn8PawnBase7vfunc_7Ei
+// Image symbol: _ZN4gfl24pawn8PawnBase8CopyFromEPv
 //
 // Lane: exact-lane failure. The C++ equivalent (Copies the 0x78-byte stream
 // header through vfunc_4, allocates through vfunc_2, then memcpys the record)
@@ -23,7 +23,7 @@
 // {r4,r5,r6,r7,r8,lr} instead of retail's eight registers.
 extern "C"
 {
-__asm void _ZN4gfl24pawn8PawnBase7vfunc_7Ei()
+__asm void _ZN4gfl24pawn8PawnBase8CopyFromEPv()
 {
     push {r4, r5, r6, r7, r8, r9, sl, lr}
     mov r4, r0

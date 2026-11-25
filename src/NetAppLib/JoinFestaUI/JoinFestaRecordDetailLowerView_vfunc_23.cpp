@@ -5,7 +5,7 @@
 // reports busy and when nothing matched; a 0x20 (A) trigger starts action 0 on the
 // tool at +0x10 (func_002f326c) and answers 0.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView8vfunc_23Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView11OnKeyActionEPN4gfl22ui6ButtonEPvS6_
 //
 // Lane: asm. The busy test loads the vptr from [this] and branches through slot
 // 0x20 before the trigger is examined, and the tool at +0x10 has no declaration in
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView8vfunc_23Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView11OnKeyActionEPN4gfl22ui6ButtonEPvS6_()
 {
     IMPORT func_004b5064 // IsTrigger
     IMPORT func_002f326c // StartSelectedAct

@@ -6,7 +6,7 @@
 // table (+0x24 for 0x2a/0x2b/0x2e, +0x34 for 0x2c/0x2d, +0x1e copied for 0x2f), and the
 // sequence ends in state 0 or waits in state 2, which reports 1.
 //
-// Image symbol: _ZN8NetEvent30JoinFestaPlayerListPortalEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent30JoinFestaPlayerListPortalEvent6UpdateEPv
 //
 // Embedded asm: the phase dispatch is a computed `ldrcc pc, [pc, r1, lsl #2]` over a
 // table retail keeps in the middle of the body, with the six targets following it as
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent30JoinFestaPlayerListPortalEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent30JoinFestaPlayerListPortalEvent6UpdateEPv()
 {
     IMPORT func_0043a0f8
     IMPORT func_004bf090

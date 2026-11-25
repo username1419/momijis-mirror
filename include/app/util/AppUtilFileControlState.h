@@ -16,11 +16,11 @@ class AppUtilFileControlState
 {
 public:
     virtual ~AppUtilFileControlState();          // +0x00 0x003148d4 _ZN3app4util23AppUtilFileControlStateD1Ev
-    virtual s32 Open(void);                      // +0x08 0x00314564 _ZN3app4util23AppUtilFileControlState7vfunc_2Ev
-    virtual s32 Abort(void);                     // +0x0c 0x00314510 _ZN3app4util23AppUtilFileControlState7vfunc_3Ev
-    virtual s32 FileOpen(void);                  // +0x10 0x00314488 _ZN3app4util23AppUtilFileControlState7vfunc_4Ev
-    virtual s32 FileLoad(void);                  // +0x14 0x003143f8 _ZN3app4util23AppUtilFileControlState7vfunc_5Ev
-    virtual s32 FileClose(void);                 // +0x18 0x003144d0 _ZN3app4util23AppUtilFileControlState7vfunc_6Ev
+    virtual s32 Open(void);                      // +0x08 0x00314564 _ZN3app4util23AppUtilFileControlState4OpenEv
+    virtual s32 Abort(void);                     // +0x0c 0x00314510 _ZN3app4util23AppUtilFileControlState5AbortEv
+    virtual s32 FileOpen(void);                  // +0x10 0x00314488 _ZN3app4util23AppUtilFileControlState8FileOpenEv
+    virtual s32 FileLoad(void);                  // +0x14 0x003143f8 _ZN3app4util23AppUtilFileControlState8FileLoadEv
+    virtual s32 FileClose(void);                 // +0x18 0x003144d0 _ZN3app4util23AppUtilFileControlState9FileCloseEv
     void IsEnd(void);                            // 0x0031454c
     void Update(void);                           // 0x003145c8
 

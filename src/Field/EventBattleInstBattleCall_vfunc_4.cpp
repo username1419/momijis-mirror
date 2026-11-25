@@ -4,7 +4,7 @@
 // +0x1c, jumps through the in-section table and starts the battle, waits for the
 // result and hands it back.
 //
-// Image symbol: _ZN5Field25EventBattleInstBattleCall7vfunc_4Ev
+// Image symbol: _ZN5Field25EventBattleInstBattleCall6UpdateEPv
 //
 // Lane: asm. The pin spells `Ev`, but the body reads the event argument from r1
 // (`mov r5, r1`) and dereferences it (`ldr r7, [r1, #36]`), so a C++ definition
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field25EventBattleInstBattleCall7vfunc_4Ev()
+__asm void _ZN5Field25EventBattleInstBattleCall6UpdateEPv()
 {
     IMPORT func_003bcd84
     IMPORT func_003a62c8

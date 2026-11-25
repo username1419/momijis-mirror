@@ -5,14 +5,14 @@
 // JoinFestaPlayerListLowerViewBase::vfunc_14 at 0x0046b68c, so the slot is an
 // alias that falls through into the base implementation.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_14Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView4DrawEv
 //
 // Lane: asm. The body is `mov r0, r0`; a C++ override either emits a frame plus
 // the base call or, when empty, `bx lr`, so neither the pad nor the fall-through
 // is reachable from source.
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_14Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView4DrawEv()
 {
     mov r0, r0
 }

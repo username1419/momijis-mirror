@@ -5,7 +5,7 @@
 // stick setter at 0x00179024, the un-split body that clamps the value per mode
 // (0x28 or 0x24, limit 0x91) and stores it.
 //
-// Image symbol: _ZN4gfl22ui9CTR_Stick7vfunc_9Ev
+// Image symbol: _ZN4gfl22ui9CTR_Stick13SetStickParamEii
 //
 // Embedded asm: the body is the `+4` load followed by a bare branch into the setter,
 // so the call keeps the setter's own entry; a C++ member call would emit a `bl` and
@@ -14,7 +14,7 @@
 // C++: void vfunc_9(s16 value, u16 limit) { func_00179024(pCtrBackend, value, limit); }
 extern "C"
 {
-__asm void _ZN4gfl22ui9CTR_Stick7vfunc_9Ev()
+__asm void _ZN4gfl22ui9CTR_Stick13SetStickParamEii()
 {
     IMPORT func_00179024
     ldr r0, [r0, #4]

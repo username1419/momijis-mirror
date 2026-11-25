@@ -2,7 +2,7 @@
 // (thunk below).
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListBaseFrame8vfunc_14Ev()
+__asm void _ZN3App8PokeList17PokeListBaseFrame7VFunc14Ei()
 {
     IMPORT func_004a8df8
     IMPORT func_002e7f1c

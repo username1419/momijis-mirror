@@ -5,7 +5,7 @@
 // the fade-out alpha at +0xf4, before the inherited app::ui::UIView update is
 // tail-called.
 //
-// Image symbol: _ZN3app4tool15TimerIconUIView8vfunc_13Ev
+// Image symbol: _ZN3app4tool15TimerIconUIView6UpdateEv
 //
 // Lane: asm. The VFP schedule is the blocker: retail loads 255.0f once into s16
 // and keeps it live across all three ramps, moves the two pane rotation pairs as
@@ -21,7 +21,7 @@
 //   UIView::Update();
 extern "C"
 {
-__asm void _ZN3app4tool15TimerIconUIView8vfunc_13Ev()
+__asm void _ZN3app4tool15TimerIconUIView6UpdateEv()
 {
     IMPORT func_003170ec
     IMPORT _ZN3app2ui6UIView6UpdateEv

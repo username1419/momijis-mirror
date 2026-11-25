@@ -4,7 +4,7 @@
 // Window slot +0x5c: true while the window state at +0xcc is one of the six
 // active states 2..7; any other value reads as inactive.
 //
-// Image symbol: _ZN3app4tool18InfoWindowBookType8vfunc_23Ev
+// Image symbol: _ZN3app4tool18InfoWindowBookType8IsActiveEv
 //
 // Lane: asm. app::tool::InfoWindowBase declares this slot returning void and the
 // class has no header of its own, so a `bool` override cannot be declared; the
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool18InfoWindowBookType8vfunc_23Ev()
+__asm void _ZN3app4tool18InfoWindowBookType8IsActiveEv()
 {
     ldrb r0, [r0, #204]
     cmp r0, #2

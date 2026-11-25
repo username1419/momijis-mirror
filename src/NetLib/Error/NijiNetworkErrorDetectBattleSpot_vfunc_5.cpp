@@ -6,7 +6,7 @@
 // NijiNetworkError on the stack, stamps the caller's code on it together with the
 // "not an error" marker, and hands it to the manager at +0x24.
 //
-// Image symbol: _ZN6NetLib5Error32NijiNetworkErrorDetectBattleSpot7vfunc_5Ev
+// Image symbol: _ZN6NetLib5Error32NijiNetworkErrorDetectBattleSpot17ReportErrorType12Ej
 //
 // Lane: asm. The body itself is ordinary C++, but retail pads the two call
 // sequences with a `nop` after their argument setup and closes with `nop; mov
@@ -33,7 +33,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib5Error32NijiNetworkErrorDetectBattleSpot7vfunc_5Ev()
+__asm void _ZN6NetLib5Error32NijiNetworkErrorDetectBattleSpot17ReportErrorType12Ej()
 {
     IMPORT func_003f0330
     IMPORT func_003f0824

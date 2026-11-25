@@ -35,9 +35,9 @@
 // }
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_20Ev()
+__asm void _ZN7poke_3d5model12DressUpModel8vfunc_20Ejjf()
 {
-    IMPORT _ZN7poke_3d5model9BaseModel8vfunc_20Ev
+    IMPORT _ZN7poke_3d5model9BaseModel8vfunc_20Ejjf
     IMPORT func_004c203c
     IMPORT func_004c239c
     push {r4, r5, r6, r7, r8, r9, sl, lr}
@@ -46,7 +46,7 @@ __asm void _ZN7poke_3d5model12DressUpModel8vfunc_20Ev()
     mov r5, r2
     vpush {d8}
     vmov.f32 s16, s0
-    bl _ZN7poke_3d5model9BaseModel8vfunc_20Ev
+    bl _ZN7poke_3d5model9BaseModel8vfunc_20Ejjf
     ldr r0, [pc, #132]
     mov sl, r4
     mov r9, r5

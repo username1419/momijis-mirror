@@ -4,12 +4,12 @@
 // Retail span 0x00475a08 (16 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI22NetAppPokePartyUtility7vfunc_1Ev()
+__asm void _ZN9NetAppLib2UI22NetAppPokePartyUtilityD0Ev()
 {
-    IMPORT _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_0Ev
+    IMPORT _ZN9NetAppLib2UI21NetAppPokeparaUtilityD1Ev
     IMPORT _ZdlPv
     push {r4, lr}
-    bl _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_0Ev
+    bl _ZN9NetAppLib2UI21NetAppPokeparaUtilityD1Ev
     pop {r4, lr}
     b _ZdlPv
 }

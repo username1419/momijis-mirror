@@ -6,7 +6,7 @@
 // and the stop flag at +0x8 is set only after a completed read; the thread
 // object at +0x68 is killed on both exits.
 //
-// Image symbol: _ZN7gflnet24boss18BossFileReadThread7vfunc_2Ev
+// Image symbol: _ZN7gflnet24boss18BossFileReadThread3RunEv
 //
 // Lane: asm. include/gflnet2/boss/BossFileReadThread.h carries the layout only as
 // a comment block and declares no data members, so the C++ body cannot name +0x8,
@@ -62,7 +62,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet24boss18BossFileReadThread7vfunc_2Ev()
+__asm void _ZN7gflnet24boss18BossFileReadThread3RunEv()
 {
     IMPORT __aeabi_memclr
     IMPORT func_00265ae8

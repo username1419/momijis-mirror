@@ -4,7 +4,7 @@
 // Frame slot 0x20: builds the 0xf8-byte worker at +0x68, initialises it, points
 // it back at the frame, and hands it to the base frame's vfunc_8.
 //
-// Image symbol: _ZN3App8PokeList25PokeListWazaSodateyaFrame7vfunc_8Ev
+// Image symbol: _ZN3App8PokeList25PokeListWazaSodateyaFrame11CreateDrawsEv
 //
 // Lane: asm. The class header declares no layout past slot 0x1c, and the
 // allocation goes through `operator new(size, heap)` with five constructor
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList25PokeListWazaSodateyaFrame7vfunc_8Ev()
+__asm void _ZN3App8PokeList25PokeListWazaSodateyaFrame11CreateDrawsEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_002ec1d8

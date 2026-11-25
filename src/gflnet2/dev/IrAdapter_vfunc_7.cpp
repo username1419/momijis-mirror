@@ -2,7 +2,7 @@
 //
 // Slot 7 marks the adapter as running (+0x64 = 1) and reports success.
 //
-// Image symbol: _ZN7gflnet23dev9IrAdapter7vfunc_7Ev
+// Image symbol: _ZN7gflnet23dev9IrAdapter5StartEv
 //
 // Lane: asm. include/gflnet2/dev/IrAdapter.h carries the object layout only as a
 // comment block and declares no data members, so the running byte at +0x64
@@ -16,7 +16,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet23dev9IrAdapter7vfunc_7Ev()
+__asm void _ZN7gflnet23dev9IrAdapter5StartEv()
 {
     mov r1, #1
     strb r1, [r0, #100]

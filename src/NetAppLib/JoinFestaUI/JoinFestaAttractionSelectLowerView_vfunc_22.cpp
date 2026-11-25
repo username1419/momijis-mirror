@@ -6,7 +6,7 @@
 // +0xd0 through app::tool::PaneList::GetCursorData. Returns 1 for a mode outside
 // 0..3 and 0 otherwise.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_22Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView17OnLayoutPaneEventEi
 //
 // Embedded asm: every mode keeps a compiled-out GFL_ASSERT as bare
 // `mov r0..r3,#0` argument setup with no call followed by a `mov r0, r0` barrier,
@@ -16,7 +16,7 @@
 // case 3: id = 4; default: return 1; } with the cursor refresh on modes 2 and 3.
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_22Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView17OnLayoutPaneEventEi()
 {
     IMPORT func_004aa4f4
     push {r4, r5, r6, lr}

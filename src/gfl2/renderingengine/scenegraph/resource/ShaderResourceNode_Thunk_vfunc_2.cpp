@@ -7,14 +7,14 @@
 // through the +0x8 sub-object. The pool word decodes as `rsbeq` when read as an
 // instruction.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource18ShaderResourceNode7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource18ShaderResourceNode14GetInheritanceEv
 //
 // Lane: asm. The symbol is the compiler's non-virtual adjustor thunk, which only
 // armcc's thunk emitter creates; the body it would forward to takes no `this`
 // adjustment because the answer is a constant.
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource18ShaderResourceNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource18ShaderResourceNode14GetInheritanceEv()
 {
     ldr r0, [pc]
     bx lr

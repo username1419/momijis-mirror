@@ -3,7 +3,7 @@
 //
 // Complete-object destructor reached through the this+8 adjustor. It steps out
 // to the NodeName member at +0x2c of the primary object, tears that member down
-// through _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+// through _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
 // (0x0032dbb8), subtracts the adjustor back off and hands the frame to
 // ResourceNode::~ResourceNode as a tail call. DrawEnvResourceNode owns nothing
 // else, so no vptr is stored here.
@@ -26,11 +26,11 @@ extern "C"
 {
 __asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource19DrawEnvResourceNodeD1Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev
     add r0, r0, #0x24
     push {r4, lr}
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     pop {r4, lr}
     sub r0, r0, #0x2c
     b _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev

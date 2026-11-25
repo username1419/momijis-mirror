@@ -4,7 +4,7 @@
 // Vtable slot 0: the class destructor adds nothing to NetAppPokeparaUtility, so
 // the slot only returns.
 //
-// Image symbol: _ZN9NetAppLib2UI22NetAppPokePartyUtility7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib2UI22NetAppPokePartyUtilityD1Ev
 //
 // Lane: asm. Retail's body is the single `mov r0, r0` interworking barrier, which
 // an empty C++ body (`bx lr`) cannot produce; the class also has no header.
@@ -15,7 +15,7 @@
 //     }
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI22NetAppPokePartyUtility7vfunc_0Ev()
+__asm void _ZN9NetAppLib2UI22NetAppPokePartyUtilityD1Ev()
 {
 
     mov r0, r0

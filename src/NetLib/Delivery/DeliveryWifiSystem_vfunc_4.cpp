@@ -7,7 +7,7 @@
 // file-list download, then the immediate task (retail's order), and sets the
 // abort byte at +0x26 to 1.
 //
-// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem7vfunc_4Ev
+// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem5AbortEv
 //
 // Lane: asm. Every BossManager access refetches the singleton with its own
 // `bl ...GetInstanceEv` (four calls, where a C++ body would keep one pointer),
@@ -29,7 +29,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem7vfunc_4Ev()
+__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem5AbortEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet24boss11BossManagerEE11GetInstanceEv
     IMPORT func_0041bf9c

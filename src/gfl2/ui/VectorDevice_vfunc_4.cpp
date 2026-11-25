@@ -6,7 +6,7 @@
 // 1, 2, each one through the shared evaluator at 0x004b44cc with the two
 // thresholds the device reads back from its implementer at 0x004b4484.
 //
-// Image symbol: _ZN4gfl22ui12VectorDevice7vfunc_4Ev
+// Image symbol: _ZN4gfl22ui12VectorDevice11UpdateStateEPNS0_17VectorDeviceStateEPfS4_
 //
 // Lane: asm. Retail reads its three arguments from r1 (output state), r2 (current
 // raw sample) and r3 (previous raw sample) while the image pins the slot with no
@@ -27,7 +27,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui12VectorDevice7vfunc_4Ev()
+__asm void _ZN4gfl22ui12VectorDevice11UpdateStateEPNS0_17VectorDeviceStateEPfS4_()
 {
     IMPORT func_004b4484
     IMPORT func_004b44cc

@@ -5,7 +5,7 @@
 // +0x38 with the ready flag, the callback's result and the caller's argument
 // before tail-calling the view at +0x48.
 //
-// Image symbol: _ZN3App8PokeList17PokeListBaseFrame8vfunc_15Ev
+// Image symbol: _ZN3App8PokeList17PokeListBaseFrame7VFunc15Ei
 //
 // Embedded asm: the pin spells the symbol `...8vfunc_15Ev`, but retail reads r1
 // as the argument it stores into the work's word at +8 (`mov r5, r1` at entry).
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListBaseFrame8vfunc_15Ev()
+__asm void _ZN3App8PokeList17PokeListBaseFrame7VFunc15Ei()
 {
     IMPORT func_002e0dc4
     IMPORT func_004a8df8

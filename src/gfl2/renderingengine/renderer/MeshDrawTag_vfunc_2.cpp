@@ -6,7 +6,7 @@
 // format and count bits of the vertex descriptor, and hands each packet to the
 // renderer reachable through the object at +0x94.
 //
-// Image symbol: _ZN4gfl215renderingengine8renderer11MeshDrawTag7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine8renderer11MeshDrawTag4DrawEPv
 //
 // Lane: asm. The function's 40-word literal pool sits inside its own span at
 // 0x0033e550 (the DCD block below), interleaved with the branches that load it;
@@ -19,7 +19,7 @@
 //            mesh state, submit one packet per primitive list ... }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer11MeshDrawTag7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine8renderer11MeshDrawTag4DrawEPv()
 {
     IMPORT func_0016ec2c
     IMPORT func_0035287c

@@ -17,8 +17,8 @@ namespace Error
 class NijiNetworkErrorManager
 {
 public:
-    virtual void vfunc_0(void);                  // +0x00 0x003f1728 _ZN6NetLib5Error23NijiNetworkErrorManager7vfunc_0Ev
-    virtual void vfunc_1(void);                  // +0x04 0x003f1670 _ZN6NetLib5Error23NijiNetworkErrorManager7vfunc_1Ev
+    virtual void vfunc_0(void);                  // +0x00 0x003f1728 _ZN6NetLib5Error23NijiNetworkErrorManagerD1Ev
+    virtual void vfunc_1(void);                  // +0x04 0x003f1670 _ZN6NetLib5Error23NijiNetworkErrorManagerD0Ev
     void RegistListener(void);                   // 0x003f1288
     void NotNotifySpanOn(void);                  // 0x003f136c
     void SetNetworkError(NijiNetworkError * networkError); // 0x003f1398

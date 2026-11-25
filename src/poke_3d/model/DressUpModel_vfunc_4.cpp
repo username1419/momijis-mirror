@@ -4,7 +4,7 @@
 // falls through into poke_3d::model::BaseModel::vfunc_4 at 0x0042a5bc, which
 // installs it on the model instance at +0x4.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel7vfunc_4Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel20SetDrawCheckListenerEPv
 //
 // Embedded asm: the child walk uses a pre-indexed `ldr r1, [r0, #276]!` and ends in
 // a fall-through into the base implementation instead of a call.
@@ -17,7 +17,7 @@
 // }
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel7vfunc_4Ev()
+__asm void _ZN7poke_3d5model12DressUpModel20SetDrawCheckListenerEPv()
 {
     push {r4, r5, r6, lr}
     mov r5, r0

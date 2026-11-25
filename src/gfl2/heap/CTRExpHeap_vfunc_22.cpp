@@ -4,7 +4,7 @@
 // word on it, initialises it over the caller's region and size, initialises its
 // critical section, then records the block in startHeapInner at +0x1c.
 //
-// Image symbol: _ZN4gfl24heap10CTRExpHeap8vfunc_22EPvj
+// Image symbol: _ZN4gfl24heap10CTRExpHeap14InitializeHeapEPvj
 //
 // Lane: asm. The body stores the fixed vtable literal 0x0063dee0 into the
 // embedded heap and clears it field by field before initialising it; C++ builds
@@ -35,7 +35,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl24heap10CTRExpHeap8vfunc_22EPvj()
+__asm void _ZN4gfl24heap10CTRExpHeap14InitializeHeapEPvj()
 {
     IMPORT _ZN2nn3fnd11ExpHeapBase10InitializeEPvjj
     IMPORT _ZN2nn2os15CriticalSection10InitializeEv

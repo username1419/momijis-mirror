@@ -5,7 +5,7 @@
 // waits for the fade frame, moves the player and advances; state 2 creates the new map object and its
 // +0x48 helper; state 3 releases the encounter work and returns true. Every other arm returns false.
 //
-// Image symbol: _ZN5Field24EventMapJumpWithoutField7vfunc_4Ev
+// Image symbol: _ZN5Field24EventMapJumpWithoutField6UpdateEPv
 //
 // Embedded asm: the four states are a `cmp`/`beq` chain rather than a table, and both heap
 // constructions keep the `_Znwj` call and the constructor interleaved with the null store.
@@ -16,7 +16,7 @@ extern "C"
 {
 // C++ shape: switch on the state at +0x8: stage the destination zone, wait for the fade, create the
 // map object, then release the encounter work and report done.
-__asm void _ZN5Field24EventMapJumpWithoutField7vfunc_4Ev()
+__asm void _ZN5Field24EventMapJumpWithoutField6UpdateEPv()
 {
     IMPORT func_003a8394
     IMPORT func_00394c6c

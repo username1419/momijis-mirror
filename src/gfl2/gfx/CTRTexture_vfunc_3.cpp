@@ -5,7 +5,7 @@
 // region have been checked: below the region base, and no further than the
 // region size past it.
 //
-// Image symbol: _ZN4gfl23gfx3ctr10CTRTexture7vfunc_3Ev
+// Image symbol: _ZN4gfl23gfx3ctr10CTRTexture14GetDataAddressEv
 //
 // Lane: asm. Both bounds checks keep the compiled-out assert argument setup
 // (`mov r3,#0; mov r2,r3; mov r1,r3; mov r0,r3`) and the `mov r0,r0` interworking
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr10CTRTexture7vfunc_3Ev()
+__asm void _ZN4gfl23gfx3ctr10CTRTexture14GetDataAddressEv()
 {
     IMPORT GetMemoryRegionSize
     IMPORT GetMemoryRegionBase

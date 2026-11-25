@@ -5,7 +5,7 @@
 // when one is attached, advances the message window manipulator embedded at
 // +0x2b8 and finally runs the inherited app::ui::UIView::Update as a tail branch.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView8vfunc_13Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView6UpdateEv
 //
 // Lane: asm. The pane at +0x2b4 is dispatched through its own vtable slot +0x08,
 // and the class has no declaration anywhere in the tree (no header under
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView8vfunc_13Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI40JoinFestaPlayerListForBattleFesUpperView6UpdateEv()
 {
     IMPORT func_002d795c
     IMPORT _ZN3app2ui6UIView6UpdateEv

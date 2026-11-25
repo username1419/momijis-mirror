@@ -5,7 +5,7 @@
 // and forwards the one argument. +0x4 holds the object, +0x8 and +0xc the two words of
 // the member-function pointer, +0x10 the argument that is passed in r1.
 //
-// Image symbol: _ZN7gflnet23nex19CallContextCallbackIN6NetLib3P2P15NexRatingClientEE7vfunc_3Ev
+// Image symbol: _ZN7gflnet23nex19CallContextCallbackIN6NetLib3P2P15NexRatingClientEE6InvokeEv
 //
 // Lane: asm. The body resolves the member-function pointer by hand: the adjustor word
 // at +0xc is halved into the object pointer with an `asr` add, bit 0 of the same word
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet23nex19CallContextCallbackIN6NetLib3P2P15NexRatingClientEE7vfunc_3Ev()
+__asm void _ZN7gflnet23nex19CallContextCallbackIN6NetLib3P2P15NexRatingClientEE6InvokeEv()
 {
     ldr r1, [r0, #12]
     ldr r3, [r0, #4]

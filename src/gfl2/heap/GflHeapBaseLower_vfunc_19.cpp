@@ -5,7 +5,7 @@
 // +0x1c, so the wrapper keeps no count of its own and the value reported is the
 // inner heap's.
 //
-// Image symbol: _ZN4gfl24heap16GflHeapBaseLower8vfunc_19Ev
+// Image symbol: _ZN4gfl24heap16GflHeapBaseLower17GetReferenceCountEv
 //
 // Lane: asm. The wrapped heap is only forward-declared in
 // include/gfl2/heap/GflHeapBaseLower.h (`CTRExpHeap* m_unk1c`) and
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl24heap16GflHeapBaseLower8vfunc_19Ev()
+__asm void _ZN4gfl24heap16GflHeapBaseLower17GetReferenceCountEv()
 {
     ldr r0, [r0, #0x1c]
     ldr r1, [r0]

@@ -3,7 +3,7 @@
 // Reports whether the file is open and its open mode at +0x24 is 1 or 2, that is, write or
 // read-write: it calls the slot's open test first and returns false when the file is closed.
 //
-// Image symbol: _ZN4gfl22fs15FsCtrBackupFile8vfunc_11Ev
+// Image symbol: _ZN4gfl22fs15FsCtrBackupFile11IsWriteModeEv
 //
 // Embedded asm: the open test goes through a raw vtable slot followed by a chain of conditional
 // flag tests, and the class vtable pins the address.
@@ -11,7 +11,7 @@
 extern "C"
 {
 // C++ shape: return false when the file is closed, otherwise report whether +0x24 is 1 or 2.
-__asm void _ZN4gfl22fs15FsCtrBackupFile8vfunc_11Ev()
+__asm void _ZN4gfl22fs15FsCtrBackupFile11IsWriteModeEv()
 {
     push {r4, lr}
     mov r4, r0

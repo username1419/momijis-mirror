@@ -4,7 +4,7 @@
 // Retail span 0x00459f2c (64 bytes).
 extern "C"
 {
-__asm void _ZN8Savedata8SaveData19GetSectorDescriptorEi()
+__asm void _ZN8Savedata8SaveData9GetSectorEj()
 {
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_
     push {r4, r5, r6, lr}

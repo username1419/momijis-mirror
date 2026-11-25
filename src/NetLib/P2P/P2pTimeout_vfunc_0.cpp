@@ -3,7 +3,7 @@
 // Empty virtual slot at +0x00 of P2pTimeout; it only returns, the work lives in the derived
 // timeout handling.
 //
-// Image symbol: _ZN6NetLib3P2P10P2pTimeout7vfunc_0Ev
+// Image symbol: _ZN6NetLib3P2P10P2pTimeoutD1Ev
 //
 // Lane: asm. vfunc_0 is the first non-inline virtual declared in P2pTimeout, so it is the
 // class's key function: an out-of-line C++ definition emits _ZTV6NetLib3P2P10P2pTimeoutE,
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib3P2P10P2pTimeout7vfunc_0Ev()
+__asm void _ZN6NetLib3P2P10P2pTimeoutD1Ev()
 {
     bx lr
 }

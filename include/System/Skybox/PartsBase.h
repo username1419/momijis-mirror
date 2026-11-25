@@ -25,8 +25,8 @@ namespace System
             virtual ~PartsBase();                 // +0x00 complete, +0x04 deleting
             virtual void vfunc_2();               // +0x08
             virtual void vfunc_3();               // +0x0c
-            virtual void vfunc_4();               // +0x10
-            virtual void vfunc_5(float value);    // +0x14
+            virtual void Update(void* pPosition); // +0x10
+            virtual void SetValue(float value);   // +0x14
 
         private:
             u32 m_unk000;           // 0x000

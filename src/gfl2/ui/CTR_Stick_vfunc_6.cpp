@@ -5,7 +5,7 @@
 // Retail span 0x004b5118..0x004b5158 (64 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22ui9CTR_Stick7vfunc_6Ev()
+__asm void _ZN4gfl22ui9CTR_Stick7GetModeEv()
 {
     push {r4, lr}
     ldr r0, [r0, #4]

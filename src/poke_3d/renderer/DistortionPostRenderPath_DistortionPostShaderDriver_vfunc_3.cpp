@@ -9,7 +9,7 @@
 // through 0x00352850 against the CTRGL primitive list at +0x2ac.
 //
 // Image symbol:
-// _ZN7poke_3d8renderer24DistortionPostRenderPath26DistortionPostShaderDriver7vfunc_3Ev
+// _ZN7poke_3d8renderer24DistortionPostRenderPath26DistortionPostShaderDriver4DrawEPvS3_
 //
 // Lane: asm. The ten descriptor words are built in a 40-byte frame that is also
 // the callee's first argument (`mov r2, sp`), the fields are spliced in with
@@ -34,7 +34,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath26DistortionPostShaderDriver7vfunc_3Ev()
+__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath26DistortionPostShaderDriver4DrawEPvS3_()
 {
     IMPORT func_00352850
     push {r4, r5, r6, lr}

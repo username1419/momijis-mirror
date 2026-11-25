@@ -4,7 +4,7 @@
 // on the stack and copies the error kind at +0x18 into byte +0x30 of the node the
 // call returns.
 //
-// Image symbol: _ZN8NetEvent10FatalError15FatalErrorEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent10FatalError15FatalErrorEvent5StartEv
 //
 // Lane: asm. The class has no header, and the callee's return type is untyped in
 // the tree: only byte +0x30 of it is read, so a C++ body would need both the
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10FatalError15FatalErrorEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent10FatalError15FatalErrorEvent5StartEv()
 {
     IMPORT func_004035dc
     push {r3, r4, r5, lr}

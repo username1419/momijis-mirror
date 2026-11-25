@@ -11,7 +11,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel31FieldMoveCodeNpcLookShortReturn7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel31FieldMoveCodeNpcLookShortReturn17SetupMoveCodeWorkEPv()
 {
     IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev
     IMPORT func_003aea3c

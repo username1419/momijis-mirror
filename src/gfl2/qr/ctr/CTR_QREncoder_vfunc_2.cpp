@@ -15,7 +15,7 @@
 // Retail span 0x0034bd60..0x0034bdc4 (100 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22qr3ctr13CTR_QREncoder7vfunc_2Ev()
+__asm void _ZN4gfl22qr3ctr13CTR_QREncoder5StartEPvj()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl26thread6ThreadC1EPNS0_15ThreadInterfaceEPNS_4heap11CtrHeapBaseEbj

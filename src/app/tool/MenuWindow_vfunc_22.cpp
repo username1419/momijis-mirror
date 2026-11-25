@@ -5,7 +5,7 @@
 // held at +0x154 and then answers false whatever that call reports, so the slot
 // reports the event as unhandled.
 //
-// Image symbol: _ZN3app4tool10MenuWindow8vfunc_22Ev
+// Image symbol: _ZN3app4tool10MenuWindow14NotifyListenerEv
 //
 // Lane: asm. app::tool::MenuWindow has no class header in this tree, so the
 // pointee at +0x154 has no declaration and its vtable slot 0x00 cannot be
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool10MenuWindow8vfunc_22Ev()
+__asm void _ZN3app4tool10MenuWindow14NotifyListenerEv()
 {
     push {r4, lr}
     ldr r0, [r0, #0x154]

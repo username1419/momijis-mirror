@@ -5,7 +5,7 @@
 // empty list is marked finished (5). A call made in any state other than
 // collecting (3) does nothing and reports 0.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldFacialAnimeBase7vfunc_4Ev
+// Image symbol: _ZN5Field9MoveModel20FieldFacialAnimeBase5StartEv
 //
 // C++ equivalent: if (m_state != 3) return 0; if (m_keyCount == 0) { m_state = 5;
 // return 0; } vfunc_11(0); m_state = 4; return 1;
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldFacialAnimeBase7vfunc_4Ev()
+__asm void _ZN5Field9MoveModel20FieldFacialAnimeBase5StartEv()
 {
     push {r4, lr}
     mov r4, r0

@@ -4,7 +4,7 @@
 // `this` and returns the class' static Inheritance record at 0x006a38cc, which
 // every framework cast on a model node compares against.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource17GfMdlResourceNode7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine10scenegraph8resource17GfMdlResourceNode14GetInheritanceEv
 //
 // Lane: asm. The `_ZThn8_` name is a pointer-adjustor thunk, which C++ only gets
 // as a compiler-generated companion of a normal definition placed in that
@@ -15,7 +15,7 @@
 //   Inheritance* GfMdlResourceNode::vfunc_2() { return (Inheritance*)0x006a38cc; }
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource17GfMdlResourceNode7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource17GfMdlResourceNode14GetInheritanceEv()
 {
     ldr r0, [pc, #0]
     bx lr

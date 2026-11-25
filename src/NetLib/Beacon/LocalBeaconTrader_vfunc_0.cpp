@@ -12,7 +12,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib6Beacon17LocalBeaconTrader7vfunc_0Ev()
+__asm void _ZN6NetLib6Beacon17LocalBeaconTrader7vfunc_0Ejjjjf()
 {
     add r0, r0, #22528
     add r0, r0, #376

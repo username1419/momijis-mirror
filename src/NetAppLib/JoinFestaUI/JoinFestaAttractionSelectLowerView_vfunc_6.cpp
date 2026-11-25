@@ -3,7 +3,7 @@
 // Vtable slot +0x18, deleting destructor: the same teardown as vfunc_5 (four vptrs,
 // pane-list release, buffer free, base destructor) followed by _ZdlPv on the object.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerViewD0Ev
 //
 // Embedded asm: a deleting destructor is compiler-generated, so no C++ definition can be
 // pinned to it; the vptr words also come from the fixed literal 0x0064daa8 and its
@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_6Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerViewD0Ev()
 {
     IMPORT func_002ee5a8
     IMPORT func_002f2c60

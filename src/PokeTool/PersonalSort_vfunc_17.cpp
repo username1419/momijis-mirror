@@ -7,7 +7,7 @@
 // 16 bytes from 0x00440aec are the neighbour function Ghidra left inside this
 // span, and the literal is what `andeq r0, r0, r7, lsr #6` below decodes to.
 //
-// Image symbol: _ZN8PokeTool12PersonalSort8vfunc_17Ev
+// Image symbol: _ZN8PokeTool12PersonalSort14GetMonsNoCountEv
 //
 // Lane: asm. The span is a getter plus a literal-pool word plus the tail of an
 // unrelated function, so a C++ `return 0x327;` would fill 8 of 28 bytes and the
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8PokeTool12PersonalSort8vfunc_17Ev()
+__asm void _ZN8PokeTool12PersonalSort14GetMonsNoCountEv()
 {
     ldr r0, [pc]
     bx lr

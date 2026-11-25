@@ -5,7 +5,7 @@
 // FUN_002f4920 (repeat) or FUN_002f4294, 2 -> FUN_002f44ec.
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager7vfunc_2Ev()
+__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager7ProcessEPN4gfl22ui10TouchPanelEPvb()
 {
     IMPORT func_002f4128
     IMPORT func_002f4294

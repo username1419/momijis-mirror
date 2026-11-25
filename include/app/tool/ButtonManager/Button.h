@@ -18,8 +18,8 @@ namespace ButtonManager
 class Button
 {
 public:
-    virtual void vfunc_0();                      // +0x00 0x002f4e98 _ZN3app4tool13ButtonManager6Button7vfunc_0Ev
-    virtual void vfunc_1();                      // +0x04 0x002f4e94 _ZN3app4tool13ButtonManager6Button7vfunc_1Ev
+    virtual void vfunc_0();                      // +0x00 0x002f4e98 _ZN3app4tool13ButtonManager6ButtonD1Ev
+    virtual void vfunc_1();                      // +0x04 0x002f4e94 _ZN3app4tool13ButtonManager6ButtonD0Ev
 
 private:
     // Both process managers read the notify/hold flags and clear the input

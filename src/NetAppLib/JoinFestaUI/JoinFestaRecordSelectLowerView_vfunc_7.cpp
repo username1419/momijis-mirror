@@ -3,7 +3,7 @@
 // Sets the input-enable flag at +0xe4 and mirrors it into the pane list through
 // app::tool::PaneList::SetInputEnabled when the list at +0xd4 has a target.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_7Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView17OnSetInputEnabledEb
 //
 // Embedded asm: the flag store happens before the two guard loads and the call is a
 // `pop {r4, lr}` plus `b` tail branch, the store and branch schedule retail keeps.
@@ -12,7 +12,7 @@
 // SetInputEnabled(pView->pPaneList, enabled);
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_7Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView17OnSetInputEnabledEb()
 {
     IMPORT func_0030a0c8
     push {r4, lr}

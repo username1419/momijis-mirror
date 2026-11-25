@@ -8,7 +8,7 @@
 // declared s32 return is not set on the paths that take no branch; r0 holds the
 // free helper's value on the releasing path only.
 //
-// Image symbol: _ZN3app4util23AppUtilFileControlState7vfunc_3Ev
+// Image symbol: _ZN3app4util23AppUtilFileControlState5AbortEv
 //
 // Lane: asm. AppUtilFileControlState.h folds the pointer at +0x10 into
 // `u8 m_unk10[0x4]` and the three flags into `u8 m_unk19[0x7]`, so a C++ body
@@ -30,7 +30,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4util23AppUtilFileControlState7vfunc_3Ev()
+__asm void _ZN3app4util23AppUtilFileControlState5AbortEv()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     push {r4, r5, r6, lr}

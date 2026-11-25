@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent6UpdateEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib3P2P20P2pConnectionManagerEE11GetInstanceEv
     IMPORT func_004b78e4

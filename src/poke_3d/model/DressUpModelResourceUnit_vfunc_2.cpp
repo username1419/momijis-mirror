@@ -6,7 +6,7 @@
 // first word is a live release object, calls that object's vtable slot +0x4
 // before clearing the slot's three words.
 //
-// Image symbol: _ZN7poke_3d5model24DressUpModelResourceUnit7vfunc_2Ev
+// Image symbol: _ZN7poke_3d5model24DressUpModelResourceUnit7ReleaseEv
 //
 // Lane: asm. The grid is walked as two nested counted loops (`r7` 0..5 at
 // stride 0x18, `r5` 0..1 at stride 0xc) that share one pre-indexed write-back
@@ -36,7 +36,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model24DressUpModelResourceUnit7vfunc_2Ev()
+__asm void _ZN7poke_3d5model24DressUpModelResourceUnit7ReleaseEv()
 {
     push {r4, r5, r6, r7, r8, r9, sl, lr}
     mov r7, #0

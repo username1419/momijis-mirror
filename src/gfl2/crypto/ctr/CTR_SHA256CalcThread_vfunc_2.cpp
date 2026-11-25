@@ -10,7 +10,7 @@
 // Retail span 0x00366d90..0x00366dac (28 bytes).
 extern "C"
 {
-__asm void _ZN4gfl26crypto3ctr20CTR_SHA256CalcThread7vfunc_2Ev()
+__asm void _ZN4gfl26crypto3ctr20CTR_SHA256CalcThread3RunEv()
 {
     IMPORT func_0036705c
     push {r4, lr}

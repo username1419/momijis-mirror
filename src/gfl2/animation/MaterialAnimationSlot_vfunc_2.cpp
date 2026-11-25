@@ -5,7 +5,7 @@
 // resource: the pointer at +0x2c must exist and at least one of the three table
 // pointers at +0x38, +0x3c and +0x40 must be non-NULL.
 //
-// Image symbol: _ZN4gfl29animation21MaterialAnimationSlot7vfunc_2Ev
+// Image symbol: _ZN4gfl29animation21MaterialAnimationSlot15IsResourceValidEv
 //
 // Lane: asm. MaterialAnimationSlot has no header in this tree, so +0x2c and the
 // three tables have no field names, and the `ldreq`/`cmpeq` chain that tests the
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl29animation21MaterialAnimationSlot7vfunc_2Ev()
+__asm void _ZN4gfl29animation21MaterialAnimationSlot15IsResourceValidEv()
 {
     ldr r0, [r0, #44]
     cmp r0, #0

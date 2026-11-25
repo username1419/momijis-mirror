@@ -3,7 +3,7 @@
 // Resets the word at +0x20, then installs the panel at +0x18: the vptr literal 0x003a2ce4 followed
 // by the id literal 0x0035f808 at +0x1c.
 //
-// Image symbol: _ZN5Field17EventFieldmapOpen7vfunc_8Ev
+// Image symbol: _ZN5Field17EventFieldmapOpen17SetFadeInDisplay4Ev
 //
 // Embedded asm: both words are fixed pool literals and the vptr store uses the pre-indexed
 // `str r2, [r0, #24]!` form so the id lands at +0x1c through the base it leaves in r0.
@@ -13,7 +13,7 @@
 extern "C"
 {
 // C++ shape: clear +0x20, then write the panel vptr and its id word at +0x18/+0x1c.
-__asm void _ZN5Field17EventFieldmapOpen7vfunc_8Ev()
+__asm void _ZN5Field17EventFieldmapOpen17SetFadeInDisplay4Ev()
 {
     ldr	r2, [pc, #20]
     mov	r1, #0

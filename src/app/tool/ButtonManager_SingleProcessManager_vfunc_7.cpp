@@ -5,7 +5,7 @@
 // whether a widget is active and, if it is, returns the id (+0x4) of the element
 // at the remembered index (+0x10); -1 otherwise.
 //
-// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager7vfunc_7Ev
+// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager22GetLongPressedButtonIdEv
 //
 // Lane: asm. The body advances `this` with a pre-indexed writeback
 // (`ldr r0,[r4,#4]!`) and then indexes off the moved pointer, a schedule no C++
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager20SingleProcessManager7vfunc_7Ev()
+__asm void _ZN3app4tool13ButtonManager20SingleProcessManager22GetLongPressedButtonIdEv()
 {
     push {r4, lr}
     mov r4, r0

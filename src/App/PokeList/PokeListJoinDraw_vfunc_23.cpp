@@ -5,7 +5,7 @@
 // starts the item list and advances to state 3, state 3 runs the list update,
 // states 4 and 5 advance and close the fade, state 6 pops.
 //
-// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc_23Ev
+// Image symbol: _ZN3App8PokeList16PokeListJoinDraw11UpdateStateEv
 //
 // Lane: asm-regalloc. The six-way dispatch is an absolute-address jump table
 // whose base is the entry's own address (`ldrcc pc,[pc,r0,lsl #2]` over DCDs at
@@ -29,7 +29,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_23Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw11UpdateStateEv()
 {
     IMPORT func_002e7ec4
     IMPORT func_002e7ffc

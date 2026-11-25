@@ -4,7 +4,7 @@
 // the `r2` argument as 0) and hands it to FUN_00177970.
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_15Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope7SetModeEi()
 {
     IMPORT func_00177970
     push {r3, r4, r5, lr}

@@ -26,7 +26,7 @@ __asm Driver::Driver(gfl2::heap::CtrHeapBase* pHeap, u32 pSoundSystem)
     IMPORT _ZN4gfl25sound11SoundSystemC1EPv
     IMPORT _ZN2nw3snd11SoundSystem9SetOutputEj
     IMPORT _ZN2nw3snd11SoundSystem13SetOutputFadeEif
-    IMPORT _ZN4gfl25sound9SoundHeapC1EPNS_4heap11CtrHeapBaseEi
+    IMPORT _ZN4gfl25sound9SoundHeapC1EjPNS_4heap11CtrHeapBaseEi
     IMPORT _ZN5Sound14SELevelManagerC1EPvS1_S1_
     IMPORT _ZN5Sound15BGMLevelManagerC1EPvS1_S1_Pi
     IMPORT _ZN5Sound12EnvSEManagerC1Ev
@@ -97,7 +97,7 @@ l_singleton_free
     mov     r3, #0x80
     mov     r2, r6
     mov     r1, r5
-    bl      _ZN4gfl25sound9SoundHeapC1EPNS_4heap11CtrHeapBaseEi
+    bl      _ZN4gfl25sound9SoundHeapC1EjPNS_4heap11CtrHeapBaseEi
 l_heap_a_done
     cmp     r0, #0x0
     str     r0, [r4, #0x8]
@@ -111,7 +111,7 @@ l_heap_a_done
     ldr     r3, [pc, #332]
     mov     r2, r6
     mov     r1, r5
-    bl      _ZN4gfl25sound9SoundHeapC1EPNS_4heap11CtrHeapBaseEi
+    bl      _ZN4gfl25sound9SoundHeapC1EjPNS_4heap11CtrHeapBaseEi
 l_heap_b_done
     cmp     r0, #0x0
     str     r0, [r4, #0xc]

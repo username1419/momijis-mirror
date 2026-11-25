@@ -6,7 +6,7 @@
 // DressUpModel's own slot 0x60 falls through into this body once its 14-child
 // scan finds no child that answers yes.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_24Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel16IsUpdateEnabledBEv
 //
 // Lane: asm. All three outcomes are if-converted into one predicated block with
 // no branch to a default path: `ldrbne r0, [r0, #129]` loads the flag into r0,
@@ -30,7 +30,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_24Ev()
+__asm void _ZN7poke_3d5model9BaseModel16IsUpdateEnabledBEv()
 {
     ldr r0, [r0, #32]
     cmp r0, #0

@@ -4,7 +4,7 @@
 // fetches the 0x38-byte block through func_003aea3c and ORs the flags 0x5 into the word at
 // +0x00, storing the same value a second time at +0x2c.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldMoveCodeNpcLook7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel20FieldMoveCodeNpcLook17SetupMoveCodeWorkEPv
 //
 // Embedded asm: retail stores the ORed word twice from one register, to +0x00 and to +0x2c,
 // and the base call keeps its argument in r1 rather than moving it into r0.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: FieldMoveCodeNpc::vfunc_2(pWork); then set the move-code flags 0x5 in the
 // 0x38-byte work block and copy that word to +0x2c.
-__asm void _ZN5Field9MoveModel20FieldMoveCodeNpcLook7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel20FieldMoveCodeNpcLook17SetupMoveCodeWorkEPv()
 {
     IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev
     IMPORT func_003aea3c

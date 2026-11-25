@@ -6,7 +6,7 @@
 // byte and the three buffer pointers; a failing nn::fs release is reported
 // through nn::err::CTR::ThrowFatalErrAll before the close proceeds.
 //
-// Image symbol: _ZN4gfl22fs12CtrRomDevice7vfunc_3Ev
+// Image symbol: _ZN4gfl22fs12CtrRomDevice5CloseEv
 //
 // Lane: asm. Every nn::err fail site is preceded by a zeroed argument-setup
 // block closed by a `mov r0, r0` interworking pad (0xe1a00000 at 0x00344564,
@@ -17,7 +17,7 @@ extern "C"
 {
 // C++ shape: build a Result, and when the open byte is set release the handle
 // and buffers, folding each nn::fs status into the result.
-__asm void _ZN4gfl22fs12CtrRomDevice7vfunc_3Ev()
+__asm void _ZN4gfl22fs12CtrRomDevice5CloseEv()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT func_0016d03c

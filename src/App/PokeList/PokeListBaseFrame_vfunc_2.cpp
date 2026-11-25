@@ -7,7 +7,7 @@
 // running and 2 once the frame is fully set up. The two counters are the bytes at
 // +0x64 (step) and +0x65 (phase).
 //
-// Image symbol: _ZN3App8PokeList17PokeListBaseFrame7vfunc_2Ev
+// Image symbol: _ZN3App8PokeList17PokeListBaseFrame8InitFuncEv
 //
 // Lane: asm, register pressure. The C++ form was written and checked against
 // retail: the phase-1 `new (pHeap) WordSetLoader(pHeap, 3)` block, the four-step
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListBaseFrame7vfunc_2Ev()
+__asm void _ZN3App8PokeList17PokeListBaseFrame8InitFuncEv()
 {
     IMPORT func_002e9280
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

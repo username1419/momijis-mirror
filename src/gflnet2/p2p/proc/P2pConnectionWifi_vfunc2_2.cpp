@@ -4,7 +4,7 @@
 // +0x19a flag on the enclosing connection object and copies the matchmaking
 // client's status byte into the shared BOSS word at 0x0066ecf6.
 //
-// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_2Ev
+// Image symbol: _ZN7gflnet23p2p4proc17P2pConnectionWifi20NotifyCommunityFoundEPv
 //
 // Lane: asm. The function is entered through the listener subobject (vtable
 // 0x0064bfa8), so retail adjusts `this` to the enclosing object with
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi8vfunc2_2Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pConnectionWifi20NotifyCommunityFoundEPv()
 {
     IMPORT func_004bf868
     push	{r4, lr}

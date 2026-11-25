@@ -1,22 +1,22 @@
-// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData::vfunc_3
+// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData::GetData
 // @ 0x00334e1c (retail span 0x00334e1c..0x00334ee8, 204 bytes).
 // The env container's GetData slot: maps a 1-based entry id onto the blob through
 // the three sub-resource tables at +0x0c/+0x0e/+0x10, skipping as many entries as
 // the earlier tables hold, and returns blob + the relative offset stored in the
 // entry table. Id 0 selects the container's own table.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7GetDataEj
 //
-// Lane: asm. The pin has no parameters, but retail reads the id from r1 and
-// reuses it as the running index (`sub r1, r1, #1`); a C++ definition therefore
-// mangles as `...vfunc_3Ej`, which no longer binds the pinned symbol. The class
-// also has no header to declare the slot in.
+// Lane: asm. The symbol spells GetData(u32): retail reads the id from r1 and
+// reuses it as the running index (`sub r1, r1, #1`). The class has no header to
+// declare the slot in, and the three-table walk with its shared `add r0, r0, r2`
+// tail has no single C++ shape.
 //
 // C++ equivalent:
-//   const void* GfBinaryEnvData::vfunc_3(u32 id) const;  // id through the three tables
+//   const void* GfBinaryEnvData::GetData(u32 id) const;  // id through the three tables
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7GetDataEj()
 {
     push {r4}
     ldr r2, [r0, #4]

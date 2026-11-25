@@ -4,7 +4,7 @@
 // NijiNetworkErrorDetectDefault constructor tail.
 extern "C"
 {
-__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault7vfunc_1Ev()
+__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefaultD1Ev()
 {
     push    {r4, r5, r6, lr}
     add     r6, r0, #16

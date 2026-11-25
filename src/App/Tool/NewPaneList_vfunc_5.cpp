@@ -4,7 +4,7 @@
 // touchable it asks the row widget for the row under the touch, forwards the
 // scroll offset to the list, and marks the touch handled.
 //
-// Image symbol: _ZN3App4Tool11NewPaneList7vfunc_5Ei
+// Image symbol: _ZN3App4Tool11NewPaneList19SetSelectedRowThunkEi
 //
 // Lane: instruction scheduling. `NewPaneList` starts at +0x80 of the object this
 // slot receives, so the body opens with `sub r4, r0, #0x80` and then reads the
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN3App4Tool11NewPaneList7vfunc_5Ei()
+__asm void _ZN3App4Tool11NewPaneList19SetSelectedRowThunkEi()
 {
     IMPORT func_002d70a4
     push {r4, r5, r6, lr}

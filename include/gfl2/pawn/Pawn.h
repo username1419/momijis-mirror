@@ -22,7 +22,7 @@ namespace pawn
         virtual void vfunc_4();         // slot 4 +0x10
         virtual void vfunc_5();         // slot 5 +0x14
         virtual void vfunc_6(s32, s32); // slot 6 +0x18 0x0036293c
-        virtual void vfunc_7(s32);      // slot 7 +0x1c 0x00362b68
+        virtual void CopyFrom(void* pSource);      // slot 7 +0x1c 0x00362b68
     };
 
     class Pawn : public PawnBase
@@ -30,7 +30,7 @@ namespace pawn
     public:
         virtual ~Pawn();           // slot 0 +0x00 0x00362b04
         virtual void vfunc_2();    // slot 2 +0x08
-        virtual void vfunc_7(s32); // slot 7 +0x1c 0x00362880
+        virtual void CopyFrom(void* pSource); // slot 7 +0x1c 0x00362880
 
     private:
         u8 m_unk4[0x44]; // 0x04

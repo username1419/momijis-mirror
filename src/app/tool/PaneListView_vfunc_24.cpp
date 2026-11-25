@@ -4,7 +4,7 @@
 // Vtable slot +0x60: unconditionally answers 1, the same constant as the two
 // slots declared before it.
 //
-// Image symbol: _ZN3app4tool12PaneListView8vfunc_24Ev
+// Image symbol: _ZN3app4tool12PaneListView12ReturnTrue24Ev
 //
 // Lane: asm. The answer is returned in r0, but include/app/tool/PaneListView.h
 // declares the slot as void, and batch_30 also names PaneListView, so the
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool12PaneListView8vfunc_24Ev()
+__asm void _ZN3app4tool12PaneListView12ReturnTrue24Ev()
 {
     mov r0, #1
     bx lr

@@ -9,7 +9,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel21FieldMoveModelManager7vfunc_8Ev()
+__asm void _ZN5Field9MoveModel21FieldMoveModelManager18ApplyNodeTransformEi()
 {
     push {r4, r5, r6, lr}
     mov r5, r0

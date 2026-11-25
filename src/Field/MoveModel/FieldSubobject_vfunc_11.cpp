@@ -6,7 +6,7 @@
 // block's +0x0c and +0x18 parts go through two callees and the block itself
 // through a tail-called third, in that order.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldSubobject8vfunc_11Ev
+// Image symbol: _ZN5Field9MoveModel14FieldSubobject12SetTransformEPv
 //
 // Lane: asm. The pin has no parameter list (`...vfunc_11Ev`) while retail reads
 // r1 as the transform block, so the declaration the header carries,
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldSubobject8vfunc_11Ev()
+__asm void _ZN5Field9MoveModel14FieldSubobject12SetTransformEPv()
 {
     IMPORT func_00429c50
     IMPORT func_0042a1d4

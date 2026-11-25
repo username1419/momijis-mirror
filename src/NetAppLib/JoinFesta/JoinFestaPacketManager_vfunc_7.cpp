@@ -9,7 +9,7 @@
 // asks the FriendManager for the friend record with func_0041eb80 and queues the
 // packet with func_00486980.
 //
-// Image symbol: _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_7Ev
+// Image symbol: _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager16SendPersonalDataEj
 //
 // Lane: asm, repin-needed. The pin spells no parameters but the body reads the
 // friend key from r1, and the stack object's teardown ends in `mov r0, r0`, the
@@ -42,7 +42,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager7vfunc_7Ev()
+__asm void _ZN9NetAppLib9JoinFesta22JoinFestaPacketManager16SendPersonalDataEj()
 {
     IMPORT __aeabi_memclr4
     IMPORT _ZN7gflnet27friends13FriendManager11GetInstanceEv

@@ -6,7 +6,7 @@
 // A source that is not ready instead abandons the job through the completion
 // object's second slot.
 //
-// Image symbol: _ZN4gfl22qr3ctr13CTR_QREncoder7vfunc_4Ev
+// Image symbol: _ZN4gfl22qr3ctr13CTR_QREncoder6FinishEv
 //
 // Lane: exact-lane failure after two source shapes (the full body, then the
 // same body with the row pitch hoisted into one `paddedW * 3` local so the row
@@ -23,7 +23,7 @@
 // keeps only the second.
 extern "C"
 {
-__asm void _ZN4gfl22qr3ctr13CTR_QREncoder7vfunc_4Ev()
+__asm void _ZN4gfl22qr3ctr13CTR_QREncoder6FinishEv()
 {
     IMPORT func_00367b24
     IMPORT func_00367acc

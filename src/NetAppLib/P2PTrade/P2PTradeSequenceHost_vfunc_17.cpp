@@ -6,7 +6,7 @@
 // arms +0x1301, calls the listener's slot +0x3c, releases the P2pConnectionManager and
 // runs slot +0x38 again; a pending +0x1301 is cleared after the last listener call.
 //
-// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost8vfunc_17Ev
+// Image symbol: _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost17UpdateTradeFinishEP24P2PTradeResponseListener
 //
 // Embedded asm: the step travels as a one-byte stack temporary into the send helper, and
 // the flag tests are folded into `cmpne` chains with the `nop` barriers left where the
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost8vfunc_17Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost17UpdateTradeFinishEP24P2PTradeResponseListener()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib3P2P20P2pConnectionManagerEE11GetInstanceEv
     IMPORT func_003e856c

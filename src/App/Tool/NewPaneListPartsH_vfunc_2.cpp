@@ -7,7 +7,7 @@
 // FUN_002d7264).
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH7vfunc_2Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH11UpdateItemsEv()
 {
     IMPORT func_0010744c
     IMPORT func_002d64a4

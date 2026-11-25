@@ -5,7 +5,7 @@
 // linker accessor (id 2), stores it at +0x4ac and writes the inverse of the word
 // at +0x6c into the byte at +0x4b0.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_16Ev
+// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer11CreateModelEv
 //
 // Embedded asm: the pin spells the slot with no arguments (`...8vfunc_16Ev`) while
 // retail forwards this plus four arguments, two of them read from the caller's
@@ -24,9 +24,9 @@ extern "C"
 //   u8 inverted = m_unk6c == 0;
 //   *(void**)((u8*)this + 0x4ac) = pNode;
 //   *(u8*)((u8*)this + 0x4b0) = inverted;
-__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_16Ev()
+__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer11CreateModelEv()
 {
-    IMPORT _ZN5Field9MoveModel14FieldMoveModel8vfunc_16Ev
+    IMPORT _ZN5Field9MoveModel14FieldMoveModel11CreateModelEPN4gfl24heap11CtrHeapBaseEjPvjS6_
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT _ZNK4gfl22fs17BinLinkerAccessor7GetDataEh
     push {r4, lr}
@@ -36,7 +36,7 @@ __asm void _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_16Ev()
     ldm lr, {r0, ip}
     stm sp, {r0, ip}
     mov r0, r4
-    bl _ZN5Field9MoveModel14FieldMoveModel8vfunc_16Ev
+    bl _ZN5Field9MoveModel14FieldMoveModel11CreateModelEPN4gfl24heap11CtrHeapBaseEjPvjS6_
     bl _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     ldr r0, [r0, #0x30]
     mov r1, #2

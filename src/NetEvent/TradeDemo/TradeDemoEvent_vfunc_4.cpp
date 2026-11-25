@@ -6,7 +6,7 @@
 // +0x24 and a heap-0x0b allocation), 3 waits for the trade animation, 4 is done.
 // Returns 1 once the demo finished. Jump table at 0x0043ddb8.
 //
-// Image symbol: _ZN8NetEvent9TradeDemo14TradeDemoEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent9TradeDemo14TradeDemoEvent6UpdateEPv
 //
 // Lane: asm. The pin has no parameters, but retail reads r1 as the event manager
 // (`mov r5, r1`, then `ldr r0, [r5, #0x14]` for the completion test and the manager
@@ -18,7 +18,7 @@
 //   { switch (m_nState08) { ... } }
 extern "C"
 {
-__asm void _ZN8NetEvent9TradeDemo14TradeDemoEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent9TradeDemo14TradeDemoEvent6UpdateEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

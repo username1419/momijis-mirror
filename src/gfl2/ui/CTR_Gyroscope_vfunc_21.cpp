@@ -3,7 +3,7 @@
 // Stores the f32 the caller passes in s0 at +0x858 of the gyroscope source
 // record. The device manager forwards the gyroscope correction rate here.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_21Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope18SetDetectThresholdEf
 //
 // Lane: asm, arity. The value arrives in s0 while the pin is the no-parameter
 // `...8vfunc_21Ev`, so the C++ definition cannot declare it, and retail also
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_21Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope18SetDetectThresholdEf()
 {
     ldr r0, [r0, #4]
     mov r0, r0

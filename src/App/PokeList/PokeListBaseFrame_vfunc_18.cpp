@@ -5,7 +5,7 @@
 // identify as PokeListDrawListener slot 6. The frame has nothing to do when that
 // callback fires.
 //
-// Image symbol: _ZN3App8PokeList17PokeListBaseFrame8vfunc_18Ev
+// Image symbol: _ZN3App8PokeList17PokeListBaseFrame14NotifyFinishedEv
 //
 // Lane: asm. The body is the single `bx lr` return, and PokeListBaseFrame.h
 // stops at primary slot +0x44, so the slot has no declaration to attach an empty
@@ -15,7 +15,7 @@
 //   void PokeListBaseFrame::vfunc_18() {}   // slot 0x48, listener slot 6
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListBaseFrame8vfunc_18Ev()
+__asm void _ZN3App8PokeList17PokeListBaseFrame14NotifyFinishedEv()
 {
     bx lr
 }

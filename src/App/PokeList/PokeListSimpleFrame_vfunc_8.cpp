@@ -4,7 +4,7 @@
 // constructs and initialises it, points it back at the frame's listener word at
 // +0x18, publishes it at +0x68 and +0x48 and clears the +0x6c flag.
 //
-// Image symbol: _ZN3App8PokeList19PokeListSimpleFrame7vfunc_8Ev
+// Image symbol: _ZN3App8PokeList19PokeListSimpleFrame11CreateDrawsEv
 //
 // Lane: assembly. The C++ form of this body (see the shape below) reproduces the
 // instruction sequence but not armcc's allocation: it keeps the new draw object in
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList19PokeListSimpleFrame7vfunc_8Ev()
+__asm void _ZN3App8PokeList19PokeListSimpleFrame11CreateDrawsEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_002eb000

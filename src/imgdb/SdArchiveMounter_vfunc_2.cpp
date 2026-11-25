@@ -6,7 +6,7 @@
 // nn::Result's failure bit is inverted into the flag at +0x8, and +0x9 gets 0 on
 // success or the func_00168574 code on failure.
 //
-// Image symbol: _ZN5imgdb16SdArchiveMounter7vfunc_2Ev
+// Image symbol: _ZN5imgdb16SdArchiveMounter5MountEv
 //
 // Embedded asm: the conditional flag stores (`movne`/`bleq` around the second
 // call) and the fixed handle literal at 0x0069ce54 have no C++ equivalent of
@@ -24,7 +24,7 @@
 // }
 extern "C"
 {
-__asm void _ZN5imgdb16SdArchiveMounter7vfunc_2Ev()
+__asm void _ZN5imgdb16SdArchiveMounter5MountEv()
 {
     IMPORT func_00168574
     IMPORT func_0016d288

@@ -5,7 +5,7 @@
 // byte is set, 6 otherwise) into +0xd4, builds the +0xbc object, clears the state word
 // at +0x8 and tail calls 0x004792a4 with a zeroed float triple on the +0x18 subobject.
 //
-// Image symbol: _ZN8NetEvent11EggHatching16EggHatchingEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent11EggHatching16EggHatchingEvent5StartEv
 //
 // Embedded asm: each allocation funnels through its own null-test block after a call
 // armcc inlines as `new (heap)`, and the epilogue reloads three float registers from
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent11EggHatching16EggHatchingEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent11EggHatching16EggHatchingEvent5StartEv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

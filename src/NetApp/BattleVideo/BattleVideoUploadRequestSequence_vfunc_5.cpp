@@ -9,7 +9,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence7vfunc_5EPvS2_()
+__asm void _ZN6NetApp11BattleVideo32BattleVideoUploadRequestSequence16OnRecordUploadedEPvjj()
 {
     IMPORT func_00243528
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex10NexManagerEE11GetInstanceEv

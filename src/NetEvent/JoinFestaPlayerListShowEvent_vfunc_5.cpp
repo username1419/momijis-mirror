@@ -5,7 +5,7 @@
 // freed; the block at +0x20 releases its array through the vector deleter, destroys
 // and frees the player data at +0x0, and is freed. Both members are then cleared.
 //
-// Image symbol: _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent7vfunc_5Ev
+// Image symbol: _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent6FinishEv
 //
 // Lane: assembly. The array at +0x20 is torn down by an indirect call to the vector
 // deleter func_00301ab4 with the element destructor as a fixed literal word (0x0036462c),
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent23JoinFestaPlayerListShow28JoinFestaPlayerListShowEvent6FinishEv()
 {
     IMPORT _ZdlPv
     IMPORT func_00301ab4

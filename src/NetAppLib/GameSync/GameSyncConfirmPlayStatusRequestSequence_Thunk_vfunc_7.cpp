@@ -7,7 +7,7 @@
 // (0x003f1398) and notifies the callback at +0x20; either way it then sets the
 // done byte at +0x10.
 //
-// Image symbol: _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_7Ev
+// Image symbol: _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence20OnPglResult_ListenerEjj
 //
 // Lane: asm. The pin is a `_ZThn24_` adjustor thunk spelling but the span carries
 // the whole handler: retail rewinds `this` with `sub r4, r0, #24` and then runs
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_7Ev()
+__asm void _ZThn24_N9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence20OnPglResult_ListenerEjj()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f0390

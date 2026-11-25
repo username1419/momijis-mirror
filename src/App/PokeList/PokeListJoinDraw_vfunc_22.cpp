@@ -5,7 +5,7 @@
 // and +0x30, then releases the manager's draw side. Reports false while either
 // tool refuses to end.
 //
-// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc_22Ev
+// Image symbol: _ZN3App8PokeList16PokeListJoinDraw7EndFuncEv
 //
 // Lane: asm. Two early `return true` paths: armcc predicates the two NULL checks
 // into `ldrne`/`cmpne`/`moveq`, while retail keeps two separate compares. The
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_22Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw7EndFuncEv()
 {
     IMPORT func_002f6e10
     IMPORT func_002f6218

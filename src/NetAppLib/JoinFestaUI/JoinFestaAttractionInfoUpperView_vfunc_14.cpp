@@ -4,7 +4,7 @@
 // record id at +0xa4 and submits the info pane through the G2DUtil at +0x60 for one
 // frame.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperView8vfunc_14Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperView4DrawEi
 //
 // Embedded asm: the two stack arguments are written as a `strd` pair after the
 // register arguments are set up, the argument schedule retail keeps for the
@@ -14,7 +14,7 @@
 // pG2D->AddDrawableLytWkForOneFrame(pArg, m_displayNo, 0, 0x80, 0);
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperView8vfunc_14Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI32JoinFestaAttractionInfoUpperView4DrawEi()
 {
     IMPORT func_0046ace0
     IMPORT func_00318c54

@@ -5,7 +5,7 @@
 // sets bit 0x10 in the record's flag word, mirroring the same value into the word
 // 0x2c bytes further on in that record.
 //
-// Image symbol: _ZN5Field9MoveModel31FieldMoveCodeNpcMeetShortReturn7vfunc_2Ev
+// Image symbol: _ZN5Field9MoveModel31FieldMoveCodeNpcMeetShortReturn17SetupMoveCodeWorkEPv
 //
 // Lane: asm. The body takes the work record from r1 while r0 still holds the
 // unused this, but the pinned symbol declares no parameter, so the declaration the
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel31FieldMoveCodeNpcMeetShortReturn7vfunc_2Ev()
+__asm void _ZN5Field9MoveModel31FieldMoveCodeNpcMeetShortReturn17SetupMoveCodeWorkEPv()
 {
     IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev          // FieldMoveCodeNpc::vfunc_2
     IMPORT func_003aea3c          // GetMoveCodeWork

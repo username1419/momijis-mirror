@@ -18,7 +18,7 @@
 // instruction-fusion class of notes/asm_to_cpp.md).
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject8vfunc_12Ev()
+__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject12SetStencilOpEjhhh()
 {
     push {r4, r5}
     add r4, r0, #36

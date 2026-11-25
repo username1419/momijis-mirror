@@ -17,11 +17,11 @@
 
 // 0x0054xxxx helpers the constructor calls (image symbols, C linkage).
 extern "C" void* GetHIDPadData(void);
-extern "C" void* InitializePadSource(gfl2::ui::CTR_PadSource* pSource, void* pSampler);
+extern "C" void* _Z19InitializePadSourcePij(gfl2::ui::CTR_PadSource* pSource, void* pSampler);
 extern "C" void* GetHIDTouchData(void);
 extern "C" void* GetHIDData(void);
 // vfunc_7 is pinned without a parameter list, but retail reads the heap from r1.
-extern "C" void _ZN4gfl22ui17CTR_DeviceManager7vfunc_7Ev(gfl2::ui::CTR_DeviceManager* pThis,
+extern "C" void _ZN4gfl22ui17CTR_DeviceManager13CreateDevicesEPv(gfl2::ui::CTR_DeviceManager* pThis,
                                                          gfl2::heap::CtrHeapBase* pHeap);
 
 // Exact (asm) port, kept for reference:
@@ -34,11 +34,11 @@ extern "C" void _ZN4gfl22ui17CTR_DeviceManager7vfunc_7Ev(gfl2::ui::CTR_DeviceMan
 // {
 //     IMPORT _ZN4gfl22ui13DeviceManagerC1Ev
 //     IMPORT GetHIDPadData
-//     IMPORT InitializePadSource
+//     IMPORT _Z19InitializePadSourcePij
 //     IMPORT GetHIDTouchData
 //     IMPORT GetHIDData
 //     IMPORT __aeabi_memclr4
-//     IMPORT _ZN4gfl22ui17CTR_DeviceManager7vfunc_7Ev
+//     IMPORT _ZN4gfl22ui17CTR_DeviceManager13CreateDevicesEPv
 //     ...
 // }
 // } // namespace ui
@@ -50,7 +50,7 @@ namespace ui
 {
 CTR_DeviceManager::CTR_DeviceManager(heap::CtrHeapBase* pHeap) : DeviceManager()
 {
-    InitializePadSource(&m_padSource, GetHIDPadData());
+    _Z19InitializePadSourcePij(&m_padSource, GetHIDPadData());
 
     m_padState.buttons = 0;
     m_padState.trigger = 0;
@@ -83,7 +83,7 @@ CTR_DeviceManager::CTR_DeviceManager(heap::CtrHeapBase* pHeap) : DeviceManager()
     memset(m_padSamples, 0, sizeof(m_padSamples));
     memset(m_touchSamples, 0, sizeof(m_touchSamples));
 
-    _ZN4gfl22ui17CTR_DeviceManager7vfunc_7Ev(this, pHeap);
+    _ZN4gfl22ui17CTR_DeviceManager13CreateDevicesEPv(this, pHeap);
 }
 } // namespace ui
 } // namespace gfl2

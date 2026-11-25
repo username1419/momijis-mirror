@@ -3,7 +3,7 @@
 // +0x28 of the work at +0xa8 is not 6 the slot hands the frame to the shared
 // step helper, otherwise it only returns.
 //
-// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw8vfunc_23Ev
+// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw11UpdateStateEv
 //
 // C++ equivalent: if (pWork->mode != 6) func_002eab04(this);
 //
@@ -15,7 +15,7 @@
 // `this` in r0 and put the mode byte in r1, dropping retail's r4 frame.
 extern "C"
 {
-__asm void _ZN3App8PokeList18PokeListSimpleDraw8vfunc_23Ev()
+__asm void _ZN3App8PokeList18PokeListSimpleDraw11UpdateStateEv()
 {
     IMPORT func_002eab04
     push {r4, lr}

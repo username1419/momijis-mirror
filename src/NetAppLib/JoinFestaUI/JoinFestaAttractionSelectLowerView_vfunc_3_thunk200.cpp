@@ -3,7 +3,7 @@
 // Empty slot +0x0c of the view's third base vtable at +0xc8: the body is one
 // `bx lr`, so a call through that table does nothing.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_3Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView19CallBack_ItemChangeEPvPKvjj
 //
 // Lane: asm. The pin is a non-virtual thunk symbol (`_ZThn200_`), and a thunk is
 // something armcc emits as part of a vtable for a class that really derives from
@@ -12,7 +12,7 @@
 // produces this name.
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_3Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView19CallBack_ItemChangeEPvPKvjj()
 {
     bx lr
 }

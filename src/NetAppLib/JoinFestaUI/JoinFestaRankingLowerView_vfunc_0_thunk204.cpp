@@ -3,7 +3,7 @@
 //
 // Third-base vtable slot 0 of the ranking screen: no work, it only returns.
 //
-// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView7vfunc_0Ev
+// Image symbol: _ZThn204_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView24CallBack_CursorMoveThunkEPvS2_jj
 //
 // Lane: asm. The pinned name is a pointer-adjustor thunk (-204), a symbol armcc
 // emits only beside a secondary base's vtable; the body itself is `bx lr`.
@@ -14,7 +14,7 @@
 //     }
 extern "C"
 {
-__asm void _ZThn204_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView7vfunc_0Ev()
+__asm void _ZThn204_N9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView24CallBack_CursorMoveThunkEPvS2_jj()
 {
     bx lr
 }

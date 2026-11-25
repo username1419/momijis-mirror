@@ -5,7 +5,7 @@
 // finalizes it (0x0017609c) and then runs the heap's own destructor through slot
 // 0 of its table.
 //
-// Image symbol: _ZN4gfl24heap10CTRExpHeap8vfunc_23Ev
+// Image symbol: _ZN4gfl24heap10CTRExpHeap12FinalizeHeapEv
 //
 // Lane: asm. The last statement is a virtual call through slot 0 of the wrapped
 // heap's table, and nn::fnd::ExpHeapBase (libs/3ds_sdk/include/nn/fnd/fnd.h)
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl24heap10CTRExpHeap8vfunc_23Ev()
+__asm void _ZN4gfl24heap10CTRExpHeap12FinalizeHeapEv()
 {
     IMPORT func_0017609c
     push {r4, lr}

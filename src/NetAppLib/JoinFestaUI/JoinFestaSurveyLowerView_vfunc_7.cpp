@@ -6,7 +6,7 @@
 // its +0x88 holder both exist, the holder is handed the same index through
 // func_0030a0c8.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView7vfunc_7Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView17OnSetInputEnabledEb
 //
 // Lane: asm. The answer index arrives in r1 (`strb r1, [r0, #0xe6]`) while the
 // pinned symbol mangles no parameters, and the tail call pops the frame before
@@ -25,7 +25,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView7vfunc_7Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView17OnSetInputEnabledEb()
 {
     IMPORT func_0030a0c8
     push {r4, lr}

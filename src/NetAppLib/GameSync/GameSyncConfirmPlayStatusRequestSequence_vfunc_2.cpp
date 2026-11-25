@@ -11,7 +11,7 @@
 // +0x24+0x2b4 and puts the sequence in state 1. A failed post drops the +0x20
 // callback through its own slot and sets +0x10.
 //
-// Image symbol: _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_2Ev
+// Image symbol: _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence6UpdateEv
 //
 // Lane: asm. Three arms open with the four zeroed argument registers and the
 // `mov r0, r0` barrier of retail's compiled-out GFL_ASSERT calls (0x0047e7a8,
@@ -44,7 +44,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence7vfunc_2Ev()
+__asm void _ZN9NetAppLib8GameSync40GameSyncConfirmPlayStatusRequestSequence6UpdateEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv

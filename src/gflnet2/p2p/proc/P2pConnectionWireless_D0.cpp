@@ -6,10 +6,10 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc19P2pConnectionWirelessD0Ev()
+__asm void _ZN7gflnet23p2p4proc21P2pConnectionWirelessD0Ev()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push	{r4, lr}
     mov	r4, r0
     ldr	r1, [pc, #36]
@@ -23,7 +23,7 @@ __asm void _ZN7gflnet23p2p4proc19P2pConnectionWirelessD0Ev()
 L_004187b0
     mov	r0, r4
     pop	{r4, lr}
-    b       func_00301810
+    b       _ZdlPv
     dcd     0x00649304
 }
 }

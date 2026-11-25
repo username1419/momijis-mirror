@@ -4,7 +4,7 @@
 // screen owns a pane list, forwards the enable to that list. It is slot +0x2c and
 // pairs with vfunc_9, which switches the same flag off.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_11Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView13OnRemoveChildEv
 //
 // Lane: asm. The two null tests and the trailing pane-list call are the same in
 // C++, but armcc fuses the second test into `ldrne`/`cmpne` and keeps the body
@@ -17,7 +17,7 @@
 // "What blocks the rest" - register-allocation mismatches).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView8vfunc_11Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView13OnRemoveChildEv()
 {
     IMPORT func_0030a0c8
     mov r1, r0

@@ -9,7 +9,7 @@
 // word at +0x90 (pushed by the caller slot), stores it at +0xd0 and copies the
 // word at +0x88 into that object's +0x20.
 //
-// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc_27Ev
+// Image symbol: _ZN3App8PokeList16PokeListJoinDraw14CreateSubDrawsEv
 //
 // Lane: asm. Retail keeps four shapes no source form reproduces: the
 // `push {r3, ...}` alignment pad, the `mov r0, r0` barrier after the failed
@@ -33,7 +33,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_27Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw14CreateSubDrawsEv()
 {
     IMPORT func_002dfd5c
     IMPORT func_002e7628

@@ -3,7 +3,7 @@
 // Vtable slot 5, the depth-test enable setter: it stores the caller's word in the
 // state block at +0xc, which is what Apply later uploads to the GPU.
 //
-// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject7vfunc_5Ev
+// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject18SetDepthTestEnableEj
 //
 // Lane: asm. The pin is the slot's placeholder name with no parameter, while
 // retail stores r1 (`str r1, [r0, #12]`); the class header's declaration for
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: void DepthStencilStateObject::SetDepthTestEnable(u32 enable)
 // { dwDepthTestEnable = enable; }
-__asm void _ZN4gfl23gfx23DepthStencilStateObject7vfunc_5Ev()
+__asm void _ZN4gfl23gfx23DepthStencilStateObject18SetDepthTestEnableEj()
 {
     str r1, [r0, #12]
     bx lr

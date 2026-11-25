@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData::vfunc_4
+// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData::GetDataSize
 // @ 0x00334afc (152-byte retail span, 0x00334afc..0x00334b94).
 //
 // Resolves an index through the second directory's three sub-resource tables.
@@ -8,16 +8,16 @@
 // passed, and an index past the last count reads as NULL. The answer is the raw
 // table word, not rebased onto the blob as vfunc_3's answer is.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_4Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData11GetDataSizeEj
 //
-// Lane: asm. The pin spells no parameters while the body reads the index from r1,
-// so a C++ definition mangles `...7vfunc_4Ej` and breaks the :gdef: pin. Written
-// from the same walk, armcc also merges the three table bases into one
-// scaled-index expression and moves the NULL return to the top of the body, where
-// retail keeps a separate base add per arm and one shared `ldr r0,[r2,r0]` tail.
+// Lane: asm. The symbol spells GetDataSize(u32): the body reads the index from
+// r1. Written from the same walk, armcc also merges the three table bases into
+// one scaled-index expression and moves the NULL return to the top of the body,
+// where retail keeps a separate base add per arm and one shared
+// `ldr r0,[r2,r0]` tail.
 //
 // C++ equivalent:
-//   void* GfBinaryEnvData::vfunc_4(u32 id)
+//   void* GfBinaryEnvData::GetDataSize(u32 id)
 //   {
 //       u8* pDirectory = (u8*)pData;
 //       if (pDirectory == NULL)
@@ -39,7 +39,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_4Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData11GetDataSizeEj()
 {
     push {r4}
     ldr r2, [r0, #4]

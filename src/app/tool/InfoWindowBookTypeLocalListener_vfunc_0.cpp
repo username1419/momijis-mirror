@@ -6,7 +6,7 @@
 // owner and enters its drag state 4, and a touch hold calls the owner's
 // OnTouchMove(x, y). Returns 0, and 1 for state 1.
 //
-// Image symbol: _ZN3app4tool31InfoWindowBookTypeLocalListener7vfunc_0Ev
+// Image symbol: _ZN3app4tool31InfoWindowBookTypeLocalListener7OnTouchEPN4gfl22ui10TouchPanelE
 //
 // Lane: asm. The pinned symbol takes no parameters while the body dispatches on
 // the input event in r1; declaring that parameter would rename the pin
@@ -41,7 +41,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool31InfoWindowBookTypeLocalListener7vfunc_0Ev()
+__asm void _ZN3app4tool31InfoWindowBookTypeLocalListener7OnTouchEPN4gfl22ui10TouchPanelE()
 {
     IMPORT func_004a96e4
     IMPORT func_004b41d8

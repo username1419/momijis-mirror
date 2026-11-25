@@ -7,7 +7,7 @@
 // manager at +0x398, copied into a 0x100-byte name buffer and queued at +0x248, and on a 0xa0
 // reply it is appended to the same list and announced to the listener at +0x34c.
 //
-// Image symbol: _ZN6NetLib4Wifi19SubscriptionManager7vfunc_1Ev
+// Image symbol: _ZN6NetLib4Wifi19SubscriptionManager9OnMessageEPNS1_7MessageE
 //
 // Embedded asm: the two record-type names are UTF-16 literals inside this function's own span,
 // addressed pc-relative with `add r0, pc, #...`, so the DCD block has to stay at the tail.
@@ -17,7 +17,7 @@ extern "C"
 // C++ shape: name-compare the record kind, append its key to the +0x18 list, and for the
 // personal-data kind also queue the copied name and notify the +0x34c listener on a 0xa0
 // reply. func_003ed744 below is the un-split neighbour, not part of this slot.
-__asm void _ZN6NetLib4Wifi19SubscriptionManager7vfunc_1Ev()
+__asm void _ZN6NetLib4Wifi19SubscriptionManager9OnMessageEPNS1_7MessageE()
 {
     IMPORT func_00100d94
     IMPORT func_00100872

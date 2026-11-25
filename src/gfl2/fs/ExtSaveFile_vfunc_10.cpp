@@ -5,7 +5,7 @@
 // (vtable slot 0x24) the mode byte at +0x24 answers 0 with true and 1 or 2 with
 // false, and any other value falls through the tail to false as well.
 //
-// Image symbol: _ZN4gfl22fs11ExtSaveFile8vfunc_10Ev
+// Image symbol: _ZN4gfl22fs11ExtSaveFile10IsReadModeEv
 //
 // Lane: asm. The last branch of the mode test runs into the four zero moves and
 // the `mov r0,r0` barrier of an assertion whose body retail compiled out, then
@@ -27,7 +27,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22fs11ExtSaveFile8vfunc_10Ev()
+__asm void _ZN4gfl22fs11ExtSaveFile10IsReadModeEv()
 {
     push {r4, lr}
     mov r4, r0

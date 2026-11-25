@@ -3,7 +3,7 @@
 // app::ui::UIInputListener slot 0 override written against `this - 0x80`: it
 // reports true while the sub-view pointer at +0x88 is non-null.
 //
-// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc_31Ev
+// Image symbol: _ZN3App8PokeList16PokeListJoinDraw8vfunc2_0Ev
 //
 // Lane: asm-regalloc. Retail loads the byte at `[*(this - 0x80 + 0xac) + 0xe]`
 // after the null test and then discards it (`mov r0,#1` follows the `ldrb`), so
@@ -15,7 +15,7 @@
 //   return pView->m_pUnk88 != NULL;
 extern "C"
 {
-__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc_31Ev()
+__asm void _ZN3App8PokeList16PokeListJoinDraw8vfunc2_0Ev()
 {
     sub r0, r0, #128
     push {r4, lr}

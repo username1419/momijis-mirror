@@ -3,7 +3,7 @@
 // Copies the four-float encount description the caller passes into the object's
 // own description block at +0x04.
 //
-// Image symbol: _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate7vfunc_2Ev
+// Image symbol: _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate10InitializeEPv
 //
 // Lane: asm. The pinned symbol declares no parameter while the body reads r1 as
 // the description pointer, so the C++ declaration that matches the symbol cannot
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate7vfunc_2Ev()
+__asm void _ZN5Field19EventGimmickEncount31EventGimmickEncountNormalUpdate10InitializeEPv()
 {
     vldmia	r1, {s0-s3}
     add	r0, r0, #4

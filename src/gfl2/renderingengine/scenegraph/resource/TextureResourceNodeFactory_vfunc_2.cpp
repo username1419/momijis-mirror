@@ -9,7 +9,7 @@
 // flag at +0xc, then registers it with the SceneGraphManager
 // (SceneGraphManager::AddChild, 0x0032c0a0).
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory18CreateResourceNodeEv
 //
 // Embedded asm: the inlined GFL_ASSERT checks survive as bare zeroed argument
 // setups with no call between them, and the counter addresses and the hash prime
@@ -18,7 +18,7 @@
 // C++ shape: allocate, construct, name with the FNV-1 hash, initialise, add.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_00301b50
     IMPORT func_0032c0a0

@@ -5,7 +5,7 @@
 // temporary, then hands that temporary the resource node and the blend frame. It
 // is the slot DressUpModel forwards a changed animation to.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel8vfunc_15Ev
+// Image symbol: _ZN7poke_3d5model9BaseModel15ChangeAnimationEPvjjj
 //
 // Lane: assembly. The temporary's lifetime ends with retail's `mov r0, r0`
 // interworking nop between the return-value move and the frame release, the
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel8vfunc_15Ev()
+__asm void _ZN7poke_3d5model9BaseModel15ChangeAnimationEPvjjj()
 {
     IMPORT func_00424c98
     IMPORT func_004255a0

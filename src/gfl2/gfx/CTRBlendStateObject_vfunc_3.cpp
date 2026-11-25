@@ -5,7 +5,7 @@
 // SetColorMask; retail indexes the mask array straight from the object base
 // (`this + targetIndex + 0x22`) and zeroes the dirty flag at +0x54.
 //
-// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_3Ev
+// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject12SetColorMaskEjh
 //
 // Lane: asm. The body is five instructions, but the first is a commutative
 // address add whose register choice armcc makes differently: retail folds it
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_3Ev()
+__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject12SetColorMaskEjh()
 {
     add r1, r1, r0
     strb r2, [r1, #34]

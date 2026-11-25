@@ -3,7 +3,7 @@
 // and the per-row visibility/fade animation of the item panes.
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH7vfunc_4Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH21UpdateScrollAnimationEi()
 {
     IMPORT __aeabi_uidivmod
     IMPORT func_002d626c

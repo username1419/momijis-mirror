@@ -5,7 +5,7 @@
 // NetLib::Error::NijiNetworkError at +0x18 and tail-calls the manager at +0x24
 // with that object, the same shape as vfunc5_2 but on the primary object.
 //
-// Image symbol: _ZN6NetLib5Error29NijiNetworkErrorDetectDefault8vfunc_15Ev
+// Image symbol: _ZN6NetLib5Error29NijiNetworkErrorDetectDefault13ReportResult3Ev
 //
 // Lane: asm. The class has no header in the tree, so there is no declaration
 // and no layout to write against; the forwarding call is a tail `b
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault8vfunc_15Ev()
+__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault13ReportResult3Ev()
 {
     IMPORT func_003f0bf0
     IMPORT func_003f1398

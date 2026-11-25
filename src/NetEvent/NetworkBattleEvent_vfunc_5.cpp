@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent13NetworkBattle18NetworkBattleEvent7vfunc_5Ev()
+__asm void _ZN8NetEvent13NetworkBattle18NetworkBattleEvent6FinishEv()
 {
     IMPORT func_003bc170
     push {r4, lr}

@@ -6,7 +6,7 @@
 // incoming trigger to one of four selection actions, StartSelectedAct 0x002f326c
 // with 0..3, testing the triggers through 0x004b5064 and 0x004b47e0.
 //
-// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_6Ev
+// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView11OnKeyActionEPvPvPv
 //
 // Lane: asm. The pin is a `_ZThn196_` adjustor thunk spelling but the span holds
 // the whole dispatch: retail rewinds `this` with `sub r5, r0, #0xc4` and then
@@ -15,7 +15,7 @@
 // `nop` pads after three of the comparisons are asm-only as well.
 extern "C"
 {
-__asm void _ZThn196_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_6Ev()
+__asm void _ZThn196_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView11OnKeyActionEPvPvPv()
 {
     IMPORT func_004b5064
     IMPORT func_002f326c

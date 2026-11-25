@@ -5,7 +5,7 @@
 // the literal "shader" into the static block at 0x006906f8, behind the guard word at 0x006906f0; after
 // that every call is a single ldrd of the tag, two eors and an orrs. The word at this+4 is not read.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25ShaderResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25ShaderResourceNodeFactory13IsFactoryTypeEijj
 //
 // Lane: asm. The inlined `__cxa_guard_release` has no call at all: retail loads the guard address into
 // r0 and leaves a bare `mov r0, r0` barrier (`ldr r0, [pc, #32]` / `mov r0, r0`), and the import list
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource25ShaderResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource25ShaderResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

@@ -7,7 +7,7 @@
 // to the completion tail, state 2 reaches it after its own wait on 0x004b78e4, and that
 // tail sets +0xcc/+0xcd, stores 0x00402f10's answer at +0x16c and returns to state 0.
 //
-// Image symbol: _ZN8NetEvent9Evolution14EvolutionEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent9Evolution14EvolutionEvent6UpdateEPv
 //
 // Embedded asm: three phases fall into one shared compare chain and the transition back
 // to state 0 is the pre-indexed `str r7, [r4, #8]!` that also clears the state word.
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent9Evolution14EvolutionEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent9Evolution14EvolutionEvent6UpdateEPv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_0010f144

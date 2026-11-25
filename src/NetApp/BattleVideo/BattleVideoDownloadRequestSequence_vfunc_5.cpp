@@ -7,7 +7,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence7vfunc_5Ev()
+__asm void _ZN6NetApp11BattleVideo34BattleVideoDownloadRequestSequence15RequestDownloadEv()
 {
     IMPORT func_0019220c
     IMPORT func_00192234

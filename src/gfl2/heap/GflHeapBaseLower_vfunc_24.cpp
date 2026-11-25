@@ -3,7 +3,7 @@
 // Forwards an allocation to the wrapped heap at +0x1c, slot 24, negating a positive
 // alignment first to match the wrapped heap's sign convention.
 //
-// Image symbol: _ZN4gfl24heap16GflHeapBaseLower8vfunc_24Eji
+// Image symbol: _ZN4gfl24heap16GflHeapBaseLower14AllocateMemoryEji
 //
 // Embedded asm: the alignment is adjusted in place with a conditional `rsbgt` and the
 // call is a bare `bx` through slot 24, with no frame and no saved registers.
@@ -13,7 +13,7 @@
 //   return pInner->AllocateMemory(size, alignment); }
 extern "C"
 {
-__asm void _ZN4gfl24heap16GflHeapBaseLower8vfunc_24Eji()
+__asm void _ZN4gfl24heap16GflHeapBaseLower14AllocateMemoryEji()
 {
     ldr r0, [r0, #0x1c]
     cmp r2, #0

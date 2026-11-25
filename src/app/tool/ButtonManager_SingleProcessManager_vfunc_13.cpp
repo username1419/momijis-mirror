@@ -7,7 +7,7 @@
 // byte returns to 0 and the remembered index is moved past the end of the array
 // (a widget id equal to *pButtonCount matches nothing).
 //
-// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager8vfunc_13Ev
+// Image symbol: _ZN3app4tool13ButtonManager20SingleProcessManager5ResetEv
 //
 // Lane: asm. The signature matches, but the body clears the widget byte at +0x4b
 // of an element taken from `void* pButtonArray`, and that field belongs to
@@ -29,7 +29,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool13ButtonManager20SingleProcessManager8vfunc_13Ev()
+__asm void _ZN3app4tool13ButtonManager20SingleProcessManager5ResetEv()
 {
     IMPORT func_002f4c80
     push {r4, r5, r6, lr}

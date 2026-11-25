@@ -5,7 +5,7 @@
 // straight to the caller and leaves whatever the base class did there as the
 // behaviour.
 //
-// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase8vfunc_15Ev
+// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase12StartProcessEv
 //
 // Lane: asm. include/ carries no ApplicationSystemBase header, so there is no
 // class declaration to hang a C++ definition on, and an `extern "C" void
@@ -16,7 +16,7 @@
 //   void vfunc_15() {}   // vtable slot +0x3c, no override behaviour
 extern "C"
 {
-__asm void _ZN9NetAppLib6System21ApplicationSystemBase8vfunc_15Ev()
+__asm void _ZN9NetAppLib6System21ApplicationSystemBase12StartProcessEv()
 {
     bx lr
 }

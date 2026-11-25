@@ -6,7 +6,7 @@
 // the event owner. It runs from the field event update until the last state
 // returns 1.
 //
-// Image symbol: _ZN5Field5Event27EventPokeFinderForPlacement7vfunc_4Ev
+// Image symbol: _ZN5Field5Event27EventPokeFinderForPlacement6UpdateEPv
 //
 // Lane: asm. The span is retail's words verbatim: the thirty-six imports below
 // are reached from DCD-encoded state bodies, and the body takes the game
@@ -18,7 +18,7 @@ extern "C"
 {
 // C++ equivalent: switch on the placement state; each arm advances the target
 // placement and waits on the photo result.
-__asm void _ZN5Field5Event27EventPokeFinderForPlacement7vfunc_4Ev()
+__asm void _ZN5Field5Event27EventPokeFinderForPlacement6UpdateEPv()
 {
     IMPORT func_0010f944
     IMPORT func_0035fe50

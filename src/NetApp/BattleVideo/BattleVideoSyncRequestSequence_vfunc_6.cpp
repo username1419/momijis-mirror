@@ -6,7 +6,7 @@
 // the frame into the 0xb8-byte records at +0x40 and, once the payload is
 // consumed, stores state 2 at +0x14.
 //
-// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_6Ev
+// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence16OnDownloadResultEPvS2_
 //
 // Lane: asm. The pin spells the slot with no parameters while retail reads the
 // caller's third argument (`ldr r1, [sp, #152]` lands on the pushed r2), so a C++
@@ -19,7 +19,7 @@
 // store state 2 once it has been consumed.
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_6Ev()
+__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence16OnDownloadResultEPvS2_()
 {
     IMPORT func_0024342c
     IMPORT func_00192234

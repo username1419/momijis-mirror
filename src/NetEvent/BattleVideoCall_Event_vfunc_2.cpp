@@ -5,7 +5,7 @@
 // subclass has to supply. This one answers with a constant true and reads no
 // state.
 //
-// Image symbol: _ZN8NetEvent15BattleVideoCall5Event7vfunc_2Ev
+// Image symbol: _ZN8NetEvent15BattleVideoCall5Event7IsReadyEv
 //
 // Lane: asm. `mov r0, #1` / `bx lr` is exactly the leaf a `return true;`
 // produces, so the bytes are not the blocker: the class has no header (no
@@ -20,7 +20,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent15BattleVideoCall5Event7vfunc_2Ev()
+__asm void _ZN8NetEvent15BattleVideoCall5Event7IsReadyEv()
 {
     mov r0, #1
     bx lr

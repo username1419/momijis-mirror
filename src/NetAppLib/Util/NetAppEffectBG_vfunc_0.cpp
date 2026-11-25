@@ -4,7 +4,7 @@
 // Returns the layout work the effect's application work object built (+0x4
 // -> +0x2c), asserting that the work exists first.
 //
-// Image symbol: _ZN9NetAppLib4Util14NetAppEffectBG7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib4Util14NetAppEffectBG13GetLayoutWorkEv
 //
 // Lane: asm. This slot is the class's key function (the first non-inline,
 // non-pure virtual in the class body), so a C++ definition makes armcc emit
@@ -12,7 +12,7 @@
 // and have no scatter region (notes/asm_to_cpp.md, "The key-function rule").
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util14NetAppEffectBG7vfunc_0Ev()
+__asm void _ZN9NetAppLib4Util14NetAppEffectBG13GetLayoutWorkEv()
 {
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_
     push {r4, lr}

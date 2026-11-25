@@ -8,7 +8,7 @@
 // object at +0xb8 and the owning window's +0xc5 byte. Returns 0 for states 1 and
 // 2, 1 for any other state.
 //
-// Image symbol: _ZN3app4tool32InfoWindowSheetTypeLocalListener7vfunc_6Ev
+// Image symbol: _ZN3app4tool32InfoWindowSheetTypeLocalListener8OnButtonEPN4gfl22ui6ButtonE
 //
 // Lane: asm. app::tool::InfoWindowSheetTypeLocalListener has no header in
 // include/, so there is no class to declare the override in; the body also
@@ -36,7 +36,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4tool32InfoWindowSheetTypeLocalListener7vfunc_6Ev()
+__asm void _ZN3app4tool32InfoWindowSheetTypeLocalListener8OnButtonEPN4gfl22ui6ButtonE()
 {
     IMPORT func_004b5064        // IsTrigger
     IMPORT func_003bde0c        // PlaySE

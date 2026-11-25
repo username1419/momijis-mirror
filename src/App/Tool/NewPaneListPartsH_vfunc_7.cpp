@@ -5,7 +5,7 @@
 // plus one row pitch per visible column - and passes each row's flag to the
 // button manager.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH7vfunc_7Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH23UpdateButtonInputEnableEv
 //
 // Lane: register allocation. Retail keeps the item table in r0 and reloads
 // `[r5, #4]` inside the enable test, so the index computation lands in r1 and the
@@ -19,7 +19,7 @@
 // match, so only the operand assignment differs.
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH7vfunc_7Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH23UpdateButtonInputEnableEv()
 {
     IMPORT func_002f3468
     push {r4, r5, r6, lr}

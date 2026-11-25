@@ -5,7 +5,7 @@
 // when the caller asks for it), adds it to every item pane, flags them dirty and
 // reports the new value through slot 0x14 and func_002d70f8.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH7vfunc_3Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH12ScrollByRowsEi
 //
 // Lane: asm. The pin spells `Ev`, but retail reads the delta from r1 (`cmp r1,
 // #0`, then three arms), so a plain C++ definition would need a parameter and
@@ -15,7 +15,7 @@
 // raw offsets.
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH7vfunc_3Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH12ScrollByRowsEi()
 {
     IMPORT func_0010744c
     IMPORT func_002d70f8

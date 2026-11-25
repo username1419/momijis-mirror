@@ -6,7 +6,7 @@
 // returns. The print state at +0xb1 in turn dispatches: 0 and 5 leave state 6 when the byte at
 // +0xbc is 0, 1 stores state 4, 2 stores state 1, 3 returns, and 4 leaves state 6 when +0xbc is 4.
 //
-// Image symbol: _ZN3App4Tool10TalkWindow8vfunc_24Ev
+// Image symbol: _ZN3App4Tool10TalkWindow19AdvanceMessageStateEv
 //
 // C++ equivalent:
 //   switch (m_state)                                        // +0x94
@@ -49,7 +49,7 @@
 // 0x94/0xb1/0xbc.
 #include <App/Tool/TalkWindow.h>
 
-__asm void App::Tool::TalkWindow::vfunc_24()
+__asm void App::Tool::TalkWindow::AdvanceMessageState()
 {
     ldrb r2, [r0, #148]
     mov r1, #4

@@ -6,7 +6,8 @@
 // field is set, and the caller's third argument is then handed to the depth
 // target setter at 0x00352b44.
 //
-// Image symbol: _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7vfunc_7Ev
+// Image symbol:
+// _ZN7poke_3d8renderer22EdgeMapSceneRenderPath23SetRenderTargetOverrideEPvS2_
 //
 // Lane: asm. The depth setter runs as a tail branch (`pop {r4, r5, r6, lr}` then
 // `b func_00352b44`), and the CTRGL singleton address 0x006a3958 is loaded from a
@@ -26,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7vfunc_7Ev()
+__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath23SetRenderTargetOverrideEPvS2_()
 {
     IMPORT func_00352b44
     IMPORT func_00352b50

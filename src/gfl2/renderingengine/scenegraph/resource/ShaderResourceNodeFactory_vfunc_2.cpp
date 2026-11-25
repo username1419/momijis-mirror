@@ -5,7 +5,7 @@
 // IResourceNodeFactory allocator hook, fills the node from the request, names it
 // and registers it with the scenegraph manager.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25ShaderResourceNodeFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource25ShaderResourceNodeFactory18CreateResourceNodeEv
 //
 // Lane: asm. The pin has no parameters, but retail reads r1/r2/r3 (heap, name,
 // request) and keeps them in r4/r5/r7 across the allocation, so a C++ definition
@@ -18,7 +18,7 @@
 //   { if (!s_count) { ... } Node* pNode = (Node*)allocator->Alloc(0x98); ... }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource25ShaderResourceNodeFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource25ShaderResourceNodeFactory18CreateResourceNodeEv()
 {
     IMPORT func_00301b50
     IMPORT func_0032c0a0

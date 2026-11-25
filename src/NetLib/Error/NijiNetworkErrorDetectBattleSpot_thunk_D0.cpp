@@ -18,10 +18,10 @@ extern "C"
 __asm void _ZThn20_N6NetLib5Error32NijiNetworkErrorDetectBattleSpotD0Ev()
 {
     IMPORT _ZdlPv
-    IMPORT _ZN6NetLib5Error29NijiNetworkErrorDetectDefault7vfunc_1Ev
+    IMPORT _ZN6NetLib5Error29NijiNetworkErrorDetectDefaultD1Ev
     sub r0, r0, #20
     push {r4, lr}
-    bl _ZN6NetLib5Error29NijiNetworkErrorDetectDefault7vfunc_1Ev
+    bl _ZN6NetLib5Error29NijiNetworkErrorDetectDefaultD1Ev
     pop {r4, lr}
     b _ZdlPv
 }

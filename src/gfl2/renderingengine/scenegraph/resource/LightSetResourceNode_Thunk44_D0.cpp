@@ -7,7 +7,7 @@ extern "C"
 {
 __asm void _ZThn44_N4gfl215renderingengine10scenegraph8resource20LightSetResourceNodeD0Ev()
 {
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev
     push {r4, lr}
     ldr r1, [r0, #76]
@@ -28,7 +28,7 @@ __asm void _ZThn44_N4gfl215renderingengine10scenegraph8resource20LightSetResourc
     str r0, [r4, #120]
 L_004ce430
     add r0, r4, #44
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     sub r0, r0, #44
     nop
     bl _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev

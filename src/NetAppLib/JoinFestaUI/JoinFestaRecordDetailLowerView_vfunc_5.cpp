@@ -5,7 +5,7 @@
 // for that subobject. The branch keeps the address it was called with, so the base
 // destructor runs on the subobject itself, and it does nothing.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerViewD1Ev
 //
 // Lane: asm. The whole body is one tail branch into a destructor, which the C++ lane
 // does not take; a destructor definition would also emit the vptr store and the
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerView7vfunc_5Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordDetailLowerViewD1Ev()
 {
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev
     b _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev

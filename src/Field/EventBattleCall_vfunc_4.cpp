@@ -7,7 +7,7 @@
 // while the battle runs. The state is only ever advanced through m_state18 at +0x18, so the order of the handlers
 // is retail's own state order.
 //
-// Image symbol: _ZN5Field15EventBattleCall7vfunc_4Ev
+// Image symbol: _ZN5Field15EventBattleCall6UpdateEPv
 //
 // Lane: asm. Most of the body is spelled as `DCD`-encoded instruction words because the dispatch is a hand-laid
 // `ldrcc pc, [pc, r0, lsl #2]` table of thirteen words that no C++ switch reproduces, and the pinned symbol is
@@ -36,7 +36,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field15EventBattleCall7vfunc_4Ev()
+__asm void _ZN5Field15EventBattleCall6UpdateEPv()
 {
     push	{r4, r5, r6, r7, r8, r9, lr}
     mov	r4, r0

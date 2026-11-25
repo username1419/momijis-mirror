@@ -18,29 +18,29 @@ class PokemonModel
 public:
     virtual ~PokemonModel();                    // +0x00 0x004238c4 _ZN7poke_3d5model12PokemonModelD1Ev
     virtual void Destroy(void);                 // +0x08 0x0042360c _ZN7poke_3d5model12PokemonModel7DestroyEv
-    virtual void vfunc_3();                     // +0x0c 0x004c1aa4 _ZN7poke_3d5model9BaseModel7vfunc_3Ev
+    virtual void vfunc_3();                     // +0x0c 0x004c1aa4 _ZN7poke_3d5model9BaseModel14IsUnreferencedEv
     virtual void vfunc_4();                     // +0x10 0x0042a5bc _ZN7poke_3d5model9BaseModel7vfunc_4Ev
     virtual void vfunc_5();                     // +0x14 0x00429bd0 _ZN7poke_3d5model9BaseModel10SetVisibleEv
     virtual void vfunc_6();                     // +0x18 0x004c23ac _ZN7poke_3d5model9BaseModel9IsVisibleEv
-    virtual void vfunc_7();                     // +0x1c 0x0042a26c _ZN7poke_3d5model9BaseModel15UpdateAnimationEv
-    virtual void vfunc_8();                     // +0x20 0x0042a394 _ZN7poke_3d5model9BaseModel7vfunc_8Ev
-    virtual void vfunc_9();                     // +0x24 0x0042ad0c _ZN7poke_3d5model9BaseModel7vfunc_9Ev
-    virtual void vfunc_10();                    // +0x28 0x0042a7cc _ZN7poke_3d5model9BaseModel8vfunc_10Ev
-    virtual void vfunc_11();                    // +0x2c 0x0042a0a0 _ZN7poke_3d5model9BaseModel8vfunc_11Ev
-    virtual void vfunc_12();                    // +0x30 0x004c1dd0 _ZN7poke_3d5model9BaseModel8vfunc_12Ev
-    virtual void vfunc_13();                    // +0x34 0x0042a4a4 _ZN7poke_3d5model9BaseModel8vfunc_13Ev
-    virtual void vfunc_14();                    // +0x38 0x0042ac48 _ZN7poke_3d5model9BaseModel29ChangeAnimationByResourceNodeEv
-    virtual void vfunc_15();                    // +0x3c 0x0042ad98 _ZN7poke_3d5model9BaseModel8vfunc_15Ev
-    virtual void vfunc_16();                    // +0x40 0x0042a340 _ZN7poke_3d5model9BaseModel16SetAnimationLoopEv
-    virtual void vfunc_17();                    // +0x44 0x0042a3f0 _ZN7poke_3d5model9BaseModel17SetAnimationFrameEv
-    virtual void vfunc_18();                    // +0x48 0x0042a52c _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEv
-    virtual void vfunc_19();                    // +0x4c 0x0042a784 _ZN7poke_3d5model9BaseModel8vfunc_19Ev
-    virtual void vfunc_20();                    // +0x50 0x0042a444 _ZN7poke_3d5model9BaseModel8vfunc_20Ev
-    virtual void vfunc_21();                    // +0x54 0x0042ab48 _ZN7poke_3d5model9BaseModel8vfunc_21Ev
-    virtual void vfunc_22();                    // +0x58 0x004c2170 _ZN7poke_3d5model9BaseModel8vfunc_22Ev
-    virtual void vfunc_23();                    // +0x5c 0x0042acec _ZN7poke_3d5model9BaseModel8vfunc_23Ev
-    virtual void vfunc_24();                    // +0x60 0x004c2230 _ZN7poke_3d5model9BaseModel8vfunc_24Ev
-    virtual void vfunc_25();                    // +0x64 0x0036b494 _ZN7poke_3d5model9BaseModel8vfunc_25Ev
+    virtual void vfunc_7();                     // +0x1c 0x0042a26c _ZN7poke_3d5model9BaseModel15UpdateAnimationEj
+    virtual void vfunc_8();                     // +0x20 0x0042a394 _ZN7poke_3d5model9BaseModel25ChangeAnimationSmoothByIdEP11CtrHeapBasejjjj
+    virtual void vfunc_9();                     // +0x24 0x0042ad0c _ZN7poke_3d5model9BaseModel35ChangeAnimationSmoothByResourceNodeEPvjS2_jj
+    virtual void vfunc_10();                    // +0x28 0x0042a7cc _ZN7poke_3d5model9BaseModel14ClearAnimationEjj
+    virtual void vfunc_11();                    // +0x2c 0x0042a0a0 _ZN7poke_3d5model9BaseModel14SetAnimationIdEjjj
+    virtual void vfunc_12();                    // +0x30 0x004c1dd0 _ZN7poke_3d5model9BaseModel18IsAnimationIdValidEj
+    virtual void vfunc_13();                    // +0x34 0x0042a4a4 _ZN7poke_3d5model9BaseModel19ChangeAnimationByIdEjjjj
+    virtual void vfunc_14();                    // +0x38 0x0042ac48 _ZN7poke_3d5model9BaseModel29ChangeAnimationByResourceNodeEj
+    virtual void vfunc_15();                    // +0x3c 0x0042ad98 _ZN7poke_3d5model9BaseModel15ChangeAnimationEPvjjj
+    virtual void vfunc_16();                    // +0x40 0x0042a340 _ZN7poke_3d5model9BaseModel16SetAnimationLoopEj
+    virtual void vfunc_17();                    // +0x44 0x0042a3f0 _ZN7poke_3d5model9BaseModel17SetAnimationFrameEjjf
+    virtual void vfunc_18();                    // +0x48 0x0042a52c _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEjjf
+    virtual void vfunc_19();                    // +0x4c 0x0042a784 _ZN7poke_3d5model9BaseModel8vfunc_19Ejjf
+    virtual void vfunc_20();                    // +0x50 0x0042a444 _ZN7poke_3d5model9BaseModel8vfunc_20Ejjf
+    virtual void vfunc_21();                    // +0x54 0x0042ab48 _ZN7poke_3d5model9BaseModel16SetUpdateEnableAEh
+    virtual void vfunc_22();                    // +0x58 0x004c2170 _ZN7poke_3d5model9BaseModel16IsUpdateEnabledAEv
+    virtual void vfunc_23();                    // +0x5c 0x0042acec _ZN7poke_3d5model9BaseModel16SetUpdateEnableBEh
+    virtual void vfunc_24();                    // +0x60 0x004c2230 _ZN7poke_3d5model9BaseModel16IsUpdateEnabledBEv
+    virtual void vfunc_25();                    // +0x64 0x0036b494 _ZN7poke_3d5model9BaseModel14UpdateInterestEv
     virtual void vfunc_26();                    // +0x68 0x0042b13c _ZN7poke_3d5model9BaseModel8vfunc_26Ev
     void UpdateSpring(void);                    // 0x00422330
     void SetLightSetNo(u8);                     // 0x00422348

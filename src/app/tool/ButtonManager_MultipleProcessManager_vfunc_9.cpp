@@ -3,7 +3,7 @@
 // the array at +0x4 has its +0x4d flag set, and false when the walk reaches the count held by
 // the container at +0x8.
 //
-// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager7vfunc_9Ev
+// Image symbol: _ZN3app4tool13ButtonManager22MultipleProcessManager9IsHoldingEv
 //
 // Embedded asm: same count-then-array load order as vfunc_4, with the two return blocks
 // sharing the loop's increment; a C++ `for` loads both fields before it tests either.
@@ -12,7 +12,7 @@ extern "C"
 {
 // C++ shape: the vfunc_4 walk, answering true on the first set +0x4d instead of returning an
 //            id.
-__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager7vfunc_9Ev()
+__asm void _ZN3app4tool13ButtonManager22MultipleProcessManager9IsHoldingEv()
 {
     ldr r1, [r0, #8]
     ldr r2, [r1]

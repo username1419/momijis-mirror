@@ -6,7 +6,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21CtrNandArchiveMounter9vfunc_2_2Ev()
+__asm void _ZN5imgdb21CtrNandArchiveMounter7Mount_2Ev()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT func_00168be4

@@ -8,7 +8,7 @@
 // each received record into the 0xa4-byte message at +0x0c, forwards it to the
 // delivery callback and sleeps 16 ms.
 //
-// Image symbol: _ZN6NetLib8Delivery26DeliveryWirelessRecvThread7vfunc_2Ev
+// Image symbol: _ZN6NetLib8Delivery26DeliveryWirelessRecvThread10ThreadMainEv
 //
 // Lane: asm. Retail's 304-byte frame keeps a `nop` filler between the `ands` that
 // sets the flags and each conditional branch that reads them (four sites), and
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery26DeliveryWirelessRecvThread7vfunc_2Ev()
+__asm void _ZN6NetLib8Delivery26DeliveryWirelessRecvThread10ThreadMainEv()
 {
     IMPORT __aeabi_memclr
     IMPORT func_00260e40

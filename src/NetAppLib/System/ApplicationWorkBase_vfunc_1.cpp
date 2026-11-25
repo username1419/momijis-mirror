@@ -5,7 +5,7 @@
 // releases the two owned objects at +0x14 and +0x10 through their vtable slot +4,
 // releases the two heap blocks at +0xc and +0x4, and then frees itself.
 //
-// Image symbol: _ZN9NetAppLib6System19ApplicationWorkBase7vfunc_1Ev
+// Image symbol: _ZN9NetAppLib6System19ApplicationWorkBaseD0Ev
 //
 // Lane: asm. The body opens with the fixed vptr literal 0x0064e160 and mixes the
 // two `operator delete` calls with the members' virtual release slots, so a C++
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib6System19ApplicationWorkBase7vfunc_1Ev()
+__asm void _ZN9NetAppLib6System19ApplicationWorkBaseD0Ev()
 {
     IMPORT _ZdlPv
     IMPORT func_003608b8

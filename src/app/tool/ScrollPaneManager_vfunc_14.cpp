@@ -4,7 +4,7 @@
 // Retail span 0x002fd340..0x002fd344 (4 bytes).
 extern "C"
 {
-__asm void _ZN3app4tool17ScrollPaneManager8vfunc_14Ev()
+__asm void _ZN3app4tool17ScrollPaneManager4DrawEv()
 {
     bx lr
 }

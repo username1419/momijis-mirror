@@ -5,7 +5,7 @@
 // at +0x80: it maps the A and B edges to the page sub view's selected action and
 // reports whether the press was used.
 //
-// Image symbol: _ZThn128_N3App8PokeList24PokeListWazaSodateyaDraw8vfunc_29Ev
+// Image symbol: _ZThn128_N3App8PokeList24PokeListWazaSodateyaDraw15OnButtonTriggerEPN4gfl22ui6ButtonE
 //
 // Lane: compiler-generated non-virtual thunk (this+0x80) whose body is the whole
 // handler, plus a scheduling `nop` between the second trigger test and its
@@ -14,7 +14,7 @@
 // spelled without the thunk and its body has no padding.
 extern "C"
 {
-__asm void _ZThn128_N3App8PokeList24PokeListWazaSodateyaDraw8vfunc_29Ev()
+__asm void _ZThn128_N3App8PokeList24PokeListWazaSodateyaDraw15OnButtonTriggerEPN4gfl22ui6ButtonE()
 {
     IMPORT func_002df484
     IMPORT func_004a8b9c

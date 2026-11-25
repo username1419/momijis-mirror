@@ -5,7 +5,7 @@
 // sub-object at +0x10: it subtracts 0x10 from `this`, then falls through into the primary
 // body with no other work.
 //
-// Image symbol: _ZThn16_N6NetLib8Delivery18DeliveryWifiSystem8vfunc_13Ev
+// Image symbol: _ZThn16_N6NetLib8Delivery18DeliveryWifiSystem9StartTaskEjPvj
 //
 // Lane: asm. The body is the pointer adjustment followed by interworking `mov r0, r0`
 // padding and a fall-through; neither instruction comes from a source statement, and a
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZThn16_N6NetLib8Delivery18DeliveryWifiSystem8vfunc_13Ev()
+__asm void _ZThn16_N6NetLib8Delivery18DeliveryWifiSystem9StartTaskEjPvj()
 {
     sub r0, r0, #16
     mov r0, r0

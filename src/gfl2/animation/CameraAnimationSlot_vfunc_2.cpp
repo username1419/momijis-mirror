@@ -5,7 +5,7 @@
 // animation resource node at +0x2c must exist and its camera table word at +0x50
 // must be non-null.
 //
-// Image symbol: _ZN4gfl29animation19CameraAnimationSlot7vfunc_2Ev
+// Image symbol: _ZN4gfl29animation19CameraAnimationSlot15IsResourceValidEv
 //
 // Lane: asm. CameraAnimationSlot has no header in this tree, and the +0x50 word
 // belongs to ResourceNode, whose only definition (include/gfl2/animation/
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl29animation19CameraAnimationSlot7vfunc_2Ev()
+__asm void _ZN4gfl29animation19CameraAnimationSlot15IsResourceValidEv()
 {
     ldr r0, [r0, #44]
     cmp r0, #0

@@ -4,7 +4,7 @@
 // Empty slot: this base contributes no work for the first virtual call, so the
 // thunk has nothing to forward and returns without adjusting anything.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_0Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView24CallBack_CursorMoveThunkEPvS2_jj
 //
 // C++ equivalent: an empty function body.
 //
@@ -13,7 +13,7 @@
 // (notes/asm_to_cpp.md).
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_0Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView24CallBack_CursorMoveThunkEPvS2_jj()
 {
     bx lr
 }

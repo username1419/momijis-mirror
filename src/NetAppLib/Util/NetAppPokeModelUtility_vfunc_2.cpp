@@ -14,7 +14,7 @@
 // model down before state 4, which pops the frame and falls through into the
 // helper at 0x0047810c with `this` in r0.
 //
-// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtility7vfunc_2Ev
+// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtility6UpdateEv
 //
 // Lane: asm. The switch is `ldrcc pc, [pc, r0, lsl #2]` over five absolute target
 // words stored inside the function's own span (the first target is the shared
@@ -98,7 +98,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtility7vfunc_2Ev()
+__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtility6UpdateEv()
 {
     IMPORT func_00443cec
     IMPORT func_003fa754

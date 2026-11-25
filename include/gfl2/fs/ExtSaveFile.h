@@ -14,17 +14,17 @@ class ExtSaveFile
 {
 public:
     virtual ~ExtSaveFile();                      // +0x00 0x00343c08 _ZN4gfl22fs11ExtSaveFileD1Ev
-    virtual void Open(void);                     // +0x08 0x00343888 _ZN4gfl22fs11ExtSaveFile7vfunc_2Ev
-    virtual void Close(void);                    // +0x0c 0x00343a20 _ZN4gfl22fs11ExtSaveFile7vfunc_3Ev
-    virtual void Read(void);                     // +0x10 0x00343944 _ZN4gfl22fs11ExtSaveFile7vfunc_4Ev
+    virtual void Open(void);                     // +0x08 0x00343888 _ZN4gfl22fs11ExtSaveFile4OpenEv
+    virtual void Close(void);                    // +0x0c 0x00343a20 _ZN4gfl22fs11ExtSaveFile5CloseEv
+    virtual void Read(void);                     // +0x10 0x00343944 _ZN4gfl22fs11ExtSaveFile4ReadEv
     virtual void Write(void);                    // +0x14 0x00343a80 _ZN4gfl22fs11ExtSaveFile7vfunc_5Ev
-    virtual void Seek(void);                     // +0x18 0x003439a8 _ZN4gfl22fs11ExtSaveFile7vfunc_6Ev
-    virtual void GetSize(void);                  // +0x1c 0x004b291c _ZN4gfl22fs11ExtSaveFile7vfunc_7Ev
-    virtual void vfunc_8(void);                  // +0x20 0x004b288c _ZN4gfl22fs11ExtSaveFile7vfunc_8Ev
+    virtual void Seek(void);                     // +0x18 0x003439a8 _ZN4gfl22fs11ExtSaveFile4SeekEv
+    virtual void GetSize(void);                  // +0x1c 0x004b291c _ZN4gfl22fs11ExtSaveFile7GetSizeEv
+    virtual void vfunc_8(void);                  // +0x20 0x004b288c _ZN4gfl22fs11ExtSaveFile11GetPositionEv
     virtual void IsOpen(void);                   // +0x24 0x004b28b0 _ZN4gfl22fs11ExtSaveFile7vfunc_9Ev
-    virtual void vfunc_10(void);                 // +0x28 0x004b28c0 _ZN4gfl22fs11ExtSaveFile8vfunc_10Ev
-    virtual void vfunc_11(void);                 // +0x2c 0x004b2970 _ZN4gfl22fs11ExtSaveFile8vfunc_11Ev
-    virtual void vfunc_12(void);                 // +0x30 0x0034340c _ZN4gfl22fs11ExtSaveFile8vfunc_12Ev
+    virtual void vfunc_10(void);                 // +0x28 0x004b28c0 _ZN4gfl22fs11ExtSaveFile10IsReadModeEv
+    virtual void vfunc_11(void);                 // +0x2c 0x004b2970 _ZN4gfl22fs11ExtSaveFile11IsWriteModeEv
+    virtual void vfunc_12(void);                 // +0x30 0x0034340c _ZN4gfl22fs11ExtSaveFile11SetPriorityEi
 
 private:
     // vptr at +0x0

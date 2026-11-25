@@ -20,7 +20,7 @@ extern "C"
 __asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource16MeshResourceNodeD0Ev()
 {
     IMPORT func_00103e44
-    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    IMPORT _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev
     ldr r1, [pc, #108]
     push {r4, lr}
@@ -42,7 +42,7 @@ __asm void _ZThn8_N4gfl215renderingengine10scenegraph8resource16MeshResourceNode
     blx r2
 L_004d0248
     add r0, r4, #44
-    bl _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_0EPKc
+    bl _ZN4gfl215renderingengine10scenegraph8NodeNameD1Ev
     sub r0, r0, #44
     nop
     bl _ZN4gfl215renderingengine10scenegraph8resource12ResourceNodeD1Ev

@@ -6,7 +6,7 @@
 // and the pending list at +0xd0 is armed with {state 8, record} so the next
 // update picks it up.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_28Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView26PaneListItemSelectListenerEj
 //
 // Lane: asm. The pinned symbol mangles no parameters while retail reads the key
 // from r1 and forwards it to func_0046a804, so no C++ declaration keeps both the
@@ -32,7 +32,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_28Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView26PaneListItemSelectListenerEj()
 {
     IMPORT func_0046a804
     push {r4, r5, r6, lr}

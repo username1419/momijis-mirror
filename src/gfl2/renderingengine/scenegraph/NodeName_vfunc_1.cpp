@@ -5,7 +5,7 @@
 // 0x005bb234 into it. A default name of 64 bytes or more falls into the compiled-out GFL_ASSERT
 // block.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_1EPKc
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8NodeNameD0Ev
 //
 // Embedded asm: the constructor body stores a fixed vptr literal instead of a relocatable _ZTV,
 // and the assert block survives as a four-zeroed-argument pair and a `mov r0, r0` barrier.
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8NodeName7vfunc_1EPKc()
+__asm void _ZN4gfl215renderingengine10scenegraph8NodeNameD0Ev()
 {
     IMPORT strlen
     IMPORT strcpy

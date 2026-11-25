@@ -6,7 +6,7 @@
 // scissor twice around the text pass and draws every text page through the util
 // text renderer at +0x790.
 //
-// Image symbol: _ZN4gfl24util18UtilTextRenderPath7vfunc_3Ev
+// Image symbol: _ZN4gfl24util18UtilTextRenderPath7ExecuteEv
 //
 // Lane: assert-barrier pairs. Every CTRGL call in the body is preceded by the
 // seven-instruction GFL_ASSERT argument setup (`mov r3,#0` down to `mov r0,#0`)
@@ -27,7 +27,7 @@
 //   gl->EndScene_(); gl->field_0xc = 0;
 extern "C"
 {
-__asm void _ZN4gfl24util18UtilTextRenderPath7vfunc_3Ev()
+__asm void _ZN4gfl24util18UtilTextRenderPath7ExecuteEv()
 {
     IMPORT func_00352b50
     IMPORT func_00352b44

@@ -4,7 +4,7 @@
 // +0x128 of the event body's owner, then hands control to the JoinFesta packet
 // manager so the open request can be reported.
 //
-// Image symbol: _ZN8NetEvent18JoinFestaOpenEvent7vfunc_7Ev
+// Image symbol: _ZN8NetEvent18JoinFestaOpenEvent7vfunc_7EPv
 //
 // Lane: asm, pinned arity. The symbol ends in `Ev` but retail reads its argument
 // from r1 (`mov r4, r1`) and dereferences +0x24/+0x128 through it. Declaring that
@@ -25,7 +25,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent18JoinFestaOpenEvent7vfunc_7Ev()
+__asm void _ZN8NetEvent18JoinFestaOpenEvent7vfunc_7EPv()
 {
     IMPORT func_0048739c
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta28JoinFestaPersonalDataManagerEE11GetInstanceEv

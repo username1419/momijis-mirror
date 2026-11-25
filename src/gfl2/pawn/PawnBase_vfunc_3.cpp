@@ -7,7 +7,7 @@
 // Retail span 0x00362af8..0x00362b00 (8 bytes).
 extern "C"
 {
-__asm void _ZN4gfl24pawn8PawnBase7vfunc_3EPv()
+__asm void _ZN4gfl24pawn8PawnBase4FreeEPv()
 {
     IMPORT _ZdaPv
     mov r0, r1

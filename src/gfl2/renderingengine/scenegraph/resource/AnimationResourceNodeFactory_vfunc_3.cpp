@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::AnimationResourceNodeFactory::vfunc_3 @
+// gfl2::renderingengine::scenegraph::resource::AnimationResourceNodeFactory::IsFactoryType @
 // 0x0033b8d8 (retail span 0x0033b8d8..0x0033b974, 156 bytes, plus the 16-byte
 // literal pool at 0x0033b964).
 //
@@ -9,25 +9,24 @@
 // loop stops at a NUL or at 8 bytes, so the tag is that word pair exactly. The
 // factory object is never read.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory13IsFactoryTypeEijj
 //
-// Lane: asm. The mangled name ends in `Ev`, so the pinned symbol has no
-// parameters, while the body reads the two argument words in r2/r3: a C++
-// declaration with the parameters the algorithm needs mangles as vfunc_3Ejj and
-// stops naming the pinned symbol, and one that keeps the spelling cannot
-// receive the arguments. Retail's guard sequence is armcc's as well (`tst` of
-// the loaded word against #1, the `mov r0,r0` barrier after the acquire, and a
-// `bcc` bounded byte copy) and the header declares slot 3 `(void)`.
+// Lane: asm. The symbol spells IsFactoryType(int, u32, u32): the body reads the
+// two tag words in r2/r3 and never touches r1, so the first argument is unused
+// but kept to match the pin. Retail's guard sequence is armcc's as well (`tst`
+// of the loaded word against #1, the `mov r0,r0` barrier after the acquire, and
+// a `bcc` bounded byte copy), and the tag buffer is a data-tail address, not a
+// C++ literal.
 //
 // C++ equivalent:
-//   bool AnimationResourceNodeFactory::vfunc_3(u32 tagWord0, u32 tagWord1) const
+//   bool AnimationResourceNodeFactory::IsFactoryType(s32 unused, u32 tagWord0, u32 tagWord1) const
 //   {
 //       static const Tag s_tag = "aminres";    // 0x0066efd8, guard 0x0066efd0
 //       return s_tag.word0 == tagWord0 && s_tag.word1 == tagWord1;
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource28AnimationResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

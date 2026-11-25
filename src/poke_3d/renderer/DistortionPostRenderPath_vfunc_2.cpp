@@ -5,7 +5,7 @@
 // the base setup hook, rebuilds its own drawable list and finally attaches the
 // target container. Runs once per frame before the distortion pass.
 //
-// Image symbol: _ZN7poke_3d8renderer24DistortionPostRenderPath7vfunc_2Ev
+// Image symbol: _ZN7poke_3d8renderer24DistortionPostRenderPath6UpdateEPv
 //
 // Lane: asm-arity. The pin has no parameter list while retail forwards r1
 // (`mov r5, r1` then `mov r1, r5`) to the setup hook, so C++ cannot name it, and
@@ -16,7 +16,7 @@
 // and a tail call to the container's attach with `this->+0x04`.
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath7vfunc_2Ev()
+__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath6UpdateEPv()
 {
     IMPORT func_0033c4a4
     IMPORT func_0033c580

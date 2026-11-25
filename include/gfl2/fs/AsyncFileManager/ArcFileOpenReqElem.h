@@ -21,7 +21,7 @@ class ArcFileOpenReqElem
 {
 public:
     virtual ~ArcFileOpenReqElem();               // +0x00 0x00347e6c _ZN4gfl22fs16AsyncFileManager18ArcFileOpenReqElemD1Ev
-    virtual void vfunc_2(void);                  // +0x08 0x005ad8d8 getType (pinned as vfunc_2)
+    virtual void getType();                      // +0x08 0x005ad8d8 getType
 
 private:
     // vptr at +0x0

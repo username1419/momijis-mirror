@@ -4,7 +4,7 @@
 // Empty override at primary vtable slot 0x20: the team-select event has no work
 // for this notification and returns immediately.
 //
-// Image symbol: _ZN8NetEvent10TeamSelect15TeamSelectEvent7vfunc_8Ev
+// Image symbol: _ZN8NetEvent10TeamSelect15TeamSelectEvent10OnBoxEventEv
 //
 // Lane: asm. The body is a single `bx lr`, and the class has no header in the
 // tree (there is no NetEvent/TeamSelectEvent.h), so there is no declaration to
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10TeamSelect15TeamSelectEvent7vfunc_8Ev()
+__asm void _ZN8NetEvent10TeamSelect15TeamSelectEvent10OnBoxEventEv()
 {
     bx lr
 }

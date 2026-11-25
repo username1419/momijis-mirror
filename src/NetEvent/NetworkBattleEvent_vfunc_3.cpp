@@ -4,7 +4,7 @@
 // at the first empty slot), releases each non-empty one, and clears the two state bytes
 // at +0x1c and +0x1e.
 //
-// Image symbol: _ZN8NetEvent13NetworkBattle18NetworkBattleEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent13NetworkBattle18NetworkBattleEvent5StartEv
 //
 // Lane: assembly, register allocation. The C++ form reproduces the whole loop, the
 // 68-byte size and every instruction up to +0x38; the epilogue then zeroes through r1 in
@@ -26,7 +26,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent13NetworkBattle18NetworkBattleEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent13NetworkBattle18NetworkBattleEvent5StartEv()
 {
     IMPORT func_00326bf4
     push {r4, r5, r6, lr}

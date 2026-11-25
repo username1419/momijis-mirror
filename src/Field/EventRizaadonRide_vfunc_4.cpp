@@ -4,7 +4,7 @@
 // spawns the ride effect event, plays the ride animation, waits for it and
 // stops it, returning 1 once the ride is done.
 //
-// Image symbol: _ZN5Field17EventRizaadonRide7vfunc_4Ev
+// Image symbol: _ZN5Field17EventRizaadonRide6UpdateEPv
 //
 // Lane: asm. Arity: every case reaches the game manager through the second
 // register ([r1,#0x20] and [r1,#0x24]), while the pin spells the slot `Ev`;
@@ -33,7 +33,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field17EventRizaadonRide7vfunc_4Ev()
+__asm void _ZN5Field17EventRizaadonRide6UpdateEPv()
 {
     IMPORT func_00402e30
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

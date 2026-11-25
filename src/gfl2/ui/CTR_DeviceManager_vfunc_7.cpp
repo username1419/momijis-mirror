@@ -7,7 +7,7 @@
 // "create the holder at index r2" block armcc merged into this function; it has
 // no other entry point in retail.
 //
-// Image symbol: _ZN4gfl22ui17CTR_DeviceManager7vfunc_7Ev
+// Image symbol: _ZN4gfl22ui17CTR_DeviceManager13CreateDevicesEPv
 //
 // Lane: asm. Three call sites carry a `mov r0,r0` interworking barrier where
 // retail's compiled-out GFL_ASSERT used to be, and the merged holder block is
@@ -41,7 +41,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_DeviceManager7vfunc_7Ev()
+__asm void _ZN4gfl22ui17CTR_DeviceManager13CreateDevicesEPv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl22ui12CTR_CrossKeyC1EPNS0_13CTR_PadSourceEPNS0_13CTR_PadSampleE

@@ -5,7 +5,7 @@
 // words: 0x003a2f30 through a pre-indexed store that leaves r0 at +0x18, then 0x0035f808 at +0x1c. Nothing is
 // called, so the helper is re-initialised in place.
 //
-// Image symbol: _ZN5Field17EventFieldmapOpen7vfunc_9Ev
+// Image symbol: _ZN5Field17EventFieldmapOpen18SetFadeOutDisplay0Ev
 //
 // Lane: asm. Two fixed literals (0x003a2f30 and 0x0035f808) are written into a sub-object whose first word retail
 // treats as its vptr or first function pointer, and no header in the tree declares that type, so a C++ form would
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field17EventFieldmapOpen7vfunc_9Ev()
+__asm void _ZN5Field17EventFieldmapOpen18SetFadeOutDisplay0Ev()
 {
     ldr	r2, [pc, #20]
     mov	r1, #0

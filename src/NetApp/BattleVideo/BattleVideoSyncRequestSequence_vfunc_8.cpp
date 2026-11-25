@@ -6,7 +6,7 @@
 // NijiNetworkErrorManager and then parks the sequence in state 3. The same call
 // triple appears in the IncPlayCount error handler.
 //
-// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_8EPvj
+// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence14SetResultErrorEPvj
 //
 // Lane: asm. The inlined stack-object epilogue ends in `mov r0, sp` followed by
 // the `mov r0, r0` interworking barrier; no C++ statement emits that pair.
@@ -25,7 +25,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_8EPvj()
+__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence14SetResultErrorEPvj()
 {
     IMPORT func_003f0cbc
     IMPORT func_003f07f8

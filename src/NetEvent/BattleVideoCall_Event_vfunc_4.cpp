@@ -5,7 +5,7 @@
 // argument and registers it; state 1 copies bit 1 of the byte at +0x470 of the
 // object at +0x1c into its byte +0x544 and sets byte +0x545, then reports done.
 //
-// Image symbol: _ZN8NetEvent15BattleVideoCall5Event7vfunc_4Ev
+// Image symbol: _ZN8NetEvent15BattleVideoCall5Event6UpdateEPv
 //
 // Lane: asm. The state-0 arm stores the class vptr literal 0x00649eac into the
 // fresh object itself, right after the constructor call at 0x0040702c; C++ would
@@ -34,7 +34,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent15BattleVideoCall5Event7vfunc_4Ev()
+__asm void _ZN8NetEvent15BattleVideoCall5Event6UpdateEPv()
 {
     IMPORT func_00402e30
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

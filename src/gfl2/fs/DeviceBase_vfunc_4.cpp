@@ -3,7 +3,7 @@
 // Default slot 4, the same body as slot 3: returns a default-constructed gfl2::fs::Result by value,
 // the temporary built on the stack and copied to the sret pointer in r0.
 //
-// Image symbol: _ZN4gfl22fs10DeviceBase7vfunc_4Ev
+// Image symbol: _ZN4gfl22fs10DeviceBase9BuildPathEv
 //
 // Embedded asm: the Result comes back through a hidden sret pointer and is copied with `ldrd`/
 // `strd`, so the signature carries no parameters.
@@ -11,7 +11,7 @@
 extern "C"
 {
 // C++: gfl2::fs::Result gfl2::fs::DeviceBase::vfunc_4() { return gfl2::fs::Result(); }
-__asm void _ZN4gfl22fs10DeviceBase7vfunc_4Ev()
+__asm void _ZN4gfl22fs10DeviceBase9BuildPathEv()
 {
     IMPORT _ZN4gfl22fs6ResultC1Ev
     push {r4, lr}

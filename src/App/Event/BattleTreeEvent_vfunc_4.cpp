@@ -5,7 +5,7 @@
 // at +0x1c is still running and reports true when the query returns zero. The
 // event state machine polls the slot once per frame.
 //
-// Image symbol: _ZN3App5Event15BattleTreeEvent7vfunc_4Ev
+// Image symbol: _ZN3App5Event15BattleTreeEvent6UpdateEPv
 //
 // Lane: asm, repin-needed. The pin spells no parameters while the body reads the
 // caller's r1 as its argument (`ldr r0, [r1, #0x14]`), and the class header
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event15BattleTreeEvent7vfunc_4Ev()
+__asm void _ZN3App5Event15BattleTreeEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     push {r4, lr}

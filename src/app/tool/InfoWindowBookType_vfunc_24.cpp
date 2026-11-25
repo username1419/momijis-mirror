@@ -4,7 +4,7 @@
 // +0x08, mirrors it into the manager's own byte at +0x25 and then sets the
 // window's request bit at +0xd5.
 //
-// Image symbol: _ZN3app4tool18InfoWindowBookType8vfunc_24Ev
+// Image symbol: _ZN3app4tool18InfoWindowBookType12DisableInputEv
 //
 // Lane: asm. No header in the tree declares app::tool::InfoWindowBookType
 // (include/app/tool/ holds InfoWindowBase.h and InfoWindowSheetType.h), and a
@@ -16,7 +16,7 @@
 //   (+0x25) from that flag's 2-compare, then set this+0xd5 = 1.
 extern "C"
 {
-__asm void _ZN3app4tool18InfoWindowBookType8vfunc_24Ev()
+__asm void _ZN3app4tool18InfoWindowBookType12DisableInputEv()
 {
     push {r4, r5, r6, lr}
     mov r5, r0

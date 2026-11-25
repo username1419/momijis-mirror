@@ -6,7 +6,7 @@
 // +0x2c/+0x30, then clears the state word at +0x08. The pre-indexed store of that clear is
 // also how the compiler reaches +0x30 for the last pointer.
 //
-// Image symbol: _ZN8NetEvent8P2PTrade13P2PTradeEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent8P2PTrade13P2PTradeEvent5StartEv
 //
 // Lane: asm. Each allocation is `operator new(size, heap)` immediately followed by an
 // out-of-line constructor call (func_0048027c for the worker, func_0031ff98 for the
@@ -25,7 +25,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent8P2PTrade13P2PTradeEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent8P2PTrade13P2PTradeEvent5StartEv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

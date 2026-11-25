@@ -5,7 +5,7 @@
 // and hands the subobject, that flag, the animation id at +0x6c, the word at +0x100
 // and the float at +0x12c to the placement helper at 0x003ad540.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_21Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel19UpdateSubobjectPoseEv
 //
 // Lane: assembly. The visibility query is a call through the model object's vtable
 // slot +0x18 (poke_3d::model::BaseModel::IsVisible, 0x004c23ac) and no header this
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_21Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel19UpdateSubobjectPoseEv()
 {
     IMPORT func_003ad540
     push {r4, r5, r6, lr}

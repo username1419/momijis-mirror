@@ -6,7 +6,7 @@
 // `index` headers plus the payload each one declares in its +0x8 word; the
 // answer is the first byte after the header that was stepped over.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph::resource::GfBinaryTexData7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7GetDataEj
 //
 // Lane: asm. The walk is a plain counted loop, but armcc schedules its two
 // independent pointer adds (`p += 8`, `i++`) the other way round in every source
@@ -18,7 +18,7 @@
 // a byte-view cast, which the fully typed C++ spelling cannot avoid.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7GetDataEj()
 {
     ldr r2, [r0, #12]
     cmp r2, r1

@@ -5,7 +5,7 @@
 // a 0x2c-byte process on the process manager's heap with the event's own +0x18
 // word, hands it to the process manager and publishes it at this+0x1c.
 //
-// Image symbol: _ZN3App5Event15BattleTreeEvent7vfunc_3Ev
+// Image symbol: _ZN3App5Event15BattleTreeEvent5StartEPv
 //
 // Lane: asm. Retail's prologue is `push {r4, r5, r6, r7, r8, lr}`, but r8 is
 // never read or written anywhere in the 112 bytes, so no C++ body can occupy that
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event15BattleTreeEvent7vfunc_3Ev()
+__asm void _ZN3App5Event15BattleTreeEvent5StartEPv()
 {
     IMPORT _ZNK7GameSys11GameManager19GetAsyncFileManagerEv
     IMPORT func_0034cb40

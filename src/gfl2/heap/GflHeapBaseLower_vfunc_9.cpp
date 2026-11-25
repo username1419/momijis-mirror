@@ -6,7 +6,7 @@
 // Retail span 0x00360688..+16 (16 bytes).
 extern "C"
 {
-__asm void _ZN4gfl24heap16GflHeapBaseLower7vfunc_9Ev()
+__asm void _ZN4gfl24heap16GflHeapBaseLower7GetSizeEv()
 {
     ldr r0, [r0, #0x1c]
     ldr r1, [r0]

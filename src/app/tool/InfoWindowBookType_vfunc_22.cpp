@@ -3,7 +3,7 @@
 //
 // Window slot +0x58: the signed byte at +0x6d sign-extended into r0.
 //
-// Image symbol: _ZN3app4tool18InfoWindowBookType8vfunc_22Ev
+// Image symbol: _ZN3app4tool18InfoWindowBookType8GetUnk6dEv
 //
 // Lane: asm. The body opens with a `mov r0, r0` interworking barrier before the
 // `ldrsb`, which C++ cannot emit. The inherited declaration is also void while
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool18InfoWindowBookType8vfunc_22Ev()
+__asm void _ZN3app4tool18InfoWindowBookType8GetUnk6dEv()
 {
     mov r0, r0
     ldrsb r0, [r0, #109]

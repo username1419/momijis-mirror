@@ -13,7 +13,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib3Pgl12PGLConnector7vfunc_5Ev()
+__asm void _ZN6NetLib3Pgl12PGLConnector17WaitForCompletionEv()
 {
     IMPORT func_003eb708
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet23nex10NexManagerEE11GetInstanceEv

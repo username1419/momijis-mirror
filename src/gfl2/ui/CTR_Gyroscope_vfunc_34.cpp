@@ -5,7 +5,7 @@
 // it, and returns with the implementer from +0x4 in r0, the saved argument in s0
 // and the slot's f32 result in s1.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_34Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope17SetCorrectionRateEf
 //
 // Embedded asm: the two-float return is assembled by hand around an indirect `blx`
 // through the table at +0x8c, and the __asm signature carries no parameter list to
@@ -14,7 +14,7 @@
 // C++ shape: save s0, call slot 0x8c, hand back the argument and the result.
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_34Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope17SetCorrectionRateEf()
 {
     push {r4, lr}
     mov r4, r0

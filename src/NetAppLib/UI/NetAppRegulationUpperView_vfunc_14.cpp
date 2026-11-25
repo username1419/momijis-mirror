@@ -4,7 +4,7 @@
 // to func_00318c54 together with the layout system at +0x60, the caller's second
 // argument and the two fixed flags 0x80 / 0.
 //
-// Image symbol: _ZN9NetAppLib2UI25NetAppRegulationUpperView8vfunc_14Ev
+// Image symbol: _ZN9NetAppLib2UI25NetAppRegulationUpperView4DrawEi
 //
 // Lane: asm. The pin is arity-less (`...vfunc_14Ev`) but retail reads r1 and
 // hands it to the callee as the pane's argument, so a C++ spelling would have to
@@ -12,7 +12,7 @@
 // (notes/asm_to_cpp.md, "Arity pinned as Ev").
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI25NetAppRegulationUpperView8vfunc_14Ev()
+__asm void _ZN9NetAppLib2UI25NetAppRegulationUpperView4DrawEi()
 {
     IMPORT func_00318c54
     push {r4, r5, lr}

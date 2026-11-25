@@ -4,7 +4,7 @@
 // texture block, tears the PGL connector down, frees the three heap blocks at
 // +0x28, +0x2c and +0x40, and returns the object address.
 //
-// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequenceD1Ev
 //
 // Lane: asm. The image pins the destructor under the class's slot-0 spelling,
 // and retail stores the fixed vtable words 0x0064e2fc and 0x0064e310; C++ can
@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7vfunc_0Ev()
+__asm void _ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequenceD1Ev()
 {
     IMPORT _ZdlPv
     IMPORT func_003058d0

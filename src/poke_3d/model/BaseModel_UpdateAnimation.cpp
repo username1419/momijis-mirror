@@ -7,7 +7,7 @@
 // the record's 44 bytes move from +0x20 down to +0x4. The frame value the step
 // produced comes back in s0, held across the loop in s16.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel15UpdateAnimationEv
+// Image symbol: _ZN7poke_3d5model9BaseModel15UpdateAnimationEj
 //
 // Lane: asm. The body opens with a dead `mov r3, r1` and carries a `mov r0, r0`
 // barrier after the step call; the copy is five vldr/vstr float pairs, one word
@@ -33,7 +33,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel15UpdateAnimationEv()
+__asm void _ZN7poke_3d5model9BaseModel15UpdateAnimationEj()
 {
     IMPORT func_00425008
     IMPORT func_004255a0

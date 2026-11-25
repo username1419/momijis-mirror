@@ -5,7 +5,7 @@
 // Retail span 0x0033ff9c..0x00340650 (1716 bytes).
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine8renderer4util13DofRenderPath7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine8renderer4util13DofRenderPath8ExecuteEPv()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_00109328

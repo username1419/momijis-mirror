@@ -5,7 +5,7 @@
 // ready. Any other value falls through to the not-ready return, so the event never runs a third step. The battle
 // call takes the game manager's +0x20 word as its first argument and a copy of m_unk40 on the stack.
 //
-// Image symbol: _ZN5Field7Encount18EventSymbolEncount7vfunc_4Ev
+// Image symbol: _ZN5Field7Encount18EventSymbolEncount6UpdateEPv
 //
 // Lane: asm. The pinned symbol is `...vfunc_4Ev`, no parameters, while the body reads r1 on every call and
 // forwards it to func_0039826c, so no header declaration reproduces it. The `DCD 0xe320f000` between the check
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field7Encount18EventSymbolEncount7vfunc_4Ev()
+__asm void _ZN5Field7Encount18EventSymbolEncount6UpdateEPv()
 {
     IMPORT func_0039826c
     IMPORT func_003a6774

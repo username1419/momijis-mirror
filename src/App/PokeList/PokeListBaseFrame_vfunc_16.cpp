@@ -9,7 +9,7 @@
 // +0x4a set to 1, and finally hands the object at +0x48 to func_002e7f1c with
 // selector 8.
 //
-// Image symbol: _ZN3App8PokeList17PokeListBaseFrame8vfunc_16Ev
+// Image symbol: _ZN3App8PokeList17PokeListBaseFrame7VFunc16Ei
 //
 // Lane: asm. The pinned symbol takes no argument (8vfunc_16Ev) yet the body
 // stores the caller's r1, which only the thunk supplies, and neither the record
@@ -29,7 +29,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList17PokeListBaseFrame8vfunc_16Ev()
+__asm void _ZN3App8PokeList17PokeListBaseFrame7VFunc16Ei()
 {
     IMPORT func_002e0dc4
     IMPORT func_004a8df8

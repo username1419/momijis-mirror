@@ -5,7 +5,7 @@
 // helper at 0x00346918, stores the success flag at +0x25 and returns the byte count on success or 0
 // on failure.
 //
-// Image symbol: _ZN4gfl22fs15FsCtrBackupFile7vfunc_4Ev
+// Image symbol: _ZN4gfl22fs15FsCtrBackupFile4ReadEv
 //
 // Embedded asm: the read status travels in a stack word and the returned count is selected by a
 // `ldreq`/`movne` pair on the helper's result.
@@ -14,7 +14,7 @@ extern "C"
 {
 // C++ shape: return 0 when the open test fails; otherwise TryRead into the buffer, record the
 // status byte and return the count or 0.
-__asm void _ZN4gfl22fs15FsCtrBackupFile7vfunc_4Ev()
+__asm void _ZN4gfl22fs15FsCtrBackupFile4ReadEv()
 {
     IMPORT _ZN2nn2fs6detail8FileBase7TryReadEPiPvj
     IMPORT func_00346918

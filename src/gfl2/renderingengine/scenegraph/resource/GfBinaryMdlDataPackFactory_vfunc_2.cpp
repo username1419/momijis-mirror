@@ -16,7 +16,7 @@
 // plus `mov r0,r0` sequences retail emits for its compiled-out GFLassert calls.
 // The return value is that func_00335710 value; a rejected pack returns 0.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26GfBinaryMdlDataPackFactory7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26GfBinaryMdlDataPackFactory18CreateResourceNodeEv
 //
 // Lane: asm. Five compiled-out GFLassert argument sequences (four zeroed
 // registers and the `mov r0,r0` barrier, no call) sit on the rejection and
@@ -52,7 +52,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26GfBinaryMdlDataPackFactory7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26GfBinaryMdlDataPackFactory18CreateResourceNodeEv()
 {
     IMPORT _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryMdlDataD1Ev
     IMPORT _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdDataD1Ev

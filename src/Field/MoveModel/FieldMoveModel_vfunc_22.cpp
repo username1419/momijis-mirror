@@ -5,7 +5,7 @@
 // each one that exists and is visible it hands the subobject, its visibility
 // flag and the animation id at +0x6c to the placement helper at 0x003ad220.
 //
-// Image symbol: _ZN5Field9MoveModel14FieldMoveModel8vfunc_22Ev
+// Image symbol: _ZN5Field9MoveModel14FieldMoveModel21UpdateSubobjectMotionEv
 //
 // Lane: asm. The two slot pointers live at +0x470 inside the header's
 // m_unk458 byte array, and the visibility query is a virtual call through slot
@@ -30,7 +30,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel14FieldMoveModel8vfunc_22Ev()
+__asm void _ZN5Field9MoveModel14FieldMoveModel21UpdateSubobjectMotionEv()
 {
     IMPORT func_003ad220
     push {r4, r5, r6, lr}

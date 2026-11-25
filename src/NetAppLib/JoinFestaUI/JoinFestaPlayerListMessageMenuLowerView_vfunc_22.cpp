@@ -6,7 +6,7 @@
 // Retail span 0x0046f0c4 (284 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView8vfunc_22Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI39JoinFestaPlayerListMessageMenuLowerView17OnLayoutPaneEventEi()
 {
     push {r4, r5, r6, lr}
     cmp r1, #0

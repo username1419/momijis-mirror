@@ -13,7 +13,7 @@
 // Retail span 0x0034bdc4..0x0034be34 (112 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22qr3ctr13CTR_QREncoder7vfunc_3Ev()
+__asm void _ZN4gfl22qr3ctr13CTR_QREncoder6EncodeEPv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_0034c400

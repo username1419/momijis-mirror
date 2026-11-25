@@ -2,7 +2,7 @@
 // Connection slot 0 forwards to the embedded NexHttpResponse at +0x04: it calls
 // the response's slot 0 and rewinds the pointer it returns to this object.
 //
-// Image symbol: _ZN6NetLib4HTTP17NexHttpConnection7vfunc_0Ev
+// Image symbol: _ZN6NetLib4HTTP17NexHttpConnectionD1Ev
 //
 // Lane: asm. The C++ spelling
 //   return (NexHttpConnection*)((u8*)m_response.vfunc_0() - 4);
@@ -14,12 +14,12 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib4HTTP17NexHttpConnection7vfunc_0Ev()
+__asm void _ZN6NetLib4HTTP17NexHttpConnectionD1Ev()
 {
-    IMPORT _ZN6NetLib4HTTP15NexHttpResponse7vfunc_0Ev
+    IMPORT _ZN6NetLib4HTTP15NexHttpResponseD1Ev
     add     r0, r0, #4
     push    {r4, lr}
-    bl      _ZN6NetLib4HTTP15NexHttpResponse7vfunc_0Ev
+    bl      _ZN6NetLib4HTTP15NexHttpResponseD1Ev
     sub     r0, r0, #4
     pop     {r4, pc}
 }

@@ -6,7 +6,7 @@
 // stops the channel through slot 0x2c with argument 0, writes the frame byte into
 // the CharaModel byte at +0xdc and leaves the channel state at 2.
 //
-// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye8vfunc_12Ev
+// Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye13SetExpressionEh
 //
 // Lane: asm. The pinned symbol declares no parameter while the body takes the frame
 // byte from r1 (`and r5, r1, #255`) and narrows it before the store, so the C++
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye8vfunc_12Ev()
+__asm void _ZN5Field9MoveModel19FieldFacialAnimeEye13SetExpressionEh()
 {
     IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
     push {r4, r5, r6, lr}

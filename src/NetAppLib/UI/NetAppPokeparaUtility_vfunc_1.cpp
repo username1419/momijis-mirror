@@ -3,7 +3,7 @@
 // Retail span 0x00475764 (188 bytes, ends with the vtable/element literals).
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI21NetAppPokeparaUtility7vfunc_1Ev()
+__asm void _ZN9NetAppLib2UI21NetAppPokeparaUtilityD0Ev()
 {
     IMPORT func_004755ac
     IMPORT __aeabi_vec_dtor

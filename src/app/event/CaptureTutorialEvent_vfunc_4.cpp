@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN3app5event20CaptureTutorialEvent7vfunc_4Ev()
+__asm void _ZN3app5event20CaptureTutorialEvent6UpdateEPv()
 {
     IMPORT func_00404128
     IMPORT func_004b78e4

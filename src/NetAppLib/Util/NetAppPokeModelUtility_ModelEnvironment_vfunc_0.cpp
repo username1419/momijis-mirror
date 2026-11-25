@@ -5,7 +5,7 @@
 // still the owner, runs the compiled-out assertion shape before returning the
 // object.
 //
-// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtility16ModelEnvironment7vfunc_0Ev
+// Image symbol: _ZN9NetAppLib4Util22NetAppPokeModelUtility16ModelEnvironmentD1Ev
 //
 // Lane: asm. Three constructs keep it out of source: the vptr store uses the
 // fixed literal 0x0064e07c where C++ emits a `_ZTV` reference, the slot is the
@@ -14,7 +14,7 @@
 // interworking barrier (notes/asm_to_cpp.md).
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtility16ModelEnvironment7vfunc_0Ev()
+__asm void _ZN9NetAppLib4Util22NetAppPokeModelUtility16ModelEnvironmentD1Ev()
 {
 
     push {r4, lr}

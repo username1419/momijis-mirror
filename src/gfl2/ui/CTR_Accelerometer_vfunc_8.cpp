@@ -5,7 +5,7 @@
 // Retail span 0x0034e974..0x0034e9c0 (76 bytes, 4 of them the bound literal).
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer7vfunc_8Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer7SetGainEi()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

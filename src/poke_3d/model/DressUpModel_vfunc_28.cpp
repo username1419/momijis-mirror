@@ -3,7 +3,7 @@
 // If the first costume part has been created, forwards to its vtable slot +0x48 with
 // the caller's second argument, the literal 2 and a zero float, in tail position.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_28Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel29SetMaterialAnimationStepFrameEj
 //
 // Lane: asm. The pin spells the slot with no parameters (`...vfunc_28Ev`) while
 // retail reads r2 and forwards it as the first argument; a C++ definition needs the
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_28Ev()
+__asm void _ZN7poke_3d5model12DressUpModel29SetMaterialAnimationStepFrameEj()
 {
     IMPORT func_004c239c
     push {r4, r5, r6, lr}

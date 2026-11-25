@@ -4,7 +4,7 @@
 // Inherited nn::nex::JobDataStoreGetObject<> virtual, not a NexHttpConnection override: it
 // stores 1 through the first stack argument and returns 0.
 //
-// Image symbol: _ZN6NetLib4HTTP17NexHttpConnection7vfunc_3Ev
+// Image symbol: _ZN6NetLib4HTTP17NexHttpConnection10SetOutFlagEPvS2_S2_Ph
 //
 // Lane: asm. The body loads its argument from the stack (the first word past the register
 // arguments) while the pin spells no parameters, so the mangled name understates the
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN6NetLib4HTTP17NexHttpConnection7vfunc_3Ev()
+__asm void _ZN6NetLib4HTTP17NexHttpConnection10SetOutFlagEPvS2_S2_Ph()
 {
     ldr     r0, [sp]
     mov     r1, #1

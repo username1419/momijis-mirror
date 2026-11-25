@@ -8,7 +8,7 @@
 // runs and its value is stored as the error byte at +0x9, otherwise 0 is. The
 // signed mounted flag comes back in r0.
 //
-// Image symbol: _ZN5imgdb16SdArchiveMounter9vfunc_2_2Ev
+// Image symbol: _ZN5imgdb16SdArchiveMounter7Mount_2Ev
 //
 // Lane: asm. Every member is addressed off `this - 4`, and the mount result
 // becomes the flag through `lsr r0, r0, #31` plus `eors r0, r0, #1` feeding a
@@ -30,7 +30,7 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb16SdArchiveMounter9vfunc_2_2Ev()
+__asm void _ZN5imgdb16SdArchiveMounter7Mount_2Ev()
 {
     IMPORT func_00168574
     IMPORT func_0016d288

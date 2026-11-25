@@ -5,7 +5,7 @@
 // result is non-null, so the caller sees "shader present" without touching the
 // records itself.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7vfunc_7Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7HasDataEv
 //
 // Embedded asm: the target comes from the object's own table (slot 3 at +0xc),
 // and the class has no header in this tree, so the pinned slot stays asm.
@@ -13,7 +13,7 @@
 // C++: bool vfunc_7() const { return vfunc_3(0) != NULL; }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7vfunc_7Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7HasDataEv()
 {
     push {r4, lr}
     ldr r1, [r0]

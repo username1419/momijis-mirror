@@ -3,7 +3,7 @@
 // Vtable slot 0x30: returns the enabled flag of the accelerometer source block
 // as a signed byte (pSource + 0x48).
 //
-// Image symbol: _ZN4gfl22ui17CTR_Accelerometer8vfunc_12Ev
+// Image symbol: _ZN4gfl22ui17CTR_Accelerometer15IsOffsetEnabledEv
 //
 // Lane: asm. The getter is preceded by a `mov r0,r0` interworking barrier, which
 // is what retail's compiled-out GFL_ASSERT leaves behind; C++ emits the load
@@ -16,7 +16,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer8vfunc_12Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer15IsOffsetEnabledEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

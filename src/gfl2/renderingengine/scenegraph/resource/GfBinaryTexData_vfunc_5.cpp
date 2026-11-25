@@ -6,7 +6,7 @@
 // stepping over the records of the header it is given by their +0x8 length word.
 // An index at or past the count at +0xc writes "none" instead.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7vfunc_5Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData10GetDataTagEj
 //
 // Embedded asm: the out-of-range path copies the literal at 0x005bb40c byte by
 // byte while the in-range path is one two-word load/store pair, and the class has
@@ -16,7 +16,7 @@
 // or the "none" tag.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData7vfunc_5Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryTexData10GetDataTagEj()
 {
     ldr ip, [r1, #12]
     mov r3, #0

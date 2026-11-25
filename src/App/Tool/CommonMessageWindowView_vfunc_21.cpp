@@ -6,7 +6,7 @@
 // bit 0 of that pane's byte at +0x44, then hands the setup block (35, 42, 38, 40, 48, 47 plus 6, 4,
 // 51) to CommonMessageWindowManipulator::Setup on the sub-object at +0x8c.
 //
-// Image symbol: _ZN3App4Tool23CommonMessageWindowView8vfunc_21Ev
+// Image symbol: _ZN3App4Tool23CommonMessageWindowView6CreateEi
 //
 // Embedded asm: the parameter block is built with interleaved `stm`/`strd` bursts into fixed stack
 // slots and the pane pointer comes from the pool, a store schedule no C++ body reproduces.
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN3App4Tool23CommonMessageWindowView8vfunc_21Ev()
+__asm void _ZN3App4Tool23CommonMessageWindowView6CreateEi()
 {
     IMPORT func_002d7ac0
     IMPORT func_002ee62c

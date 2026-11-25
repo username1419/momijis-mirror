@@ -4,7 +4,7 @@
 // Adjusted copy of vfunc_16: refreshes the listener record at +0x38 from the frame's text helper,
 // stores the caller's argument in it and tail-calls func_002e7f1c with the object at +0x48.
 //
-// Image symbol: _ZThn24_N3App8PokeList17PokeListBaseFrame8vfunc_16Ev
+// Image symbol: _ZThn24_N3App8PokeList17PokeListBaseFrame7VFunc16Ei
 //
 // Embedded asm: pointer adjustor thunk; the body runs on `this - 0x18` and still reads the listener
 // word at +0x28 of the adjusted pointer, a split C++ cannot write without the primary symbol.
@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZThn24_N3App8PokeList17PokeListBaseFrame8vfunc_16Ev()
+__asm void _ZThn24_N3App8PokeList17PokeListBaseFrame7VFunc16Ei()
 {
     IMPORT func_002e0dc4
     IMPORT func_004a8df8

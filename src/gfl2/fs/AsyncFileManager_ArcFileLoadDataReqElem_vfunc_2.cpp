@@ -7,7 +7,7 @@
 // Retail span 0x005ad8f0..0x005ad8f8 (8 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs16AsyncFileManager22ArcFileLoadDataReqElem7vfunc_2Ev()
+__asm void _ZN4gfl22fs16AsyncFileManager22ArcFileLoadDataReqElem7getTypeEv()
 {
     mov r0, #5
     bx lr

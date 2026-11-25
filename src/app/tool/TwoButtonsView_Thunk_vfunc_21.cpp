@@ -5,7 +5,7 @@
 // (func_002fa28c): 0 and 1 both reach it with the kind in r1, and any other value
 // returns without a call.
 //
-// Image symbol: _ZThn128_N3app4tool14TwoButtonsView8vfunc_21Ei
+// Image symbol: _ZThn128_N3app4tool14TwoButtonsView14SetCursorIndexEi
 //
 // Lane: asm. The `_ZThn128_` spelling is armcc's artifact of the secondary
 // app::ui::UIInputListener base at +0x80, and
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZThn128_N3app4tool14TwoButtonsView8vfunc_21Ei()
+__asm void _ZThn128_N3app4tool14TwoButtonsView14SetCursorIndexEi()
 {
     IMPORT func_002fa28c
     cmp r1, #0

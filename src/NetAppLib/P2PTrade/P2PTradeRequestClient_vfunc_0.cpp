@@ -8,7 +8,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade21P2PTradeRequestClient7vfunc_0Ev()
+__asm void _ZN9NetAppLib8P2PTrade21P2PTradeRequestClient13OnRecvMessageEPvj()
 {
     IMPORT _ZN3pml8pokepara12PokemonParam7vfunc_0EPv
     IMPORT __aeabi_memcpy

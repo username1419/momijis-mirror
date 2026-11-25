@@ -5,7 +5,7 @@
 // non-null entry of the pointer array at +0x4 through its deleting destructor and
 // frees the array with operator delete[]. Slot +0x0 of the vtable at 0x006472e0.
 //
-// Image symbol: _ZN3pml8personal17PersonalDataCache7vfunc_0Ev
+// Image symbol: _ZN3pml8personal17PersonalDataCacheD1Ev
 //
 // Lane: asm. Fixed vptr literal 0x006472e8, loaded from an `ltorg` pool word the
 // span carries.
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN3pml8personal17PersonalDataCache7vfunc_0Ev()
+__asm void _ZN3pml8personal17PersonalDataCacheD1Ev()
 {
     IMPORT _ZdaPv
     push {r4, r5, r6, lr}

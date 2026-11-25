@@ -4,7 +4,7 @@
 // +0x60, the caller's parameter, the pane resource found at *(this+0xa0)+0x2c, the depth
 // word 0 (r3) and the pair {0x80, 0} on the stack to the submit helper.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerView8vfunc_14Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerView4DrawEi
 //
 // Embedded asm: the pin spells the slot with no parameters (`...8vfunc_14Ev`) while the
 // body reads the caller's first argument from r1 and forwards it in r2, and the stack
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerView8vfunc_14Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGLowerView4DrawEi()
 {
     IMPORT func_00318c54
     push {r4, r5, lr}

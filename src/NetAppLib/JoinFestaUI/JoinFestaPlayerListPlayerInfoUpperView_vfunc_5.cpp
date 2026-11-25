@@ -7,7 +7,7 @@
 // Ghidra left unsplit at 0x0046d550 starts where this span ends, so nothing of it
 // belongs here.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListPlayerInfoUpperView7vfunc_5Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListPlayerInfoUpperViewD1Ev
 //
 // Lane: asm. A destructor with a fixed vptr literal, and its text is armcc's
 // teardown shape: `str r1, [r0], #164` stores the vptr and pre-increments the base
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListPlayerInfoUpperView7vfunc_5Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI38JoinFestaPlayerListPlayerInfoUpperViewD1Ev()
 {
     IMPORT _ZN4gfl23str6StrBufD1Ev
     IMPORT _ZN9NetAppLib6System22NetApplicationViewBaseD1Ev

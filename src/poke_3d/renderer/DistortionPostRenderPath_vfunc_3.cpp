@@ -5,7 +5,7 @@
 // +0x54 is set it runs the base path's draw preparation, then submits the frame
 // and returns the submit call's result.
 //
-// Image symbol: _ZN7poke_3d8renderer24DistortionPostRenderPath7vfunc_3Ev
+// Image symbol: _ZN7poke_3d8renderer24DistortionPostRenderPath7ExecuteEPv
 //
 // Lane: asm. r1 reaches the first callee untouched (the pinned symbol has no
 // parameters, so no C++ declaration can name it), and the second call is a
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath7vfunc_3Ev()
+__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath7ExecuteEPv()
 {
     IMPORT func_0033eb1c
     IMPORT func_0033f29c

@@ -11,7 +11,7 @@
 // as the id itself, or, when the id is zero, as an 0x80050001 result built with
 // qResult and passed to slot 0x08 together with the extracted error code.
 //
-// Image symbol: _ZN6NetLib10Validation17PokemonValidation7vfunc_0EPvS2_
+// Image symbol: _ZN6NetLib10Validation17PokemonValidation7vfunc_0EPNS0_25PokemonValidationResponseE
 //
 // Lane: asm. vfunc_0 is the key function the header declares first, so a C++
 // definition emits _ZTVPokemonValidation, which retail keeps in the raw data
@@ -46,7 +46,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib10Validation17PokemonValidation7vfunc_0EPvS2_()
+__asm void _ZN6NetLib10Validation17PokemonValidation7vfunc_0EPNS0_25PokemonValidationResponseE()
 {
     IMPORT func_001d32f8
     IMPORT func_0024227c

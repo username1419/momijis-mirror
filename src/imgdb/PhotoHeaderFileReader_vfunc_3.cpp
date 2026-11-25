@@ -4,7 +4,7 @@
 // size is past the limit the reader was built with (+0x30). Otherwise the work
 // goes to the FileReader implementation with the caller's range untouched.
 //
-// Image symbol: _ZN5imgdb21PhotoHeaderFileReader7vfunc_3Ev
+// Image symbol: _ZN5imgdb21PhotoHeaderFileReader4ReadEiPKwxj
 //
 // Lane: asm. The C++ form is a size query and a forward:
 //
@@ -23,9 +23,9 @@
 
 extern "C"
 {
-__asm void _ZN5imgdb21PhotoHeaderFileReader7vfunc_3Ev()
+__asm void _ZN5imgdb21PhotoHeaderFileReader4ReadEiPKwxj()
 {
-    IMPORT _ZN5imgdb10FileReader7vfunc_3Ev
+    IMPORT _ZN5imgdb10FileReader4ReadEiPKwxj
     IMPORT func_003c7068
     push     {r4, r5, r6, lr}
     mov      r5, r1
@@ -51,7 +51,7 @@ __asm void _ZN5imgdb21PhotoHeaderFileReader7vfunc_3Ev()
     mov      r2, r6
     mov      r1, r5
     mov      r0, r4
-    bl       _ZN5imgdb10FileReader7vfunc_3Ev
+    bl       _ZN5imgdb10FileReader4ReadEiPKwxj
 l_003c64f8
     add      sp, sp, #16
     vpop     {d8-d9}

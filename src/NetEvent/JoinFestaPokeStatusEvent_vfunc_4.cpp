@@ -5,7 +5,7 @@
 // copies the party count at +0x86 into the object at +0x18 and records the started
 // state at +0x8. Later polls return true.
 //
-// Image symbol: _ZN8NetEvent19JoinFestaPokeStatus24JoinFestaPokeStatusEvent7vfunc_4Ev
+// Image symbol: _ZN8NetEvent19JoinFestaPokeStatus24JoinFestaPokeStatusEvent6UpdateEPv
 //
 // Lane: assembly, arity. The pinned symbol declares no parameters, but the body reads
 // the manager from r1 (`ldr r0,[r1,#20]`). Spelling the parameter in C++ mangles the
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent19JoinFestaPokeStatus24JoinFestaPokeStatusEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent19JoinFestaPokeStatus24JoinFestaPokeStatusEvent6UpdateEPv()
 {
     IMPORT func_004b78e4
     push {r4, r5, r6, lr}

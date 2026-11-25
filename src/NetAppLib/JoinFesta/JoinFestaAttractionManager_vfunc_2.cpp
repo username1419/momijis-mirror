@@ -5,7 +5,7 @@
 // request kind at +0x8/+0x9, posts it to the packet manager and hands it to the
 // local handler. Slot +0x8, the same job as vfunc_0 without the request argument.
 //
-// Image symbol: _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager7vfunc_2Ev
+// Image symbol: _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager21OpenAttractionDefaultEv
 //
 // Lane: asm. The span carries armcc's compiled-out GFL_ASSERT stub - `mov r3,#0;
 // mov r2,r3; mov r1,r3; mov r0,r3` followed by the `mov r0, r0` interworking
@@ -14,7 +14,7 @@
 // either shape (notes/asm_to_cpp.md, "What blocks the rest").
 extern "C"
 {
-__asm void _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager7vfunc_2Ev()
+__asm void _ZN9NetAppLib9JoinFesta26JoinFestaAttractionManager21OpenAttractionDefaultEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta22JoinFestaPacketManagerEE11GetInstanceEv
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta28JoinFestaPersonalDataManagerEE11GetInstanceEv

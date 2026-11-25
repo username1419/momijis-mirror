@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth7vfunc_8Ev()
+__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth8SetModelEj()
 {
     str r1, [r0, #0x114]
     ldr r1, [r0]

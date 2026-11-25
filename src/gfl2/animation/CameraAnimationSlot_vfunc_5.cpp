@@ -7,7 +7,7 @@
 // Retail span 0x0036fb44..0x003701a0 (1628 bytes).
 extern "C"
 {
-__asm void _ZN4gfl29animation19CameraAnimationSlot7vfunc_5Ev()
+__asm void _ZN4gfl29animation19CameraAnimationSlot18BuildAnimationDataEPNS_4heap11CtrHeapBaseE()
 {
     IMPORT func_00100c78
     IMPORT func_00117514

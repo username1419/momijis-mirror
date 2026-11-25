@@ -2,7 +2,7 @@
 // outline render target state, walks the scene-graph model list and submits the outline draws).
 extern "C"
 {
-__asm void _ZN3app4util24AppOutLinePostRenderPath7vfunc_3Ev()
+__asm void _ZN3app4util24AppOutLinePostRenderPath7ExecuteEv()
 {
     IMPORT func_00352b50
     IMPORT func_00352b44

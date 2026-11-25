@@ -50,7 +50,7 @@ namespace app
             virtual void vfunc_2();                      // +0x08
             virtual bool vfunc_3();                      // +0x0c
             virtual void vfunc_4(s32 value);             // +0x10
-            virtual void vfunc_5();                      // +0x14
+            virtual void Update();                       // +0x14
         };
     }
 }

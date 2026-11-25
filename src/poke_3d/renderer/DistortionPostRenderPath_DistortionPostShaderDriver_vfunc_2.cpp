@@ -10,7 +10,7 @@
 // at +0x2ac.
 //
 // Image symbol:
-// _ZN7poke_3d8renderer24DistortionPostRenderPath26DistortionPostShaderDriver7vfunc_2Ev
+// _ZN7poke_3d8renderer24DistortionPostRenderPath26DistortionPostShaderDriver5SetupEPvS3_
 //
 // Lane: asm. The block is emitted through one post-incrementing pointer
 // (`str r3, [r0], #4` followed by a run of `vstmia r0!, {sN}`) whose final value
@@ -37,7 +37,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath26DistortionPostShaderDriver7vfunc_2Ev()
+__asm void _ZN7poke_3d8renderer24DistortionPostRenderPath26DistortionPostShaderDriver5SetupEPvS3_()
 {
     push {r4, r5, r6, lr}
     mov r5, r0

@@ -5,7 +5,7 @@
 // reported success, otherwise with a bare vfunc_1) and the calculator drops it. It
 // runs from the caller's frame pump, one call per frame.
 //
-// Image symbol: _ZN4gfl26crypto3ctr20CTR_SHA256Calculator7vfunc_2Ev
+// Image symbol: _ZN4gfl26crypto3ctr20CTR_SHA256Calculator6UpdateEv
 //
 // Lane: asm-regalloc. A C++ body written against the header's fields measured 108
 // bytes against the 132-byte span: armcc fuses retail's two separate
@@ -20,7 +20,7 @@
 //   pPendingJob = NULL;
 extern "C"
 {
-__asm void _ZN4gfl26crypto3ctr20CTR_SHA256Calculator7vfunc_2Ev()
+__asm void _ZN4gfl26crypto3ctr20CTR_SHA256Calculator6UpdateEv()
 {
     IMPORT func_00366d04
     push {r4, r5, r6, lr}

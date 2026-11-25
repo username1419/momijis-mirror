@@ -6,7 +6,7 @@
 // the arguments in r1/r2. The second half of the stub is a `mov r0, r0` barrier, so the two words are a
 // deliberate pair rather than a branch to the body.
 //
-// Image symbol: _ZThn128_N3App4Tool11NewPaneList8vfunc_21EPvi
+// Image symbol: _ZThn128_N3App4Tool11NewPaneList22ProcessTouchInputThunkEPvi
 //
 // Lane: asm. The whole function is the adjustor: `sub r0, r0, #0x80` followed by a scheduling barrier, and the
 // body it reaches lives in its own TU at 0x002d14ec. armcc produces that pair only while emitting the class
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZThn128_N3App4Tool11NewPaneList8vfunc_21EPvi()
+__asm void _ZThn128_N3App4Tool11NewPaneList22ProcessTouchInputThunkEPvi()
 {
     sub r0, r0, #0x80
     mov r0, r0

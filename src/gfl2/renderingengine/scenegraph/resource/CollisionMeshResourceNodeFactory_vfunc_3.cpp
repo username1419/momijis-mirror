@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::CollisionMeshResourceNodeFactory::vfunc_3
+// gfl2::renderingengine::scenegraph::resource::CollisionMeshResourceNodeFactory::IsFactoryType
 // @ 0x0033bf10 (retail span 0x0033bf10..0x0033bfb0, 160 bytes).
 //
 // Answers whether this factory produces the node type the caller names. The
@@ -7,17 +7,18 @@
 // __cxa_guard_acquire: the guard word is 0x00690638 and the tag buffer
 // 0x00690640. Slot +0x0c of vtable group 0x00647f74 (vptr 0x00647f7c).
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource32CollisionMeshResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource32CollisionMeshResourceNodeFactory13IsFactoryTypeEijj
 //
 // Lane: asm, for the same three reasons as the camera factory's slot. The guard
 // release is the `ldr r0,=<guard>; mov r0, r0` interworking barrier rather than
 // a call (notes/asm_to_cpp.md); the eight tag bytes are the two DCD words the
 // span ends with, reached pc-relatively, where a C++ literal would land in
 // .constdata with no scatter region; and the pin spells the function as
-// no-argument while retail reads r2/r3.
+// IsFactoryType(int, u32, u32), the two tag words arriving in r2/r3 with r1
+// unused.
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource32CollisionMeshResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource32CollisionMeshResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

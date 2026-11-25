@@ -5,7 +5,7 @@
 // handle reports status 2, then seeks through nn::fs's FileBase with the
 // position base taken from a byte table and throws through err:f on failure.
 //
-// Image symbol: _ZN4gfl22fs14CtrRomFileCore7vfunc_7Ev
+// Image symbol: _ZN4gfl22fs14CtrRomFileCore4SeekEji
 //
 // Lane: asm. The pinned symbol takes no parameters while the body reads the
 // offset from r2 and the position base from r3, and the error path passes its
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl22fs14CtrRomFileCore7vfunc_7Ev()
+__asm void _ZN4gfl22fs14CtrRomFileCore4SeekEji()
 {
     IMPORT _ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj
     IMPORT _ZN2nn2fs6detail8FileBase7TrySeekExNS0_9PositionBaseE

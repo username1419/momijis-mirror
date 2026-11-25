@@ -8,7 +8,7 @@
 // at 0x0066f018, and the NUL-padded name bytes at 0x005bb414 copied in until the
 // source byte is zero or eight bytes are in.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory7vfunc_3Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory13IsFactoryTypeEijj
 //
 // Embedded asm: the pin spells the argument list `Ev`, but retail reads the
 // requested tag as one even-aligned 8-byte value pair from r2:r3 (`ldrd` for the
@@ -19,7 +19,7 @@
 // C++ shape: bool vfunc_3(u64 tag) const;   // lazy local static tag, word compare
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory7vfunc_3Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource26TextureResourceNodeFactory13IsFactoryTypeEijj()
 {
     IMPORT __cxa_guard_acquire
     ldr r0, [pc, #132]

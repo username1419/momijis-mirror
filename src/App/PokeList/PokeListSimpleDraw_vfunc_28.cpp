@@ -7,7 +7,7 @@
 // vfunc_27. Index 7 (cancel) forwards event 5, and index 6 or anything out of
 // range reports the event consumed as well.
 //
-// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw8vfunc_28Ev
+// Image symbol: _ZN3App8PokeList18PokeListSimpleDraw19OnCursorPaneChangedEi
 //
 // Lane: assembly. The pin spells `Ev` and the body takes the index (r1) in
 // front of it, which the C-linkage arity form handles; what it does not
@@ -21,7 +21,7 @@
 // the 212 bytes.
 extern "C"
 {
-__asm void _ZN3App8PokeList18PokeListSimpleDraw8vfunc_28Ev()
+__asm void _ZN3App8PokeList18PokeListSimpleDraw19OnCursorPaneChangedEi()
 {
     IMPORT func_002df648
     IMPORT func_004a8d94

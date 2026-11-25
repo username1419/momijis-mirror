@@ -5,7 +5,7 @@
 // 32 bytes, each copy guarded by the range's own bounds check, then raises the
 // "name is set" flag at +0x54.
 //
-// Image symbol: _ZN6NetLib3P2P20P2pConnectionManager8vfunc_11Ev
+// Image symbol: _ZN6NetLib3P2P20P2pConnectionManager7SetNameEPi
 //
 // Lane: asm. Two shapes here have no source form: the oversized-range arm is
 // armcc's four-zero-argument assert stub followed by the `mov r0,r0` barrier
@@ -16,7 +16,7 @@
 // (notes/source_style.md §6); the barriers are what keep the span asm.
 extern "C"
 {
-__asm void _ZN6NetLib3P2P20P2pConnectionManager8vfunc_11Ev()
+__asm void _ZN6NetLib3P2P20P2pConnectionManager7SetNameEPi()
 {
     IMPORT __aeabi_memclr
     IMPORT func_0030181c

@@ -4,7 +4,7 @@
 // client at +0x34 exists, its listener word at +0x14 is cleared. The slot itself
 // always reports success.
 //
-// Image symbol: _ZN7gflnet23p2p4proc20P2pDisconnectionWifi7vfunc_6Ev
+// Image symbol: _ZN7gflnet23p2p4proc20P2pDisconnectionWifi8FinalizeEPN4gfl24proc7ManagerE
 //
 // Embedded asm: the source form `if (pClient != NULL) pClient->pListener14 = NULL;
 // return true;` compiles to the same six instructions without a frame, but retail
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc20P2pDisconnectionWifi7vfunc_6Ev()
+__asm void _ZN7gflnet23p2p4proc20P2pDisconnectionWifi8FinalizeEPN4gfl24proc7ManagerE()
 {
     push	{r4, lr}
     ldr	r0, [r0, #52]

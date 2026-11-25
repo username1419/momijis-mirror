@@ -3,7 +3,7 @@
 // Runs the embedded NetLib::HTTP::NexHttpResponse destructor body on the +0x4 sub-object and
 // frees the enclosing object through nn::nex::RootObject::operator delete (0x0017b9ec).
 //
-// Image symbol: _ZN6NetLib4HTTP17NexHttpConnection7vfunc_1Ev
+// Image symbol: _ZN6NetLib4HTTP17NexHttpConnectionD0Ev
 //
 // Embedded asm: the body advances `this` by 4 for the response destructor, steps it back with
 // `sub r0, r0, #4` and branches to the deallocator; neither the adjustment nor the fixed `b`
@@ -12,13 +12,13 @@
 extern "C"
 {
 // C++ shape: m_response04.~NexHttpResponse(); operator delete(this);
-__asm void _ZN6NetLib4HTTP17NexHttpConnection7vfunc_1Ev()
+__asm void _ZN6NetLib4HTTP17NexHttpConnectionD0Ev()
 {
-    IMPORT _ZN6NetLib4HTTP15NexHttpResponse7vfunc_0Ev
+    IMPORT _ZN6NetLib4HTTP15NexHttpResponseD1Ev
     IMPORT func_0017b9ec
     add     r0, r0, #4
     push    {r4, lr}
-    bl      _ZN6NetLib4HTTP15NexHttpResponse7vfunc_0Ev
+    bl      _ZN6NetLib4HTTP15NexHttpResponseD1Ev
     pop     {r4, lr}
     sub     r0, r0, #4
     b       func_0017b9ec

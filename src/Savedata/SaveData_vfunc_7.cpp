@@ -5,7 +5,7 @@
 // Retail span 0x00459f80 (428 bytes; 0x42454546 = "FEEB" at 0x45a128 is the
 // sector tag, 0x0006a618 the sector object table offset).
 //
-// Image symbol: _ZN8Savedata8SaveData15ChecksumSectorsEv
+// Image symbol: _ZN8Savedata8SaveData21UpdateHeaderChecksumsEjji
 //
 // Lane: asm. SaveData.h declares no data members at all (header, sector table and
 // checksum block are all raw offsets), and the 0x20-byte checksum block is copied
@@ -14,7 +14,7 @@
 // to be declared with guessed prototypes, so the call sequence is not steerable.
 extern "C"
 {
-__asm void _ZN8Savedata8SaveData15ChecksumSectorsEv()
+__asm void _ZN8Savedata8SaveData21UpdateHeaderChecksumsEjji()
 {
     IMPORT __aeabi_memclr4
     IMPORT __aeabi_memclr

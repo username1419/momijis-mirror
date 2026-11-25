@@ -4,7 +4,7 @@
 // +0x27 is set, it registers or forwards the request through the download listener and
 // publishes the result through the listener at +0x18, then marks +0x27.
 //
-// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem8vfunc_10Ev
+// Image symbol: _ZN6NetLib8Delivery18DeliveryWifiSystem15RequestDataBodyEjij
 //
 // Lane: assembly, arity. The pinned symbol declares no parameters while the body keeps
 // r1 and r2 in r5/r6 and stores r5 at +0x20, and the probe calls go through the
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem8vfunc_10Ev()
+__asm void _ZN6NetLib8Delivery18DeliveryWifiSystem15RequestDataBodyEjij()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet24boss11BossManagerEE11GetInstanceEv
     IMPORT func_0041bd58

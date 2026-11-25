@@ -5,7 +5,7 @@
 // the primary object when the cursor state is 1 or 2 and the caller reports
 // command 7.
 //
-// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc2_4Ev
+// Image symbol: _ZN3App8PokeList12PokeListDraw8vfunc2_4Ei
 //
 // Lane: asm. `this` is the +0x80 subobject (retail subtracts 128), and the pin
 // declares no parameter although the body compares r1 against 7.
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN3App8PokeList12PokeListDraw8vfunc2_4Ev()
+__asm void _ZN3App8PokeList12PokeListDraw8vfunc2_4Ei()
 {
     push {r4, r5, r6, lr}
     sub r4, r0, #128

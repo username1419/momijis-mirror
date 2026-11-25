@@ -5,7 +5,7 @@
 // controller at +0x20 and advances it by the step held in s0. Retail returns the
 // address of that stack frame in r0.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEv
+// Image symbol: _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEjjf
 //
 // Lane: asm. The pinned symbol spells no parameters while the body reads r1 and
 // r2 and the float argument in s0, and the tail is the `mov r0, r0` interworking
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEv()
+__asm void _ZN7poke_3d5model9BaseModel21SetAnimationStepFrameEjjf()
 {
     IMPORT func_00424ed0
     IMPORT func_004255a0

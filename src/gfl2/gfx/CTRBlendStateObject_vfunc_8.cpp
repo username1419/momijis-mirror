@@ -2,7 +2,7 @@
 // span, 0x003513bc..0x003513d0). Stores the two blend-operation bytes the call
 // passes in r1/r2 at +0x1c/+0x1d, then clears dwStateIsDefault at +0x54.
 //
-// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_8Ev
+// Image symbol: _ZN4gfl23gfx3ctr19CTRBlendStateObject24SetBlendEquationSeparateEhh
 //
 // Lane: asm. Two arguments arrive in r1/r2 while the pin spells none, and the
 // slot is not declared in CTRBlendStateObject.h; a C++ member would mangle
@@ -17,7 +17,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject7vfunc_8Ev()
+__asm void _ZN4gfl23gfx3ctr19CTRBlendStateObject24SetBlendEquationSeparateEhh()
 {
     strb r1, [r0, #28]
     mov r1, #0

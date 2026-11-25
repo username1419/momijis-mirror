@@ -4,7 +4,7 @@
 // Records the flag the demo fade reads as "visible" in the byte at +0x1c; vfunc_9 returns the
 // same byte.
 //
-// Image symbol: _ZN6AppLib4Fade8DemoFade7vfunc_8Ev
+// Image symbol: _ZN6AppLib4Fade8DemoFade9SetPausedEb
 //
 // C++ equivalent:
 //   void DemoFade::vfunc_8(bool bVisible)
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN6AppLib4Fade8DemoFade7vfunc_8Ev()
+__asm void _ZN6AppLib4Fade8DemoFade9SetPausedEb()
 {
     strb     r1, [r0, #28]
     bx       lr

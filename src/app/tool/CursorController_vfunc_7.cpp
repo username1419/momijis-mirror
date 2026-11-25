@@ -5,7 +5,7 @@
 // caller asks for the end (nonzero parameter), otherwise back to the first entry
 // only if the cursor is not already there. Every move plays SE 0x00050005.
 //
-// Image symbol: _ZN3app4tool16CursorController7vfunc_7Eji
+// Image symbol: _ZN3app4tool16CursorController12MovePreviousEji
 //
 // Lane: asm. Retail keeps one shared `mov r0,#0` return block that both exits
 // branch to. Written as C++ the early exit takes armcc's value numbering for the
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN3app4tool16CursorController7vfunc_7Eji()
+__asm void _ZN3app4tool16CursorController12MovePreviousEji()
 {
     IMPORT func_003bde0c
     IMPORT func_002fa28c

@@ -11,7 +11,7 @@
 // at row +0x249: the two differ in which word of the pair table at 0x005c8944
 // they start from and in whether the last call commits.
 //
-// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_2Ev
+// Image symbol: _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView18CallBack_ListWriteEPvPKvjj
 //
 // Lane: asm. The symbol is the compiler's thunk spelling (`_ZThn200_`), the body
 // re-adjusts `this` with `sub r4, r0, #0xc8` and reads the fifth argument from
@@ -54,7 +54,7 @@
 
 extern "C"
 {
-__asm void _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_2Ev()
+__asm void _ZThn200_N9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView18CallBack_ListWriteEPvPKvjj()
 {
     IMPORT func_0046c5a8
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta26JoinFestaAttractionManagerEE11GetInstanceEv

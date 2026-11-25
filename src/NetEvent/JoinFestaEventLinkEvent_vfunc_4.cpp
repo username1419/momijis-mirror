@@ -149,7 +149,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent23JoinFestaEventLinkEvent7vfunc_4Ev()
+__asm void _ZN8NetEvent23JoinFestaEventLinkEvent6UpdateEPv()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_002de0cc

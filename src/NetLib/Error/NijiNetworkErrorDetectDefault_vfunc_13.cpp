@@ -5,7 +5,7 @@
 //   { m_err.SetResult(1); m_pManager->SetNetworkError(&m_err); }
 extern "C"
 {
-__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault8vfunc_13Ev()
+__asm void _ZN6NetLib5Error29NijiNetworkErrorDetectDefault13ReportResult1Ev()
 {
     IMPORT func_003f0bf0
     IMPORT func_003f1398

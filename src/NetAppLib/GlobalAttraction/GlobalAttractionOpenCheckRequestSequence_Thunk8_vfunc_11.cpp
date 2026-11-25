@@ -6,7 +6,7 @@
 // unadjusted r0, so it clears the pointer at +0x24 of the primary object, the
 // BOSS immediate-task body that vfunc_10 retires.
 //
-// Image symbol: _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence8vfunc_11Ev
+// Image symbol: _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence13ClearListenerEv
 //
 // Lane: asm. The symbol is the compiler's thunk spelling (`_ZThn8_`), and retail
 // keeps `this` adjusted, so the store lands 8 bytes further into the primary
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence8vfunc_11Ev()
+__asm void _ZThn8_N9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence13ClearListenerEv()
 {
     mov r1, #0
     str r1, [r0, #0x1c]

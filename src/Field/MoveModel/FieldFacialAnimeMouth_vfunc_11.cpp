@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth8vfunc_11Ev()
+__asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth10SetTalkingEi()
 {
     IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
     push {r4, r5, r6, lr}

@@ -1,7 +1,7 @@
 // slot 0: build and register the Pokémon model renderer.
 extern "C"
 {
-__asm void _ZN3app4util30app_rendering_manager_internal24PokeModelRendererBuilder7vfunc_0Ev()
+__asm void _ZN3app4util30app_rendering_manager_internal24PokeModelRendererBuilder5BuildEv()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     push {r4, r5, r6, lr}

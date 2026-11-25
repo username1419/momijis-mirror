@@ -5,7 +5,7 @@
 // call lands on the primary object, then falls through into the real vfunc_2 at
 // 0x004b2190 instead of branching to it.
 //
-// Image symbol: _ZThn8_N4gfl215renderingengine8renderer23CombinerCtrShaderDriver7vfunc_2Ev
+// Image symbol: _ZThn8_N4gfl215renderingengine8renderer23CombinerCtrShaderDriver4DrawEPvS3_
 //
 // Lane: asm. The second word is the `mov r0, r0` barrier armlink left where the tail
 // branch to 0x004b2190 was relaxed, so the thunk falls through into the next
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn8_N4gfl215renderingengine8renderer23CombinerCtrShaderDriver7vfunc_2Ev()
+__asm void _ZThn8_N4gfl215renderingengine8renderer23CombinerCtrShaderDriver4DrawEPvS3_()
 {
     sub r0, r0, #8
     mov r0, r0

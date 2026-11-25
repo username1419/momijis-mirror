@@ -5,7 +5,7 @@
 // "gfbtex", the same six characters GfBinaryTexData writes, and the copy stops at
 // the NUL or after eight bytes; the tag is cleared before the copy.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7vfunc_6Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData9GetOwnTagEv
 //
 // Lane: asm. No header in the tree declares GfBinaryShdData, and the body clears the
 // tag three times over (`stm r0, {r1, r3}` followed by a second `str r1, [r0]` and
@@ -24,7 +24,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7vfunc_6Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData9GetOwnTagEv()
 {
     mov r1, #0
     mov r3, r1

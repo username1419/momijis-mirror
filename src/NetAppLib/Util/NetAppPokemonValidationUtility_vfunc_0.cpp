@@ -4,7 +4,7 @@
 // Retail span 0x00479670 (128 bytes).
 extern "C"
 {
-__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtility7vfunc_0Ev()
+__asm void _ZN9NetAppLib4Util30NetAppPokemonValidationUtility9SetResultEPjjPvj()
 {
     IMPORT __aeabi_memcpy
     push {r4, r5, r6, lr}

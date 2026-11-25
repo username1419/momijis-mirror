@@ -1,4 +1,4 @@
-// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData::vfunc_2 @
+// gfl2::renderingengine::scenegraph::resource::GfBinaryEnvData::GetDataCount @
 // 0x00334ee8 (48-byte retail span, 0x00334ee8..0x00334f18).
 //
 // Vtable slot 2 (+0x08), the container's entry count. An environment blob has no
@@ -7,7 +7,7 @@
 // per entry of each table. A container that never got a blob answers 0 without
 // reading them. vfunc_3 resolves an id against those same three counts.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_2Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData12GetDataCountEv
 //
 // Lane: asm. The count is exact in C++ (48 bytes, `cmp pData,#0` then the three
 // `ldrh`), but armcc keeps the running total in r0 and the last count in r1 where
@@ -17,7 +17,7 @@
 // counts all lose that one register choice.
 //
 // C++ equivalent:
-//   u32 GfBinaryEnvData::vfunc_2()
+//   u32 GfBinaryEnvData::GetDataCount()
 //   {
 //       u32 count = 0;
 //       if (pData != NULL)          // blob at +0x4
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData7vfunc_2Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryEnvData12GetDataCountEv()
 {
     ldr r1, [r0, #4]
     cmp r1, #0

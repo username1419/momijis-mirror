@@ -5,7 +5,7 @@
 // cursor to that entry. The list at +0x118 holds the pane ids and +0x11c their
 // count; the move is a tail call into the cursor controller.
 //
-// Image symbol: _ZN9NetAppLib2UI16NetAppCursorView29OnLayoutPaneTouchTriggerEventEv
+// Image symbol: _ZN9NetAppLib2UI16NetAppCursorView29OnLayoutPaneTouchTriggerEventEj
 //
 // Lane: asm. The body is straight-line C++ (a do/while over the pane-id array
 // with a tail call, see notes/asm_to_cpp.md "Register-allocation mismatches"),
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib2UI16NetAppCursorView29OnLayoutPaneTouchTriggerEventEv()
+__asm void _ZN9NetAppLib2UI16NetAppCursorView29OnLayoutPaneTouchTriggerEventEj()
 {
     IMPORT func_002fa28c
     push {r4, r5}

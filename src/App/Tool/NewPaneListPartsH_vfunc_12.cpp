@@ -4,7 +4,7 @@
 // object at +0x4, flagging each moved item's +0x44 byte and reporting the result
 // to the widget at +0x8 through its first virtual.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH8vfunc_12Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH15AttachItemPanesEi
 //
 // Lane: asm-regalloc. The body is VFP arithmetic: two extraced s16 sizes are
 // converted and fused into `vmla.f32` chains whose registers (s0..s5, with
@@ -29,7 +29,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH8vfunc_12Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH15AttachItemPanesEi()
 {
     IMPORT func_002d6d0c
     push {r4, r5, r6, lr}

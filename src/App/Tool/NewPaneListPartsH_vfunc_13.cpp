@@ -7,7 +7,7 @@
 // other entry's position at pane+0x1c and sets bit 0x10 of the pane flag byte at +0x44. The
 // entry at the stepped index receives the delta twice.
 //
-// Image symbol: _ZN3App4Tool17NewPaneListPartsH8vfunc_13Ev
+// Image symbol: _ZN3App4Tool17NewPaneListPartsH15RotateItemOrderEi
 //
 // C++ equivalent:
 //   void NewPaneListPartsH::vfunc_13(s32 delta)
@@ -33,7 +33,7 @@
 // return value is set, which no source form emits.
 extern "C"
 {
-__asm void _ZN3App4Tool17NewPaneListPartsH8vfunc_13Ev()
+__asm void _ZN3App4Tool17NewPaneListPartsH15RotateItemOrderEi()
 {
     IMPORT func_002d65dc
     push {r4, r5, r6, lr}

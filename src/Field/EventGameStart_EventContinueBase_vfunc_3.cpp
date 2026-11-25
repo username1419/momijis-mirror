@@ -7,7 +7,7 @@
 // +0x3b38/+0x15d8/+0x69a10/+0x4f330 sub-objects) and hands +0x3b38 on to
 // func_004597a8, the next function in the image.
 //
-// Image symbol: _ZN5Field14EventGameStart17EventContinueBase7vfunc_3Ev
+// Image symbol: _ZN5Field14EventGameStart17EventContinueBase5StartEPv
 //
 // Lane: asm. The pin spells `Ev` while retail reads the event argument from r1,
 // which the C-linkage spelling reaches; with it the head, the slot-0x20 dispatch,
@@ -22,7 +22,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field14EventGameStart17EventContinueBase7vfunc_3Ev()
+__asm void _ZN5Field14EventGameStart17EventContinueBase5StartEPv()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta28JoinFestaPersonalDataManagerEE11GetInstanceEv

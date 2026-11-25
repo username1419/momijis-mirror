@@ -2,19 +2,18 @@
 // Beacon-validity callback: passes the payload pointer on to the BOSS status query with the
 // 200-byte length and reports whether bit 31 of the answer (the failure bit) is clear.
 //
-// Image symbol: _ZN7gflnet28wireless20WirelessBeaconSender7vfunc_2Ev
+// Image symbol: _ZN7gflnet28wireless20WirelessBeaconSender7vfunc_2EPv
 //
-// Lane: asm. The pin spells the slot with no parameters (`...vfunc_2Ev`), but retail moves r1
-// into r0 before the call, so the body really takes a parameter; a C++ definition
-// `bool vfunc_2(void* pData)` mangles with that parameter and no longer binds to the pin. The
-// class header also has no vfunc_2 slot to define.
+// Lane: asm. Retail moves r1 into r0 before the call, so the pin now carries that parameter
+// (`...vfunc_2EPv`, bool vfunc_2(void* pData)); the class header still has no vfunc_2 slot to
+// define it in.
 //
 // C++ equivalent:
 //   bool WirelessBeaconSender::vfunc_2(void* pData)
 //   { return (func_00261b78(pData, 200) & 0x80000000) == 0; }
 extern "C"
 {
-__asm void _ZN7gflnet28wireless20WirelessBeaconSender7vfunc_2Ev()
+__asm void _ZN7gflnet28wireless20WirelessBeaconSender7vfunc_2EPv()
 {
     IMPORT func_00261b78
     mov r0, r1

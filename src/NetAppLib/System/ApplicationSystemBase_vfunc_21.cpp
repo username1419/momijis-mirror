@@ -4,7 +4,7 @@
 // Vtable slot +0x54: a query that always answers 1, so the slot is the
 // application's unconditional "this base is what you asked for" reply.
 //
-// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase8vfunc_21Ev
+// Image symbol: _ZN9NetAppLib6System21ApplicationSystemBase6CanEndEv
 //
 // Lane: asm. include/ carries no ApplicationSystemBase header, so there is no
 // declaration to attach the body to; the return value also has to be read out of
@@ -15,7 +15,7 @@
 //   s32 vfunc_21() { return 1; }   // vtable slot +0x54
 extern "C"
 {
-__asm void _ZN9NetAppLib6System21ApplicationSystemBase8vfunc_21Ev()
+__asm void _ZN9NetAppLib6System21ApplicationSystemBase6CanEndEv()
 {
     mov r0, #1
     bx lr

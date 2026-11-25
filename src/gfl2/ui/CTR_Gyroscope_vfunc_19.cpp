@@ -4,7 +4,7 @@
 // Clears the byte flag at +0x854 of the gyroscope source record the implementer
 // holds at +0x04, the per-frame reset that pairs with vfunc_18 reading it.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope8vfunc_19Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope13DisableDetectEv
 //
 // Embedded asm: retail keeps a `mov r0,r0` interworking barrier between the
 // source load and the zero store, and zeroes through r1 while the object pointer
@@ -15,7 +15,7 @@
 //   void CTR_Gyroscope::vfunc_19() { this->pSource->bUnk854 = 0; }
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope8vfunc_19Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope13DisableDetectEv()
 {
     ldr r0, [r0, #4]
     mov r0, r0

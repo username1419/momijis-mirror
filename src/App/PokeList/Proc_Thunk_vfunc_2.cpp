@@ -12,7 +12,7 @@
 // Retail span 0x004ceca4..0x004cece0 (60 bytes, 4 of them the vptr literal).
 extern "C"
 {
-__asm void _ZThn4_N3App8PokeList4Proc7vfunc_2Ev()
+__asm void _ZThn4_N3App8PokeList4ProcD0Ev()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     IMPORT _ZdlPv

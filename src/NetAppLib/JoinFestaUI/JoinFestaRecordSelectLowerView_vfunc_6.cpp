@@ -7,7 +7,7 @@
 // +0xd8, runs JoinFestaPlayerListLowerViewBase's complete destructor, and finally
 // frees the object itself.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_6Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerViewD0Ev
 //
 // Lane: asm. Retail stores fixed vptr literals (0x0064d920, +0x7c, +0xa0, +0xb8)
 // rather than `_ZTV<JoinFestaRecordSelectLowerView> + 8`, which has no scatter
@@ -32,7 +32,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView7vfunc_6Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerViewD0Ev()
 {
     IMPORT func_002ee5a8
     IMPORT func_002f2c60

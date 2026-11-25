@@ -8,7 +8,7 @@
 // Retail span 0x003600dc..0x00360114 (56 bytes).
 extern "C"
 {
-__asm void _ZN4gfl24heap10CTRExpHeap8vfunc_11Ev()
+__asm void _ZN4gfl24heap10CTRExpHeap21GetMaxAllocatableSizeEv()
 {
     IMPORT func_00176b10
     IMPORT _ZN2nn2os15CriticalSection5EnterEv

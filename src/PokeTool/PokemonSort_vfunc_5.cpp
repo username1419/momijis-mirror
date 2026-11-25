@@ -7,7 +7,7 @@
 // brackets the slot +0x10 redraw between func_00440018 and a tail call to
 // func_00440450, both handed the two words of rod_005cf58c.
 //
-// Image symbol: _ZN8PokeTool11PokemonSort7vfunc_5Ev
+// Image symbol: _ZN8PokeTool11PokemonSort19FilterUpToLastOwnedEv
 //
 // Lane: asm. The body needs members PokemonSort.h does not declare (+0x8, +0xc,
 // +0x10b8), the global rod_005cf58c is read through a literal-pool word, and the
@@ -25,7 +25,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8PokeTool11PokemonSort7vfunc_5Ev()
+__asm void _ZN8PokeTool11PokemonSort19FilterUpToLastOwnedEv()
 {
     IMPORT func_00440018
     IMPORT func_00440450

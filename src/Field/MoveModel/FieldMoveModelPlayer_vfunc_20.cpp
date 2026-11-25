@@ -10,7 +10,7 @@
 // when +0xd8 and +0xe0 are clear and +0x460 is set the function ends in a tail
 // call with argument 0.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_20Ev
+// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer15UpdateAnimationEv
 //
 // Lane: asm. The frame test is a `vcmpe`/`vmrs`/`vneglt` sequence followed by an
 // integer `cmp` of the difference against the 1e-6f pool word, and the new frame
@@ -32,9 +32,9 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_20Ev()
+__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer15UpdateAnimationEv()
 {
-    IMPORT _ZN5Field9MoveModel14FieldMoveModel8vfunc_20Ev
+    IMPORT _ZN5Field9MoveModel14FieldMoveModel15UpdateAnimationEv
     IMPORT func_004c1e08
     IMPORT func_004c1c20
     IMPORT func_004ba088
@@ -42,7 +42,7 @@ __asm void _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_20Ev()
     push {r4, lr}
     mov r4, r0
     vpush {d8-d9}
-    bl _ZN5Field9MoveModel14FieldMoveModel8vfunc_20Ev
+    bl _ZN5Field9MoveModel14FieldMoveModel15UpdateAnimationEv
     add r2, r4, #0x12c
     ldr r0, [r4, #0xf8]
     mov r1, #0

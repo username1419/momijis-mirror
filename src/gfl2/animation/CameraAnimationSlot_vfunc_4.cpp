@@ -4,7 +4,7 @@
 // Vtable slot 0x10. It releases the camera animation record array at +0x34 with
 // operator delete[] and clears the field; with no array present it only returns.
 //
-// Image symbol: _ZN4gfl29animation19CameraAnimationSlot7vfunc_4Ev
+// Image symbol: _ZN4gfl29animation19CameraAnimationSlot15ReleaseWorkDataEv
 //
 // Lane: asm. gfl2::animation::CameraAnimationSlot has no header in this tree
 // (only AnimationSlotBase is declared), so +0x34 has no field name and the slot
@@ -21,7 +21,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl29animation19CameraAnimationSlot7vfunc_4Ev()
+__asm void _ZN4gfl29animation19CameraAnimationSlot15ReleaseWorkDataEv()
 {
     IMPORT _ZdaPv
     push {r4, lr}

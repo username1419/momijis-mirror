@@ -4,7 +4,7 @@
 // Stores the caller's word into the descriptor word at +0x14, the same slot
 // vfunc_2 resets to 0 when the descriptor is rebuilt.
 //
-// Image symbol: _ZN4gfl23gfx16BlendStateObject7vfunc_6Ev
+// Image symbol: _ZN4gfl23gfx16BlendStateObject18SetAlphaTestEnableEj
 //
 // Lane: asm. The pinned symbol spells no parameters (`7vfunc_6Ev`), so the C++
 // declaration that keeps the mangled name is `void vfunc_6()`, which cannot
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx16BlendStateObject7vfunc_6Ev()
+__asm void _ZN4gfl23gfx16BlendStateObject18SetAlphaTestEnableEj()
 {
     str r1, [r0, #20]
     bx lr

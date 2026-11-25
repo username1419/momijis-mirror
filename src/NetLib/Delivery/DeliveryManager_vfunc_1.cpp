@@ -10,7 +10,7 @@
 
 extern "C"
 {
-__asm void _ZN6NetLib8Delivery15DeliveryManager7vfunc_1Ev()
+__asm void _ZN6NetLib8Delivery15DeliveryManager14GetSerialIdMaxEv()
 {
     ldr r0, [r0, #136]
     cmp r0, #0

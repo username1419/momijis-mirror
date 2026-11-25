@@ -7,7 +7,7 @@
 // by falling through into BaseModel::vfunc_24 at 0x004c2230, which reports the
 // state of the model kept at +0x20.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8vfunc_24Ev
+// Image symbol: _ZN7poke_3d5model12DressUpModel16IsUpdateEnabledBEv
 //
 // Lane: asm. The no-child tail is not a return: after the 14-iteration scan the
 // body pops into `lr` and runs the `mov r0, r0` barrier, so execution continues
@@ -31,7 +31,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model12DressUpModel8vfunc_24Ev()
+__asm void _ZN7poke_3d5model12DressUpModel16IsUpdateEnabledBEv()
 {
     IMPORT func_004c239c
     push {r4, r5, r6, lr}

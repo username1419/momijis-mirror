@@ -2,7 +2,7 @@
 // float operand.
 extern "C"
 {
-__asm void _ZN7poke_3d5model10CharaModel8vfunc_29Ev()
+__asm void _ZN7poke_3d5model10CharaModel25SetMaterialAnimationFrameEij()
 {
     mov	r3, r1
     vmov	s0, r3

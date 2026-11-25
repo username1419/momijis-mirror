@@ -8,17 +8,17 @@
 // +0x14). The block and the effect go to 0x00366770, every entry of the list at
 // +0x08 is emitted through 0x00366858, and 0x00365ef0 closes the pass.
 //
-// Image symbol: _ZN4gfl26Effect16EffectRenderPath7vfunc_3Ev
+// Image symbol: _ZN4gfl26Effect16EffectRenderPath7ExecuteEPNS_15renderingengine8renderer17RenderingPipeLine11DrawContextE
 //
 // Lane: asm. The matrix algebra keeps the projection terms live in VFP registers
 // s0..s29 across three __aeabi_vec_ctor_nocookie_nodtor calls whose element
 // tables are the literals at 0x00361914, and the tail call is closed by a
-// `mov r0,r0` barrier; no source form reproduces that schedule. The pin also
-// spells no parameters while the body reads the draw context from r1, so the
-// symbol would need a re-pin for a C++ definition (recorded as repin-needed).
+// `mov r0,r0` barrier; no source form reproduces that schedule. The parameter is
+// the caller's draw context, read from r1, so the slot is pinned as
+// Execute(gfl2::renderingengine::renderer::RenderingPipeLine::DrawContext*).
 //
 // C++ equivalent:
-//   void EffectRenderPath::vfunc_3(const DrawContext& context)
+//   void EffectRenderPath::Execute(DrawContext* pContext)
 //   {
 //       if (m_pResource08 == NULL || m_pEffect04 == NULL)
 //           return;
@@ -35,7 +35,7 @@
 
 extern "C"
 {
-__asm void _ZN4gfl26Effect16EffectRenderPath7vfunc_3Ev()
+__asm void _ZN4gfl26Effect16EffectRenderPath7ExecuteEPNS_15renderingengine8renderer17RenderingPipeLine11DrawContextE()
 {
     IMPORT __aeabi_vec_ctor_nocookie_nodtor
     IMPORT func_00366464

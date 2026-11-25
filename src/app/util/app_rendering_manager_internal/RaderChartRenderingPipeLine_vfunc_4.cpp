@@ -5,7 +5,7 @@
 // value it just wrote is not 1, so the first call reports 0 and every later call
 // reports 1.
 //
-// Image symbol: _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7vfunc_4Ev
+// Image symbol: _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine6IsBusyEv
 //
 // Lane: asm. The class has no header in this tree (include/AppRenderingPipeLine.h
 // declares AppRenderingPipeLine only), so +0x84 has no field name and the slot
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7vfunc_4Ev()
+__asm void _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine6IsBusyEv()
 {
     ldr r1, [r0, #132]
     add r1, r1, #1

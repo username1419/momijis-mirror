@@ -7,7 +7,7 @@
 // closed adapter (+0x65 clear) returns false immediately; otherwise the slot
 // returns true.
 //
-// Image symbol: _ZN7gflnet23dev9IrAdapter7vfunc_9Ev
+// Image symbol: _ZN7gflnet23dev9IrAdapter11WaitReceiveEv
 //
 // Embedded asm: the wait is the bare `svc 0x24` (svcWaitSynchronization) inline in
 // the body, followed by the hand-scheduled result test `cmp r0, r4, lsl #22`;
@@ -19,7 +19,7 @@
 // 4 into a panic; return true.
 extern "C"
 {
-__asm void _ZN7gflnet23dev9IrAdapter7vfunc_9Ev()
+__asm void _ZN7gflnet23dev9IrAdapter11WaitReceiveEv()
 {
     IMPORT _ZN2nn2os3CTR6detail19HandleInternalErrorENS_6ResultE
     IMPORT func_00170dc8

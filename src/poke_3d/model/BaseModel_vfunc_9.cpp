@@ -5,7 +5,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel7vfunc_9Ev()
+__asm void _ZN7poke_3d5model9BaseModel35ChangeAnimationSmoothByResourceNodeEPvjS2_jj()
 {
     IMPORT func_004254a8
     IMPORT func_004255a0

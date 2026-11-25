@@ -7,7 +7,7 @@
 // Retail span 0x004b3920..0x004b3934 (20 bytes).
 extern "C"
 {
-__asm void _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_6Ev()
+__asm void _ZN4gfl22fs4ver615ArcFileAccessor14GetMaxDataSizeEv()
 {
     add r0, r0, #4
     push {r4, lr}

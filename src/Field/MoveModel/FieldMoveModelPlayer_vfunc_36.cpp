@@ -3,7 +3,7 @@
 // Primary vtable slot 0x90: runs the base move-code setup and then enters the
 // model's slot 0x7c with kind 2.
 //
-// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_36Ev
+// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer14SwitchMoveCodeEv
 //
 // Lane: assembly, arity. The class header models no base class, so the inherited
 // slot 0x7c has no C++ name in this TU; the only way to spell it is a manual
@@ -21,12 +21,12 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_36Ev()
+__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer14SwitchMoveCodeEv()
 {
-    IMPORT _ZN5Field9MoveModel14FieldMoveModel8vfunc_36Ev
+    IMPORT _ZN5Field9MoveModel14FieldMoveModel14SwitchMoveCodeEj
     push {r4, lr}
     mov r4, r0
-    bl _ZN5Field9MoveModel14FieldMoveModel8vfunc_36Ev
+    bl _ZN5Field9MoveModel14FieldMoveModel14SwitchMoveCodeEj
     ldr r0, [r4]
     mov r1, #2
     ldr r2, [r0, #0x7c]

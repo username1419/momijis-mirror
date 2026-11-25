@@ -1,4 +1,4 @@
-// gfl2::math::TransLiner<float>::vfunc_2 @ 0x005a3264 (retail span
+// gfl2::math::TransLiner<float>::Set @ 0x005a3264 (retail span
 // 0x005a3264..0x005a3290, 44 bytes).
 // vtable slot +0x08 of gfl2::math::TransLiner<float> (0x00649270): loads a new
 // interpolation. The scalar at the address in r1 becomes both the `from` endpoint
@@ -6,17 +6,17 @@
 // +0x8, and the frame counter at +0x10, the frame budget at +0x14 and the
 // finished byte at +0x18 are reset.
 //
-// Image symbol: _ZN4gfl24math10TransLinerIfE7vfunc_2EPKfPKfi
+// Image symbol: _ZN4gfl24math10TransLinerIfE3SetEPKfPKfi
 //
 // Lane: asm. The pinned symbol spells both pointer parameters out as `PKf`; any
 // C++ declaration repeats one canonical type, so armcc compresses the second to
-// `S4_` and emits ...7vfunc_2EPKfS4_i (both a member of the template and an
+// `S4_` and emits ...3SetEPKfS4_i (both a member of the template and an
 // explicit `TransLiner<f32>` specialization were tried). No source form reaches
 // the pinned name, and the pin cannot be respelled because the vtable slot and the
 // scatter entry carry it.
 //
 // C++ equivalent:
-//   void TransLiner<float>::vfunc_2(const f32* pFrom, const f32* pTo, s32 frames)
+//   void TransLiner<float>::Set(const f32* pFrom, const f32* pTo, s32 frames)
 //   {
 //       m_from = *pFrom;
 //       m_current = *pFrom;
@@ -27,7 +27,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl24math10TransLinerIfE7vfunc_2EPKfPKfi()
+__asm void _ZN4gfl24math10TransLinerIfE3SetEPKfPKfi()
 {
     ldr ip, [r1]
     str ip, [r0, #4]

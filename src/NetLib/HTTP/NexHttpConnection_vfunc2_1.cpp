@@ -27,10 +27,10 @@ extern "C"
 {
 __asm void _ZN6NetLib4HTTP17NexHttpConnection8vfunc2_1Ev()
 {
-    IMPORT _ZN6NetLib4HTTP15NexHttpResponse7vfunc_0Ev
+    IMPORT _ZN6NetLib4HTTP15NexHttpResponseD1Ev
     IMPORT func_0017b9ec
     push    {r4, lr}
-    bl      _ZN6NetLib4HTTP15NexHttpResponse7vfunc_0Ev
+    bl      _ZN6NetLib4HTTP15NexHttpResponseD1Ev
     pop     {r4, lr}
     sub     r0, r0, #4
     b       func_0017b9ec

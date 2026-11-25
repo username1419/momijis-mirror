@@ -4,7 +4,7 @@
 // configured window sizes and arms the three session handles. A null heap and a
 // refused open both notify the global error handler and report failure.
 //
-// Image symbol: _ZN7gflnet23dev9IrAdapter7vfunc_2Ev
+// Image symbol: _ZN7gflnet23dev9IrAdapter10InitializeEPN4gfl24heap11CtrHeapBaseE
 //
 // Lane: asm. Three constructs in this body have no source form: the null-heap
 // check compiles to a `mov r2,#0 / mov r1,r2 / mov r0,r2` all-zero argument
@@ -38,7 +38,7 @@
 // Retail span 0x00408eec..0x00409010 (292 bytes, incl. the literal-pool word).
 extern "C"
 {
-__asm void _ZN7gflnet23dev9IrAdapter7vfunc_2Ev()
+__asm void _ZN7gflnet23dev9IrAdapter10InitializeEPN4gfl24heap11CtrHeapBaseE()
 {
     IMPORT _ZN4gfl25debug13GFLassertStopEPKcjS2_
     IMPORT _ZN4gfl24heap28GflHeapAllocMemoryBlockAlignEPNS0_11CtrHeapBaseEii

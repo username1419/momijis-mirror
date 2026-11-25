@@ -6,7 +6,7 @@
 // process manager requests. The wrapper is cached at +0x30 and the process is
 // published at 0x0066ed24 so the next slots can read it back.
 //
-// Image symbol: _ZN7gflnet23p2p4proc9P2pMainIr7vfunc_2Ev
+// Image symbol: _ZN7gflnet23p2p4proc9P2pMainIr10InitializeEPN4gfl24proc7ManagerE
 //
 // Lane: register allocation. The C++ body with the same operations
 // (m_criticalSection.Initialize(), ::operator new(sizeof(IrThread), pHeap) plus
@@ -18,7 +18,7 @@
 // the member does not change the colouring.
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc9P2pMainIr7vfunc_2Ev()
+__asm void _ZN7gflnet23p2p4proc9P2pMainIr10InitializeEPN4gfl24proc7ManagerE()
 {
     IMPORT _ZN2nn2os15CriticalSection10InitializeEv
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

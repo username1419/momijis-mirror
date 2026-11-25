@@ -3,14 +3,14 @@
 // object's fifth vtable slot together with the 0x28 buffer length. When the
 // window is not initialized yet the assert arm zeroes r0..r3 first.
 //
-// Image symbol: _ZN4gfl23str6StrWin7vfunc_3Ev
+// Image symbol: _ZN4gfl23str6StrWin16AddTextBoxObjectEPN2nw3lyt7TextBoxE
 //
 // Lane: the compiled-out assert arm ends in armcc's `mov r0, r0` interworking
 // barrier before the fall-through into the tail call, a shape no source form
 // produces (notes/asm_to_cpp.md, "`mov r0, r0` / fall-through bodies").
 extern "C"
 {
-__asm void _ZN4gfl23str6StrWin7vfunc_3Ev()
+__asm void _ZN4gfl23str6StrWin16AddTextBoxObjectEPN2nw3lyt7TextBoxE()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

@@ -5,7 +5,7 @@
 // save data and the async write is awaited. States 2 and 3 finish the sequence through the
 // object at +0x1c.
 //
-// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_2Ev
+// Image symbol: _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence6UpdateEv
 //
 // Embedded asm: the two `cmp`/`nop`/`beq` triples are compiled-out assertion sites, which no
 // source form reproduces.
@@ -14,7 +14,7 @@ extern "C"
 {
 // C++ shape: count the frame delay, start the request, then copy each 0x2bc0-byte record
 // into the save data and wait for the write. Returns true once the sequence is finished.
-__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence7vfunc_2Ev()
+__asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequence6UpdateEv()
 {
     IMPORT func_003daf20
     IMPORT func_0015dfb4

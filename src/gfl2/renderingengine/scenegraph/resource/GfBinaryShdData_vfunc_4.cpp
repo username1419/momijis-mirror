@@ -5,7 +5,7 @@
 // at +0x4, stepping over each record by its own +0x8 length word. An index at or
 // past the record count at +0xc returns 0.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7vfunc_4Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData11GetDataSizeEj
 //
 // Embedded asm: the class has no header in this tree (only ResourceManager.h and
 // AnimationResourceNodeFactory.h sit beside it) and its vtable lives in the raw
@@ -14,7 +14,7 @@
 // C++: u32 vfunc_4(u32 index) const;  // the record walk above, 0 when out of range
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7vfunc_4Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData11GetDataSizeEj()
 {
     ldr r2, [r0, #12]
     cmp r2, r1

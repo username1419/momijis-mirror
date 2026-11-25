@@ -5,7 +5,7 @@
 // layout resource (*(this+0xa0)+0x2c) to the shared submitter on the owner at
 // +0x60 with the caller's argument and resource id 0x80.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGUpperView8vfunc_14Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGUpperView4DrawEi
 //
 // Lane: asm. Register allocation. Retail stages the two stack arguments with
 // `mov r2,#0x80` / `mov r3,#0` / `strd r2,[sp]` and moves the caller's argument
@@ -18,7 +18,7 @@
 //   func_00318c54(owner, *(void**)(*(u8**)(this + 0xa0) + 0x2c), pParam, 0, 0x80, 0);
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGUpperView8vfunc_14Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaPlayerListBGUpperView4DrawEi()
 {
     IMPORT func_00318c54
     push {r4, r5, lr}

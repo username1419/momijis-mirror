@@ -6,7 +6,7 @@
 // rebuilds the backend object and pushes it through the command buffer, then sets
 // the dirty bit at +0x70 of the cached object.
 //
-// Image symbol: _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject8vfunc_13Ev
+// Image symbol: _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject5ApplyEv
 //
 // Lane: asm, register allocation. The descriptor build reads three fixed-literal
 // pool words (0x0066ed30, and the two byte tables 0x005e59d9 / 0x005e59e1 reached
@@ -24,7 +24,7 @@
 //   ... second pass through AlignCommandBuffer16 and func_0016f1f4 ...
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject8vfunc_13Ev()
+__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject5ApplyEv()
 {
     IMPORT __aeabi_memcpy4
     IMPORT func_0016edf8

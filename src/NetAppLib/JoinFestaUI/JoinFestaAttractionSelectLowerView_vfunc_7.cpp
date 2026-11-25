@@ -5,7 +5,7 @@
 // pane list reached through the view at +0xf0, when that view and its list both
 // exist.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_7Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView17OnSetInputEnabledEb
 //
 // Lane: asm. The flag arrives in r1 (`strb r1, [r0, #0xfc]`) while the pinned
 // symbol mangles no parameters, so the C++ declaration cannot keep the name.
@@ -22,7 +22,7 @@
 //     }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView7vfunc_7Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI34JoinFestaAttractionSelectLowerView17OnSetInputEnabledEb()
 {
     IMPORT func_0030a0c8
     push {r4, lr}

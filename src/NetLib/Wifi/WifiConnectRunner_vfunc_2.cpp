@@ -7,7 +7,7 @@
 // clears the flag at +0x3c/+0x1b8, sets the state word at +0x34 to -1 and frees
 // the object.
 //
-// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunner7vfunc_2Ev
+// Image symbol: _ZN6NetLib4Wifi17WifiConnectRunnerD0Ev
 //
 // Embedded asm: the three vptr stores are fixed literals of the raw data tail and
 // C++ would reference _ZTV<WifiConnectRunner>, which has no scatter region; a
@@ -16,7 +16,7 @@
 extern "C"
 {
 // C++ shape: destructor body, then `operator delete(this)`.
-__asm void _ZN6NetLib4Wifi17WifiConnectRunner7vfunc_2Ev()
+__asm void _ZN6NetLib4Wifi17WifiConnectRunnerD0Ev()
 {
     IMPORT func_0041dfdc
     IMPORT func_0041eb30

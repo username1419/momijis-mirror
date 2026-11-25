@@ -4,7 +4,7 @@
 // then re-points the embedded model viewer at +0x4c and passes NULL into the
 // in-frame setter.
 //
-// Image symbol: _ZN3app4tool22PokeSimpleModelInFrame7vfunc_2Ev
+// Image symbol: _ZN3app4tool22PokeSimpleModelInFrame6FinishEv
 //
 // Lane: asm. The body has no return: it ends in `mov r0, r0` and falls through
 // into the function at 0x003fa340, so the retail span is closed by the next
@@ -16,7 +16,7 @@
 //   CModelViewerInFrame::SetAndInitModel(&this->modelViewer, NULL);   // falls through
 extern "C"
 {
-__asm void _ZN3app4tool22PokeSimpleModelInFrame7vfunc_2Ev()
+__asm void _ZN3app4tool22PokeSimpleModelInFrame6FinishEv()
 {
     IMPORT _ZN3app4tool15PokeSimpleModel7vfunc_2Ev
     push {r4, lr}

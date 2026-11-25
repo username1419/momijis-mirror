@@ -5,7 +5,7 @@
 // the +0x6c flag is still clear, parks the draw at state 6 through func_002e7f1c
 // and raises that flag.
 //
-// Image symbol: _ZN3App8PokeList19PokeListSimpleFrame8vfunc_10Ev
+// Image symbol: _ZN3App8PokeList19PokeListSimpleFrame11UpdateDrawsEv
 //
 // Lane: assembly. Retail carries one ARM nop (0xe320f000) at 0x002eb1e0, between
 // the result test of func_002e0d50 and the branch that skips the rest of the body;
@@ -26,7 +26,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3App8PokeList19PokeListSimpleFrame8vfunc_10Ev()
+__asm void _ZN3App8PokeList19PokeListSimpleFrame11UpdateDrawsEv()
 {
     IMPORT func_002ee27c
     IMPORT func_004a90f4

@@ -7,7 +7,7 @@
 // `tst r3, #1`), then asks func_004ab044 for accessor byte 6 and narrows the
 // answer to u8.
 //
-// Image symbol: _ZThn4292_N8PokeTool12PersonalSort8vfunc_13Ev
+// Image symbol: _ZThn4292_N8PokeTool12PersonalSort14GetType1_ThunkEj
 //
 // Lane: asm. A `_ZThn` body is emitted by armcc, never written: the
 // `sub r0, r0, #4096` / `sub r0, r0, #196` adjustor, the `tst r3, #1` /
@@ -22,7 +22,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn4292_N8PokeTool12PersonalSort8vfunc_13Ev()
+__asm void _ZThn4292_N8PokeTool12PersonalSort14GetType1_ThunkEj()
 {
     IMPORT func_004ab044
     sub r0, r0, #4096

@@ -3,7 +3,7 @@
 // address +0x1c (write-back), then clears the word at +0x54 so the back end
 // rebuilds its cached stencil state.
 //
-// Image symbol: _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject7vfunc_9Ev
+// Image symbol: _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject7vfunc_9Ej
 //
 // Lane: asm. The body consumes r1 while the pin spells no parameters, and the
 // base header's slot 9 (`vfunc_9(u32)`) would mangle `vfunc_9Ej`, so a member
@@ -19,7 +19,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject7vfunc_9Ev()
+__asm void _ZN4gfl23gfx3ctr26CTRDepthStencilStateObject7vfunc_9Ej()
 {
     str r1, [r0, #28]!
     mov r2, #0

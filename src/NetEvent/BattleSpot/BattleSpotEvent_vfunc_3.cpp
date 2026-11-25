@@ -5,7 +5,7 @@
 // own storage, initialises the block at +0x28 and records the result at +0x140, then
 // resets the state word at +0x8.
 //
-// Image symbol: _ZN8NetEvent10BattleSpot15BattleSpotEvent7vfunc_3Ev
+// Image symbol: _ZN8NetEvent10BattleSpot15BattleSpotEvent5StartEv
 //
 // Lane: assembly, register allocation. The four sub-object addresses are built as `add`
 // immediates from the base and written with one `stm ip,{r0,r1,r2,r3}` block store, and
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10BattleSpot15BattleSpotEvent7vfunc_3Ev()
+__asm void _ZN8NetEvent10BattleSpot15BattleSpotEvent5StartEv()
 {
     IMPORT func_003b9a68
     IMPORT func_0040356c

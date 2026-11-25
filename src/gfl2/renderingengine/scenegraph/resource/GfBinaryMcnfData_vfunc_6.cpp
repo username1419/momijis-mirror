@@ -9,7 +9,7 @@
 // caller always receives a zero-padded 8 bytes regardless of what the buffer
 // held before.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource16GfBinaryMcnfData7vfunc_6Ev
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8resource16GfBinaryMcnfData9GetOwnTagEv
 //
 // Lane: asm. The tag is a string literal arranged as pool words and copied by a
 // hand-written byte loop with a `bcc` bound of 8, and the argument arrives as a
@@ -21,7 +21,7 @@
 //   void GfBinaryMcnfData::vfunc_6(Tag* pOut) const { *pOut = Tag("mcnf"); }
 extern "C"
 {
-__asm void _ZN4gfl215renderingengine10scenegraph8resource16GfBinaryMcnfData7vfunc_6Ev()
+__asm void _ZN4gfl215renderingengine10scenegraph8resource16GfBinaryMcnfData9GetOwnTagEv()
 {
     mov r1, #0
     mov r3, r1

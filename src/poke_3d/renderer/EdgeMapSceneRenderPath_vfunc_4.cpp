@@ -6,7 +6,7 @@
 // calls are the inherited gfl2::renderingengine::renderer::SceneRenderPath
 // implementations, which this header does not declare.
 //
-// Image symbol: _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7vfunc_4Ev
+// Image symbol: _ZN7poke_3d8renderer22EdgeMapSceneRenderPath9DrawSceneEPv
 //
 // Lane: asm. The body answers `this` in r0 although the header declares the slot
 // `void`, and it does so with a `mov r0, r0` epilogue after the pop: the pointer
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7vfunc_4Ev()
+__asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPath9DrawSceneEPv()
 {
     IMPORT func_0033f098
     IMPORT func_0033f29c

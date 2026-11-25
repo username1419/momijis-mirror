@@ -4,7 +4,7 @@
 // model's controller, the frame and the animation bits in a stack temporary and
 // applies it, so the pose the next draw sees is the one this frame asks for.
 //
-// Image symbol: _ZN7poke_3d5model9BaseModel17SetAnimationFrameEv
+// Image symbol: _ZN7poke_3d5model9BaseModel17SetAnimationFrameEjjf
 //
 // Lane: assembly. Same shape as BaseModel::vfunc_15 (0x0042ad98): the temporary's
 // lifetime ends with retail's `mov r0, r0` interworking nop between the
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN7poke_3d5model9BaseModel17SetAnimationFrameEv()
+__asm void _ZN7poke_3d5model9BaseModel17SetAnimationFrameEjjf()
 {
     IMPORT func_00425588
     IMPORT func_004255a0

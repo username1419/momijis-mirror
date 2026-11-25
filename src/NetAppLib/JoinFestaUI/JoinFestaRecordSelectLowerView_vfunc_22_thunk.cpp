@@ -5,7 +5,7 @@
 // state argument (0, 1 or 2) and writes it into the record at +0xd0, reporting
 // whether the list was there at all.
 //
-// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_22Ev
+// Image symbol: _ZThn196_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView22OnLayoutPaneEventThunkEi
 //
 // Lane: asm. The pin is a non-virtual thunk symbol (`_ZThn196_`), which armcc
 // emits only as a vtable entry of a class that really derives from the +0xc4
@@ -16,7 +16,7 @@
 // the rest").
 extern "C"
 {
-__asm void _ZThn196_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView8vfunc_22Ev()
+__asm void _ZThn196_N9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView22OnLayoutPaneEventThunkEi()
 {
     sub r2, r0, #0xc4
     push {r4, r5, r6, lr}

@@ -6,7 +6,7 @@
 // temporary and that temporary is passed, so the callee gets a private copy
 // rather than the caller's buffer.
 //
-// Image symbol: _ZN4gfl22ui13CTR_Gyroscope7vfunc_9Ev
+// Image symbol: _ZN4gfl22ui13CTR_Gyroscope17SetRotationMatrixEPf
 //
 // Lane: asm. The nine word-by-word `ldr` / `str` moves through a 36-byte stack
 // frame are what passing a record by value looks like here, and the pinned
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN4gfl22ui13CTR_Gyroscope7vfunc_9Ev()
+__asm void _ZN4gfl22ui13CTR_Gyroscope17SetRotationMatrixEPf()
 {
     IMPORT func_001778d0
     push {lr}

@@ -5,7 +5,7 @@
 // stores its argument at +0xd8 of the sub-object and returns. The pointer is not
 // rewound, so the store lands at 216 from the thunked `this`.
 //
-// Image symbol: _ZThn32_N8NetEvent10TeamSelect15TeamSelectEvent7vfunc_9Ev
+// Image symbol: _ZThn32_N8NetEvent10TeamSelect15TeamSelectEvent24SetTargetPokemonId_ThunkEj
 //
 // C++ equivalent: NetEvent::TeamSelect::TeamSelectEvent::vfunc_9(void* v);  // this -= 32
 //
@@ -15,7 +15,7 @@
 // `Ev` while the body reads r1, and the class has no header in the tree.
 extern "C"
 {
-__asm void _ZThn32_N8NetEvent10TeamSelect15TeamSelectEvent7vfunc_9Ev()
+__asm void _ZThn32_N8NetEvent10TeamSelect15TeamSelectEvent24SetTargetPokemonId_ThunkEj()
 {
     str r1, [r0, #216]
     bx lr

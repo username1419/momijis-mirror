@@ -5,7 +5,7 @@
 // clear, or no animation object is attached at +0xd0; otherwise it asserts the
 // object's state word (+0x04) is not -1 and clears that word.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_28Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView26PaneListItemSelectListenerEj
 //
 // Lane: asm. Three constructs are out of reach: the +0x20 slot is dispatched
 // through the vtable but JoinFestaRankingLowerView.h models no layout and skips
@@ -27,7 +27,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView8vfunc_28Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI25JoinFestaRankingLowerView26PaneListItemSelectListenerEj()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

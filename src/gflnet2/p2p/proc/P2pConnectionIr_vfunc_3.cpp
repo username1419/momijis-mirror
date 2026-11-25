@@ -6,7 +6,7 @@
 // event and clears the connected flag at +0x49 of the object at +0x20. Each
 // completed state advances the step word at +0x4.
 //
-// Image symbol: _ZN7gflnet23p2p4proc15P2pConnectionIr7vfunc_3Ev
+// Image symbol: _ZN7gflnet23p2p4proc15P2pConnectionIr6UpdateEPN4gfl24proc7ManagerE
 //
 // Lane: asm. The AbstractIr singleton at 0x00690598 is called through five vtable
 // slots read as raw words (+0x8, +0x1c, +0x20, +0x38, +0x40) because the type is
@@ -66,7 +66,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc15P2pConnectionIr7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc15P2pConnectionIr6UpdateEPN4gfl24proc7ManagerE()
 {
     IMPORT func_00409010
     IMPORT func_00414b48

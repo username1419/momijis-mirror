@@ -13,7 +13,7 @@
 // Retail span 0x004cec74..0x004ceca4 (48 bytes).
 extern "C"
 {
-__asm void _ZThn4_N3App8PokeList4Proc7vfunc_5Ev()
+__asm void _ZThn4_N3App8PokeList4Proc8DrawFuncEii()
 {
     IMPORT func_003130d8
     IMPORT func_003ffffc

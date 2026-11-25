@@ -10,7 +10,7 @@
 // +0x05 byte is clear the +0x30 flag is set. The sequence then reports state 3 on
 // success and state 4 on any failure.
 //
-// Image symbol: _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence7vfunc_4Ev
+// Image symbol: _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence15DeliverDataBodyEPvjPt
 //
 // Lane: asm. The null-record arm is a `movs` plus a conditional store (`streq`)
 // that shares the following instruction, and both `func_00470a2c` and
@@ -54,7 +54,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence7vfunc_4Ev()
+__asm void _ZN9NetAppLib16GlobalAttraction40GlobalAttractionOpenCheckRequestSequence15DeliverDataBodyEPvjPt()
 {
     IMPORT func_00361534
     IMPORT func_00470a2c

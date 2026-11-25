@@ -7,7 +7,7 @@
 
 extern "C"
 {
-__asm void _ZN6AppLib4Fade8DemoFade7vfunc_1Ev()
+__asm void _ZN6AppLib4Fade8DemoFade15UpdateAnimationEv()
 {
     IMPORT func_0010fb4c
     ldrb     r1, [r0, #12]

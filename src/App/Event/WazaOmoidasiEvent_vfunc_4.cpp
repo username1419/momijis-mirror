@@ -5,7 +5,7 @@
 // hands the selection back through the callback at +0x1c before reporting
 // "handled" in the final state.
 //
-// Image symbol: _ZN3App5Event17WazaOmoidasiEvent7vfunc_4Ev
+// Image symbol: _ZN3App5Event17WazaOmoidasiEvent6UpdateEPv
 //
 // Embedded asm: the pin spells the symbol `...8vfunc_4Ev`, but retail reads r1
 // as the second argument (moved into r0 before GameManager::HasValidBaseProcess
@@ -29,7 +29,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event17WazaOmoidasiEvent7vfunc_4Ev()
+__asm void _ZN3App5Event17WazaOmoidasiEvent6UpdateEPv()
 {
     IMPORT func_00404368
     IMPORT func_0010f13c

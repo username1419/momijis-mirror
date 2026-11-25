@@ -5,7 +5,7 @@
 // 1. It marks the view as answered at +0xe6 and, when the question list at +0xd4
 // has a live question object (+0x88), asks the question helper to select it.
 //
-// Image symbol: _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_11Ev
+// Image symbol: _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView13OnRemoveChildEv
 //
 // Lane: asm. Register allocation. Retail materialises the answer index once in
 // r4 (`mov r4,#1`, then `mov r1,r4` for the tail call) and keeps this in a
@@ -23,7 +23,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView8vfunc_11Ev()
+__asm void _ZN9NetAppLib11JoinFestaUI24JoinFestaSurveyLowerView13OnRemoveChildEv()
 {
     IMPORT func_0030a0c8
     mov r1, r0

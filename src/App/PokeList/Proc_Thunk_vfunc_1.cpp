@@ -9,7 +9,7 @@
 // gfl2::heap::GflHeapFreeMemoryBlock and returns the primary object address in
 // r0.
 //
-// Image symbol: _ZThn4_N3App8PokeList4Proc7vfunc_1Ev
+// Image symbol: _ZThn4_N3App8PokeList4ProcD1Ev
 //
 // Lane: asm. The pinned spelling is a compiler-generated adjustor thunk of a
 // secondary base that Proc.h does not model (it declares the vptr at +0x0 and a
@@ -31,7 +31,7 @@
 //   }
 extern "C"
 {
-__asm void _ZThn4_N3App8PokeList4Proc7vfunc_1Ev()
+__asm void _ZThn4_N3App8PokeList4ProcD1Ev()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     push {r4, r5, r6, lr}

@@ -6,7 +6,7 @@
 // the millisecond argument by 1000000 into the 64-bit nanosecond count
 // nn::os::Thread::SleepImpl takes and tail-branches into it.
 //
-// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds7vfunc_8Ev
+// Image symbol: _ZN4gfl26thread16ThreadAdapter3ds17SleepMillisecondsEj
 //
 // Embedded asm: the pin spells the argument list `Ev`, but the duration arrives
 // in r1, so a C++ declaration takes a `s32` parameter and that changes the
@@ -18,7 +18,7 @@
 //   void vfunc_8(s32 ms) { nn::os::Thread::SleepImpl((s64)ms * 1000000); }
 extern "C"
 {
-__asm void _ZN4gfl26thread16ThreadAdapter3ds7vfunc_8Ev()
+__asm void _ZN4gfl26thread16ThreadAdapter3ds17SleepMillisecondsEj()
 {
     IMPORT _ZN2nn2os6Thread9SleepImplENS_3fnd8TimeSpanE
     ldr ip, [pc, #28]

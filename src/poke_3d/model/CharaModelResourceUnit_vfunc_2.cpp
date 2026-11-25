@@ -3,7 +3,7 @@
 // Each of the three resource nodes at +0x20/+0x24/+0x28 is deleted through its own
 // deleting slot and the field is cleared; a NULL field is skipped.
 //
-// Image symbol: _ZN7poke_3d5model22CharaModelResourceUnit7vfunc_2Ev
+// Image symbol: _ZN7poke_3d5model22CharaModelResourceUnit7ReleaseEv
 //
 // Embedded asm: three copies of the same indirect release with the NULL test folded
 // in, kept live in one register set across the whole straight-line body.
@@ -12,7 +12,7 @@
 // its deleting slot and clear the field.
 extern "C"
 {
-__asm void _ZN7poke_3d5model22CharaModelResourceUnit7vfunc_2Ev()
+__asm void _ZN7poke_3d5model22CharaModelResourceUnit7ReleaseEv()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

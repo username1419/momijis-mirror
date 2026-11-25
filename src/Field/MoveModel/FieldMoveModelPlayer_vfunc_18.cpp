@@ -7,7 +7,7 @@
 // otherwise it clears that flag. Both paths end in a call to RideOffMoveModel
 // (0x003af224).
 //
-// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_18Ev
+// Image symbol: _ZN5Field9MoveModel20FieldMoveModelPlayer14UpdateRidePoseEv
 //
 // Lane: asm. The state byte store is a masked read-modify-write that retail
 // performs on an uninitialised `ip` (`bic ip, ip, #0xff` before `orr ip, ip, lr`),
@@ -36,7 +36,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer8vfunc_18Ev()
+__asm void _ZN5Field9MoveModel20FieldMoveModelPlayer14UpdateRidePoseEv()
 {
     IMPORT func_003af224
     push {r4, lr}

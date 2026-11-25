@@ -6,7 +6,7 @@
 // either to 0x0044ab80 or, for the 0xff selector, to 0x003270e0 plus the op at
 // +0x48 of the object at +0x38. Byte +0x44 of that object is the published flag.
 //
-// Image symbol: _ZN8NetEvent3GTS8GTSEvent7vfunc_0Ev
+// Image symbol: _ZThn32_N8NetEvent3GTS8GTSEvent7vfunc_8Eiii
 //
 // Lane: asm. The pinned symbol spells no parameters while the body reads r1..r3,
 // and the entry is the +0x20 secondary subobject (it subtracts 0x20 from r0
@@ -51,7 +51,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent3GTS8GTSEvent7vfunc_0Ev()
+__asm void _ZThn32_N8NetEvent3GTS8GTSEvent7vfunc_8Eiii()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     IMPORT func_003270e0

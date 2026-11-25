@@ -6,7 +6,7 @@
 
 extern "C"
 {
-__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost8vfunc_11Ev()
+__asm void _ZN9NetAppLib8P2PTrade20P2PTradeSequenceHost20SetFlagOnPeerStep19BEv()
 {
     IMPORT func_0047ed44
     push {r4, lr}
