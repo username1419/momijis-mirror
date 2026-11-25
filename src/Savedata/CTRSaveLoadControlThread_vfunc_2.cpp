@@ -1,37 +1,35 @@
 // Savedata::CTRSaveLoadControlThread::Run @ 0x00456b9c (retail span
 // 0x00456b9c..0x00456bc0, 36 bytes).
-// Vtable slot +0x08: releases the worker thread's argument triple at +0x4/+0x8/
-// +0xc and kills the thread handle at +0x10. It runs when the controller detaches
-// the save-load worker.
+//
+// Vtable slot +0x08, the entry gfl2::thread::Thread calls on the interface
+// StartSave hands it: the request controller, the heap it was created on and the
+// request kind go to the worker body, and the thread that ran it is then killed.
 //
 // Image symbol: _ZN8Savedata24CTRSaveLoadControlThread3RunEv
 //
-// Lane: asm. Three spellings (word array, offset loads, TU-local view struct) all
-// reproduce the body from `mov r4, r0` on, but armcc bases the pair load on a
-// second register (`add r2, r0, #4` / `ldm r2, {r0, r2}`) where retail bases it on
-// r0 itself (`add r0, r0, #4` / `ldm r0, {r0, r2}`), which changes the word at
-// +0x4 of the section.
-//
-// C++ equivalent:
-//   void CTRSaveLoadControlThread::Run()
-//   {
-//       ReleaseThreadArgs(m_dw04, m_dw0c, m_dw08);
-//       gfl2::thread::Thread::Kill(m_pThread10);
-//   }
-extern "C"
+// The request kinds the worker body drives are described in
+// notes/savedata_pipeline.md; StartSave (0x004556d8) is the only writer of the
+// three arguments this slot passes on.
+
+#include <nn/types.h>
+
+#include <Savedata/CTRSaveLoadControlThread.h>
+
+// 0x00105754: the worker body. It dispatches on the request kind byte at +0x15
+// of the controller, so retail passes the controller, the heap and the kind.
+// Unported, hence the raw stub name.
+extern "C" void func_00105754(Savedata::CTRSaveLoadControl* pRequest, gfl2::heap::CtrHeapBase* pHeap, u32 nKind);
+
+// 0x00367acc: gfl2::thread::Thread::Kill, which forwards to slot +0x2c of the
+// adapter the thread owns. Thread.h declares the constructor and Start only, and
+// the image carries no symbol record for Kill, so the call uses its stub name.
+extern "C" void func_00367acc(gfl2::thread::Thread* pThread);
+
+namespace Savedata
 {
-__asm void _ZN8Savedata24CTRSaveLoadControlThread3RunEv()
+void CTRSaveLoadControlThread::Run()
 {
-    IMPORT func_00105754
-    IMPORT func_00367acc
-    push {r4, lr}
-    ldr r1, [r0, #12]
-    mov r4, r0
-    add r0, r0, #4
-    ldm r0, {r0, r2}
-    bl func_00105754
-    ldr r0, [r4, #16]
-    pop {r4, lr}
-    b func_00367acc
+    func_00105754(m_pRequest04, m_pHeap0c, m_dwKind08);
+    func_00367acc(m_pThread10);
 }
-}
+} // namespace Savedata
