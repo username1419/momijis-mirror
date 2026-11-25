@@ -1,58 +1,46 @@
-// Savedata::Sodateya::Reset @ 0x0045abe8 (100-byte retail span,
-// 0x0045abe8..0x0045ac4c).
-// Reset slot (+0x10) of the daycare save block: clears the 0x200-byte payload at
-// +8, rebuilds the block's RNG state at +0x1e4 through `Initialize` (0x003616f4)
-// and two `SaveState` (0x003618c8) calls over a 48-byte stack frame, and stores
-// the resulting four words there.
+// Savedata::Sodateya::Reset @ 0x0045abe8 (84-byte retail span,
+// 0x0045abe8..0x0045ac3c; the compiled section is zero-padded to fit the span).
+// Reset slot (+0x10) of the daycare save block: clears the 0x200-byte serialized
+// payload at +8 and then reinstalls the 0x10-byte generator state it publishes at
+// +0x1e4, so a reset block starts from a freshly seeded RNG rather than from the
+// cleared bytes.
 //
 // Image symbol: _ZN8Savedata8Sodateya5ResetEv
 //
-// Lane: asm. The 16 bytes at 0x0045ac3c that follow the `pop` are a second
-// function Ghidra never split out, the shared set-slot-flag tail
-// (`strb r1, [r0, #0x1e0]`) that Field::FieldSodateya::PokeBreed jumps into; a
-// C++ body can only fill its own 84 bytes, so both bodies stay verbatim in the
-// one pinned region.
+// The 16 bytes at 0x0045ac3c that follow the `pop` are a second block Ghidra
+// never split out, the shared set-slot-flag tail (`strb r1, [r0, #0x1e0]`) that
+// Field::FieldSodateya::PokeBreed branches into; a C++ body can only fill its own
+// 84 bytes, so it is its own raw stub now and no longer fills out this row's
+// span.
 //
-// C++ equivalent:
-//   void Sodateya::Reset()
-//   {
-//       memset(m_payload08, 0, kPayloadSize);
-//       func_003616f4(&rand);          // Initialize, on the frame's rand object
-//       func_003618c8(&state, &rand);  // SaveState, twice into the same word
-//       func_003618c8(&state, &rand);
-//       m_rngState1e4 = state;         // four words at +0x1e4
-//   }
-extern "C"
+// Lane: semantic. Retail opens the generator setup with a dead `add r0, sp, #0x14`
+// plus the interworking `mov r0, r0` barrier at 0x0045ac04 - the placeholder armcc
+// leaves for a call it removed, which no C++ spelling emits
+// (notes/asm_to_cpp.md, "What blocks the rest"; the twin port
+// src/Savedata/RandomGroup_vfunc_4.cpp is the same shape). The C++ form also puts
+// the generator at sp+0 whatever the declaration order.
+#include <string.h>
+
+#include <gfl2/math/Random.h>
+#include <Savedata/Sodateya.h>
+
+extern "C" void func_003616f4(gfl2::math::Random* pRandom); // gfl2::math::Random::Initialize
+// The image spells this `_ZN4gfl24math6Random9SaveStateEv`, i.e. no parameters,
+// but retail copies four words from the object in r1 into the block in r0, so the
+// declaration carries the two arguments retail really uses.
+extern "C" void func_003618c8(void* pDst, const void* pSrc); // gfl2::math::Random::SaveState
+
+namespace Savedata
 {
-__asm void _ZN8Savedata8Sodateya5ResetEv()
+void Sodateya::Reset()
 {
-    IMPORT __aeabi_memclr4
-    IMPORT func_003616f4
-    IMPORT func_003618c8
-    push {r4, lr}
-    mov r4, r0
-    sub sp, sp, #48
-    mov r1, #0x200
-    add r0, r0, #8
-    bl __aeabi_memclr4
-    add r0, sp, #20
-    mov r0, r0
-    add r0, sp, #20
-    bl func_003616f4
-    add r1, sp, #20
-    mov r0, sp
-    bl func_003618c8
-    add r1, sp, #20
-    mov r0, sp
-    bl func_003618c8
-    ldm sp, {r0, r1, r2, r3}
-    add r4, r4, #0x1e4
-    stm r4, {r0, r1, r2, r3}
-    add sp, sp, #48
-    pop {r4, pc}
-    add r0, r0, r1, lsl #9
-    mov r1, #1
-    strb r1, [r0, #0x1e0]
-    bx lr
+    u32 aState[4]; // the generator's four state words
+    gfl2::math::Random random;
+
+    memset(m_payload08, 0, kPayloadSize);
+    func_003616f4(&random);
+    func_003618c8(aState, &random);
+    func_003618c8(aState, &random);
+    memcpy(m_payload08 + kRngStateOffset, aState, sizeof(aState));
 }
-}
+} // namespace Savedata

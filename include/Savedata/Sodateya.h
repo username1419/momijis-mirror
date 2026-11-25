@@ -14,20 +14,26 @@
 //   +0x14 CopyPayload              0x0045ac54  copy 0x200 bytes in
 namespace Savedata
 {
-    class Sodateya
+class Sodateya
+{
+public:
+    enum
     {
-    public:
-        enum { kPayloadSize = 0x200 };
-
-        virtual ~Sodateya();     // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2(); // +0x08
-        virtual s32 GetPayloadSize();   // +0x0c
-        virtual void Reset();  // +0x10
-        virtual void CopyPayload(void* pSrc);  // +0x14
-
-        u32 m_unk04;                   // +0x04
-        u8 m_payload08[kPayloadSize];  // +0x08
+        kPayloadSize = 0x200,
+        // The generator state Reset seeds sits inside the serialized payload,
+        // at payload + 0x1dc (= +0x1e4 on the object).
+        kRngStateOffset = 0x1dc
     };
-}
+
+    virtual ~Sodateya();                  // +0x00 complete, +0x04 deleting
+    virtual void* vfunc_2();              // +0x08
+    virtual s32 GetPayloadSize();         // +0x0c
+    virtual void Reset();                 // +0x10
+    virtual void CopyPayload(void* pSrc); // +0x14
+
+    u32 m_unk04;                  // +0x04
+    u8 m_payload08[kPayloadSize]; // +0x08
+};
+} // namespace Savedata
 
 #endif // MOMIJIS_SAVEDATA_SODATEYA_H
