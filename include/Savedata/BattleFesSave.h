@@ -13,7 +13,7 @@
 //   +0x04 ~BattleFesSave                 0x0044fe60  deleting destructor
 //   +0x08 vfunc_2                        0x0044fe00  returns this + 4
 //   +0x0c GetSize                        0x0044eb04  returns 0x39c
-//   +0x10 Reset                        0x0044fc98  clears and rebuilds the parties
+//   +0x10 Init                          0x0044fc98  clears and rebuilds the parties
 //   +0x14 CopyFrom                       0x0044fe08  copies 0x39c bytes in
 namespace Savedata
 {
@@ -41,7 +41,7 @@ public:
     virtual ~BattleFesSave();                // +0x00 complete, +0x04 deleting
     virtual void* vfunc_2();                 // +0x08 payload pointer
     virtual u32 GetSize();                   // +0x0c payload size
-    virtual void Reset(void* pSrc);        // +0x10 reset to defaults
+    virtual void Init(void* pAllocator);     // +0x10 rebuild from the caller's save heap
     virtual void CopyFrom(const void* pSrc); // +0x14 copy payload in
 
     enum
@@ -51,10 +51,13 @@ public:
 
     // The 0x39c-byte save block at +0x04. The destructor clears all of it in
     // one memclr, and the two records above sit inside it at +0xec, so the
-    // block is declared as its head, those records and its tail.
+    // block is declared as its head, those records, the flags word Init
+    // rewrites and its tail.
     u8 m_payload04[0xe8];   // +0x04
     UnkEC aElem[2];         // +0xec
-    u8 m_payloadTail[0x44]; // +0x35c
+    u8 m_unk35c[4];         // +0x35c
+    u32 m_dwUnk360;         // +0x360, flags word; Init forces its bit pattern
+    u8 m_payloadTail[0x3c]; // +0x364
 };
 
 typedef char __size_check_BattleFesSave[(sizeof(BattleFesSave) == 0x3a0) ? 1 : -1];
