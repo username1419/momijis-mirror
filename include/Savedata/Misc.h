@@ -19,7 +19,30 @@ namespace Savedata
     class Misc
     {
     public:
-        enum { kPayloadSize = 0x1fc };
+        enum
+        {
+            kPayloadSize = 0x1fc,
+
+            // Bits of the flags word at payload +0x08 that Reset drives.
+            kFlagReset = 0x01,        // fresh block
+            kFlagLanguage = 0x02,     // clear on the Japanese ids, set otherwise
+            kFlagInitialised = 0x10,  // written last
+        };
+
+        // The payload is a serialised record, so the class keeps it addressable
+        // as bytes; Reset is the only site that names a field inside it.
+        struct Payload
+        {
+            u8 m_unk000[8];
+            u32 m_dwFlags08;      // flags word, payload +0x08 (object +0x0c)
+            u8 m_unk00c[0x100];   // object +0x10
+            u32 aUnk10c[2];       // payload +0x10c, both words set to -1 (object +0x110)
+            u8 m_unk114[0x1c];    // object +0x118
+            u32 dwUnk130;         // payload +0x130, cfgu lookup result (object +0x134)
+            u8 m_bUnk134;         // object +0x138
+            u8 m_bUnk135;         // payload +0x135, cleared by Reset (object +0x139)
+            u8 m_unk136[0xc6];    // object +0x13a to the payload end
+        };
 
         virtual ~Misc();  // +0x00 complete, +0x04 deleting
         virtual void* vfunc_2();  // +0x08
@@ -27,8 +50,17 @@ namespace Savedata
         virtual void Reset(void* pHeap);  // +0x10
         virtual void CopyPayload(void* pSrc);  // +0x14
 
-        u8 m_payload04[kPayloadSize];  // +0x04
+        // One buffer, two views: the save interface reads the payload as bytes
+        // (vfunc_2 hands out the pointer, vfunc_3 the size) while Reset writes
+        // the fields above.
+        union
+        {
+            u8 m_payload04[kPayloadSize];  // +0x04
+            Payload m_payload;             // +0x04
+        };
     };
+
+    typedef char __size_check_MiscPayload[(sizeof(Misc::Payload) == Misc::kPayloadSize) ? 1 : -1];
 }
 
 #endif // MOMIJIS_SAVEDATA_MISC_H
