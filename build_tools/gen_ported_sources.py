@@ -50,13 +50,19 @@ def read_symbols(paths):
 
 
 def existing(out):
-    """Paths already listed; deleted files are filtered out."""
+    """Paths already listed; deleted and foreign-tree paths are filtered out.
+
+    The second check matters when the tree has been copied: absolute paths into
+    the source checkout still resolve on the same host, so they would be kept
+    and every ported TU compiled twice.
+    """
     try:
         lines = open(out).read().splitlines()
     except OSError:
         return set()
+    root = REPO + os.sep
     return {line.strip() for line in lines
-            if line.strip().startswith('/') and os.path.isfile(line.strip())}
+            if line.strip().startswith(root) and os.path.isfile(line.strip())}
 
 
 def normalize_id(text):
