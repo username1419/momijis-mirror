@@ -7,6 +7,8 @@ This project is currenly an early stage work-in-progress.
 
 <img src="progress.svg" alt="Decompilation progress: 13.8% of functions ported to C++ byte-exact, 0.8% functionally matched, 85.4% not yet ported to C++" width="860">
 
+<img src="progress_cro.svg" alt="CRO module progress: 0 of 28,013 functions ported to C++ across 132 RomFS modules" width="860">
+
 **Note:** This project does not contain any assets necessary to build the ROM. A prior copy of the game is required to extract the needed assets.
 
 ## Building
@@ -42,6 +44,10 @@ To access the Ghidra repository, use the following details (may change):
 
 * Address: `momijis.site`
 * Port: `5713`
+
+## Contact
+
+Matrix: [@momijis_dev0:matrix.org](https://matrix.to/#/@momijis_dev0:matrix.org)
 
 -----
 
