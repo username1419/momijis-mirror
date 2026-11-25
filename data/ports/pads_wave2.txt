@@ -1,0 +1,36 @@
+# `mov r0,r0` pad leaves, wave 2 (19 pads).
+#
+# Every entry below is a 4-byte retail row whose bytes are a lone `mov r0,r0`
+# interworking pad (0xe1a00000) that falls through into the real body at pad+4.
+# The port is the plain C++ tail call to that body, and armcc lowers it to a
+# single `b` - it does NOT emit the `mov r0,r0` pad first (checked against the
+# compiled object of every TU here, and against 8 alternative source shapes:
+# zero-argument tail call, argument shuffle, empty block, local alias, goto,
+# second-argument drop, forwarded return value). So each section is 4 bytes,
+# exactly the retail span, with the pad word replaced by a branch.
+#
+# `verify_function.py` reports these EXACT only because the section's one word is
+# a relocation and it masks relocated words; the real comparison is the branch
+# against 0xe1a00000. They are therefore recorded on the semantic lane - and they
+# fit the span with a zero-length pad, so `regen` adds nothing.
+#
+# <stub> <symbol> <TU> [lane]  # note
+func_001677a0 func_001677a0 src/gfl2/fs/OtherThread_GetUncompressedSize.cpp semantic  # 4B pad -> `b func_001677a4`; u32(const void* pSizeBlock), target reads r0 only
+func_00170aa0 func_00170aa0 src/gflnet2/dev/IrAdapter_pad_170aa0.cpp semantic      # 4B pad -> `b func_00170aa4`; u32(void* pHandleSlot)
+func_00170bb4 func_00170bb4 src/gflnet2/dev/IrAdapter_pad_170bb4.cpp semantic      # 4B pad -> `b func_00170bb8`; u32(void* pHandleSlot)
+func_004946b8 func_004946b8 src/GameSys/AlolaTime_GetDay.cpp semantic              # 4B pad -> `b func_004946bc`; gfl2::system::Date::GetMilliSecond entry, u32(const Date*)
+func_0035c890 func_0035c890 libs/3ds_sdk/src/print/GetTagParam_pad.cpp semantic    # 4B pad -> `b func_0035c894`; u32(const void* pTagBlock, u32 index), target reads r0 and r1
+func_001d32f8 func_001d32f8 src/gflnet2/p2p/proc/P2pConnectionWifi_pad_1d32f8.cpp semantic  # 4B pad -> `b func_001d32fc`; u32(const void* pConnection)
+func_00288464 func_00288464 src/gflnet2/p2p/proc/P2pMainWifi_pad_288464.cpp semantic        # 4B pad -> `b func_00288468`; u64(void), 64-bit id in r0:r1
+func_00448ea0 func_00448ea0 src/app/tool/PokeSimpleModel_pad_448ea0.cpp semantic            # 4B pad -> `b func_00448ea4`; void(void* pModel, s32 animIndex)
+func_00192230 func_00192230 libs/3ds_sdk/src/nn/nex/MemoryManager_pad_192230.cpp semantic    # 4B pad -> `b func_00192234`; void*(u32 size), nn::nex::MemoryManager::Allocate
+func_002fdc48 func_002fdc48 src/App/PokeList/Proc_pad_2fdc48.cpp semantic                    # 4B pad -> `b func_002fdc4c`; void(void* pThis), AppCommonGrpIconData dtor
+func_0034a310 func_0034a310 src/gfl2/fs/ver6_ArcFileAccessor_BaseDtor3.cpp semantic          # 4B pad -> `b func_0034a314`; void(void), target body is a bare `bx lr`
+func_004ae798 func_004ae798 src/Savedata/ResortSave_pad_4ae798.cpp semantic                  # 4B pad -> `b func_004ae79c`; void(CoreParam*, void*), Serialize_Core second entry
+func_005a59d0 func_005a59d0 libs/3ds_sdk/src/pead/TextStreamFormat_ParseU8Entry.cpp semantic  # 4B pad -> `b func_005a59d4`; s32(const void*)
+func_005a5c78 func_005a5c78 libs/3ds_sdk/src/pead/TextStreamFormat_ParseS32Entry.cpp semantic # 4B pad -> `b func_005a5c7c`; s32(const void*)
+func_005a5f1c func_005a5f1c libs/3ds_sdk/src/pead/TextStreamFormat_ParseU32Entry.cpp semantic # 4B pad -> `b func_005a5f20`; u32(const void*)
+func_005a61bc func_005a61bc libs/3ds_sdk/src/pead/TextStreamFormat_ParseS16Entry.cpp semantic # 4B pad -> `b func_005a61c0`; s32(const void*)
+func_005a6474 func_005a6474 libs/3ds_sdk/src/pead/TextStreamFormat_ParseU16Entry.cpp semantic # 4B pad -> `b func_005a6478`; u32(const void*)
+func_005a6724 func_005a6724 libs/3ds_sdk/src/pead/TextStreamFormat_ParseU64Entry.cpp semantic # 4B pad -> `b func_005a6728`; u64(const void*)
+func_005a6958 func_005a6958 libs/3ds_sdk/src/pead/TextStreamFormat_ParseS64Entry.cpp semantic # 4B pad -> `b func_005a695c`; s64(const void*)
