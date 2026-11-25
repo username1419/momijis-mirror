@@ -14,13 +14,11 @@ namespace Savedata
 // takes no parameters, so the slot is declared without one.
 void Footer::Reset()
 {
-    memset(m_payload08, 0, kPayloadSize);
+    memset(&m_payload, 0, kPayloadSize);
 
-    // The payload is a savedata byte block that vfunc_5 mirrors whole, so its
-    // two header words are seeded through a 64-bit view of it. Retail stores the
-    // pair with one `stm`; only the direct member-array spelling reproduces that
-    // schedule, a `u64*` local moves the base out of r4.
-    *(u64*)&m_payload08[0] = 1;
-    *(u64*)&m_payload08[8] = 1;
+    // Seed the two revision tokens. Retail stores the pair with one `stm`; a
+    // `u64*` local moves the base out of r4 and breaks that schedule.
+    m_payload.m_currentRevision = 1;
+    m_payload.m_previousRevision = 1;
 }
 } // namespace Savedata

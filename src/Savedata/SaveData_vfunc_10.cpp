@@ -1,4 +1,4 @@
-// Savedata::SaveData::ClearDirtyFlag @ 0x00458ac0 (24-byte retail span,
+// Savedata::SaveData::ClearDirty @ 0x00458ac0 (24-byte retail span,
 // 0x00458ac0..0x00458ad8).
 //
 // Save interface slot +0x28: clears the container's dirty flag byte at +0x68478,
@@ -13,11 +13,11 @@
 // C++ equivalent:
 //   void SaveData::ClearDirty()
 //   {
-//       m_bUnk68478 = 0;
+//       m_bDirty = 0;
 //   }
-extern "C"
-{
-__asm void _ZN8Savedata8SaveData10ClearDirtyEv()
+#include <Savedata/SaveData.h>
+
+__asm void Savedata::SaveData::ClearDirty()
 {
     add r0, r0, #0x68000
     mov r1, #0
@@ -25,5 +25,4 @@ __asm void _ZN8Savedata8SaveData10ClearDirtyEv()
     mov r0, r0
     strb r1, [r0, #0x35c]
     bx lr
-}
 }

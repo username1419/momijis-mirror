@@ -14,5 +14,5 @@
 
 void Savedata::Footer::CopyPayload(void* pSrc)
 {
-    memcpy(m_payload08, pSrc, kPayloadSize);
+    memcpy(&m_payload, pSrc, kPayloadSize);
 }
