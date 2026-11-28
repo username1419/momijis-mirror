@@ -26,7 +26,7 @@ public:
     void GetHeroTrainerId(u8);                   // 0x0030681c
     void GetIconObjectData(u8);                  // 0x0030697c
     void SetIconObjectData(u8, ICON_OBJECT_DATA * param_2, Vector3 * param_3, u8); // 0x003069d0
-    void GetTrainerModelArcId(void);             // 0x00306c58
+    u32 GetTrainerModelArcId(void);              // 0x00306c58
     void GetUseDeviceHeapSize(u8, u8);           // 0x00306c60
     void GetUseSystemHeapSize(u8, u8);           // 0x00306cd4
     void ConvTrainerIdToModelResID(u8);          // 0x00306fc8

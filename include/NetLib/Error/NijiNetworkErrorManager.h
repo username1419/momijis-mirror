@@ -7,13 +7,13 @@
 // Base chain: gfl2::base::Singleton<NetLib::Error::NijiNetworkErrorManager>
 // vtables: 0x0064b5fc
 // Ghidra struct extent 0x2f, alignment 4.
-class NijiNetworkError;
-class NijiNetworkForceDisconnectListener;
-
 namespace NetLib
 {
 namespace Error
 {
+class NijiNetworkError;
+class NijiNetworkForceDisconnectListener;
+
 class NijiNetworkErrorManager
 {
 public:
@@ -23,6 +23,9 @@ public:
     void NotNotifySpanOn(void);                  // 0x003f136c
     void SetNetworkError(NijiNetworkError * networkError); // 0x003f1398
     void NotNotifySpanOff(void);                 // 0x003f1428
+    void SaveCriticalSpanOn(void);               // 0x003f1474
+    void P2pDisconnectSpanOn(void);              // 0x003f1480
+    void SaveCriticalSpanOff(void);              // 0x003f148c
     void P2pDisconnectSpanOff(void);             // 0x003f14b0
     void CommonNetworkErrorHandling(void);       // 0x003f14bc
     void RegistForceDisconnectListener(NijiNetworkForceDisconnectListener * param_1); // 0x003f1508
@@ -41,9 +44,10 @@ private:
     u32 m_unk1c;                                 // 0x1c
     u32 m_unk20;                                 // 0x20
     s32 m_unk24;                                 // 0x24
-    NijiNetworkForceDisconnectListener * m_unk28; // 0x28
-    u8 m_unk2c[0x2];                             // 0x2c
-    s8 m_unk2e;                                  // 0x2e
+    NijiNetworkForceDisconnectListener * m_unk28; // 0x28, Regist/UnregistForceDisconnectListener
+    u8 m_bP2pDisconnectSpan;                     // 0x2c, P2pDisconnectSpanOn/Off
+    u8 m_bSaveCriticalSpan;                      // 0x2d, SaveCriticalSpanOn/Off
+    s8 m_bNotNotifySpan;                         // 0x2e, NotNotifySpanOn/Off
     u8 m_unk2f[0x1];                             // 0x2f
 };
 

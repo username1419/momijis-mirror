@@ -12,6 +12,6 @@ extern "C" void func_00332bf4(void* pNode);
 
 void poke_3d::model::BaseModel::vfunc_4()
 {
-    if (m_pUnk04 != NULL)
-        func_00332bf4(m_pUnk04);
+    if (m_pNode04 != NULL)
+        func_00332bf4(m_pNode04);
 }

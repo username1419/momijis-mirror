@@ -51,10 +51,7 @@ public:
 
     void Signal();  // 0x00367a1c: pAdapter->vfunc_2()
 
-    s32 Wait()
-    {
-        return this->pAdapter->Wait();
-    }
+    s32 Wait();  // 0x003679d0: pAdapter->Wait()
 
     void Clear();  // 0x003679e0: pAdapter->Clear()
 };

@@ -13,6 +13,7 @@
 #include <nn/fs/FSDebug.h>
 #include <nn/types.h>
 #include <nngx/initgm34.h>
+#include <nngx/initgm37.h>
 #include <nw/lyt/Layout.h>
 #include <Sound/System.h>
 #include <System/DressUp.h>
@@ -70640,7 +70641,8 @@ extern UNK_TYPE var_0069ca18;
 extern UNK_TYPE var_0069ca1c;
 extern UNK_TYPE var_0069ca20;
 extern UNK_TYPE var_0069ca24;
-extern UNK_TYPE var_0069ca28;
+// The nngx GPU context (service names, handles, wide-VRAM flag).
+extern nngx::GpuContext var_0069ca28;
 extern UNK_TYPE var_0069ca2c;
 extern UNK_TYPE var_0069ca30;
 extern UNK_TYPE var_0069ca34;

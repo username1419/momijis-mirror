@@ -29,6 +29,7 @@ public:
     virtual ~FileCoreBase();  // +0x00 complete, +0x04 deleting
     virtual Result vfunc_2(); // +0x08 0x00344734
     virtual Result vfunc_4(); // +0x10 0x004b2b7c
+    virtual Result vfunc_6(); // +0x18 0x003447c4
 
 private:
     // vptr at +0x0. The fields below are the ones the ported release path

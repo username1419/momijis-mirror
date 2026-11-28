@@ -3,6 +3,14 @@
 
 #include <nn/types.h>
 
+namespace nw
+{
+    namespace lyt
+    {
+        class Pane;
+    }
+}
+
 namespace App
 {
     namespace Tool
@@ -14,7 +22,7 @@ namespace App
         class NewPaneList // : public app::ui::UIView,
                           //   public app::ui::UIInputListener
         {
-            u8 m_uiView[0x80];     // 0x0..0x7f   app::ui::UIView
+            u8 m_uiView[0x7c];     // 0x0..0x7f   app::ui::UIView, vptr at +0x0
             u8 m_inputListener[4]; // 0x80..0x83  app::ui::UIInputListener
             u8 m_unk84[0xc];       // 0x84..0x8f
             void* m_pWidget;       // 0x90, this of the list-widget virtuals
@@ -24,7 +32,7 @@ namespace App
             f32 m_scroll;          // 0xa0
             u8 m_unkA4[0x14];      // 0xa4..0xb7
             void* m_pScrollCtrl;   // 0xb8
-            u8 m_unkBc[4];         // 0xbc..0xbf
+            nw::lyt::Pane* m_pInsertPane; // 0xbc, SetupInsertPane
             f32 m_scrollLen;       // 0xc0
             u8 m_unkC4[4];         // 0xc4..0xc7
             s16 m_rectX0;          // 0xc8
@@ -33,12 +41,13 @@ namespace App
             s16 m_rectY1;          // 0xce
             u8 m_unkD0[4];         // 0xd0..0xd3
             u32 m_soundHandle;     // 0xd4
-            u8 m_unkD8;            // 0xd8
+            u8 m_unkD8;            // 0xd8, zeroed by SetupNoLoop
             u8 m_bEnabled;         // 0xd9
             u8 m_bTouchable;       // 0xda
             u8 m_bScrollable;      // 0xdb
             u8 m_selectMode;       // 0xdc
-            u8 m_unkDd[3];         // 0xdd..0xdf
+            u8 m_effectMode;       // 0xdd, SetupEffectMode
+            u8 m_unkDe[2];         // 0xde..0xdf
             void* m_pArray;        // 0xe0, freed with operator delete[]
             void* m_pObjE4;        // 0xe4, released through its second virtual
             void* m_pObjE8;        // 0xe8
@@ -62,6 +71,18 @@ namespace App
             u16 m_subState;        // 0x13a
 
         public:
+            // The two enumerated parameters below are types only: retail's symbol
+            // names them, no ported body reads a value of either.
+            enum SkipMode
+            {
+                SKIP_MODE_NONE = 0
+            };
+
+            enum EffectMode
+            {
+                EFFECT_MODE_NONE = 0
+            };
+
             virtual ~NewPaneList();
             virtual void Update();                     // slot 0x34
             virtual void Draw(s32 display);            // slot 0x38
@@ -78,6 +99,13 @@ namespace App
             virtual s32 ScrollToItemThunk(s32 param);
             virtual s32 vfunc_3(s32 param);
             virtual void vfunc_5(s32 param);
+
+            void SetupNoLoop();
+            void SetupSkipMode(SkipMode mode);
+            bool IsModuleAction();
+            void SetupInputMode(bool bEnabled, bool bTouchable, bool bScrollable);
+            void SetupEffectMode(EffectMode mode);
+            void SetupInsertPane(nw::lyt::Pane* pPane);
         };
     }
 }

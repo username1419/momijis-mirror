@@ -5,6 +5,19 @@
 
 #include <app/ui/UIResponder.h>
 
+namespace gfl2
+{
+    namespace lyt
+    {
+        // Only the word SetLayoutTransferArea copies out of its argument is
+        // known, so the type is one pointer wide.
+        struct MemoryArea
+        {
+            void* pMemory; // 0x0
+        };
+    }
+}
+
 namespace app
 {
     namespace util
@@ -56,6 +69,12 @@ namespace app
                                      u32 lytwkResId, const void* pLytwkData,
                                      u32 arg7, s32 arg8, s32 arg9);  // +0x4c
             virtual bool DoInputAction();                 // +0x50
+
+            UIView* GetSuperView();
+            void CreateGraphicsSystem(app::util::Heap* pHeap, bool bEnable);
+            void SetLayoutTransferArea(gfl2::lyt::MemoryArea area);
+            void SetModal(bool modal);
+            app::util::G2DUtil* GetG2DUtil() const;
         };
     }
 }

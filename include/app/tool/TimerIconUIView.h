@@ -32,6 +32,10 @@ namespace app
             virtual ~TimerIconUIView();
             virtual void vfunc_13();                   // +0x34, Update
             virtual void vfunc_14(s32 display);        // +0x38, Draw
+
+            u32 GetArcDataId();      // 0x002f8960, 0
+            bool IsArcDataComp();    // 0x002f8968, true
+            u32 GetArcId();          // 0x002f8b78, 0x9d
         };
     }
 }

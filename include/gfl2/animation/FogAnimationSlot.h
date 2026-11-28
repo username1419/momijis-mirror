@@ -25,6 +25,7 @@ class FogAnimationSlot : public AnimationSlotBase
 public:
     virtual ~FogAnimationSlot();  // +0x00 complete, +0x04 deleting
     virtual bool vfunc_2();       // +0x08
+    virtual void vfunc_4();       // +0x10
 
 private:
     void* aAnims[4];  // 0x34 the four fog animation objects vfunc_3 allocates

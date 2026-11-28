@@ -29,7 +29,7 @@ public:
     void GetCharaBattleCharaId(u8);                                                                // 0x002f91bc
     void GetNowMotionAnimeFrame(void);                                                             // 0x002f91c8
     void CheckDressUpCombination(DressUpParam * param_1);                                          // 0x002f9230
-    void GetCharaBattltAnimeWaitId(u8);                                                            // 0x002f926c
+    u32 GetCharaBattltAnimeWaitId(u32);                                                            // 0x002f926c
     void Setup(SETUP_PARAM * setupParam, AsyncFileManager * asyncFileManager, u8, s32 * param_4);  // 0x002f9274
     void SetPos(Vector3 * param_1);                                                                // 0x002f940c
     void SetRot(Vector3 * param_1);                                                                // 0x002f9444

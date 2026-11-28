@@ -17,10 +17,10 @@ namespace animation
     {
         for (u32 i = 0; i < 4; i++)
         {
-            if (aGroup[i] != NULL)
+            if (aAnims[i] != NULL)
             {
-                delete aGroup[i];
-                aGroup[i] = NULL;
+                delete aAnims[i];
+                aAnims[i] = NULL;
             }
         }
     }
