@@ -5,6 +5,14 @@
 
 class CtrHeapBase;
 
+namespace gfl2
+{
+namespace animation
+{
+    class AnimationPackList;
+}
+}
+
 // poke_3d::model::BaseModel: one renderable model instance, 0xd8 bytes.
 //
 // The size comes from the child array DressUpModel keeps at +0x114
@@ -58,12 +66,43 @@ namespace model
         virtual void UpdateInterest();                                             // +0x64
         virtual void vfunc_26();                                                   // +0x68
 
+        void* GetWorldMatrix();                       // 0x0042a070
+        void SetAnimationPackList(gfl2::animation::AnimationPackList* pPackList); // 0x0042a48c
+        void* GetPosition() const;                    // 0x004c1acc
+        u32 GetMeshCount() const;                     // 0x004c1ae8
+        void* GetRotationQuat() const;                // 0x004c1c8c
+        u32 GetMaterialCount() const;                 // 0x004c1d0c
+        u32 HasAnimationController() const;           // 0x004c203c
+        void* GetScale() const;                       // 0x004c2390
+        u32 IsCreated() const;                        // 0x004c239c
+
     private:
+        // The node BaseModel owns at +0x04. Only the slots the accessors reach
+        // are named; the geometry types have no header in this tree, so the
+        // embedded values are byte blobs the getters return the address of.
+        struct ModelNode
+        {
+            u8 m_unk00[0x20];           // 0x00
+            u8 aPosition20[0xc];        // 0x20, GetPosition
+            u8 aScale2c[0xc];           // 0x2c, GetScale
+            u8 aRotationQuat38[0x10];   // 0x38, GetRotationQuat
+            u8 aWorldMatrix48[0x3c];    // 0x48, GetWorldMatrix
+            u8 m_unk084[0x30];          // 0x84..0xb3
+            u32 dwVisibleB4;            // 0xb4, IsVisible
+            u8 m_unk0b8[0x8];           // 0xb8..0xbf
+            u32 dwMaterialCountC0;      // 0xc0, GetMaterialCount
+            u8 m_unk0c4[0x8];           // 0xc4..0xcb
+            u32 dwMeshCountCc;          // 0xcc, GetMeshCount
+        };
+
         // +0x04..+0xd8. The deleting destructor at 0x0042b268 releases the objects
         // at +0x04, +0x20, +0xcc and +0xd4 (each through its own vtable slot +0x04
         // or its own release call); nothing else about the layout is proven yet.
-        void* m_pUnk04;   // +0x04, the object vfunc_4 forwards to and ~BaseModel deletes
-        u8 m_unk08[0xd0]; // +0x08..+0xd8
+        ModelNode* m_pNode04;  // +0x04, the node vfunc_5 forwards to and ~BaseModel deletes
+        u8 m_unk08[0x18];      // +0x08..+0x1f
+        void* m_pUnk20;        // +0x20, the animation controller HasAnimationController tests
+        gfl2::animation::AnimationPackList* m_pAnimationPackList; // +0x24, SetAnimationPackList
+        u8 m_unk28[0xb0];      // +0x28..+0xd7
     };
 
     typedef char __size_check_BaseModel[(sizeof(BaseModel) == 0xd8) ? 1 : -1];

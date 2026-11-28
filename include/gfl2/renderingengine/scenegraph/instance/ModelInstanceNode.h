@@ -2,6 +2,7 @@
 #define MOMIJIS_GFL2_RENDERINGENGINE_SCENEGRAPH_INSTANCE_MODELINSTANCENODE_H
 
 #include <nn/types.h>
+#include <gfl2/renderingengine/renderer/RenderState.h>
 
 // gfl2::renderingengine::scenegraph::instance::ModelInstanceNode
 // (typeinfo 0x00625540, primary vtable group 0x006476d8, vptr 0x006476e0).
@@ -42,11 +43,11 @@ namespace gfl2
                     virtual void* GetInheritance();         // +0x0c
                     virtual void AddChild(DagNode* pChild); // +0x10
                     virtual void SetWorldTransformDirty();  // +0x14
-                    virtual void StateChangeCallBack();     // +0x18
+                    virtual void StateChangeCallBack(u32 uState);  // +0x18
                     virtual u32 GetDrawTagNum();            // +0x1c
                     virtual void UpdateDrawTag();           // +0x20
                     virtual u32 GetDrawTag();               // +0x24
-                    virtual void PreDraw();                 // +0x28 empty
+                    virtual void PreDraw(::gfl2::renderingengine::renderer::RenderState& state);  // +0x28 empty
                     virtual void PostDraw();                // +0x2c
 
                 private:

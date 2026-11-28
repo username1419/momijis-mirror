@@ -38,6 +38,9 @@ public:
     virtual void OnWlanSwitchEnabled();  // +0x3c
     virtual void OnWlanSwitchDisabled(); // +0x40
 
+    // The image pins the empty +0x40 body under the slot spelling.
+    void vfunc_16();
+
 private:
     s32 m_nState;              // 0x04
     u8 m_bUnk08;               // 0x08

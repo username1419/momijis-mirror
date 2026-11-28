@@ -5,7 +5,7 @@
 // that a change notification would have to refresh, so the hook is a bare
 // return; the derived model nodes override it.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance17ModelInstanceNode19StateChangeCallBackEv
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance17ModelInstanceNode19StateChangeCallBackEj
 #include <nn/types.h>
 #include <gfl2/renderingengine/scenegraph/instance/ModelInstanceNode.h>
 
@@ -17,8 +17,9 @@ namespace scenegraph
 {
 namespace instance
 {
-    void ModelInstanceNode::StateChangeCallBack()
+    void ModelInstanceNode::StateChangeCallBack(u32 uState)
     {
+        (void)uState;
     }
 } // namespace instance
 } // namespace scenegraph

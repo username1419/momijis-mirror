@@ -25,6 +25,8 @@ public:
     void DisableCirclePad();                     // 0x0034da6c
     void vfunc_2(void);                          // +0x08 0x0034da78 empty per-frame hook
     void vfunc_3(f32* pOut);                     // +0x0c 0x004b4390 raw cross-key state
+    u32 vfunc_5(void);                           // +0x14 0x004b4bfc raw state buffer size
+    void vfunc_7(void);                          // +0x1c 0x0034da58 empty hook
     void vfunc_8(void);                          // +0x20 0x004b4470 empty hook
 
 private:

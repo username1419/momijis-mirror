@@ -23,8 +23,10 @@ class ArcFileAccessor
 public:
     virtual ~ArcFileAccessor(); // +0x00 complete, +0x04 deleting
     virtual u32 vfunc_10();     // +0x28 0x004b3998
-    virtual u32 vfunc_18();     // +0x48 0x004b3988
+    virtual u32 vfunc_12();     // +0x30 0x004b39a0 record size
     virtual u32 vfunc_16();     // +0x40 0x004b39c0
+    virtual u32 vfunc_17();     // +0x44 0x004b39a8 entry-table record size
+    virtual u32 vfunc_18();     // +0x48 0x004b3988
 };
 } // namespace ver6
 } // namespace fs

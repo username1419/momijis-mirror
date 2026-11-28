@@ -26,6 +26,7 @@ class CTRConstantBuffer
 {
 public:
     virtual ~CTRConstantBuffer();                         // +0x00 complete, +0x04 deleting
+    virtual void* vfunc_2();                              // +0x08 Lock, never owns storage
     virtual void vfunc_3();                               // +0x0c 0x003511a4
     virtual void vfunc_4(const void* pSrc, u32 size);     // +0x10 0x003511a8
 

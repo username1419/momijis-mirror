@@ -2,6 +2,7 @@
 #define MOMIJIS_GFL2_RENDERINGENGINE_SCENEGRAPH_RESOURCE_GFBINARYMOTDATA_H
 
 #include <nn/types.h>
+#include <gfl2/renderingengine/scenegraph/resource/GfBinaryMdlDataPack.h>
 
 // gfl2::renderingengine::scenegraph::resource::GfBinaryMotData
 // (typeinfo 0x00625618).  0x8 bytes.
@@ -33,7 +34,9 @@ namespace scenegraph
         public:
             virtual ~GfBinaryMotData();                         // +0x00 complete, +0x04 deleting
             virtual u32 vfunc_2();                              // +0x08 0x003351c4 GetDataCount
+            virtual void* vfunc_3();                            // +0x0c 0x003351bc GetData
             virtual u32 vfunc_4();                              // +0x10 0x00335158 GetDataSize
+            virtual ExtendedDataTag vfunc_6();                  // +0x18 0x00335160 GetOwnTag
 
         private:
             void* pData;                                        // 0x04

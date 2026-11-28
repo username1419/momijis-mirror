@@ -5,13 +5,11 @@
 // the shared draw work belongs to PostDraw, which is why the slot is a bare
 // return. It runs for every model instance on the active display list.
 //
-// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance17ModelInstanceNode7PreDrawEv
-//
-// Retail's call sites pass a renderer::RenderState (Ghidra reverses the
-// prototype from them), but the body never reads it and the image pins the
-// no-argument spelling, so the parameter is left out.
+// Image symbol: _ZN4gfl215renderingengine10scenegraph8instance17ModelInstanceNode7PreDrawERNS0_8renderer11RenderStateE
 #include <gfl2/renderingengine/scenegraph/instance/ModelInstanceNode.h>
 
-void gfl2::renderingengine::scenegraph::instance::ModelInstanceNode::PreDraw()
+void gfl2::renderingengine::scenegraph::instance::ModelInstanceNode::PreDraw(
+    ::gfl2::renderingengine::renderer::RenderState& state)
 {
+    (void)state;
 }

@@ -30,6 +30,10 @@
 //   +0x30 isTouchEnabled, +0x31 inputExclusiveKeyByButtonAnimation
 namespace app
 {
+    namespace tool
+    {
+        class ButtonManager;
+    }
     namespace ui
     {
         class UIInputListener;
@@ -46,6 +50,12 @@ namespace app
             virtual ~UIResponder();                                        // +0x14
             virtual bool OnSetInputEnabled(bool enabled);                  // +0x1c
             virtual bool IsButtonAnimation() const;                        // +0x20
+
+            void SetInputEnabled(bool enabled);
+            void SetTouchEnabled(bool enabled);
+            app::tool::ButtonManager* GetButtonManager();
+            void SetInputListener(UIInputListener* pListener);
+            void SetInputExclusiveKeyByButtonAnimation(bool enabled);
         };
     }
 }

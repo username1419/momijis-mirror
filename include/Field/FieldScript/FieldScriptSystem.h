@@ -27,7 +27,7 @@ public:
     void CallIntrScript(u8, u8);                 // 0x0038d384
     void CallZoneChange(BinLinkerAccessor * param_1, u8, u8, u8, CtrHeapBase * param_5); // 0x0038d454
     void EntryNextEvent(GameEvent * param_1);    // 0x0038d5e4
-    void GetBgPartsInfo(void);                   // 0x0038d618
+    void * GetBgPartsInfo(void);                 // 0x0038d618, returns &m_aBgPartsInfo
     void SetBgPartsLoad(u8, u8);                 // 0x0038d620
     void CallChildScript(ScriptObject * param_1, u8); // 0x0038d688
     void GetBgPartsCount(void);                  // 0x0038d730
@@ -62,9 +62,9 @@ public:
     void GetScriptObject(void);                  // 0x004b9054
     void IsMsgUpdateFuncEnd(void);               // 0x004b9084
     void IsReserveScriptSetting(void);           // 0x004b90d8
-    void IsTerrainBlockControlSet(void);         // 0x004b90ec
+    void * IsTerrainBlockControlSet(void) const; // 0x004b90ec, returns m_pTerrainBlockControlPosition
     void GetTerrainBlockControlPosition(Vector3 * param_1); // 0x004b90f4
-    void IsCreated(void);                        // 0x004b9110
+    s32 IsCreated(void) const;                   // 0x004b9110
 
 private:
     s32* m_unk0;                                 // 0x0
@@ -78,7 +78,7 @@ private:
     u8 m_unk30[0x4];                             // 0x30
     s32 m_unk34;                                 // 0x34
     u8 m_unk38[0x14];                            // 0x38
-    char m_unk4c;                                // 0x4c
+    s8 m_unk4c;                                  // 0x4c, IsCreated reads it sign-extended
     u8 m_unk4d[0x3];                             // 0x4d
     s32 m_unk50;                                 // 0x50
     u8 m_unk54[0x4];                             // 0x54
@@ -98,7 +98,11 @@ private:
     u32 m_unk8c;                                 // 0x8c
     u32 m_unk90;                                 // 0x90
     u32 m_unk94;                                 // 0x94
-    u8 m_unk98[0x30];                            // 0x98
+    u8 m_unk98[0x8];                             // 0x98
+    void* m_pTerrainBlockControlPosition;        // 0xa0, Set/ClearTerrainBlockControlPosition, IsTerrainBlockControlSet
+    u8 m_unkA4[0xc];                             // 0xa4
+    u8 m_aBgPartsInfo[0x14];                     // 0xb0, GetBgPartsInfo returns its address
+    u8 m_unkC4[0x4];                             // 0xc4
     void * m_unkc8;                              // 0xc8
     u32 m_unkcc;                                 // 0xcc
     void* m_unkd0;                               // 0xd0
