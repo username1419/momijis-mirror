@@ -12,6 +12,21 @@
 //   +0x10 Reset                        0x00450e80  writes the default record state
 namespace Savedata
 {
+    // The 0xb60 Poke Finder payload bytes, named where an accessor reaches them.
+    struct PokeFinderSavePayload
+    {
+        u16 cameraVersion;    // 0x000, Get/SetCameraVersion, clamped to 4
+        u16 gyroFlag;         // 0x002, Get/SetGyroFlag, 0 or 1
+        u32 snapCount;        // 0x004, AddSnapCount
+        u32 m_unk008;         // 0x008
+        u32 totalValue;       // 0x00c, GetTotalValue
+        u32 highValue;        // 0x010, GetHighValue
+        u16 tutorialFlags;    // 0x014, GetTutorialFlags
+        u8 m_unk016[0xb4a];   // 0x016
+    };
+
+    typedef char __size_check_PokeFinderSavePayload[(sizeof(PokeFinderSavePayload) == 0xb60) ? 1 : -1];
+
     class PokeFinderSave
     {
     public:
@@ -22,7 +37,20 @@ namespace Savedata
         virtual s32   vfunc_3();        // +0x0c payload size
         virtual void  Reset();        // +0x10 reset to defaults
 
-        u8 m_payload04[kPayloadSize];  // +0x04
+        u32 GetGyroFlag();                  // 0x00450d98
+        void SetGyroFlag(bool flag);        // 0x00450da8
+        void AddSnapCount(u32 count);       // 0x00450db8
+        u32 GetHighValue();                 // 0x00450dc8
+        u32 GetTotalValue();                // 0x00450e40
+        u16 GetCameraVersion();             // 0x00450e48
+        u16 GetTutorialFlags();             // 0x00450e50
+        void SetCameraVersion(u16 version); // 0x00450e58
+
+        union
+        {
+            u8 m_payload04[kPayloadSize];  // +0x04
+            PokeFinderSavePayload payload; // +0x04
+        };
     };
 }
 

@@ -14,6 +14,21 @@
 //   +0x14 CopyPayload              0x0045c01c  copy 0x7c bytes in
 namespace Savedata
 {
+    // The 0x7c payload bytes, named where a Situation accessor reaches them.
+    struct SituationPayload
+    {
+        u8 m_unk00[0x6e];        // 0x00
+        u8 warpContinueRequest;  // 0x6e, HasWarpContinueRequest
+        u8 m_unk6f;              // 0x6f
+        u32 eggStepCount;        // 0x70, Set/GetEggStepCount
+        u16 lastZoneID;          // 0x74, Set/GetLastZoneID
+        u16 friendlyStepCount;   // 0x76, Set/GetFriendlyStepCount
+        u16 kawaigariStepCount;  // 0x78, Set/GetKawaigariStepCount
+        u8 m_unk7a[0x2];         // 0x7a
+    };
+
+    typedef char __size_check_SituationPayload[(sizeof(SituationPayload) == 0x7c) ? 1 : -1];
+
     class Situation
     {
     public:
@@ -25,7 +40,22 @@ namespace Savedata
         virtual void Reset();  // +0x10
         virtual void CopyPayload(void* pSrc);  // +0x14
 
-        u8 m_payload04[kPayloadSize];  // +0x04
+        void SetLastZoneID(u16 zoneId);          // 0x0045bf90
+        void SetEggStepCount(u32 count);         // 0x0045bf98
+        void* GetStartLocation();                // 0x0045bfa0
+        void SetFriendlyStepCount(u16 count);    // 0x0045bfb0
+        void SetKawaigariStepCount(u16 count);   // 0x0045bfb8
+        u16 GetLastZoneID() const;               // 0x004c5930
+        u32 GetEggStepCount() const;             // 0x004c5938
+        u16 GetFriendlyStepCount() const;        // 0x004c5940
+        u16 GetKawaigariStepCount() const;       // 0x004c5948
+        u32 HasWarpContinueRequest() const;      // 0x004c5950
+
+        union
+        {
+            u8 m_payload04[kPayloadSize]; // +0x04
+            SituationPayload payload;     // +0x04
+        };
     };
 }
 
