@@ -86,25 +86,23 @@ void MyStatus::Reset(void* pHeap)
     // ---- clear the card, then seed the ids ----
     memset(m_payload08, 0, kPayloadSize);
     m_unkc8 = 0;
-    m_payload.m_unk08 = 0;
+    m_payload.m_id = 0;
 
     u64 transferableId = func_00174210(kTransferableIdSeed);
     m_payload.m_transferableId2 = transferableId;
     m_payload.m_transferableId = transferableId;
 
     u32 principalId = func_00288468();
-    m_payload.m_pssPersonalDataStoreIdLo = 0;
+    m_payload.m_pssPersonalDataStoreId = 0;
     m_payload.m_principalId = principalId;
-    m_payload.m_pssPersonalDataStoreIdHi = 0;
-    m_payload.m_nexUniqueIdLo = 0;
-    m_payload.m_nexUniqueIdHi = 0;
+    m_payload.m_nexUniqueId = 0;
 
     // ---- country info, when the caller passes a heap to build it on ----
     if (pHeap == NULL)
     {
         m_payload.m_unk3a = 0;
         m_payload.m_unk38 = 0;
-        m_payload.m_countryId = 0;
+        m_payload.m_simpleAddressId = 0;
     }
     else
     {
@@ -123,7 +121,7 @@ void MyStatus::Reset(void* pHeap)
             func_0017413c(pCountryInfo);
             m_payload.m_unk3a = pCountryInfo->m_unk1006;
             m_payload.m_unk38 = pCountryInfo->m_unk1004;
-            m_payload.m_countryId = pCountryInfo->countryId;
+            m_payload.m_simpleAddressId = pCountryInfo->countryId;
             delete pCountryInfo;
         }
     }
