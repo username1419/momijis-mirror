@@ -44,6 +44,11 @@ public:
     virtual void Init(void* pAllocator);     // +0x10 rebuild from the caller's save heap
     virtual void CopyFrom(const void* pSrc); // +0x14 copy payload in
 
+    void ClearUseShop();                   // 0x0044eb34
+    void ZeroClearWinCount();              // 0x0044f804
+    u32 IsExistRentalPokemonData() const;  // 0x004c37fc
+    u32 GetRank() const;                   // 0x004c38e8
+
     enum
     {
         kPayloadSize = 0x39c

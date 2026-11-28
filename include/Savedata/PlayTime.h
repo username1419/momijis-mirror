@@ -19,10 +19,35 @@ namespace Savedata
 // The payload vfunc_2 hands to the save interface. Only the two words Reset
 // clears are named; no caller or string in the image says what each counter
 // holds, so they keep their offset names.
+struct PlayTimeDate
+{
+    u32 year : 12;   // bits 0..11,  GetSaveYear
+    u32 month : 4;   // bits 12..15, GetSaveMonth
+    u32 day : 5;     // bits 16..20, GetSaveDay
+    u32 m_unk15 : 11;
+};
+
+// The session clock the payload starts with: the hour word Reset clears, read
+// back one field at a time by GetPlayHour / GetPlayMinute.
+struct PlayTimeClock
+{
+    u16 playHour;   // +0x04
+    u8 playMinute;  // +0x06
+    u8 m_unk07;     // +0x07
+};
+
 struct PlayTimePayload
 {
-    u32 dwUnk04; // +0x04 counter cleared on reset
-    u32 dwUnk08; // +0x08
+    union
+    {
+        u32 dwUnk04;      // +0x04 counter cleared on reset
+        PlayTimeClock clock; // +0x04 the same word as hour and minute
+    };
+    union
+    {
+        PlayTimeDate date; // +0x08 packed save date
+        u32 dwUnk08;       // +0x08 the same word, pushed and popped whole
+    };
 };
 
 class PlayTime
@@ -39,11 +64,21 @@ public:
     virtual void Reset();             // +0x10
     virtual void vfunc_5(void* pSrc); // +0x14
 
+    u32 GetSaveDay();         // 0x00459d08
+    u32 GetSaveYear();        // 0x00459d40
+    void PopSaveTime();       // 0x00459d50
+    u32 GetSaveMonth();       // 0x00459e2c
+    void PushSaveTime();      // 0x00459e3c
+    u16 GetPlayHour() const;  // 0x004c54e8
+    u8 GetPlayMinute() const; // 0x004c54f0
+
     union
     {
         u8 m_payload04[kPayloadSize]; // +0x04 the payload as bytes
         PlayTimePayload m_payload;    // +0x04 the same bytes, the two counters
     };
+
+    u32 m_unk0c; // +0x0c the save date PushSaveTime parks outside the payload
 };
 
 typedef char __size_check_PlayTimePayload[(sizeof(PlayTimePayload) == PlayTime::kPayloadSize) ? 1 : -1];

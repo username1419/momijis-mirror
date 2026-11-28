@@ -16,6 +16,19 @@
 
 namespace Savedata
 {
+    // The 0x228 GTS payload bytes, named where a GtsData accessor reaches them.
+    struct GtsDataPayload
+    {
+        u8 m_unk000[0x124]; // 0x000
+        u8 depositFlag;     // 0x124, Get/SetDepositFlag
+        u8 returnTrayNo;    // 0x125, GetReturnTrayNo
+        u8 returnPosNo;     // 0x126, GetReturnPosNo
+        u8 m_unk127[0x11];  // 0x127
+        u8 aUploadKey[0xf0]; // 0x138, GetUploadKey returns its address
+    };
+
+    typedef char __size_check_GtsDataPayload[(sizeof(GtsDataPayload) == 0x228) ? 1 : -1];
+
     class GtsData
     {
     public:
@@ -27,8 +40,19 @@ namespace Savedata
         virtual void vfunc_4(void* pHeap);  // +0x10
         virtual void CopyPayload(void* pSrc);  // +0x14
 
-        u32 m_unk04;                   // +0x04
-        u8 m_payload08[kPayloadSize];  // +0x08
+        u32 GetDepositFlag();           // 0x004593e0
+        u8 GetReturnPosNo();            // 0x004593f0
+        void SetDepositFlag(bool flag); // 0x004593f8
+        u8 GetReturnTrayNo();           // 0x00459400
+        const void* GetUploadKey() const; // 0x004c4ed8
+
+        u32 m_unk04; // +0x04
+
+        union
+        {
+            u8 m_payload08[kPayloadSize]; // +0x08
+            GtsDataPayload payload;       // +0x08
+        };
     };
 }
 

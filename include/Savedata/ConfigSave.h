@@ -24,7 +24,27 @@ namespace Savedata
         virtual void  Reset();        // +0x10 reset to defaults
         virtual void  CopyPayload(const void* pSrc);  // +0x14 copy payload in
 
-        u8 m_payload04[kPayloadSize];  // +0x04
+        u32 GetBoxStatus() const;   // 0x004c32c0
+        u32 GetBattleRule() const;  // 0x004c32d0
+        u32 GetButtonMode() const;  // 0x004c32e0
+
+        // The payload carries one flag word. The three getters are the only
+        // code that reads it, so each field's offset comes from its own shift.
+        struct Flags
+        {
+            u32 m_unk0 : 3;     // bits 0..2
+            u32 battleRule : 1; // bit 3, GetBattleRule
+            u32 m_unk4 : 9;     // bits 4..12
+            u32 buttonMode : 2; // bits 13..14, GetButtonMode
+            u32 boxStatus : 1;  // bit 15, GetBoxStatus
+            u32 m_unk16 : 16;   // bits 16..31
+        };
+
+        union
+        {
+            u8 m_payload04[kPayloadSize]; // +0x04
+            Flags flags;                  // +0x04
+        };
     };
 }
 
