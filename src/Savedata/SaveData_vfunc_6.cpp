@@ -30,9 +30,10 @@ s32 Savedata::SaveData::GetStatus()
 
     Footer* pFooter = m_pHeader;
 
-    // The reset form of the footer: the revision words are 1, the marker has not
-    // been written yet and no sector entry was ever checksummed.
-    if (pFooter->m_payload.m_currentRevision == 1 && pFooter->m_payload.m_previousRevision == 1 &&
+    // The reset form of the footer: both revision tokens are 1, the marker has
+    // not been written yet and no sector entry was ever checksummed.
+    if (*reinterpret_cast<const u64*>(&pFooter->m_payload.m_current) == 1 &&
+        *reinterpret_cast<const u64*>(&pFooter->m_payload.m_previous) == 1 &&
         pFooter->m_payload.dwMagic == 0)
     {
         // Entry i of the table at payload +0x14. Retail keeps the table
