@@ -12,14 +12,14 @@ namespace tool
 // app::tool::FingerCursor (Ghidra struct /app/tool/FingerCursor), 0x88 bytes.
 // Base chain: app::ui::UIView
 // Slots (+0x14..+0x18 are the inherited destructor pair):
-//   +0x38 vfunc_14(s32)  0x002f28a8 (UIView's Draw slot)
+//   +0x38 Draw(s32)  0x002f28a8 (UIView's Draw slot)
 class FingerCursor: public app::ui::UIView
 {
 public:
     virtual ~FingerCursor();           // +0x14 complete / +0x18 deleting (0x002f2a48 / 0x002f2a14)
     // The image pins this slot as `...vfunc_14Ev` although retail reads the
     // display number in r1; the asm TU carries that pinned spelling.
-    virtual void vfunc_14(s32 display); // +0x38
+    virtual void Draw(s32 display); // +0x38
 
 private:
     u8 m_unk04[0x5c];              // 0x04..0x5f

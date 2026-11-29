@@ -5,7 +5,7 @@
 // hierarchy. Only the vtable prefix is modelled: the record's table lives in the
 // raw data tail and no TU that includes this header instantiates the class, so
 // the base and the layout past the slots below are not spelled here.
-//   +0x08 vfunc_2 IsReady   0x004339ac  true
+//   +0x08 IsReady IsReady   0x004339ac  true
 namespace NetEvent
 {
     namespace EggHatching
@@ -14,7 +14,7 @@ namespace NetEvent
         {
         public:
             virtual ~EggHatchingEvent();    // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();         // +0x08
+            virtual bool IsReady();         // +0x08
         };
     } // namespace EggHatching
 } // namespace NetEvent

@@ -39,7 +39,7 @@ public:
     virtual void vfunc_0();
 
     virtual ~BattleFesSave();                // +0x00 complete, +0x04 deleting
-    virtual void* vfunc_2();                 // +0x08 payload pointer
+    virtual void* GetData();                 // +0x08 payload pointer
     virtual u32 GetSize();                   // +0x0c payload size
     virtual void Init(void* pAllocator);     // +0x10 rebuild from the caller's save heap
     virtual void CopyFrom(const void* pSrc); // +0x14 copy payload in

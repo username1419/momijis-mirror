@@ -20,11 +20,11 @@ namespace math
     {
     public:
         virtual ~TransLiner();                                              // slot 0 +0x00 0x005a279c
-        virtual void vfunc_2(const f32* pFrom, const f32* pTo, s32 frames); // slot 2 +0x08 0x005a3264
-        virtual const T* vfunc_3();                                         // slot 3 +0x0c 0x005a272c
-        virtual const T* vfunc_4();                                         // slot 4 +0x10 0x005ad920
-        virtual const T* vfunc_5();                                         // slot 5 +0x14 0x005ad918
-        virtual const T* vfunc_6();                                         // slot 6 +0x18 0x005ad910
+        virtual void Set(const f32* pFrom, const f32* pTo, s32 frames); // slot 2 +0x08 0x005a3264
+        virtual const T* Update();                                         // slot 3 +0x0c 0x005a272c
+        virtual const T* GetValue();                                         // slot 4 +0x10 0x005ad920
+        virtual const T* GetStart();                                         // slot 5 +0x14 0x005ad918
+        virtual const T* GetTarget();                                         // slot 6 +0x18 0x005ad910
 
         T from;     // +0x04 start endpoint, vfunc_5's address
         T to;       // +0x08 end endpoint, vfunc_6's address

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" role="img" aria-labelledby="title desc">
   <title id="title">Momiji-S decompilation progress</title>
-  <desc id="desc">Of 25,099 functions in code.bin, 3,470 are ported to C++ byte-exact and 200 are functionally matched; 21,429 are not yet ported to C++. Of the ported ones, 5,905 are assembly transcriptions. C++ coverage by 1 MB address bank ranges from 13.4% to 16.0%.</desc>
+  <desc id="desc">Of 25,100 functions in code.bin, 3,474 are ported to C++ byte-exact and 209 are functionally matched; 21,417 are not yet ported to C++. Of the ported ones, 5,892 are assembly transcriptions. C++ coverage by 1 MB address bank ranges from 13.4% to 16.2%.</desc>
 
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -33,27 +33,27 @@
   <rect class="bg" x="0" y="0" width="860" height="420"/>
 
   <text class="title" x="36" y="42">Decompilation progress</text>
-  <text class="subtitle" x="36" y="64">Pokémon Ultra Sun v1.0 (USA) · code.bin · 25,099 functions · 5.91 MB of code</text>
+  <text class="subtitle" x="36" y="64">Pokémon Ultra Sun v1.0 (USA) · code.bin · 25,100 functions · 5.91 MB of code</text>
 
   <defs>
     <clipPath id="bar"><rect x="36" y="92" width="788" height="46" rx="6"/></clipPath>
   </defs>
   <g clip-path="url(#bar)">
-    <rect class="exact" x="36" y="92" width="108.9" height="46"/>
-    <rect class="semantic" x="144.9" y="92" width="6.3" height="46"/>
-    <rect class="remaining" x="151.2" y="92" width="672.8" height="46"/>
+    <rect class="exact" x="36" y="92" width="109.1" height="46"/>
+    <rect class="semantic" x="145.1" y="92" width="6.6" height="46"/>
+    <rect class="remaining" x="151.6" y="92" width="672.4" height="46"/>
   </g>
 
   <g transform="translate(36,168)">
     <rect class="exact" x="0" y="-10" width="12" height="12" rx="2"/>
-    <text class="legend" x="20" y="1">C++ exact <tspan class="num">3,470</tspan> · 13.8%</text>
+    <text class="legend" x="20" y="1">C++ exact <tspan class="num">3,474</tspan> · 13.8%</text>
     <rect class="semantic" x="204" y="-10" width="12" height="12" rx="2"/>
-    <text class="legend" x="224" y="1">C++ semantic <tspan class="num">200</tspan> · 0.8%</text>
+    <text class="legend" x="224" y="1">C++ semantic <tspan class="num">209</tspan> · 0.8%</text>
     <rect class="remaining" x="428" y="-10" width="12" height="12" rx="2"/>
-    <text class="legend" x="448" y="1">Not C++ <tspan class="num">21,429</tspan> · 85.4%</text>
+    <text class="legend" x="448" y="1">Not C++ <tspan class="num">21,417</tspan> · 85.3%</text>
   </g>
 
-  <text class="subtitle" x="36" y="196">14.6% of functions ported to C++, 2.2% of bytes. Byte-exact and functional lanes only; assembly transcriptions are excluded.</text>
+  <text class="subtitle" x="36" y="196">14.7% of functions ported to C++, 2.2% of bytes. Byte-exact and functional lanes only; assembly transcriptions are excluded.</text>
 
   <line class="rule" x1="36" y1="216" x2="824" y2="216"/>
 
@@ -83,10 +83,10 @@
 
     <text class="addr" x="36" y="364">0x00400000</text>
     <rect class="track" x="180" y="352" width="470" height="16" rx="3"/>
-    <rect class="exact" x="180" y="352" width="70.8" height="16" rx="3"/>
-    <rect class="semantic" x="250.8" y="352" width="4.2" height="16" rx="3"/>
-    <text class="pct" x="662" y="364">16.0%</text>
-    <text class="left" x="726" y="364">5,669 left</text>
+    <rect class="exact" x="180" y="352" width="71.1" height="16" rx="3"/>
+    <rect class="semantic" x="251.1" y="352" width="4.9" height="16" rx="3"/>
+    <text class="pct" x="662" y="364">16.2%</text>
+    <text class="left" x="726" y="364">5,657 left</text>
 
     <text class="addr" x="36" y="394">0x00500000</text>
     <rect class="track" x="180" y="382" width="470" height="16" rx="3"/>

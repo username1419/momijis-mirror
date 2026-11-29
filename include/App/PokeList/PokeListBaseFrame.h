@@ -35,11 +35,11 @@ public:
     };
 
     virtual ~PokeListBaseFrame();                // +0x00 0x002e9ca8 _ZN3App8PokeList17PokeListBaseFrameD1Ev
-    virtual s32 vfunc_2();                       // +0x08 0x002e99d0 _ZN3App8PokeList17PokeListBaseFrame8InitFuncEv
-    virtual void vfunc_3();                      // +0x0c 0x002e9254 _ZN3App8PokeList17PokeListBaseFrame7vfunc_3Ev
-    virtual void vfunc_4();                      // +0x10 0x002e99c4 _ZN3App8PokeList17PokeListBaseFrame8DrawFuncEv
-    virtual void vfunc_5();                      // +0x14 0x002e98bc _ZN3App8PokeList17PokeListBaseFrame7EndFuncEv
-    virtual void vfunc_6();                      // +0x18 0x002e96b0 _ZN3App8PokeList17PokeListBaseFrame6VFunc6Ev
+    virtual s32 InitFunc();                       // +0x08 0x002e99d0 _ZN3App8PokeList17PokeListBaseFrame8InitFuncEv
+    virtual void UpdateFunc();                      // +0x0c 0x002e9254 _ZN3App8PokeList17PokeListBaseFrame7UpdateFuncEv
+    virtual void DrawFunc();                      // +0x10 0x002e99c4 _ZN3App8PokeList17PokeListBaseFrame8DrawFuncEv
+    virtual void EndFunc();                      // +0x14 0x002e98bc _ZN3App8PokeList17PokeListBaseFrame7EndFuncEv
+    virtual void VFunc6();                      // +0x18 0x002e96b0 _ZN3App8PokeList17PokeListBaseFrame6VFunc6Ev
     virtual void vfunc_7();                      // +0x1c 0x00103e62 stub
     virtual void vfunc_8();                      // +0x20 0x00103e62 stub
     virtual void vfunc_9();                      // +0x24 0x00103e62 stub
@@ -47,11 +47,11 @@ public:
     virtual void vfunc_11();                     // +0x2c 0x00103e62 stub
     virtual void vfunc_12();                     // +0x30 0x00103e62 stub
     virtual void vfunc_13();                     // +0x34 0x00103e62 stub
-    virtual void vfunc_14();                     // +0x38 0x002e970c _ZN3App8PokeList17PokeListBaseFrame7VFunc14Ei
-    virtual void vfunc_15();                     // +0x3c 0x002e9870 _ZN3App8PokeList17PokeListBaseFrame7VFunc15Ei
-    virtual void vfunc_16();                     // +0x40 0x002e96b8 _ZN3App8PokeList17PokeListBaseFrame7VFunc16Ei
-    virtual void vfunc_17();                     // +0x44 0x002e97cc _ZN3App8PokeList17PokeListBaseFrame8vfunc_17Ev
-    virtual bool vfunc_19();                     // +0x4c 0x002eb25c _ZN3App8PokeList17PokeListBaseFrame8vfunc_19Ev
+    virtual void VFunc14();                     // +0x38 0x002e970c _ZN3App8PokeList17PokeListBaseFrame7VFunc14Ei
+    virtual void VFunc15();                     // +0x3c 0x002e9870 _ZN3App8PokeList17PokeListBaseFrame7VFunc15Ei
+    virtual void VFunc16();                     // +0x40 0x002e96b8 _ZN3App8PokeList17PokeListBaseFrame7VFunc16Ei
+    virtual void VFunc17();                     // +0x44 0x002e97cc _ZN3App8PokeList17PokeListBaseFrame8VFunc17Ev
+    virtual bool IsFinished();                     // +0x4c 0x002eb25c _ZN3App8PokeList17PokeListBaseFrame8IsFinishedEv
     void RebootPokeList(CONTEXT_PARAM * param_1); // 0x002e97c4
     void Setup(APP_PARAM * param_1, CONTEXT_PARAM * param_2); // 0x002e97dc
 

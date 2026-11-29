@@ -25,8 +25,8 @@ namespace NetApp
         public:
             virtual ~BattleVideoDownloadRequestSequence();  // +0x0 complete, +0x4 deleting
             virtual void vfunc_2();                        // +0x8
-            virtual s32 vfunc_3();                         // +0xc
-            virtual void vfunc_4(int);                     // +0x10
+            virtual s32 UpdateCancel();                    // +0xc
+            virtual void ClearListener(int);   // +0x10
             virtual void vfunc_5();                        // +0x14
             virtual void vfunc_6(void* pA, void* pB);       // +0x18
             virtual void vfunc_7(void* pA, int nErrorCode);  // +0x1c

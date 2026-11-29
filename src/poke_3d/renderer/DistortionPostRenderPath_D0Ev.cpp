@@ -20,7 +20,7 @@ extern "C"
 __asm void _ZN7poke_3d8renderer24DistortionPostRenderPathD0Ev()
 {
     IMPORT _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPathD1Ev
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     ldr r1, [pc, #176]
     ldr r2, [pc, #176]
     push {r4, lr}
@@ -70,7 +70,7 @@ __asm void _ZN7poke_3d8renderer24DistortionPostRenderPathD0Ev()
     bl _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPathD1Ev
     pop {r4, lr}
     nop
-    b func_00301810
+    b _ZdlPv
     DCD 0x0064c5ec
     DCD 0x0064c5b8
     DCD 0x00648ce8

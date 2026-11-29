@@ -1,0 +1,127 @@
+# batch_67 (rtti 1426-1432, 1439-1450): remaining gfl2::ui device classes
+# (Device, Button, the DeviceImplementer backends, CTR_Stick, Gyroscope,
+# LogPlayer) and the first gfl2::gfx classes (Blend/Sampler/Rasterizer/
+# DepthStencil state objects, the four GLFixedSizeContainer instantiations and
+# the first gfl2::gfx::ctr objects). 85 slots, every one verified EXACT by
+# build_tools/verify_function.py.
+#
+# sources: src/gfl2/ui/ and src/gfl2/gfx/
+#
+# Inherited slots (not ported here): Button slot 0, Gyroscope slots 0/3 ->
+# gfl2::ui::Device::Update / RawStateEquals; CTR_Stick slots 4/5 ->
+# batch 66's CTR_CrossKey::vfunc_4/vfunc_5 (0x004b4bf4/0x004b4bfc).
+#
+# csv rows to add + re-run gen_stubs.py (spans swallow an un-split neighbour):
+#   0034FBB0,FUN_0034fbb0,0,12      (inside LogPlayer_D1 0x0034fbac span)
+#   003502A4,FUN_003502a4,0,128     (inside CTRTexture_D0 0x00350284 span)
+#   00350338,FUN_00350338,0,128     (inside CTRTexture_D0 0x00350284 span)
+#   005A2370,FUN_005a2370,0,32      (inside the CullingObjectNode D1 span)
+# Also needed: 00179024 (80 bytes) is not in the csv at all, yet
+# CTR_Stick::vfunc_9 (0x0034fab4) tail-branches into it, so the symbol
+# func_00179024 must exist for the link:
+#   00179024,FUN_00179024,0,80
+#
+# --- gfl2::ui::Device (1429)
+func_0034f420 _ZN4gfl22ui6Device6UpdateEv
+func_0034f978 _ZN4gfl22ui6DeviceD1Ev
+func_0034f888 _ZN4gfl22ui6DeviceD0Ev
+func_004b50ac _ZN4gfl22ui6Device14RawStateEqualsEv
+# --- gfl2::ui::Button (1428)
+func_0034f41c _ZN4gfl22ui6ButtonD1Ev
+func_0034f40c _ZN4gfl22ui6ButtonD0Ev
+func_004b4f68 _ZN4gfl22ui6Button14RawStateEqualsEv
+func_004b4c4c _ZN4gfl22ui6Button11UpdateStateEPNS1_10InputStateEPjPj
+# --- gfl2::ui::DeviceImplementerForVectorDevice (1426)
+func_0034f1d4 _ZN4gfl22ui32DeviceImplementerForVectorDeviceD1Ev
+func_0034f1cc _ZN4gfl22ui32DeviceImplementerForVectorDeviceD0Ev
+# --- gfl2::ui::DeviceImplementerForAccelerometer (1427)
+func_0034f1f4 _ZN4gfl22ui33DeviceImplementerForAccelerometerD1Ev
+func_0034f1ec _ZN4gfl22ui33DeviceImplementerForAccelerometerD0Ev
+func_0034f1d8 _ZN4gfl22ui33DeviceImplementerForAccelerometer7vfunc_2Ev
+func_004b4c04 _ZN4gfl22ui33DeviceImplementerForAccelerometer7GetRawStateSizeEv
+func_004b4c0c _ZN4gfl22ui33DeviceImplementerForAccelerometer7GetStateSizeEv
+# --- gfl2::ui::CTR_Stick (1430)
+func_0034faf0 _ZN4gfl22ui9CTR_StickD1Ev
+func_0034fae0 _ZN4gfl22ui9CTR_StickD0Ev
+func_0034fabc _ZN4gfl22ui9CTR_Stick7vfunc_2Ev
+func_004b50e8 _ZN4gfl22ui9CTR_Stick7GetRawStateEPf
+func_004b5118 _ZN4gfl22ui9CTR_Stick7GetModeEv
+func_0034fa5c _ZN4gfl22ui9CTR_Stick7SetModeEi
+func_004b5158 _ZN4gfl22ui9CTR_Stick13GetStickParamEPtS2_
+func_0034fab4 _ZN4gfl22ui9CTR_Stick13SetStickParamEii
+# --- gfl2::ui::Gyroscope (1431)
+func_0034fb74 _ZN4gfl22ui9GyroscopeD1Ev
+func_0034fb64 _ZN4gfl22ui9GyroscopeD0Ev
+func_004b51d0 _ZN4gfl22ui9Gyroscope7UpdateStateEPfPKfS4_
+# --- gfl2::ui::LogPlayer (1432)
+func_0034fbac _ZN4gfl22ui9LogPlayerD1Ev
+func_0034fba8 _ZN4gfl22ui9LogPlayerD0Ev
+# --- gfl2::gfx::BlendStateObject (1439)
+func_0034fcb8 _ZN4gfl23gfx16BlendStateObjectD1Ev
+func_0034fca0 _ZN4gfl23gfx16BlendStateObjectD0Ev
+func_0034fc34 _ZN4gfl23gfx16BlendStateObject10InitializeEv
+func_0034fc94 _ZN4gfl23gfx16BlendStateObject7SetColorMaskEv
+func_0034fbf0 _ZN4gfl23gfx16BlendStateObject11SetAlphaRefEf
+func_0034fc84 _ZN4gfl23gfx16BlendStateObject16SetAlphaTestFuncEh
+func_0034fc7c _ZN4gfl23gfx16BlendStateObject18SetAlphaTestEnableEj
+func_0034fc2c _ZN4gfl23gfx16BlendStateObject7SetBlendEnableEj
+func_0034fbe4 _ZN4gfl23gfx16BlendStateObject24SetBlendEquationSeparateEhh
+func_0034fbd4 _ZN4gfl23gfx16BlendStateObject16SetBlendEquationEh
+func_0034fc14 _ZN4gfl23gfx16BlendStateObject20SetBlendFuncSeparateEhhhh
+func_0034fbf8 _ZN4gfl23gfx16BlendStateObject12SetBlendFuncEhh
+func_0034fc8c _ZN4gfl23gfx16BlendStateObject8vfunc_12Ej
+# --- gfl2::gfx::SamplerStateObject (1440)
+func_0034fcd4 _ZN4gfl23gfx18SamplerStateObjectD1Ev
+func_0034fcbc _ZN4gfl23gfx18SamplerStateObjectD0Ev
+# --- gfl2::gfx::RasterizerStateObject (1445)
+func_0034fcf0 _ZN4gfl23gfx21RasterizerStateObjectD1Ev
+func_0034fcd8 _ZN4gfl23gfx21RasterizerStateObjectD0Ev
+# --- gfl2::gfx::DepthStencilStateObject (1446)
+func_0034fdec _ZN4gfl23gfx23DepthStencilStateObjectD1Ev
+func_0034fdd4 _ZN4gfl23gfx23DepthStencilStateObjectD0Ev
+func_0034fd54 _ZN4gfl23gfx23DepthStencilStateObject10InitializeEv
+func_0034fcf4 _ZN4gfl23gfx23DepthStencilStateObject12SetDepthFuncEh
+func_004b525c _ZN4gfl23gfx23DepthStencilStateObject12GetDepthFuncEv
+func_0034fdb4 _ZN4gfl23gfx23DepthStencilStateObject18SetDepthTestEnableEj
+func_0034fdac _ZN4gfl23gfx23DepthStencilStateObject7SetDepthWriteEnableEv
+func_004b5264 _ZN4gfl23gfx23DepthStencilStateObject7GetDepthWriteEnableEv
+func_0034fdc4 _ZN4gfl23gfx23DepthStencilStateObject16SetStencilEnableEj
+func_0034fdcc _ZN4gfl23gfx23DepthStencilStateObject7vfunc_9Ej
+func_0034fd30 _ZN4gfl23gfx23DepthStencilStateObject14SetStencilFuncEjhhh
+func_0034fdbc _ZN4gfl23gfx23DepthStencilStateObject14SetStencilMaskEh
+func_0034fcfc _ZN4gfl23gfx23DepthStencilStateObject12SetStencilOpEjhhh
+# --- gfl2::gfx::GLFixedSizeContainer<gfl2::gfx::DrawUtil::Impl::DrawCommand> (1441)
+func_005a1e38 _ZN4gfl23gfx20GLFixedSizeContainerIN4gfl23gfx8DrawUtil4Impl11DrawCommandEED1Ev
+func_005a1db0 _ZN4gfl23gfx20GLFixedSizeContainerIN4gfl23gfx8DrawUtil4Impl11DrawCommandEED0Ev
+func_004cda18 _ZThn32_N4gfl23gfx20GLFixedSizeContainerIN4gfl23gfx8DrawUtil4Impl11DrawCommandEED1Ev
+func_004cd990 _ZThn32_N4gfl23gfx20GLFixedSizeContainerIN4gfl23gfx8DrawUtil4Impl11DrawCommandEED0Ev
+# --- gfl2::gfx::GLFixedSizeContainer<scenegraph::instance::DrawEnvNode*> (1442)
+func_005a1f38 _ZN4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance11DrawEnvNodeEED1Ev
+func_005a1eb0 _ZN4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance11DrawEnvNodeEED0Ev
+func_004cdb18 _ZThn32_N4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance11DrawEnvNodeEED1Ev
+func_004cda90 _ZThn32_N4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance11DrawEnvNodeEED0Ev
+# --- gfl2::gfx::GLFixedSizeContainer<scenegraph::instance::DrawableNode*> (1443)
+func_005a21f8 _ZN4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance12DrawableNodeEED1Ev
+func_005a21d8 _ZN4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance12DrawableNodeEED0Ev
+func_004cdbb4 _ZThn32_N4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance12DrawableNodeEED1Ev
+func_004cdb90 _ZThn32_N4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance12DrawableNodeEED0Ev
+# --- gfl2::gfx::GLFixedSizeContainer<scenegraph::instance::CullingObjectNode*> (1444)
+func_005a22f8 _ZN4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance17CullingObjectNodeEED1Ev
+func_005a2270 _ZN4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance17CullingObjectNodeEED0Ev
+func_004cdcb4 _ZThn32_N4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance17CullingObjectNodeEED1Ev
+func_004cdc2c _ZThn32_N4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance17CullingObjectNodeEED0Ev
+# --- gfl2::gfx::ctr::CTRSurface (1447)
+func_00350030 _ZN4gfl23gfx3ctr10CTRSurfaceD1Ev
+func_0034ffac _ZN4gfl23gfx3ctr10CTRSurfaceD0Ev
+# --- gfl2::gfx::ctr::CTRTexture (1448)
+func_003549ec _ZN4gfl23gfx3ctr10CTRTextureD1Ev
+func_00350284 _ZN4gfl23gfx3ctr10CTRTextureD0Ev
+func_00350108 _ZN4gfl23gfx3ctr10CTRTexture14SetDataAddressEPvj
+func_003500a0 _ZN4gfl23gfx3ctr10CTRTexture14GetDataAddressEv
+func_00350104 _ZN4gfl23gfx3ctr10CTRTexture7vfunc_4Ev
+# --- gfl2::gfx::ctr::DisplayWindow (1449)
+func_00350484 _ZN4gfl23gfx3ctr13DisplayWindowD1Ev
+func_003503bc _ZN4gfl23gfx3ctr13DisplayWindowD0Ev
+# --- gfl2::gfx::ctr::CTRCommandList (1450)
+func_003505d8 _ZN4gfl23gfx3ctr14CTRCommandListD1Ev
+func_003505c4 _ZN4gfl23gfx3ctr14CTRCommandListD0Ev

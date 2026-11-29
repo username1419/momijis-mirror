@@ -9,15 +9,15 @@
 //
 //   +0x00 ~FinderStudioSave 0x00453824  Complete destructor: stores the vtable then destroys the 3-element
 //   +0x04 ~FinderStudioSave 0x004537f0  Deleting destructor: same as the complete destructor, then
-//   +0x08 vfunc_2      0x00453780  Returns the payload pointer (this + 4).
-//   +0x0c vfunc_3      0x00453214  Returns the payload size (0x400).
+//   +0x08 GetPayload      0x00453780  Returns the payload pointer (this + 4).
+//   +0x0c GetPayloadSize      0x00453214  Returns the payload size (0x400).
 //   +0x10 Reset      0x0045364c  Initialises the album: the studio flags, the three icon records, the
 //                                 photo-studio slot and the photo/slot tables.
 //   +0x14 CopyPayload      0x00453788  Copies 0x400 payload bytes in from the caller.
 
 namespace Savedata
 {
-// Field view of the studio album block that vfunc_2 publishes as an opaque
+// Field view of the studio album block that GetPayload publishes as an opaque
 // payload. Only the regions Reset writes are named, and the offsets are relative
 // to the block (object +0x04). The three records at +0x04 are the ones the two
 // destructors tear down as a 3-element array through the element destructor at
@@ -44,8 +44,8 @@ public:
     };
 
     virtual ~FinderStudioSave();          // +0x00 complete, +0x04 deleting
-    virtual void* vfunc_2();              // +0x08
-    virtual s32 vfunc_3();                // +0x0c
+    virtual void* GetPayload();              // +0x08
+    virtual s32 GetPayloadSize();                // +0x0c
     virtual void Reset();                 // +0x10
     virtual void CopyPayload(void* pSrc); // +0x14
 

@@ -3,7 +3,7 @@
 //
 // Deleting destructor: installs the vptr 0x0064abd4, releases the buffer at +0x14
 // through slot 1 of the object at +0x4 when the reader owns it and +0x8 is clear,
-// zeroes +0x14/+0x18 and tail-calls operator delete (func_00301810).
+// zeroes +0x14/+0x18 and tail-calls operator delete (_ZdlPv).
 //
 // Image symbol: _ZN5imgdb21PhotoHeaderFileReaderD0Ev
 //
@@ -25,7 +25,7 @@ extern "C"
 {
 __asm void _ZN5imgdb21PhotoHeaderFileReaderD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push     {r4, lr}
     mov      r4, r0
     ldr      r0, [pc, #68]
@@ -47,7 +47,7 @@ l_003c6570
     str      r0, [r4, #24]
     mov      r0, r4
     pop      {r4, lr}
-    b        func_00301810
+    b        _ZdlPv
     DCD 0x0064abd4
 }
 }

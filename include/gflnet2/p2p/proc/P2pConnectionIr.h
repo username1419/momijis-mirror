@@ -23,9 +23,9 @@ namespace gflnet2
             {
             public:
                 virtual ~P2pConnectionIr();  // 0x00416dfc complete, 0x00416dc4 deleting
-                virtual bool vfunc_2();  // 0x00416d68
-                virtual bool vfunc_3();  // 0x00416c34
-                virtual bool vfunc_6();  // 0x00416d60
+                virtual bool Initialize();  // 0x00416d68
+                virtual bool Update();  // 0x00416c34
+                virtual bool Finalize();  // 0x00416d60
             };
         }
     }

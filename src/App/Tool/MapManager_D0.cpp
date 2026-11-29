@@ -17,13 +17,13 @@ extern "C"
 {
 __asm void _ZN3App4Tool10MapManagerD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     ldr r1, =0x00645840
     push {r4, lr}
     str r1, [r0], #36
     mov r0, r0
     pop {r4, lr}
     sub r0, r0, #36
-    b func_00301810
+    b _ZdlPv
 }
 }

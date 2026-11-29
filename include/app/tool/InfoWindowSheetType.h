@@ -32,15 +32,15 @@ public:
     virtual ~InfoWindowSheetType();     // +0x14 complete / +0x18 deleting (0x00302fac / 0x00302f80)
     virtual void Update();              // +0x34 0x00302a40
     virtual void Draw(s32 display);     // +0x38 0x003029d0
-    virtual void vfunc_21();            // +0x54 0x00302ce0
-    virtual void vfunc_22();            // +0x58 0x004aa3c8
-    virtual void vfunc_23();            // +0x5c 0x004aa3d0
-    virtual void vfunc_24();            // +0x60 0x003029bc BeginClose
-    virtual void vfunc_25();            // +0x64 0x00302778
-    virtual void vfunc_27();            // +0x6c 0x003029e4
-    virtual void vfunc_28();            // +0x70 0x004aa3c0
-    virtual void vfunc_30();            // +0x78 0x0030259c
-    virtual void vfunc_31();            // +0x7c 0x00302970
+    virtual void ProcessState();            // +0x54 0x00302ce0
+    virtual void GetUnk6d();            // +0x58 0x004aa3c8
+    virtual void IsActive();            // +0x5c 0x004aa3d0
+    virtual void BeginClose();            // +0x60 0x003029bc BeginClose
+    virtual void Reset();            // +0x64 0x00302778
+    virtual void DrawLytWk();            // +0x6c 0x003029e4
+    virtual void OnAddedToSuperView();            // +0x70 0x004aa3c0
+    virtual void Create();            // +0x78 0x0030259c
+    virtual void Release();            // +0x7c 0x00302970
 
 private:
     u8 m_unkA0[0x18];                                // 0xa0..0xb7

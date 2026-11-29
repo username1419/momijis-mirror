@@ -15,10 +15,10 @@ namespace app
         {
         public:
             virtual ~ZukanEvent();    // +0x0 complete 0x00319c00, +0x4 deleting 0x00319bf0
-            virtual bool vfunc_2();   // +0x8 0x00319b64
-            virtual void vfunc_3();   // +0xc 0x00319b70 empty
-            virtual void vfunc_4();   // +0x10 0x00319b74, context arrives in r1
-            virtual void vfunc_5();   // +0x14 0x00319b6c empty
+            virtual bool IsReady();   // +0x8 0x00319b64
+            virtual void Start();   // +0xc 0x00319b70 empty
+            virtual void Update();   // +0x10 0x00319b74, context arrives in r1
+            virtual void Finish();   // +0x14 0x00319b6c empty
         };
     }
 }

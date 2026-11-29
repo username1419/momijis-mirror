@@ -8,7 +8,7 @@
 // the player for a short time" (chase branch).
 //   +0x00 ~FieldMoveCodeNpcMeetShortReturn (complete) 0x003b7950  empty
 //   +0x04 ~FieldMoveCodeNpcMeetShortReturn (deleting) 0x003b794c  b operator delete
-//   +0x08 vfunc_2                                     0x004bbc80  base + sets work flags 0x10
+//   +0x08 SetupMoveCodeWork                                     0x004bbc80  base + sets work flags 0x10
 //   +0x0c .. +0x10                                     OnUnresolved (panic stub)
 //   +0x14 vfunc_5                                     FieldMoveCodeNpc (inherited)
 //   +0x18 vfunc_6                                     OnUnresolved
@@ -24,7 +24,7 @@ namespace Field
         {
         public:
             virtual ~FieldMoveCodeNpcMeetShortReturn();  // +0x0 complete, +0x4 deleting
-            virtual void vfunc_2(void* pWork);           // +0x8
+            virtual void SetupMoveCodeWork(void* pWork);           // +0x8
         };
     }
 }

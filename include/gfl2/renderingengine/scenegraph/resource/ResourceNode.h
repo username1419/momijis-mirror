@@ -25,11 +25,11 @@ public:
     // The class tag: the address of the static Inheritance record at
     // 0x006a38a8, which every framework cast on a resource node compares
     // against. Shared by every ResourceNode-derived vfunc_3 in this directory.
-    void* vfunc_3(void);                  // +0x0c 0x005ad824 GetInheritance
+    void* GetInheritance(void);                  // +0x0c 0x005ad824 GetInheritance
 
     // The name hash of a resource node. Plain resource nodes are unnamed, so
     // the answer is always zero; the named subclasses override this slot.
-    void* vfunc_5(void);                  // +0x14 0x004b03a8 GetNameHash
+    void* GetNameHash(void);                  // +0x14 0x004b03a8 GetNameHash
 };
 }
 }

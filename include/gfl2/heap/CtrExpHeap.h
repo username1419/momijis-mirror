@@ -45,6 +45,14 @@ namespace gfl2
             // that file for why the body cannot be C++).
             virtual void Free(void* pBlock);
 
+            // +0x20, +0x24, +0x2c and +0x14 are the base's GetSize / GetSizeOf /
+            // GetMaxAllocatableSize / NoOp slots, overridden here to dispatch into
+            // the wrapped fnd heap; the base declares them, so these must be
+            // redeclared to be overridable.
+            virtual UNK_RETURN GetSize();
+            virtual UNK_RETURN GetStartAddress();
+            virtual void NoOp();
+
             virtual void vfunc_5();   // +0x14, forwards to the inner heap's slot 5
             virtual s32 vfunc_9();    // +0x24, returns the inner heap's slot 4 result
             virtual void vfunc_28();  // +0x70, no-op

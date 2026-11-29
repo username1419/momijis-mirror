@@ -37,13 +37,13 @@ public:
     virtual ~PaneListView();        // +0x14 complete / +0x18 deleting (0x002f2dcc / 0x002f2dbc)
     virtual void Update();          // +0x34
     virtual void Draw(s32 display); // +0x38
-    virtual void vfunc_21();        // +0x54
+    virtual void SetPaneListInputFlags();        // +0x54
     virtual u32 vfunc_22();         // +0x58, returns the constant 1
     virtual u32 vfunc_23();         // +0x5c, returns the constant 1
     virtual void vfunc_24();        // +0x60
     virtual void vfunc_25();        // +0x64
     virtual void vfunc_26();        // +0x68
-    virtual u32 vfunc_27();         // +0x6c, sets the two PaneList flags and returns 1
+    virtual u32 SetPaneListRequestFlags();         // +0x6c, sets the two PaneList flags and returns 1
     virtual bool IsButtonAnimation() const; // UIResponder +0x20
 
 private:

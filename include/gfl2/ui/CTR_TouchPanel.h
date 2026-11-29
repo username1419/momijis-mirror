@@ -18,8 +18,8 @@ class CTR_TouchPanel
 public:
     CTR_TouchPanel(CTR_TouchSource* pTouchSource, CTR_TouchSample* pTouchState);  // 0x0034e908
     void vfunc_2(void); // +0x08 0x0034e904 empty per-update hook
-    u32 vfunc_4(void);  // 0x004b4ad0, six-byte report size (vtable slot 0x10)
-    u32 vfunc_5(void);  // +0x14 0x004b4ad8 GetStateSize
+    u32 GetRawStateSize(void);  // 0x004b4ad0, six-byte report size (vtable slot 0x10)
+    u32 GetStateSize(void);  // +0x14 0x004b4ad8 GetStateSize
 
 private:
     void* vtablePointer;                        // 0x00

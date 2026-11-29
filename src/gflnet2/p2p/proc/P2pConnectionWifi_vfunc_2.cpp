@@ -1,7 +1,7 @@
 // gflnet2::p2p::proc::P2pConnectionWifi vtable slot 0x8: cache the Nex manager
 // and matchmaking client singletons and reset the connection state block.
 // C++ equivalent:
-//   bool P2pConnectionWifi::vfunc_2()
+//   bool P2pConnectionWifi::NotifyCommunityFound()
 //   {
 //       m_pNexManager30 = SingletonAccessor<gflnet2::nex::NexManager>::GetInstance();
 //       m_pMatchmaking34 = SingletonAccessor<NexMatchMakingClient>::GetInstance();

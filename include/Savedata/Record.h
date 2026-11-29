@@ -24,9 +24,9 @@ public:
     };
 
     virtual ~Record();                 // +0x00 complete, +0x04 deleting
-    virtual void* vfunc_2();           // +0x08
-    virtual s32 vfunc_3();             // +0x0c
-    virtual void vfunc_4(void* pHeap); // +0x10
+    virtual void* GetPayload();           // +0x08
+    virtual s32 GetPayloadSize();             // +0x0c
+    virtual void Reset(); // +0x10
 
     u8 m_payload04[kPayloadSize]; // +0x04
     // The record's dirty flag, at the end of the 0x35c block. The container's

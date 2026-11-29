@@ -1,0 +1,18 @@
+# batch initgm_27 - nw::snd internal stream/sound loaders, BCSAR item lookups
+# <stub> <image-symbol> <TU> [semantic]
+func_004a2d28 _ZN2nw3snd8internal18GetTableByOffset04EPv libs/3ds_sdk/src/nw/snd/internal/GetTableByOffset04.cpp
+func_004a2d34 _ZN2nw3snd8internal18GetItemFromTable0CEPvj libs/3ds_sdk/src/nw/snd/internal/GetItemFromTable0C.cpp
+func_004a2d68 _ZN2nw3snd8internal18GetItemFromTable14EPvj libs/3ds_sdk/src/nw/snd/internal/GetItemFromTable14.cpp semantic
+func_004a2cbc _ZN2nw3snd8internal17FindTag6800RecordEPv libs/3ds_sdk/src/nw/snd/internal/FindTag6800Record.cpp semantic
+func_002b8664 _ZN2nw3snd8internal26InitSoundArchiveFileReaderEPNS1_20SoundArchiveFileViewEPv libs/3ds_sdk/src/nw/snd/internal/InitSoundArchiveFileReader.cpp semantic
+func_004a3040 _ZN2nw3snd8internal22GetItemParamField0ByteEPv libs/3ds_sdk/src/nw/snd/internal/GetItemParamField0Byte.cpp
+func_004a3130 _ZN2nw3snd8internal22GetItemParamField1ByteEPv libs/3ds_sdk/src/nw/snd/internal/GetItemParamField1Byte.cpp
+func_004a3094 _ZN2nw3snd8internal22GetItemParamField2ByteEPv libs/3ds_sdk/src/nw/snd/internal/GetItemParamField2Byte.cpp
+func_004a3068 _ZN2nw3snd8internal26GetItemParamField2HighByteEPv libs/3ds_sdk/src/nw/snd/internal/GetItemParamField2HighByte.cpp
+func_004a30bc _ZN2nw3snd8internal23GetItemParamField3FloatEPv libs/3ds_sdk/src/nw/snd/internal/GetItemParamField3Float.cpp semantic
+func_004a3004 _ZN2nw3snd8internal25GetItemParamField9PointerEPv libs/3ds_sdk/src/nw/snd/internal/GetItemParamField9Pointer.cpp
+func_004a4a94 _ZN2nw3snd8internal14FillSoundEntryEPvS2_jj libs/3ds_sdk/src/nw/snd/internal/FillSoundEntry.cpp
+func_004a2470 _ZN2nw3snd12SoundArchive12ReadBankInfoEjPv libs/3ds_sdk/src/nw/snd/SoundArchive_ReadBankInfo.cpp semantic
+func_002b717c _ZN2nw3snd8internal18SoundArchiveLoader13LoadSoundDataEjjPvjj libs/3ds_sdk/src/nw/snd/internal/SoundArchiveLoader_LoadSoundData.cpp semantic
+func_002b6b88 _ZN2nw3snd8internal18SoundArchiveLoader14LoadSoundEntryEjjjji libs/3ds_sdk/src/nw/snd/internal/SoundArchiveLoader_LoadSoundEntry.cpp semantic
+func_004d1c74 func_004d1c74 src/func_004d1c74.cpp semantic

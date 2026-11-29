@@ -18,10 +18,10 @@ namespace app
         {
         public:
             virtual ~FinderStudioCaptureEvent();       // +0x0 complete, +0x4 deleting
-            virtual bool vfunc_2();                    // +0x8  always true
-            virtual void vfunc_3(void* pArg);          // +0xc  start the capture
-            virtual bool vfunc_4(void* pArg);          // +0x10 state machine
-            virtual void vfunc_5();                    // +0x14 end the BGM
+            virtual bool IsReady();                    // +0x8  always true
+            virtual void Start(void* pArg);          // +0xc  start the capture
+            virtual bool Update(void* pArg);          // +0x10 state machine
+            virtual void Finish();                    // +0x14 end the BGM
         };
     }
 }

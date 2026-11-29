@@ -74,8 +74,8 @@ namespace app
             virtual void OnDraw(s32 display);                                  // +0x14
             virtual u32 OnKeyAction(void* pButton, void* pVector,
                                     void* pVector2);                           // +0x18
-            virtual u32 vfunc_7(u32 key, s32 param);                           // +0x1c
-            virtual u32 vfunc_8(u32 key, s32 param);                           // +0x20
+            virtual u32 MovePrevious(u32 key, s32 param);                           // +0x1c
+            virtual u32 MoveNext(u32 key, s32 param);                           // +0x20
             virtual u32 vfunc_9();                                             // +0x24
             virtual u32 vfunc_10();                                            // +0x28
 

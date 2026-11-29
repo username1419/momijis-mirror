@@ -13,9 +13,9 @@ namespace animation
 // AnimationSlotBase.
 //   +0x00 ~FogAnimationSlot() complete  0x0036ab58
 //   +0x04 ~FogAnimationSlot() deleting  0x003697f0
-//   +0x08 vfunc_2 IsResourceValid       0x004b7f00
+//   +0x08 IsResourceValid IsResourceValid       0x004b7f00
 //   +0x0c vfunc_3                       0x00369100
-//   +0x10 vfunc_4                       0x003690c8
+//   +0x10 ReleaseWorkData                       0x003690c8
 //   +0x14 vfunc_5
 // The destructor is declared first so that the slot defined in this tree is
 // never the class's key function (notes/asm_to_cpp.md): no TU here may emit
@@ -24,8 +24,8 @@ class FogAnimationSlot : public AnimationSlotBase
 {
 public:
     virtual ~FogAnimationSlot();  // +0x00 complete, +0x04 deleting
-    virtual bool vfunc_2();       // +0x08
-    virtual void vfunc_4();       // +0x10
+    virtual bool IsResourceValid();       // +0x08
+    virtual void ReleaseWorkData();       // +0x10
 
 private:
     void* aAnims[4];  // 0x34 the four fog animation objects vfunc_3 allocates

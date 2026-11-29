@@ -1,0 +1,74 @@
+# batch_35: nn::nex _DDL_DataStoreNotificationV1 / _DDL_SimpleMatchmakeHostInfo /
+# DataStoreGetSpecificMetaParam / DataStorePersistenceInitParam /
+# DataStoreReqGetAdditionalMeta / JobDataStoreCheckNotification /
+# JobTicketManagerAcquireTicket / JobTicketManagerLoginWithData /
+# MessageDeliveryProtocolClient / NATTraversalRelayProtocolImpl /
+# _DDL_DataStoreChangeMetaParam / _DDL_DataStorePersistenceInfo /
+# _DDL_DataStorePrepareGetParam / _DDL_DataStoreRateObjectParam
+#
+# Every line below was verified with verify_function.py (EXACT). Three entries
+# needed an explicit-range check because their code_bin_functions.csv span still
+# covers a second, un-split function (see the notes at the end of this file):
+#   func_002245c0  4 bytes verified, span is 56 (ctor at 0x002245c4)
+#   func_00225cd8  80 bytes verified, span is 416 (ctor at 0x00225d28)
+#   func_00225e78  132 bytes verified, span is 560 (code at 0x00225efc/0x00225f00)
+func_00224280 _ZN2nn3nex28_DDL_DataStoreNotificationV1D1Ev
+func_0022427c _ZN2nn3nex28_DDL_DataStoreNotificationV1D0Ev
+func_00224490 _ZN2nn3nex28_DDL_SimpleMatchmakeHostInfoD1Ev
+func_00224480 _ZN2nn3nex28_DDL_SimpleMatchmakeHostInfoD0Ev
+func_002245a0 _ZN2nn3nex29DataStoreGetSpecificMetaParamD1Ev
+func_00224580 _ZN2nn3nex29DataStoreGetSpecificMetaParamD0Ev
+func_002245c0 _ZN2nn3nex29DataStorePersistenceInitParamD1Ev
+func_002245bc _ZN2nn3nex29DataStorePersistenceInitParamD0Ev
+func_00224618 _ZN2nn3nex29DataStoreReqGetAdditionalMetaD1Ev
+func_002245f8 _ZN2nn3nex29DataStoreReqGetAdditionalMetaD0Ev
+func_002251a8 _ZN2nn3nex29JobDataStoreCheckNotificationD1Ev
+func_00225190 _ZN2nn3nex29JobDataStoreCheckNotificationD0Ev
+func_00224634 _ZN2nn3nex29JobDataStoreCheckNotification7VFunc13Ev
+func_002248e0 _ZN2nn3nex29JobDataStoreCheckNotification7VFunc14Ev
+func_00224a18 _ZN2nn3nex29JobDataStoreCheckNotification7VFunc15Ev
+func_00224968 _ZN2nn3nex29JobDataStoreCheckNotification7VFunc16Ev
+func_002251a0 _ZThn104_N2nn3nex29JobDataStoreCheckNotificationD1Ev
+func_004c918c _ZThn104_N2nn3nex29JobDataStoreCheckNotificationD0Ev
+func_004c9048 _ZThn104_N2nn3nex29JobDataStoreCheckNotification7VFunc14Ev
+func_004c9184 _ZThn104_N2nn3nex29JobDataStoreCheckNotification7VFunc15Ev
+func_004c90d0 _ZThn104_N2nn3nex29JobDataStoreCheckNotification7VFunc16Ev
+func_00225770 _ZN2nn3nex29JobTicketManagerAcquireTicketD1Ev
+func_00225744 _ZN2nn3nex29JobTicketManagerAcquireTicketD0Ev
+func_00225cd8 _ZN2nn3nex29JobTicketManagerLoginWithDataD1Ev
+func_00225c84 _ZN2nn3nex29JobTicketManagerLoginWithDataD0Ev
+func_002261a0 _ZN2nn3nex29MessageDeliveryProtocolClientD1Ev
+func_00226190 _ZN2nn3nex29MessageDeliveryProtocolClientD0Ev
+func_00225e78 _ZN2nn3nex29MessageDeliveryProtocolClient20DispatchNotificationEPvS2_
+func_0049be94 _ZN2nn3nex29MessageDeliveryProtocolClient14CreateProtocolEv
+func_00226218 _ZN2nn3nex29NATTraversalRelayProtocolImplD1Ev
+func_002261c4 _ZN2nn3nex29NATTraversalRelayProtocolImplD0Ev
+func_002261a4 _ZN2nn3nex29NATTraversalRelayProtocolImpl7VFunc24Ev
+func_002264f4 _ZN2nn3nex29_DDL_DataStoreChangeMetaParamD1Ev
+func_002264e4 _ZN2nn3nex29_DDL_DataStoreChangeMetaParamD0Ev
+func_002267cc _ZN2nn3nex29_DDL_DataStorePersistenceInfoD1Ev
+func_002267c8 _ZN2nn3nex29_DDL_DataStorePersistenceInfoD0Ev
+func_00226a0c _ZN2nn3nex29_DDL_DataStorePrepareGetParamD1Ev
+func_002269bc _ZN2nn3nex29_DDL_DataStorePrepareGetParamD0Ev
+func_00226b34 _ZN2nn3nex29_DDL_DataStoreRateObjectParamD1Ev
+func_00226b30 _ZN2nn3nex29_DDL_DataStoreRateObjectParamD0Ev
+#
+# Coordinator actions:
+# 1. code_bin_functions.csv is missing three boundaries, so the three spans above
+#    must be split before integrating (otherwise the pinned region is shorter
+#    than the span and L6221E / a shifted code.bin follows):
+#      002245c4,FUN_002245c4,0,52   (DataStorePersistenceInitParam ctor)
+#      00225d28,FUN_00225d28,0,336  (JobTicketManagerLoginWithData ctor)
+#      00225efc,func_00225efc,0,4   +  00225f00,func_00225f00,0,424
+#    (the last two are the 4-byte "return" callback at 0x00225efc, which
+#     JobTicketManagerLoginWithData's ctor stores into 0x006b91c8, and the
+#     function at 0x00225f00 that ends at 0x002260a8)
+# 2. Cross-batch symbol reference: _DDL_DataStoreChangeMetaParam's destructor
+#    calls func_0022aae4 (nn::nex::DataStoreChangeMetaCompareParam's virtual
+#    destructor). batch_36 owns that class; once 0x0022aae4 is ported the
+#    IMPORT in src/nn/nex/_DDL_DataStoreChangeMetaParam_D1.cpp must be switched
+#    to _ZN2nn3nex29DataStoreChangeMetaCompareParamD1Ev.
+# 3. JobDataStoreCheckNotification's virtual-base vtable slot 3 (0x001cf198,
+#    nn::nex::JobDataStoreGetObject<...>::vfunc_3) is NOT ported: it is the
+#    shared template base implementation, not a JobDataStoreCheckNotification
+#    override (the slot is inherited).

@@ -1,0 +1,159 @@
+# batch_58 (rtti 1120-1152): app::tool::{InfoWindowBookTypeLocalListener,
+# InfoWindowSheetTypeLocalListener, ItemIcon, PokeIcon, ScrollBar},
+# app::util::{EffectUtil, AppLytObject, GetPaneHelper, AppLytAccessor,
+# AppRenderingManager, KeyRepeatController, LytFontListAccessor,
+# RenderTargetTexture, AppDemoUtilityHelper, LytMstxtListAccessor,
+# AppUtilFileControlState, AppOutLinePostRenderPath, AppQRTextureCreateUtility,
+# AppCountryRegionNameUtility, CountryRegionNameLoadThread, Heap, G2DUtil,
+# AppCamera}, app::util::app_rendering_manager_internal::{EffectRenderingPipeLine,
+# PokeModelRendererBuilder, PokeModelRenderingPipeLine, RaderChartRenderingPipeLine},
+# app::event::{ZukanEvent, ConfigEvent, PokeListEvent, GameOverAppEvent,
+# FieldPokeListEvent}.
+#
+# 107 ports, every one verified EXACT (verify_function.py) and branch-audited
+# against the retail instruction stream.  One `__asm` function per TU; no new
+# headers (all bodies are asm with the C++ logic in the comment above).
+#
+# app::ui::UIInputListener slot 6 (0x002ee1cc, `mov r0,#1; bx lr`) is ported HERE:
+# it is shared by this batch's app::tool::InfoWindowBookTypeLocalListener (slot 6)
+# and by App::PokeList::PokeListBaseDraw's UIInputListener sub-object (batch 52/54
+# deliberately left it to this batch).  Every other inherited slot was NOT
+# re-ported:
+#   - 0x002ee1d4/0x002ee1e4/0x002ee1dc/0x002ee1ec/0x002ee1f8/0x002ee1f4
+#     (UIInputListener defaults 0/1/2/3/4/5): batch 54.
+#   - 0x00407024 (slot 6 of all five app::event classes): GameSys::GameEvent
+#     default, shared with every App::Event/Field/NetEvent class (later batch).
+#   - 0x0033e714 and 0x0033e708 (AppOutLinePostRenderPath slots 2 and 4):
+#     gfl2::renderingengine::renderer::RenderingPipeLine base defaults, shared by
+#     ~20 gfl2/System/poke_3d render paths.
+#
+# Skipped slots:
+#   - 0x0030d940 app::util::EffectUtil complete destructor: it is 36 bytes
+#     (0x0030d940..0x0030d963 incl. its literal pool) but the csv row is 0x44
+#     bytes long and swallows an un-split function at 0x0030d964 (a 32-byte
+#     constructor-like body that resets the fields to -1 and ends in `bx lr` at
+#     0x0030d980).  Needs `0030d964,FUN_0030d964,0,32` in
+#     build_tools/code_bin_functions.csv before the destructor can be pinned.
+#   - 0x003f9658 app::util::AppOutLinePostRenderPath vtable slot 0: csv row is 4
+#     bytes (`mov r0,r0`) but the retail function is the 8-byte thunk
+#     `mov r0,r0; b <base D1>` whose tail is the separate csv row 0x003f965c
+#     (thunk_FUN_0042e988).  Ghidra split one function into two rows, so it
+#     cannot be pinned as one 8-byte section without merging the rows.
+#
+# Coordinator actions:
+#   - add the two csv rows above (0x0030d964 and a merge of 0x003f9658/0x003f965c)
+#     if those two slots are to be ported.
+#   - every other branch target of these TUs is either an already-integrated
+#     ported symbol (from data/decompiled_functions.txt) or the raw
+#     func_XXXXXXXX stub of that retail address; nothing branches to a literal
+#     address and nothing branches to a symbol that does not exist yet.
+#   - no new shared headers, no class-struct field work (the vtable bodies only;
+#     field offsets used by them are described in each TU's comment).
+
+func_00307f10 _ZN3app4tool31InfoWindowBookTypeLocalListener7OnTouchEPN4gfl22ui10TouchPanelE
+func_00308028 _ZN3app4tool31InfoWindowBookTypeLocalListener5OnKeyEj
+func_002ee1cc _ZN3app2ui15UIInputListener7OnButtonEv
+func_003081a0 _ZN3app4tool31InfoWindowBookTypeLocalListenerD1Ev
+func_0030819c _ZN3app4tool31InfoWindowBookTypeLocalListenerD0Ev
+func_00308274 _ZN3app4tool32InfoWindowSheetTypeLocalListener7OnTouchEPN4gfl22ui10TouchPanelE
+func_003081a4 _ZN3app4tool32InfoWindowSheetTypeLocalListener8OnButtonEPN4gfl22ui6ButtonE
+func_003082ec _ZN3app4tool32InfoWindowSheetTypeLocalListenerD1Ev
+func_003082e8 _ZN3app4tool32InfoWindowSheetTypeLocalListenerD0Ev
+func_00308690 _ZN3app4tool8ItemIconD1Ev
+func_0030863c _ZN3app4tool8ItemIconD0Ev
+func_0030ce18 _ZN3app4tool8PokeIconD1Ev
+func_0030cdc4 _ZN3app4tool8PokeIconD0Ev
+func_0030cfdc _ZN3app4tool9ScrollBarD1Ev
+func_0030cfd8 _ZN3app4tool9ScrollBarD0Ev
+func_0030d91c _ZN3app4util10EffectUtilD0Ev
+func_0030dfe0 _ZN3app4util12AppLytObjectD1Ev
+func_0030dfbc _ZN3app4util12AppLytObjectD0Ev
+func_0030e980 _ZN3app4util13GetPaneHelperD1Ev
+func_0030e97c _ZN3app4util13GetPaneHelperD0Ev
+func_0030eb54 _ZN3app4util14AppLytAccessorD1Ev
+func_0030eb24 _ZN3app4util14AppLytAccessorD0Ev
+func_00313610 _ZN3app4util19AppRenderingManagerD1Ev
+func_00313600 _ZN3app4util19AppRenderingManagerD0Ev
+func_00313bd4 _ZN3app4util19KeyRepeatControllerD1Ev
+func_00313bd0 _ZN3app4util19KeyRepeatControllerD0Ev
+func_00313cb0 _ZN3app4util19LytFontListAccessorD1Ev
+func_00313cac _ZN3app4util19LytFontListAccessorD0Ev
+func_00314178 _ZN3app4util19RenderTargetTextureD1Ev
+func_00314154 _ZN3app4util19RenderTargetTextureD0Ev
+func_003143f4 _ZN3app4util20LytMstxtListAccessorD1Ev
+func_003143f0 _ZN3app4util20LytMstxtListAccessorD0Ev
+func_0031430c _ZN3app4util20AppDemoUtilityHelperD1Ev
+func_003142cc _ZN3app4util20AppDemoUtilityHelperD0Ev
+func_003148d4 _ZN3app4util23AppUtilFileControlStateD1Ev
+func_0031489c _ZN3app4util23AppUtilFileControlStateD0Ev
+func_00314564 _ZN3app4util23AppUtilFileControlState4OpenEv
+func_00314510 _ZN3app4util23AppUtilFileControlState5AbortEv
+func_00314488 _ZN3app4util23AppUtilFileControlState8FileOpenEv
+func_003143f8 _ZN3app4util23AppUtilFileControlState8FileLoadEv
+func_003144d0 _ZN3app4util23AppUtilFileControlState9FileCloseEv
+func_003151f4 _ZN3app4util24AppOutLinePostRenderPathD0Ev
+func_00314948 _ZN3app4util24AppOutLinePostRenderPath7ExecuteEv
+func_00315280 _ZN3app4util25AppQRTextureCreateUtility5SetupEv
+func_00315274 _ZN3app4util25AppQRTextureCreateUtility7ClearReadyEv
+func_00315270 _ZN3app4util25AppQRTextureCreateUtility7vfunc_2Ev
+func_0031526c _ZN3app4util25AppQRTextureCreateUtility7vfunc_3Ev
+func_00315410 _ZN3app4util25AppQRTextureCreateUtilityD1Ev
+func_003153c4 _ZN3app4util25AppQRTextureCreateUtilityD0Ev
+func_003159c8 _ZN3app4util27AppCountryRegionNameUtilityD1Ev
+func_003159b8 _ZN3app4util27AppCountryRegionNameUtilityD0Ev
+func_00315c5c _ZN3app4util27CountryRegionNameLoadThreadD1Ev
+func_00315c58 _ZN3app4util27CountryRegionNameLoadThreadD0Ev
+func_00315ac4 _ZN3app4util27CountryRegionNameLoadThread7vfunc_2Ev
+func_00315e0c _ZN3app4util30app_rendering_manager_internal23EffectRenderingPipeLineD1Ev
+func_00315de8 _ZN3app4util30app_rendering_manager_internal23EffectRenderingPipeLineD0Ev
+func_00315d3c _ZN3app4util30app_rendering_manager_internal23EffectRenderingPipeLine7ResetEv
+func_00315d00 _ZN3app4util30app_rendering_manager_internal23EffectRenderingPipeLine7GetRenderTargetEv
+func_00315d14 _ZN3app4util30app_rendering_manager_internal23EffectRenderingPipeLine5BeginEv
+func_00316334 _ZN3app4util30app_rendering_manager_internal24PokeModelRendererBuilder5BuildEv
+func_003162c4 _ZN3app4util30app_rendering_manager_internal24PokeModelRendererBuilder7ReleaseEv
+func_00316854 _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7ReleaseEv
+func_00316844 _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine16ReleaseAndDeleteEv
+func_0031647c _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine7IsReadyEv
+func_003163ac _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine11GetRendererEv
+func_0031643c _ZN3app4util30app_rendering_manager_internal26PokeModelRenderingPipeLine6IsBusyEv
+func_003169f8 _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7ReleaseEv
+func_003169ac _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine16ReleaseAndDeleteEv
+func_00316950 _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7IsReadyEv
+func_00316920 _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7GetRendererEv
+func_00316934 _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine6IsBusyEv
+func_00316d40 _ZN3app4util4HeapD1Ev
+func_00316d1c _ZN3app4util4HeapD0Ev
+func_00319760 _ZN3app4util9AppCameraD1Ev
+func_0031975c _ZN3app4util9AppCameraD0Ev
+func_003192b8 _ZN3app4util7G2DUtilD1Ev
+func_0031926c _ZN3app4util7G2DUtilD0Ev
+func_00319c00 _ZN3app5event10ZukanEventD1Ev
+func_00319bf0 _ZN3app5event10ZukanEventD0Ev
+func_00319b64 _ZN3app5event10ZukanEvent7IsReadyEv
+func_00319b70 _ZN3app5event10ZukanEvent7StartEv
+func_00319b74 _ZN3app5event10ZukanEvent6UpdateEPv
+func_00319b6c _ZN3app5event10ZukanEvent7FinishEv
+func_00319cec _ZN3app5event11ConfigEventD1Ev
+func_00319cdc _ZN3app5event11ConfigEventD0Ev
+func_00319c64 _ZN3app5event11ConfigEvent7IsReadyEv
+func_00319c70 _ZN3app5event11ConfigEvent5StartEv
+func_00319c74 _ZN3app5event11ConfigEvent6UpdateEPv
+func_00319c6c _ZN3app5event11ConfigEvent6FinishEv
+func_0031a2b0 _ZN3app5event13PokeListEventD1Ev
+func_0031a26c _ZN3app5event13PokeListEventD0Ev
+func_00319f78 _ZN3app5event13PokeListEvent7IsReadyEv
+func_00319f84 _ZN3app5event13PokeListEvent5StartEv
+func_00319f88 _ZN3app5event13PokeListEvent6UpdateEPv
+func_00319f80 _ZN3app5event13PokeListEvent6FinishEv
+func_0031a42c _ZN3app5event16GameOverAppEventD1Ev
+func_0031a41c _ZN3app5event16GameOverAppEventD0Ev
+func_0031a358 _ZN3app5event16GameOverAppEvent7IsReadyEv
+func_0031a364 _ZN3app5event16GameOverAppEvent7StartEv
+func_0031a368 _ZN3app5event16GameOverAppEvent6UpdateEPv
+func_0031a360 _ZN3app5event16GameOverAppEvent7FinishEv
+func_0031a73c _ZN3app5event18FieldPokeListEventD1Ev
+func_0031a718 _ZN3app5event18FieldPokeListEventD0Ev
+func_0031a500 _ZN3app5event18FieldPokeListEvent7IsReadyEv
+func_0031a50c _ZN3app5event18FieldPokeListEvent5StartEv
+func_0031a510 _ZN3app5event18FieldPokeListEvent6UpdateEPv
+func_0031a508 _ZN3app5event18FieldPokeListEvent7FinishEv

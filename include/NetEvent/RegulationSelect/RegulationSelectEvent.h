@@ -15,8 +15,9 @@ namespace NetEvent
         class RegulationSelectEvent
         {
         public:
-            bool vfunc_2(); // vtable +0x08, always true
-            void vfunc_5(); // vtable +0x14, nothing to release
+            bool IsReady(); // vtable +0x08, always true
+            void Start();   // vtable +0x0c
+            void Finish();  // vtable +0x14, nothing to release
         };
     }
 }

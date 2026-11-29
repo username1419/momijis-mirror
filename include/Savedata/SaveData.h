@@ -39,13 +39,13 @@ public:
     };
 
     virtual ~SaveData();                               // +0x00 complete, +0x04 deleting
-    virtual s32 vfunc_2();                             // +0x08
+    virtual s32 GetHeaderSize();                             // +0x08
     virtual void* GetSectorDescriptor(s32 index);      // +0x0c
-    virtual s32 vfunc_4();                             // +0x10
+    virtual s32 GetSectorSize();                             // +0x10
     virtual void InitializeAllSectors(void* pArg);     // +0x14
     virtual s32 GetStatus();                           // +0x18
     virtual void UpdateHeaderChecksums(u32, u32, s32); // +0x1c
-    virtual void vfunc_8();                            // +0x20
+    virtual void ClearAllSectors();                            // +0x20
     virtual void SetDirty();                           // +0x24
     virtual void ClearDirty();                         // +0x28
 

@@ -1,8 +1,0 @@
-// Field::Encount::EventSymbolEncount vtable slot 0x8: the event is a one-shot,
-// so it always reports "finished".
-#include <Field/Encount/EventSymbolEncount.h>
-
-bool Field::Encount::EventSymbolEncount::vfunc_2()
-{
-    return true;
-}

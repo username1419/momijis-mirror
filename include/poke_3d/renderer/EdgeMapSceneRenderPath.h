@@ -22,10 +22,11 @@ public:
     virtual void vfunc_3();                                     // +0x0c 0x0042f790 _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7ExecuteEPv
     virtual void vfunc_4();                                     // +0x10 0x0033ea98 _ZN7poke_3d8renderer22EdgeMapSceneRenderPath9DrawSceneEPv
     virtual UNK_TYPE* vfunc_5();                                // +0x14 0x0042ea0c _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7vfunc_5Ev
-    virtual void vfunc_6();                                     // +0x18 0x0042f414 _ZN7poke_3d8renderer22EdgeMapSceneRenderPath7vfunc_6Ev
+    virtual UNK_TYPE* GetDrawableNode();                         // +0x18 0x0042f414 _ZN4System26NijiEdgeMapSceneRenderPath15GetDrawableNodeEv
     virtual void vfunc_7();                                     // +0x1c 0x0042f4e8 _ZN7poke_3d8renderer22EdgeMapSceneRenderPath23SetRenderTargetOverrideEPvS2_
     virtual void vfunc_8();                                     // +0x20 0x0042f53c _ZN7poke_3d8renderer22EdgeMapSceneRenderPath25ClearRenderTargetOverrideEv
     virtual void vfunc_9();                                     // +0x24 0x0033eb0c _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath7vfunc_9Ev
+    virtual void Update();
     void CreateEdgeMapTexture(IGLAllocator * param_1, u8, u8);  // 0x0042f30c
     void AddEdgeRenderingTarget(DrawableNode * param_1);        // 0x0042f41c
     void RemoveEdgeRenderingTarget(DrawableNode * param_1);     // 0x0042f628

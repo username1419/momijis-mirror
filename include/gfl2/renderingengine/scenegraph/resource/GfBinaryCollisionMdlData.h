@@ -35,13 +35,13 @@ namespace scenegraph
         {
         public:
             virtual ~GfBinaryCollisionMdlData();                // +0x00 complete, +0x04 deleting
-            virtual u32 vfunc_2();                              // +0x08 GetDataCount
-            virtual void* vfunc_3(u32 index);                   // +0x0c GetData, returns pData
-            virtual u32 vfunc_4();                              // +0x10 GetDataSize
-            virtual ExtendedDataTag vfunc_5();                  // +0x14 GetDataTag
-            virtual void vfunc_6(void* pTag);                   // +0x18 GetOwnTag
-            virtual bool vfunc_7();                             // +0x1c 0x003390e4 HasData
-            u32 vfunc_8();                                      // +0x20 0x0033903c GetDataHeaderWord
+            virtual u32 GetDataCount();                              // +0x08 GetDataCount
+            virtual void* GetData(u32 index);                   // +0x0c GetData, returns pData
+            virtual u32 GetDataSize();                              // +0x10 GetDataSize
+            virtual ExtendedDataTag GetDataTag();                  // +0x14 GetDataTag
+            virtual void GetOwnTag(void* pTag);                   // +0x18 GetOwnTag
+            virtual bool HasData();                             // +0x1c 0x003390e4 HasData
+            virtual u32 GetDataHeaderWord();
 
         private:
             void* pData;                                        // 0x04 the model blob

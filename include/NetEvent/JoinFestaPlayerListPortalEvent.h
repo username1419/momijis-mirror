@@ -10,14 +10,14 @@
 // data tail.
 //   +0x00 ~JoinFestaPlayerListPortalEvent (complete)
 //   +0x04 ~JoinFestaPlayerListPortalEvent (deleting)
-//   +0x08 vfunc_2  always ready
+//   +0x08 IsReady  always ready
 namespace NetEvent
 {
     class JoinFestaPlayerListPortalEvent
     {
     public:
         virtual ~JoinFestaPlayerListPortalEvent();  // +0x00 complete, +0x04 deleting
-        virtual bool vfunc_2();                     // +0x08
+        virtual bool IsReady();                     // +0x08
     };
 }
 

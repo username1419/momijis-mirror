@@ -1,0 +1,19 @@
+# early_03 ports -- <stub> <image-symbol>, one per verified function.
+#
+# RTTI 12-14 (__cxxabiv1::__class_type_info / __si_class_type_info /
+# __vmi_class_type_info): the six destructor slots (0x00301814, 0x00102fc8,
+# 0x00102fd8, 0x00102fd0, 0x00102fe8, 0x00102fe0) are Thumb and stay raw stubs
+# on purpose -- a C++ or ARM-asm definition makes armcc emit _ZTV for the class.
+# Nothing unported remains.
+#
+# nn::nex::_DOC_PromotionReferee (RTTI 517): every slot is ported except slot
+# 0x0 @ 0x001f99a4 (D1), which is already recorded in data/ports/early_02.txt.
+#
+# gfl2::ui::CTR_Gyroscope (RTTI 1419): slot 0x90 was the only missing slot; its
+# tail branch goes to 0x00177a40, now its own csv row / stub (func_00177a40).
+#
+# Field::MoveModel::FieldMoveModelPlayer (RTTI 1683): slot 0x0 (D1) was the only
+# missing slot; the TU existed but was blocked because 0x003b1450 had no csv row
+# yet. The row exists now, so the TU verifies EXACT.
+func_0034dbfc _ZN4gfl22ui13CTR_Gyroscope21SetCorrectionDeadZoneEf
+func_003b1424 _ZN5Field9MoveModel20FieldMoveModelPlayerD1Ev

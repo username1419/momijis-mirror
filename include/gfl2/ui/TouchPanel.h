@@ -26,8 +26,8 @@ public:
     TouchPanel(heap::CtrHeapBase * pHeap, DeviceImplementer * pImplementer);  // 0x0034d874
     // Retail vtable order: Update is slot 0 (inherited, not overridden here).
     virtual ~TouchPanel();                       // +0x04 0x0034f974 D1 / +0x08 0x0034d8c8 D0
-    virtual bool vfunc_3(void);                  // +0x0c 0x004b41b4 _ZN4gfl22ui10TouchPanel7vfunc_3Ev
-    virtual void vfunc_4(void);                  // +0x10 0x004b404c _ZN4gfl22ui10TouchPanel11UpdateStateEPNS0_15TouchPanelStateEPNS0_15CTR_TouchSampleES5_
+    virtual bool RawStateEquals(void);                  // +0x0c 0x004b41b4 _ZN4gfl22ui10TouchPanel7RawStateEqualsEv
+    virtual void UpdateState(void);                  // +0x10 0x004b404c _ZN4gfl22ui10TouchPanel11UpdateStateEPNS0_15TouchPanelStateEPNS0_15CTR_TouchSampleES5_
     void IsTouchRepeat(void);                    // 0x004b400c
     void IsTouchRelease(void);                   // 0x004b402c
     void IsTouchTrigger(void);                   // 0x004b403c

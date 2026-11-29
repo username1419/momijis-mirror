@@ -20,7 +20,7 @@ class CTRIndexBuffer
 {
 public:
     // vtable slot 3, 0x0035069c. Declared as a plain member for the reason above.
-    void vfunc_3();
+    void Unlock();
 
 private:
     void* m_pVtable;    // +0x00

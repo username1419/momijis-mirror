@@ -7,8 +7,8 @@
 // the 0x1fc-byte battle-institution payload at +0x4.
 //   +0x00 ~BattleInstSave                0x00450b0c  complete destructor, empty
 //   +0x04 ~BattleInstSave                0x00450b08  deleting destructor
-//   +0x08 vfunc_2                        0x00450a78  returns this + 4
-//   +0x0c vfunc_3                        0x00450734  returns 0x1fc
+//   +0x08 GetPayload                        0x00450a78  returns this + 4
+//   +0x0c GetPayloadSize                        0x00450734  returns 0x1fc
 //   +0x10 Reset                        0x00450a10  clears the payload
 //   +0x14 CopyPayload                        0x00450a88  copies 0x1fc bytes in
 //
@@ -53,8 +53,8 @@ public:
     };
 
     virtual ~BattleInstSave();                  // +0x00 complete, +0x04 deleting
-    virtual void* vfunc_2();                    // +0x08 payload pointer
-    virtual s32 vfunc_3();                      // +0x0c payload size
+    virtual void* GetPayload();                    // +0x08 payload pointer
+    virtual s32 GetPayloadSize();                      // +0x0c payload size
     virtual void Reset();                       // +0x10 reset to defaults
     virtual void CopyPayload(const void* pSrc); // +0x14 copy payload in
 

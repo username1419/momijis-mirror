@@ -6,10 +6,10 @@
 // imgdb::PictureDbRecord (typeinfo 0x00626c04, vtable 0x0064aca0) :
 // imgdb::ImageDbRecord (typeinfo 0x00626bc8). One 0x98-byte record of the
 // picture database; slots 1 and 3 just re-dispatch virtually.
-//   +0x00 vfunc_0 0x004bcf44  record address: table + u16 header size + index*0x98
-//   +0x04 vfunc_1 0x003c5830  tail call vfunc_0
-//   +0x08 vfunc_2 0x004bcfb8  record size: 4 + table->0x18 + index
-//   +0x0c vfunc_3 0x003c583c  tail call vfunc_2
+//   +0x00 GetRecordAddress 0x004bcf44  record address: table + u16 header size + index*0x98
+//   +0x04 GetRecordAddress_1 0x003c5830  tail call GetRecordAddress
+//   +0x08 GetRecordSize 0x004bcfb8  record size: 4 + table->0x18 + index
+//   +0x0c GetRecordSize_1 0x003c583c  tail call GetRecordSize
 //
 // Layout: +0x04 database (offset 0x2c = record table, 0x18 = table size),
 // +0x08 record index.
@@ -25,10 +25,10 @@ namespace imgdb
     class PictureDbRecord  // : imgdb::ImageDbRecord
     {
     public:
-        virtual void* vfunc_0();    // +0x0
-        virtual void* vfunc_1();    // +0x4
-        virtual u32 vfunc_2();      // +0x8
-        virtual u32 vfunc_3();      // +0xc
+        virtual void* GetRecordAddress();    // +0x0
+        virtual void* GetRecordAddress_1();    // +0x4
+        virtual u32 GetRecordSize();      // +0x8
+        virtual u32 GetRecordSize_1();      // +0xc
 
     private:
         PictureDatabase* m_pDatabase04;  // 0x4

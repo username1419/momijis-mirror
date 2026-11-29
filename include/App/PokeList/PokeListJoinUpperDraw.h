@@ -14,21 +14,19 @@ namespace App
         class PokeListJoinUpperDraw
         {
         public:
-            virtual void vfunc_0();                    // +0x00
-            virtual void vfunc_1();                    // +0x04
-            virtual void vfunc_2();                    // +0x08
-            virtual void vfunc_3();                    // +0x0c
-            virtual void vfunc_4();                    // +0x10
-            virtual void vfunc_5();                    // +0x14
-            virtual void vfunc_6();                    // +0x18
-            virtual void vfunc_7();                    // +0x1c
-            virtual void vfunc_8();                    // +0x20
-            virtual void vfunc_9();                    // +0x24
-            virtual void vfunc_10();                   // +0x28
-            virtual void vfunc_11();                   // +0x2c
-            virtual void vfunc_12();                   // +0x30
-            virtual void vfunc_13();                   // +0x34
-            virtual void vfunc_14(s32 displayNo);      // +0x38
+            virtual void CallbackFuncOnButtonSelected();                    // +0x00
+            virtual void CallbackFuncOnButtonLongPressed();                    // +0x04
+            virtual void CallbackFuncOnButtonReleased();                    // +0x08
+            virtual void CallbackFuncOnButtonSelectedBeforeAnime();                    // +0x0c
+            virtual void CallBackFuncOnButtonTouchTrigger();                    // +0x10
+            virtual void OnSetInputEnabled();                    // +0x18
+            virtual void IsButtonAnimation();                    // +0x20
+            virtual void OnAddChild();                    // +0x24
+            virtual void OnAddedToSuperView();                   // +0x28
+            virtual void OnRemoveChild();                   // +0x2c
+            virtual void OnRemovedFromSuperView();                   // +0x30
+            virtual void Update();                   // +0x34
+            virtual void Draw(s32 displayNo);      // +0x38
 
         private:
             u8 m_unk04[0x80];                          // 0x04..0x83

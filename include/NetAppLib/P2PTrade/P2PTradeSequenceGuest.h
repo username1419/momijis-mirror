@@ -39,13 +39,17 @@ namespace NetAppLib
             virtual void vfunc_7();   // +0x1c
             virtual void vfunc_8();   // +0x20
             virtual void vfunc_9();   // +0x24
-            virtual void vfunc_10();  // +0x28
+            virtual void SetFlagOnPeerStep19A();  // +0x28
             virtual void vfunc_11();  // +0x2c
-            virtual void vfunc_14();  // +0x38
+            virtual void ClearStepFlags();  // +0x38
             virtual void vfunc_15();  // +0x3c
             virtual void vfunc_16();  // +0x40
             virtual void vfunc_17();  // +0x44
             virtual void vfunc_19();  // +0x4c
+            virtual void SetFlagOnPeerStep19B();
+            virtual void SetStepFlag12e2();
+            virtual void SetStepFlag12e4();
+            virtual void SetStepFlag12e7();
 
             // The guest's own per-step flags, cleared again by vfunc_14.
             u8 m_unk12f0[0x9]; // 0x12f0

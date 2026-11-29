@@ -10,7 +10,7 @@
 // same three slots as every other thread:
 //   +0x00 ~DeliveryWirelessRecvThread() complete 0x003f453c
 //   +0x04 ~DeliveryWirelessRecvThread() deleting 0x003f44b0
-//   +0x08 vfunc_2                                0x003f4250  thread body
+//   +0x08 ThreadMain                                0x003f4250  thread body
 // Layout used by the ported code: +0x04 the shared transport object (its heap at
 // +0x10), +0xd4 the 0x4000-byte receive buffer, +0xd8 the 0x14000-byte transfer
 // buffer, +0xdc the nn::os sync object and +0xe0 the owned sender/queue object.
@@ -22,7 +22,7 @@ namespace NetLib
         {
         public:
             virtual ~DeliveryWirelessRecvThread();  // +0x00 complete, +0x04 deleting
-            virtual void vfunc_2();                 // +0x08 thread body
+            virtual void ThreadMain();                 // +0x08 thread body
         };
     }
 }

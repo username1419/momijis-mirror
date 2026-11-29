@@ -34,7 +34,7 @@ namespace scenegraph
         {
         public:
             virtual ~GfBinaryShdData();                         // +0x00 complete, +0x04 deleting
-            virtual u32 vfunc_2();                              // +0x08 0x0033537c GetDataCount
+            virtual u32 GetDataCount();                              // +0x08 0x0033537c GetDataCount
 
         private:
             void* pEntryTable;                                  // 0x04

@@ -1,0 +1,7 @@
+func_004d4be0 _ZN4nngx17InitRegisterCacheEPv libs/3ds_sdk/src/nngx/InitRegisterCache.cpp semantic
+func_0055fa7c _ZN4nngx17CreateSingleBlockEi libs/3ds_sdk/src/nngx/CreateSingleBlock.cpp
+func_0055f9b4 _ZN4nngx16CreateMultiBlockEi libs/3ds_sdk/src/nngx/CreateMultiBlock.cpp semantic
+func_004d20e0 _ZN4nngx16UnregisterHandleEPv libs/3ds_sdk/src/nngx/UnregisterHandle.cpp semantic
+func_0055fb14 _ZN4nngx9FreeBlockEjPv libs/3ds_sdk/src/nngx/FreeBlock.cpp semantic
+func_0053b08c _ZN4nngx19InitDisplayListPoolEPv libs/3ds_sdk/src/nngx/InitDisplayListPool.cpp semantic
+func_005438bc FUN_005438bc libs/3ds_sdk/src/nngx/func_005438bc.cpp

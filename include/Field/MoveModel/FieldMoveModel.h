@@ -56,41 +56,41 @@ namespace Field
         public:
             virtual ~FieldMoveModel();
             virtual bool IsTransformType();                 // inherited from scenegraph::Node
-            virtual void* vfunc_3();
+            virtual void* GetClassDescriptor();
             virtual void AddChild(void* pChild);            // inherited from scenegraph::DagNode
-            virtual void vfunc_5(void* pArg);
-            virtual bool vfunc_6(void* pArg);
-            virtual void vfunc_7(void* pTransform);
-            virtual void* vfunc_8();
-            virtual bool vfunc_9();
-            virtual void* vfunc_10();
+            virtual void SetVisible(void* pArg);
+            virtual bool IsVisible(void* pArg);
+            virtual void SetTransform(void* pTransform);
+            virtual void* GetPosition();
+            virtual bool IsModelNodeReady();
+            virtual void* GetModelNode();
             virtual u32 vfunc_11();
             virtual u32 vfunc_12();
             virtual void vfunc_13();
             virtual u32 vfunc_14();
-            virtual void vfunc_15(void* pParam);
-            virtual void vfunc_16(void* pHeap, u32 arg, void* pFactory, u32 faceId,
+            virtual void Setup(void* pParam);
+            virtual void CreateModel(void* pHeap, u32 arg, void* pFactory, u32 faceId,
                                   void* pParam);
-            virtual void vfunc_17();
-            virtual void vfunc_18(void* pArg);
-            virtual void vfunc_19();
-            virtual void vfunc_20(void* pArg);
-            virtual void vfunc_21();
-            virtual void vfunc_22();
-            virtual void vfunc_23();
-            virtual void vfunc_24();
-            virtual void vfunc_25(void* pOut);
-            virtual void vfunc_26(void* pOut);
-            virtual void vfunc_27(void* pVec);
-            virtual void vfunc_28();
+            virtual void Reset();
+            virtual void ReleaseResources(void* pArg);
+            virtual void UpdateWalk();
+            virtual void UpdateAnimation(void* pArg);
+            virtual void UpdateSubobjectPose();
+            virtual void UpdateSubobjectMotion();
+            virtual void Update();
+            virtual void CorrectPosition();
+            virtual void CopyTransformToNode(void* pOut);
+            virtual void CopyPositionToNode(void* pOut);
+            virtual void ApplyNodeTransform(void* pVec);
+            virtual void RestorePositionFromNode();
             virtual void vfunc_29();
-            virtual void vfunc_30(u32 mask);
-            virtual void vfunc_31(u32 mask);
+            virtual void SetFlags(u32 mask);
+            virtual void ClearFlags(u32 mask);
             virtual void vfunc_32();
             virtual void vfunc_33();
             virtual void vfunc_34();
             virtual void vfunc_35();
-            virtual void vfunc_36(u32 kind);
+            virtual void SwitchMoveCode(u32 kind);
 
         private:
             // vfunc_9 reads the create and setup flags of every slot.

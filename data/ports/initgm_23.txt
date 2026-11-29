@@ -1,0 +1,29 @@
+# batch initgm_23 -- Sound::Driver / Sound::System bring-up, Sound::SoundContext,
+# Sound::EnvSEManager, and the nw::snd archive record accessors.
+#
+# exact (12)
+func_003b9b44 _ZN5Sound12EnvSEManagerC1Ev src/Sound/EnvSEManager_ctor.cpp
+func_003bad70 _ZN5Sound6DriverC1EPN4gfl24heap11CtrHeapBaseEj src/Sound/Driver_ctor.cpp
+func_003b87d0 _ZN5Sound12SoundContextC1EPvS1_ src/Sound/SoundContext_ctor.cpp
+func_003b9fe0 _ZN5Sound6System13ResetChannelsEv src/Sound/System_ResetChannels.cpp
+func_003bc6bc _ZN5Sound6System17InitializePlayersEPN4gfl24heap11CtrHeapBaseEj src/Sound/System_InitializePlayers.cpp
+func_003bcb18 _ZN5Sound11FindSoundIdEj src/Sound/FindSoundId.cpp
+func_004a1fa4 _ZN2nw3snd12SoundArchive7IsValidEv libs/3ds_sdk/src/nw/snd/SoundArchive_IsValid.cpp
+func_004a3b18 _ZN2nw3snd8internal12GetType1ItemEPvj libs/3ds_sdk/src/nw/snd/internal/GetType1Item.cpp
+func_004a5078 _ZN2nw3snd12SoundArchive12GetSoundTypeEj libs/3ds_sdk/src/nw/snd/SoundArchive_GetSoundType.cpp
+func_004a3b54 func_004a3b54 libs/3ds_sdk/src/nw/snd/internal/GetItemWordByType.cpp
+func_004a5158 _ZN2nw3snd8internal20GetSoundIdFromItemIdEPvj libs/3ds_sdk/src/nw/snd/internal/GetSoundIdFromItemId.cpp
+func_004a3ab0 _ZN2nw3snd8internal16GetFileTableItemEPvj libs/3ds_sdk/src/nw/snd/internal/GetFileTableItem.cpp
+
+# functional (compiles to the same instruction sequence, only the callee-saved
+# register rotation differs from retail; each section is exactly its retail span,
+# so no pad is needed -- see the batch report)
+func_003bcabc _ZN5Sound6System16InitializeDriverEPN4gfl24heap11CtrHeapBaseEj src/Sound/System_InitializeDriver.cpp semantic
+func_003bb62c _ZN5Sound6System17InitializeContextEPN4gfl24heap11CtrHeapBaseE src/Sound/System_InitializeContext.cpp semantic
+func_003bc9f8 _ZN5Sound6System14ResetSequencesEv src/Sound/System_ResetSequences.cpp semantic
+
+# BLOCKED, do not integrate: func_004a44b4's stub span is 0x54 bytes (84) but
+# the function is 48 bytes -- build_tools/code_bin_functions.csv has no row for
+# the unrelated 36-byte function at 0x004a44e4 (needs
+# `004a44e4,FUN_004a44e4,0,36`). The bytes are exact once that row exists.
+func_004a44b4 _ZN2nw3snd8internal22GetSoundTypeFromRecordEPv libs/3ds_sdk/src/nw/snd/internal/GetSoundTypeFromRecord.cpp

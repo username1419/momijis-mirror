@@ -31,7 +31,7 @@ class BlendStateObject
 {
 public:
     virtual ~BlendStateObject();      // +0x00 complete, +0x04 deleting
-    virtual void vfunc_7(u32 enable); // +0x1c 0x0034fc2c
+    virtual void SetBlendEnable(u32 enable); // +0x1c 0x0034fc2c
 
 protected:
     // The back end that derives from this class writes these fields directly

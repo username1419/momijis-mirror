@@ -42,6 +42,11 @@ namespace NetAppLib
             virtual void vfunc_26(int a, int b, int index, int d);  // +0x68
             virtual void vfunc_27();              // +0x6c
             virtual void vfunc_28();              // +0x70
+            virtual void CallBack_CursorMove();
+            virtual void CallBack_CursorOff();
+            virtual void CallBack_ItemChange();
+            virtual void PaneListItemSelectListener();
+            virtual void Update();
         };
     }
 }

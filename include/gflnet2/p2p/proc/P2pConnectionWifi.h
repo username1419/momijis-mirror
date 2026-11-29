@@ -37,12 +37,14 @@ namespace gflnet2
                 virtual void vfunc_8();  // 0x004178a8
                 virtual void vfunc_9();  // 0x004178e0
                 virtual void vfunc_10(); // 0x00417878
-                virtual void vfunc_11(); // 0x00417914
+                virtual void OnJoinRequest(); // 0x00417914
                 virtual void vfunc_12(); // 0x004177bc
                 virtual void vfunc_13(); // 0x00417920
                 virtual void vfunc_14(); // 0x004125f0
                 virtual void vfunc2_4(); // secondary vtable slot 4: 0x004ce74c
                 virtual void vfunc2_9(); // secondary vtable slot 9: 0x004ce758
+                virtual void NotifyJoinRequest();
+                virtual void NotifyStationFound();
 
             private:
                 u8 m_unk04[0x30];        // 0x04

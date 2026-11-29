@@ -1,0 +1,18 @@
+# batch_get_16 - nn::fs IPC file bodies + nw::snd archive file readers.
+# addr     span  lane     note
+func_0016a444 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem11TryReadFileEPiPvxS6_j libs/3ds_sdk/src/nn/fs/UserFileSystem_TryReadFile.cpp
+func_0016ce38 _ZN2nn2fs6detail8FileBase7TryReadEPiPvj libs/3ds_sdk/src/nn/fs/FileBase_TryRead.cpp
+func_002b410c _ZN2nw3snd8internal18FsSoundArchiveBase8ReadFileEPvjS3_ libs/3ds_sdk/src/nw/snd/internal/FsSoundArchiveBase_ReadFile.cpp
+func_002b95c0 _ZN2nw3snd8internal22CopySoundArchiveHeaderEPNS1_22SoundArchiveFileReaderEPKv libs/3ds_sdk/src/nw/snd/internal/CopySoundArchiveHeader.cpp
+func_004a3964 _ZN2nw3snd8internal22GetTag2002RecordOffsetEPKv libs/3ds_sdk/src/nw/snd/internal/SoundArchiveFileReader_records.cpp
+func_002ada38 _ZN2nw3snd12SoundArchive5SetupEPv libs/3ds_sdk/src/nw/snd/SoundArchive_Setup.cpp
+func_002adab0 _ZN2nw3snd12SoundArchive7SetPathEPKc libs/3ds_sdk/src/nw/snd/SoundArchive_SetPath.cpp semantic
+func_002b6870 _ZN2nw3snd8internal18FsSoundArchiveBase10LoadHeaderEPc libs/3ds_sdk/src/nw/snd/internal/FsSoundArchiveBase_LoadHeader.cpp
+func_004a3924 _ZN2nw3snd8internal20GetTag2001RecordSizeEPKv libs/3ds_sdk/src/nw/snd/internal/SoundArchiveFileReader_records.cpp
+func_004a39a4 _ZN2nw3snd8internal22GetTag2001RecordOffsetEPKv libs/3ds_sdk/src/nw/snd/internal/SoundArchiveFileReader_records.cpp
+func_0016a6d4 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem14TryGetFileSizeEPxPKv libs/3ds_sdk/src/nn/fs/UserFileSystem_TryGetFileSize.cpp
+func_0016cd90 _ZN2nn2fs6detail8FileBase14TrySetPositionEx libs/3ds_sdk/src/nn/fs/FileBase_TrySetPosition.cpp
+func_0016cec0 _ZN2nn2fs6detail8FileBase7TrySeekExNS0_9PositionBaseE libs/3ds_sdk/src/nn/fs/FileBase_TrySeek.cpp
+func_002b4170 _ZN2nw3snd8internal18FsSoundArchiveBase8SeekFileEli libs/3ds_sdk/src/nw/snd/internal/FsSoundArchiveBase_SeekFile.cpp
+func_002b9628 _ZN2nw3snd8internal16SetTag2001RecordEPKvS3_ libs/3ds_sdk/src/nw/snd/internal/SoundArchiveFileReader_records.cpp
+func_002b6730 _ZN2nw3snd8internal18FsSoundArchiveBase8LoadDataEPvj libs/3ds_sdk/src/nw/snd/internal/FsSoundArchiveBase_LoadData.cpp semantic

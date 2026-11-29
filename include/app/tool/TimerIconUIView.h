@@ -15,8 +15,8 @@ namespace app
         //
         //   +0x14 ~TimerIconUIView()                          (0x002f8f18)
         //   +0x18 ~TimerIconUIView() deleting                 (0x002f8ee4)
-        //   +0x34 vfunc_13()  Update override                 (0x002f89ac)
-        //   +0x38 vfunc_14(s32) Draw override                 (0x002f8970)
+        //   +0x34 Update()  Update override                 (0x002f89ac)
+        //   +0x38 Draw(s32) Draw override                 (0x002f8970)
         //
         // Extra layout on top of app::ui::UIView:
         //   +0x80   u32 draw res id, +0x84 u32, +0x88 u8 alpha flag
@@ -30,8 +30,8 @@ namespace app
         {
         public:
             virtual ~TimerIconUIView();
-            virtual void vfunc_13();                   // +0x34, Update
-            virtual void vfunc_14(s32 display);        // +0x38, Draw
+            virtual void Update();                   // +0x34, Update
+            virtual void Draw(s32 display);        // +0x38, Draw
 
             u32 GetArcDataId();      // 0x002f8960, 0
             bool IsArcDataComp();    // 0x002f8968, true

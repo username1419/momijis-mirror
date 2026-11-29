@@ -3,7 +3,7 @@
 // Deleting destructor, vtable slot 1: it stores the vtable literal 0x0064c470, runs
 // func_0036a58c on `this`, chains into
 // BaseModelResourceUnit::~BaseModelResourceUnit and frees the object through the
-// operator delete at func_00301810.
+// operator delete at _ZdlPv.
 //
 // Image symbol: _ZN7poke_3d5model22CharaModelResourceUnitD0Ev
 //
@@ -19,7 +19,7 @@ extern "C"
 {
 __asm void _ZN7poke_3d5model22CharaModelResourceUnitD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT func_0036a58c
     IMPORT _ZN7poke_3d5model21BaseModelResourceUnitD1Ev
     push {r4, lr}
@@ -31,7 +31,7 @@ __asm void _ZN7poke_3d5model22CharaModelResourceUnitD0Ev()
     mov r0, r4
     bl _ZN7poke_3d5model21BaseModelResourceUnitD1Ev
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
     DCD 0x0064c470
 }
 }

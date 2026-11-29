@@ -9,11 +9,11 @@
 // listener to finish.
 //   +0x00 ~IncPlayCountRequestSequence (complete)  0x003daed0
 //   +0x04 ~IncPlayCountRequestSequence (deleting)  0x003daea4
-//   +0x08 vfunc_2()   0x003dad14  state machine, true when finished
-//   +0x0c vfunc_3()   0x003dac38  returns true
-//   +0x10 vfunc_4()   0x003dac40  clears the listener (+0x1c)
-//   +0x14 vfunc_5()   0x003dad08  state = 2
-//   +0x18 vfunc_6(void* pResponse, u32 result)  0x003dac5c  raise NijiNetworkError
+//   +0x08 Update()   0x003dad14  state machine, true when finished
+//   +0x0c UpdateCancel()   0x003dac38  returns true
+//   +0x10 ClearListener()   0x003dac40  clears the listener (+0x1c)
+//   +0x14 Finish()   0x003dad08  state = 2
+//   +0x18 OnNexResult(void* pResponse, u32 result)  0x003dac5c  raise NijiNetworkError
 //
 // The second base (subobject at +0x18) contributes 14 more virtual slots, all of
 // them base-class no-ops except the two this class overrides:
@@ -29,11 +29,11 @@ namespace NetApp
         {
         public:
             virtual ~IncPlayCountRequestSequence();
-            virtual int vfunc_2();                          // +0x08
-            virtual s32 vfunc_3();                          // +0x0c
-            virtual void vfunc_4();                         // +0x10
-            virtual void vfunc_5();                         // +0x14
-            virtual void vfunc_6(void* pResponse, u32 result);  // +0x18
+            virtual int Update();                          // +0x08
+            virtual s32 UpdateCancel();                          // +0x0c
+            virtual void ClearListener();                         // +0x10
+            virtual void Finish();                         // +0x14
+            virtual void OnNexResult(void* pResponse, u32 result);  // +0x18
             virtual void vfunc2_9();                        // +0x24 (second base)
 
             u8 m_unk04[0x10];       // 0x04  base-class state, not modelled

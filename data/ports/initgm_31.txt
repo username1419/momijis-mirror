@@ -1,0 +1,20 @@
+# batch_31 of the GameSys::InitializeGlobalModules call tree
+# <stub> <image-symbol> <translation-unit> [semantic]
+# exact lane
+func_0055ecc4 _ZN4gfl24math10SFMTRandom10InitializeEj src/gfl2/math/SFMTRandom_Initialize_u32.cpp
+func_003f80f4 _ZN6System18SystemEventManagerC1Ev src/System/SystemEventManager_ctor.cpp
+func_003f8fc8 _ZN6System23HomeSleepAndPowerSystem21SetSystemEventManagerEPNS_18SystemEventManagerE src/System/HomeSleepAndPowerSystem_SetSystemEventManager.cpp
+func_00364678 _ZN4gfl25debug21SetAssertStopCallbackEPFvPKvjE src/gfl2/debug/SetAssertStopCallback.cpp
+func_0034d600 _ZN4gfl22ro9RoManagerC1EPNS_4heap11CtrHeapBaseE src/gfl2/ro/RoManager_ctor.cpp
+func_0034a254 _ZN4gfl22fs14ReqList_InsertEPvS1_ src/gfl2/fs/AsyncFileManager_ReqList_Insert.cpp
+func_00367a1c _ZN4gfl26thread5Event6SignalEv src/gfl2/thread/Event_Signal.cpp
+func_003679d0 _ZN4gfl26thread5Event4WaitEv src/gfl2/thread/Event_Wait.cpp
+func_003679e0 _ZN4gfl26thread5Event5ClearEv src/gfl2/thread/Event_Clear.cpp
+func_003673fc sleepThreadOneMillisecond src/sleepThreadOneMillisecond.cpp
+func_004b3428 _ZN4gfl22fs16AsyncFileManager22IsFileEasyReadFinishedEPv src/gfl2/fs/AsyncFileManager_IsFileEasyReadFinished.cpp
+func_0034754c _ZN4gfl22fs16AsyncFileManager16SyncFileEasyReadEPNS0_15FileEasyReadReqE src/gfl2/fs/AsyncFileManager_SyncFileEasyRead.cpp
+func_0017368c _ZN3ctr5ldrro10InitializeEN2nn6HandleEPvjS3_ libs/3ds_sdk/src/ctr/ldrro/Initialize.cpp
+func_00173ab8 _ZN4gfl22ro15SetCRRAvailableEi src/gfl2/ro/SetCRRAvailable.cpp
+func_00172f0c ROInitializeWrapper libs/3ds_sdk/src/ro/ROInitializeWrapper.cpp
+# functional lane (compiles, fits the 176-byte retail span exactly, bytes differ - see the report)
+func_0034d550 importFileBuffer src/gfl2/fs/importFileBuffer.cpp semantic

@@ -18,7 +18,7 @@ extern "C"
 {
 __asm void _ZN7poke_3d8renderer15BloomRenderPathD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT _ZN4gfl26thread12ThreadStatic12CurrentSleepEi
     IMPORT func_0042d4dc
     push {r4, r5, r6, lr}
@@ -62,7 +62,7 @@ __asm void _ZN7poke_3d8renderer15BloomRenderPathD0Ev()
 |L0042db50|
     mov r0, r4
     pop {r4, r5, r6, lr}
-    b func_00301810
+    b _ZdlPv
     DCD 0x0064c51c
     DCD 0x00002710
 }

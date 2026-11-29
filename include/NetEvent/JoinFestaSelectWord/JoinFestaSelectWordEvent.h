@@ -20,6 +20,8 @@ namespace NetEvent
         public:
             virtual ~JoinFestaSelectWordEvent();  // +0x00 complete, +0x04 deleting
             virtual bool vfunc_2();               // +0x08
+            virtual bool IsReady();
+            virtual void Finish();
         };
     }
 }

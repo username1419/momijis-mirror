@@ -11,10 +11,10 @@
 // ported bodies need, in table order.
 //   +0x00 ~...Event (complete)
 //   +0x04 ~...Event (deleting)
-//   +0x08 vfunc_2  always ready
-//   +0x0c vfunc_3  body not ported
-//   +0x10 vfunc_4  waits for the list selection to complete
-//   +0x14 vfunc_5  empty
+//   +0x08 IsReady  always ready
+//   +0x0c Start  body not ported
+//   +0x10 Update  waits for the list selection to complete
+//   +0x14 Finish  empty
 namespace NetEvent
 {
     namespace JoinFestaAttractionListSelect
@@ -23,10 +23,10 @@ namespace NetEvent
         {
         public:
             virtual ~JoinFestaAttractionListSelectEvent();  // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();                         // +0x08
-            virtual UNK_RETURN vfunc_3();                   // +0x0c
-            virtual bool vfunc_4(void* pManager);           // +0x10
-            virtual void vfunc_5();                         // +0x14
+            virtual bool IsReady();                         // +0x08
+            virtual UNK_RETURN Start();                   // +0x0c
+            virtual bool Update(void* pManager);           // +0x10
+            virtual void Finish();                         // +0x14
         };
     }
 }

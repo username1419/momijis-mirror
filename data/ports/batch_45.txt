@@ -1,0 +1,139 @@
+# batch_45 (RTTI 946-967): nw::snd::SoundDataManager / MemorySoundArchive /
+# SoundArchivePlayer (+ ::SequenceNoteOnCallback) / FxReverb / BasicSound /
+# PlayerHeap / StreamSound / SequenceSound / FsFileStream / CachedFileStream /
+# LoaderManager<driver::WaveSoundLoader> / LoaderManager<driver::SequenceSoundLoader>
+# / BiquadFilterHpf / BiquadFilterLpf.
+#
+# A previous pass over this batch ported only the two BiquadFilter classes and
+# left this note; the file below is the complete set (100 functions, all
+# verified EXACT by build_tools/verify_function.py and by a re-check of every
+# record in this file).
+#
+# Skipped:
+#  - the 10 slots every file-stream class inherits from the unnamed
+#    nw::snd::internal::FileStream base (0x004a0efc slot0, 0x004a0f18, 0x004a0f08,
+#    0x004a0f10, 0x002891a0, 0x00289198, 0x00289190, 0x004a0f20, 0x0028918c,
+#    0x002890e0). They appear unchanged in FsFileStream, CachedFileStream and
+#    MemoryFileStream (batch 46 owns that class), so whoever ports
+#    MemoryFileStream should own them.
+#  - __cxa_pure_virtual slots 0x00103e62 (BasicSound 0x14/0x18/0x1c/0x20): the
+#    class declaration marks them = 0.
+#  - slots whose retail span swallows a neighbouring function that has no row in
+#    build_tools/code_bin_functions.csv (see "coordinator actions"):
+#    MemorySoundArchive::vfunc_4 0x002af0e4, BasicSound::vfunc_4 0x002b3a24,
+#    FsFileStream::vfunc_1 0x002b54cc, LoaderManager<*>::vfunc_3 0x002bb6e4.
+#  - StreamSound::vfunc_11 0x002b30d4, SequenceSound::vfunc_10 0x002b3194 and
+#    SequenceSound::vfunc_12 0x002b2f20 are the BasicSound implementations; they
+#    are ported once, under nw::snd::internal::BasicSound.
+# --- nw::snd::SoundDataManager ---
+func_002aea14 _ZN2nw3snd16SoundDataManagerD1Ev
+func_002ae9fc _ZN2nw3snd16SoundDataManagerD0Ev
+func_002ae7e4 _ZN2nw3snd16SoundDataManager14InvalidateDataEPvS2_
+func_002ae938 _ZN2nw3snd16SoundDataManager11SetFileDataEiPv
+func_004a26a8 _ZN2nw3snd16SoundDataManager11GetFileDataEj
+func_004a2618 _ZN2nw3snd16SoundDataManager7StopSoundEj
+func_004c9ef0 _ZThn12_N2nw3snd16SoundDataManagerD1Ev
+func_004c9edc _ZThn12_N2nw3snd16SoundDataManagerD0Ev
+func_004c9eb8 _ZThn12_N2nw3snd16SoundDataManager11SetFileDataEiPv
+func_004ca0f8 _ZThn12_N2nw3snd16SoundDataManager11GetFileDataEi
+func_004ca094 _ZThn12_N2nw3snd16SoundDataManager11StopSound_2Ei
+# --- nw::snd::MemorySoundArchive ---
+func_002af1d0 _ZN2nw3snd18MemorySoundArchiveD1Ev
+func_002af1ac _ZN2nw3snd18MemorySoundArchiveD0Ev
+func_004a27e4 _ZN2nw3snd18MemorySoundArchive14GetFileAddressEj
+func_004a2920 _ZN2nw3snd18MemorySoundArchive17GetFileStreamSizeEv
+func_004a26d4 _ZN2nw3snd18MemorySoundArchive14OpenStreamFileEPvjPcS2_ji
+# --- nw::snd::SoundArchivePlayer / ::SequenceNoteOnCallback ---
+func_002b2190 _ZN2nw3snd18SoundArchivePlayerD1Ev
+func_002b2168 _ZN2nw3snd18SoundArchivePlayerD0Ev
+func_002af71c _ZN2nw3snd18SoundArchivePlayer10StartSoundEPvS2_iS2_
+func_004a25c8 _ZN2nw3snd18SoundArchivePlayer9StopSoundEjj
+func_002b1260 _ZN2nw3snd18SoundArchivePlayer22SequenceNoteOnCallbackD1Ev
+func_002b125c _ZN2nw3snd18SoundArchivePlayer22SequenceNoteOnCallbackD0Ev
+func_002b11d8 _ZN2nw3snd18SoundArchivePlayer22SequenceNoteOnCallback6NoteOnEPvjj
+# --- nw::snd::FxReverb ---
+func_002b2c98 _ZN2nw3snd8FxReverbD1Ev
+func_002b2c20 _ZN2nw3snd8FxReverbD0Ev
+func_002b22cc _ZN2nw3snd8FxReverb15BuildDelayLinesEv
+func_002b28dc _ZN2nw3snd8FxReverb17ReleaseDelayLinesEv
+func_002b23e4 _ZN2nw3snd8FxReverb7ProcessEPvPPii
+func_002b22c8 _ZN2nw3snd8FxReverb7vfunc_5Ev
+# --- nw::snd::internal::BasicSound (also owns the StreamSound/SequenceSound inherited slots) ---
+func_004a2aec _ZN2nw3snd8internal10BasicSound7vfunc_0Ev
+func_002b3cdc _ZN2nw3snd8internal10BasicSoundD1Ev
+func_002b3cc4 _ZN2nw3snd8internal10BasicSoundD0Ev
+func_002b2d10 _ZN2nw3snd8internal10BasicSound5StartEv
+func_002b3294 _ZN2nw3snd8internal10BasicSound14UpdatePriorityEv
+func_002b3194 _ZN2nw3snd8internal10BasicSound9StepFadesEv
+func_002b30d4 _ZN2nw3snd8internal10BasicSound8vfunc_11Ev
+func_002b2f20 _ZN2nw3snd8internal10BasicSound8vfunc_12Ev
+# --- nw::snd::internal::PlayerHeap ---
+func_002b42d8 _ZN2nw3snd8internal10PlayerHeapD1Ev
+func_002b42b8 _ZN2nw3snd8internal10PlayerHeapD0Ev
+func_002b4220 _ZN2nw3snd8internal10PlayerHeap5AllocEj
+# --- nw::snd::internal::StreamSound ---
+func_004a2bf8 _ZN2nw3snd8internal11StreamSound7vfunc_0Ev
+func_002b4ac8 _ZN2nw3snd8internal11StreamSoundD1Ev
+func_002b4a84 _ZN2nw3snd8internal11StreamSoundD0Ev
+func_002b457c _ZN2nw3snd8internal11StreamSound5StartEv
+func_002b499c _ZN2nw3snd8internal11StreamSound4StopEv
+func_004a2be0 _ZN2nw3snd8internal11StreamSound9IsPlayingEv
+func_002b48bc _ZN2nw3snd8internal11StreamSound7vfunc_6Ev
+func_002aef94 _ZN2nw3snd8internal11StreamSound7vfunc_7Ev
+func_002b48b4 _ZN2nw3snd8internal11StreamSound7vfunc_8Ev
+func_002b480c _ZN2nw3snd8internal11StreamSound14UpdatePriorityEv
+func_002b4754 _ZN2nw3snd8internal11StreamSound9StepFadesEv
+func_002b4634 _ZN2nw3snd8internal11StreamSound8vfunc_12Ev
+# --- nw::snd::internal::SequenceSound ---
+func_004a2cb0 _ZN2nw3snd8internal13SequenceSound7vfunc_0Ev
+func_002b61a0 _ZN2nw3snd8internal13SequenceSoundD1Ev
+func_002b6170 _ZN2nw3snd8internal13SequenceSoundD0Ev
+func_002b5d18 _ZN2nw3snd8internal13SequenceSound5StartEv
+func_002b60d8 _ZN2nw3snd8internal13SequenceSound7StopEv
+func_004a2c7c _ZN2nw3snd8internal13SequenceSound9IsPlayingEv
+func_002b5f1c _ZN2nw3snd8internal13SequenceSound7vfunc_6Ev
+func_002b21b8 _ZN2nw3snd8internal13SequenceSound7vfunc_7Ev
+func_002b5f14 _ZN2nw3snd8internal13SequenceSound7vfunc_8Ev
+func_002b5e88 _ZN2nw3snd8internal13SequenceSound14UpdatePriorityEv
+func_002b5d3c _ZN2nw3snd8internal13SequenceSound8vfunc_11Ev
+# --- nw::snd::internal::FsFileStream ---
+func_002b5438 _ZN2nw3snd8internal12FsFileStreamD0Ev
+func_004a2c4c _ZN2nw3snd8internal12FsFileStream7vfunc_3Ev
+func_004a2c6c _ZN2nw3snd8internal12FsFileStream7vfunc_4Ev
+func_004a2c64 _ZN2nw3snd8internal12FsFileStream7vfunc_5Ev
+func_002b4f24 _ZN2nw3snd8internal12FsFileStream4ReadEPvj
+func_002b50c4 _ZN2nw3snd8internal12FsFileStream8CloseEv
+func_004a2c5c _ZN2nw3snd8internal12FsFileStream7GetSizeEv
+func_002b5060 _ZN2nw3snd8internal12FsFileStream8SeekEv
+func_004a2c54 _ZN2nw3snd8internal12FsFileStream8vfunc_19Ev
+func_004a2c74 _ZN2nw3snd8internal12FsFileStream8vfunc_20Ev
+func_004a2c3c _ZN2nw3snd8internal12FsFileStream11GetPositionEv
+# --- nw::snd::internal::CachedFileStream ---
+func_002b6668 _ZN2nw3snd8internal16CachedFileStream7~CachedFileStreamEv
+func_002b6664 _ZN2nw3snd8internal16CachedFileStreamD0Ev
+func_004a388c _ZN2nw3snd8internal16CachedFileStream7vfunc_3Ev
+func_004a38cc _ZN2nw3snd8internal16CachedFileStream7vfunc_4Ev
+func_004a38bc _ZN2nw3snd8internal16CachedFileStream7vfunc_5Ev
+func_002b6440 _ZN2nw3snd8internal16CachedFileStream4ReadEPvj
+func_002b6604 _ZN2nw3snd8internal16CachedFileStream5CloseEv
+func_004a38ac _ZN2nw3snd8internal16CachedFileStream7GetSizeEv
+func_002b658c _ZN2nw3snd8internal16CachedFileStream4SeekEij
+func_002b6614 _ZN2nw3snd8internal16CachedFileStream8vfunc_17Ev
+func_002b641c _ZN2nw3snd8internal16CachedFileStream8vfunc_18Ejj
+func_004a389c _ZN2nw3snd8internal16CachedFileStream8vfunc_19Ev
+func_004a38dc _ZN2nw3snd8internal16CachedFileStream8vfunc_20Ev
+func_004a3860 _ZN2nw3snd8internal16CachedFileStream8GetPositionEv
+# --- nw::snd::internal::LoaderManager<T> (two instantiations) ---
+func_0057a6b0 _ZN2nw3snd8internal13LoaderManagerINS1_6driver15WaveSoundLoaderEED1Ev
+func_0057a6a0 _ZN2nw3snd8internal13LoaderManagerINS1_6driver15WaveSoundLoaderEED0Ev
+func_0057a63c _ZN2nw3snd8internal13LoaderManagerINS1_6driver15WaveSoundLoaderEE15ReleaseFinishedEv
+func_0057a734 _ZN2nw3snd8internal13LoaderManagerINS1_6driver19SequenceSoundLoaderEED1Ev
+func_0057a724 _ZN2nw3snd8internal13LoaderManagerINS1_6driver19SequenceSoundLoaderEED0Ev
+func_0057a6c0 _ZN2nw3snd8internal13LoaderManagerINS1_6driver19SequenceSoundLoaderEE15ReleaseFinishedEv
+# --- nw::snd::internal::BiquadFilterHpf / BiquadFilterLpf ---
+func_002b6380 _ZN2nw3snd8internal15BiquadFilterHpfD1Ev
+func_002b637c _ZN2nw3snd8internal15BiquadFilterHpfD0Ev
+func_004a3424 _ZN2nw3snd8internal15BiquadFilterHpf14GetCoefficientEfPNS1_17BiquadFilterCoeffE
+func_002b6388 _ZN2nw3snd8internal15BiquadFilterLpfD1Ev
+func_002b6384 _ZN2nw3snd8internal15BiquadFilterLpfD0Ev
+func_004a3478 _ZN2nw3snd8internal15BiquadFilterLpf14GetCoefficientEfPNS1_17BiquadFilterCoeffE

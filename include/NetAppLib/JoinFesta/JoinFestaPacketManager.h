@@ -25,13 +25,13 @@ namespace NetAppLib
         {
         public:
             virtual ~JoinFestaPacketManager();  // +0x0/+0x4
-            virtual void vfunc_2();   // +0x8
-            virtual void vfunc_3();   // +0xc
-            virtual void vfunc_4();   // +0x10
-            virtual void vfunc_5();   // +0x14
-            virtual void vfunc_6();   // +0x18
-            virtual void vfunc_7();   // +0x1c
-            virtual void vfunc_8();   // +0x20
+            virtual void NotifyNetworkMode();   // +0x8
+            virtual void OnPersonalDataPacket();   // +0xc
+            virtual void OnDressUpPacket();   // +0x10
+            virtual void SendDressUpPacket();   // +0x14
+            virtual void OnRelationPacket();   // +0x18
+            virtual void SendPersonalData();   // +0x1c
+            virtual void NotifyListeners();   // +0x20
 
             // 0x0048ee54 (0x0048f1ec is the identical body): sets +0x2d and the
             // +0x278 byte of the data object it owns at +0x14. Not ported yet.

@@ -22,7 +22,8 @@ class DrawEnvNode : public CullingObjectNode
 {
 public:
     virtual ~DrawEnvNode();    // +0x00 0x0032ee60 complete, +0x04 deleting
-    virtual void vfunc_6();    // +0x18 0x003311f4, shared with the other nodes
+    virtual void GetInheritance_Thunk();    // +0x18 0x003311f4, shared with the other nodes
+    virtual void vfunc_6();                 // +0x18, overrides CullingObjectNode
 
 private:
     u8 m_reservedB0[0x8c4];    // 0xb0

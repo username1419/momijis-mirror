@@ -9,27 +9,27 @@
 // the slot offsets are GameSys::GameEvent's (+0x18 vfunc_6 is its shared `return 1`).
 //   +0x00 ~JoinFestaPokeStatusEvent (complete) 0x00438888  tail call to GameEvent
 //   +0x04 ~JoinFestaPokeStatusEvent (deleting) 0x00438864
-//   +0x08 vfunc_2 IsReady    0x004386c8  true
-//   +0x0c vfunc_3 Start      0x00438704
-//   +0x10 vfunc_4 Update     0x004387f8
-//   +0x14 vfunc_5 Finish     0x004386d0  frees the built party and the child heap
+//   +0x08 IsReady IsReady    0x004386c8  true
+//   +0x0c Start Start      0x00438704
+//   +0x10 Update Update     0x004387f8
+//   +0x14 Finish Finish     0x004386d0  frees the built party and the child heap
 namespace NetEvent
 {
     namespace JoinFestaPokeStatus
     {
         // The party object the event builds (a pml::PokeParty). Only its destructor
         // and operator delete are ever reached from this module, so it stays an
-        // opaque type here; vfunc_5 defines it.
+        // opaque type here; Finish defines it.
         class PokePartyObject;
 
         class JoinFestaPokeStatusEvent
         {
         public:
             virtual ~JoinFestaPokeStatusEvent();      // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();                   // +0x08
-            virtual void vfunc_3();                   // +0x0c
-            virtual bool vfunc_4(void* pManager);     // +0x10
-            virtual void vfunc_5();                   // +0x14
+            virtual bool IsReady();                   // +0x08
+            virtual void Start();                   // +0x0c
+            virtual bool Update(void* pManager);     // +0x10
+            virtual void Finish();                   // +0x14
 
         private:
             u8 m_unk4[0x14];          // 0x4

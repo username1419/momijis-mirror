@@ -21,36 +21,36 @@ struct PokeListPaneDraw
 class PokeListJoinDraw
 {
 public:
-    virtual void vfunc_0();       // +0x00 0x002ede0c _ZN3app2ui11UIResponder28CallbackFuncOnButtonSelectedEj
-    virtual void vfunc_1();       // +0x04 0x002ede44 _ZN3app2ui11UIResponder31CallbackFuncOnButtonLongPressedEj
-    virtual void vfunc_2();       // +0x08 0x002f2f28 _ZN3app2ui11UIResponder7vfunc_2Ev
-    virtual void vfunc_3();       // +0x0c 0x002edea8 _ZN3app2ui11UIResponder39CallbackFuncOnButtonSelectedBeforeAnimeEj
-    virtual void vfunc_4();       // +0x10 0x002ede7c _ZN3app2ui11UIResponder32CallBackFuncOnButtonTouchTriggerEj
+    virtual void CallbackFuncOnButtonSelected();       // +0x00 0x002ede0c _ZN3app2ui11UIResponder28CallbackFuncOnButtonSelectedEj
+    virtual void CallbackFuncOnButtonLongPressed();       // +0x04 0x002ede44 _ZN3app2ui11UIResponder31CallbackFuncOnButtonLongPressedEj
+    virtual void CallbackFuncOnButtonReleased();       // +0x08 0x002f2f28 _ZN3app2ui11UIResponder7CallbackFuncOnButtonReleasedEv
+    virtual void CallbackFuncOnButtonSelectedBeforeAnime();       // +0x0c 0x002edea8 _ZN3app2ui11UIResponder39CallbackFuncOnButtonSelectedBeforeAnimeEj
+    virtual void CallBackFuncOnButtonTouchTrigger();       // +0x10 0x002ede7c _ZN3app2ui11UIResponder32CallBackFuncOnButtonTouchTriggerEj
     virtual ~PokeListJoinDraw();  // +0x14 0x002e9250 D1, +0x18 0x002e9240 D0
-    virtual void vfunc_7();       // +0x1c 0x002eda88 _ZN3app2ui11UIResponder17OnSetInputEnabledEb
-    virtual void vfunc_8();       // +0x20 0x004a9154 _ZN3app2ui11UIResponder17IsButtonAnimationEv
-    virtual void vfunc_9();       // +0x24 0x002ee270 _ZN3app2ui6UIView10OnAddChildEv
-    virtual void vfunc_10();      // +0x28 0x002ee4f8 _ZN3app2ui6UIView8vfunc_10Ev
-    virtual void vfunc_11();      // +0x2c 0x002ee474 _ZN3app2ui6UIView8vfunc_11Ev
-    virtual void vfunc_12();      // +0x30 0x002ee5a0 _ZN3app2ui6UIView8vfunc_12Ev
-    virtual void vfunc_13();      // +0x34 0x002e859c _ZN3App8PokeList16PokeListBaseDraw8vfunc_13Ev
-    virtual void vfunc_14();      // +0x38 0x002e84e8 _ZN3App8PokeList16PokeListBaseDraw4DrawEv
-    virtual void vfunc_15();      // +0x3c 0x002ee274 _ZN3app2ui6UIView10SetVisibleEb
-    virtual void vfunc_16();      // +0x40 0x004a9260 _ZN3app2ui6UIView9IsVisibleEv
-    virtual void vfunc_17();      // +0x44 0x004a9244 _ZN3app2ui6UIView9IsDrawingEv
-    virtual void vfunc_18(void);  // +0x48 0x002e8e5c _ZN3App8PokeList16PokeListJoinDraw8vfunc_18Ev
-    virtual void vfunc_19();      // +0x4c 0x002ee290 _ZN3app2ui6UIView11Initalize2DEPvS2_jS2_jS2_jii
-    virtual void vfunc_20();      // +0x50 0x002ee3b4 _ZN3app2ui6UIView13DoInputActionEv
-    virtual void vfunc_21(void);  // +0x54 0x002e89bc _ZN3App8PokeList16PokeListJoinDraw15SetPaneMessagesEv
-    virtual void vfunc_22(void);  // +0x58 0x002e8e84 _ZN3App8PokeList16PokeListJoinDraw7EndFuncEv
-    virtual void vfunc_23(void);  // +0x5c 0x002e86d0 _ZN3App8PokeList16PokeListJoinDraw11UpdateStateEv
-    virtual void vfunc_24(void);  // +0x60 0x002e91b8 _ZN3App8PokeList16PokeListJoinDraw8DrawListEi
-    virtual void vfunc_25(void);  // +0x64 0x002e8efc _ZN3App8PokeList16PokeListJoinDraw11CreateDrawsEv
-    virtual void vfunc_26(void);  // +0x68 0x002e8874 _ZN3App8PokeList16PokeListJoinDraw12SetupButtonsEPN3app4tool13ButtonManagerE
-    virtual void vfunc_27(void);  // +0x6c 0x002e8a08 _ZN3App8PokeList16PokeListJoinDraw14CreateSubDrawsEv
-    virtual void vfunc_28(void);  // +0x70 0x002e8904 _ZN3App8PokeList16PokeListJoinDraw8IsActiveEv
-    virtual void vfunc_29(void);  // +0x74 0x002e8c18 _ZN3App8PokeList16PokeListJoinDraw19OnCursorPaneChangedEi
-    virtual bool vfunc_30(void* pButton); // +0x78 0x002e87c4 OnButtonTrigger
+    virtual void OnSetInputEnabled();       // +0x1c 0x002eda88 _ZN3app2ui11UIResponder17OnSetInputEnabledEb
+    virtual void IsButtonAnimation();       // +0x20 0x004a9154 _ZN3app2ui11UIResponder17IsButtonAnimationEv
+    virtual void OnAddChild();       // +0x24 0x002ee270 _ZN3app2ui6UIView10OnAddChildEv
+    virtual void OnAddedToSuperView();      // +0x28 0x002ee4f8 _ZN3app2ui6UIView8OnAddedToSuperViewEv
+    virtual void OnRemoveChild();      // +0x2c 0x002ee474 _ZN3app2ui6UIView8OnRemoveChildEv
+    virtual void OnRemovedFromSuperView();      // +0x30 0x002ee5a0 _ZN3app2ui6UIView8OnRemovedFromSuperViewEv
+    virtual void Update();      // +0x34 0x002e859c _ZN3App8PokeList16PokeListBaseDraw8UpdateEv
+    virtual void Draw();      // +0x38 0x002e84e8 _ZN3App8PokeList16PokeListBaseDraw4DrawEv
+    virtual void SetVisible();      // +0x3c 0x002ee274 _ZN3app2ui6UIView10SetVisibleEb
+    virtual void IsVisible();      // +0x40 0x004a9260 _ZN3app2ui6UIView9IsVisibleEv
+    virtual void IsDrawing();      // +0x44 0x004a9244 _ZN3app2ui6UIView9IsDrawingEv
+    virtual void CreateNumFont(void);  // +0x48 0x002e8e5c _ZN3App8PokeList16PokeListJoinDraw8CreateNumFontEv
+    virtual void Initalize2D();      // +0x4c 0x002ee290 _ZN3app2ui6UIView11Initalize2DEPvS2_jS2_jS2_jii
+    virtual void DoInputAction();      // +0x50 0x002ee3b4 _ZN3app2ui6UIView13DoInputActionEv
+    virtual void SetPaneMessages(void);  // +0x54 0x002e89bc _ZN3App8PokeList16PokeListJoinDraw15SetPaneMessagesEv
+    virtual void EndFunc(void);  // +0x58 0x002e8e84 _ZN3App8PokeList16PokeListJoinDraw7EndFuncEv
+    virtual void UpdateState(void);  // +0x5c 0x002e86d0 _ZN3App8PokeList16PokeListJoinDraw11UpdateStateEv
+    virtual void DrawList(void);  // +0x60 0x002e91b8 _ZN3App8PokeList16PokeListJoinDraw8DrawListEi
+    virtual void CreateDraws(void);  // +0x64 0x002e8efc _ZN3App8PokeList16PokeListJoinDraw11CreateDrawsEv
+    virtual void SetupButtons(void);  // +0x68 0x002e8874 _ZN3App8PokeList16PokeListJoinDraw12SetupButtonsEPN3app4tool13ButtonManagerE
+    virtual void CreateSubDraws(void);  // +0x6c 0x002e8a08 _ZN3App8PokeList16PokeListJoinDraw14CreateSubDrawsEv
+    virtual void IsActive(void);  // +0x70 0x002e8904 _ZN3App8PokeList16PokeListJoinDraw8IsActiveEv
+    virtual void OnCursorPaneChanged(void);  // +0x74 0x002e8c18 _ZN3App8PokeList16PokeListJoinDraw19OnCursorPaneChangedEi
+    virtual bool OnButtonTrigger(void* pButton); // +0x78 0x002e87c4 OnButtonTrigger
 
 private:
     // vptr at +0x0

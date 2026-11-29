@@ -1,0 +1,18 @@
+# batch_02 of the GameSys::InitializeGlobalModules call tree
+# <stub> <image-symbol> <translation-unit> [semantic]
+func_00108f18 __aeabi_idiv0 src/aeabi_idiv0.cpp
+func_002ffa0c __aeabi_idivmod src/aeabi_idivmod.cpp
+func_00108a70 __aeabi_memclr src/aeabi_memclr.cpp
+func_002fed44 __aeabi_memcpy src/aeabi_memcpy.cpp
+func_001089d0 _ZN4gfl24heap23GflHeapAllocMemoryBlockEPNS0_11CtrHeapBaseEi src/gfl2/heap/GflHeapAllocMemoryBlock.cpp
+func_00172924 _ZN4gfl24heap12MemoryRegion10InitializeEPvj src/gfl2/heap/MemoryRegion_Initialize.cpp
+func_0036082c _ZN4gfl24heap7Manager10CreateHeapEPNS0_11CtrHeapBaseEiiibPKc src/gfl2/heap/Manager_CreateHeap.cpp semantic
+func_003fc010 _ZN7GameSys19InitializeGameHeapsEv src/GameSys/InitializeGameHeaps.cpp semantic
+func_0034a45c _ZN4gfl22fs6ResultC1Ev src/gfl2/fs/Result_Result.cpp
+func_003010cc strlen src/strlen.cpp
+func_0016c740 _ZN2nn2fs3ipc10FileSystem24InitializeWithSdkVersionEPjj libs/3ds_sdk/src/nn/fs/ipc/FileSystem_InitializeWithSdkVersion.cpp
+func_0016a384 _ZN2nn2fs3CTR6MPCore6detail14UserFileSystem10InitializeENS_6HandleE libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/UserFileSystem_Initialize.cpp
+func_0016cc88 _ZN2nn2fs3CTR6MPCore6detail13SetFileSystemEPv libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/SetFileSystem.cpp
+func_0016cc34 _ZN3ctr3srv16GetSessionHandleEv libs/3ds_sdk/src/ctr/srv/GetSessionHandle.cpp
+func_0016c0e4 _ZN2nn2fs3ipc10FileSystem11SetPriorityEPjj libs/3ds_sdk/src/nn/fs/ipc/FileSystem_SetPriority.cpp
+func_002feb90 __aeabi_memclr4 src/aeabi_memclr4.cpp

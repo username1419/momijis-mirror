@@ -27,6 +27,8 @@ namespace Field
         virtual void vfunc_5();
         virtual void vfunc_7();
         virtual void vfunc_8();
+        virtual void Finish();
+        virtual bool IsReady();
 
     private:
         u8 m_unk4[0x14];        // 0x4

@@ -20,7 +20,7 @@ class ArcFileCloseReqElem
 {
 public:
     virtual ~ArcFileCloseReqElem();              // +0x00 0x00347f70 _ZN4gfl22fs16AsyncFileManager19ArcFileCloseReqElemD1Ev
-    virtual u32 vfunc_2(void);                   // +0x08 0x005ad8e0 getType _ZN4gfl22fs16AsyncFileManager19ArcFileCloseReqElem7vfunc_2Ev
+    virtual u32 getType(void);                    // +0x08 0x005ad8e0 _ZN4gfl22fs16AsyncFileManager19ArcFileCloseReqElem7vfunc_2Ev
 
 private:
     // vptr at +0x0

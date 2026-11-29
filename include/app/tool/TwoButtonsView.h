@@ -56,8 +56,8 @@ namespace app
                 void* m_pBuffer;    // 0x08, freed by ~ResourceLoaderBase
 
                 virtual ~ResourceLoaderBase();              // +0x00 / +0x04
-                virtual bool vfunc_2(u32 fileId, u32 dst);  // +0x08 (always false)
-                virtual bool vfunc_3();                     // +0x0c (always false)
+                virtual bool RequestLoad(u32 fileId, u32 dst);  // +0x08 (always false)
+                virtual bool IsLoadFinished();                     // +0x0c (always false)
             };
 
             // app::tool::TwoButtonsView::DefaultResourceLoader
@@ -73,8 +73,8 @@ namespace app
                                    //        3 close, 4 wait, 5 done)
 
                 virtual ~DefaultResourceLoader();
-                virtual bool vfunc_2(u32 fileId, u32 dst);
-                virtual bool vfunc_3();
+                virtual bool RequestLoad(u32 fileId, u32 dst);
+                virtual bool IsLoadFinished();
             };
 
             u8 m_unk88[0x1c];              // 0x80..0x9b (sub-vtables + fields)
@@ -87,7 +87,7 @@ namespace app
             virtual void vfunc_13();                            // +0x34
             virtual void vfunc_14(s32 display);                 // +0x38
             virtual void vfunc_21(s32 kind);                    // +0x54
-            virtual s32 vfunc_22(s32 kind);                     // +0x58
+            virtual s32 NotifyCursorIndexChanged(s32 kind);     // +0x58
             virtual s32 vfunc_23(void* pButton, void* pVector,
                                   void* pVector2);              // +0x5c
             virtual void vfunc_24(void* pButton, s32 kind);      // +0x60

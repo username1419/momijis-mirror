@@ -33,18 +33,18 @@ class PokeListSimpleFrame
 {
 public:
     virtual ~PokeListSimpleFrame();  // +0x00 complete, +0x04 deleting
-    virtual void vfunc_2();          // +0x08
-    virtual void vfunc_3();          // +0x0c
-    virtual void vfunc_4();          // +0x10
-    virtual void vfunc_5();          // +0x14
-    virtual void vfunc_6();          // +0x18
-    virtual void vfunc_7();          // +0x1c
-    virtual void vfunc_8();          // +0x20
-    virtual bool vfunc_9();          // +0x24
-    virtual void vfunc_10();         // +0x28
-    virtual void vfunc_11();         // +0x2c
-    virtual void vfunc_12();         // +0x30
-    virtual void vfunc_13();         // +0x34
+    virtual void Thunk_vfunc_14();          // +0x08
+    virtual void Thunk_vfunc_15();          // +0x0c
+    virtual void Thunk_vfunc_16();          // +0x10
+    virtual void Thunk_vfunc_17();          // +0x14
+    virtual void Thunk_vfunc_18();          // +0x18
+    virtual void Thunk_vfunc_19();          // +0x1c
+    virtual void CreateDraws();          // +0x20
+    virtual bool ExitFrame();          // +0x24
+    virtual void UpdateDraws();         // +0x28
+    virtual void DrawDraws();         // +0x2c
+    virtual void NotifyDrawClosed();         // +0x30
+    virtual void NotifyCursorPaneChanged();         // +0x34
 
 private:
     // vptr at +0x0

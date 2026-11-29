@@ -25,21 +25,21 @@ namespace gfl2
             GflHeapBase();
             virtual ~GflHeapBase(); // doesn't match yet; needs operator.delete
             virtual void vfunc_2();
-            virtual void vfunc_3();
+            virtual void doSomethingInCriticalSection();
             virtual void vfunc_4();
-            virtual void vfunc_5();
+            virtual void NoOp();
             virtual UNK_RETURN vfunc_6();
             virtual s32 GetHeapAlignment() = 0; // __cxa_pure_virtual
             virtual HeapId GetHeapId();
-            virtual UNK_RETURN vfunc_9();
-            virtual UNK_RETURN vfunc_10();
-            virtual UNK_RETURN vfunc_11();
-            virtual UNK_RETURN vfunc_12();
+            virtual UNK_RETURN GetSize();
+            virtual UNK_RETURN GetFreeSize();
+            virtual UNK_RETURN GetMaxAllocatableSize();
+            virtual UNK_RETURN GetStartAddress();
             virtual CtrHeapBase* GetNextHeap();
-            virtual UNK_RETURN vfunc_14();
+            virtual UNK_RETURN GetSizeOf();
             virtual UNK_RETURN vfunc_15();
-            virtual UNK_RETURN vfunc_16();
-            virtual UNK_RETURN vfunc_17();
+            virtual UNK_RETURN VFunc16();
+            virtual UNK_RETURN VFunc17();
             virtual UNK_RETURN vfunc_18();
             virtual unsigned int GetReferenceCount();
             virtual void IncrementReferenceCount();

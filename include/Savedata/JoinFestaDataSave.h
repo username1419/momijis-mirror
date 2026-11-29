@@ -11,8 +11,8 @@
 //
 //   +0x00 ~JoinFestaDataSave 0x00455374  Complete destructor: stores the vtable then destroys the 100-element
 //   +0x04 ~JoinFestaDataSave 0x00455328  Deleting destructor: same, then `operator delete`.
-//   +0x08 vfunc_2      0x0045521c  Returns the payload pointer (this + 8).
-//   +0x0c vfunc_3      0x00454010  Returns the payload size (0x3998).
+//   +0x08 GetData      0x0045521c  Returns the payload pointer (this + 8).
+//   +0x0c GetDataSize      0x00454010  Returns the payload size (0x3998).
 //   +0x10 Reset      0x00454fe8  Initialises the festival data: clears the payload, stamps the tag, seeds
 //                                  the ten join records, stores the clock's date parameters and copies the
 //                                  three summary strings out of the message archive.
@@ -85,8 +85,8 @@ public:
     };
 
     virtual ~JoinFestaDataSave();                       // +0x00 complete, +0x04 deleting
-    virtual void* vfunc_2();                            // +0x08
-    virtual int vfunc_3();                              // +0x0c
+    virtual void* GetData();                            // +0x08
+    virtual int GetDataSize();                              // +0x0c
     virtual void Reset(gfl2::heap::CtrHeapBase* pHeap); // +0x10
 
     // ---- the six status-byte flags ----
@@ -126,7 +126,7 @@ public:
 
     u32 m_unk04; // +0x04
     // One buffer, two views: the save interface reads the payload as bytes
-    // (vfunc_2 hands out the pointer, vfunc_3 the size) while this slot and
+    // (GetData hands out the pointer, GetDataSize the size) while this slot and
     // the record helpers write the fields above.
     union
     {
@@ -136,7 +136,7 @@ public:
 
     // Past the serialised block: the four "do not show me this again" bytes the
     // options menu keeps, and the theme a temporary save should use. They are not
-    // part of the 0x3998 bytes vfunc_3 reports.
+    // part of the 0x3998 bytes GetDataSize reports.
     u8 m_unk39a0[0x52];          // +0x39a0
     u8 m_skipMessageAirToy;      // +0x39f2
     u8 m_skipMessageStall;       // +0x39f3

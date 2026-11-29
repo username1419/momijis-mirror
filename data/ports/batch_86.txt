@@ -1,0 +1,126 @@
+# batch_86 (rtti 1847-1884): gflnet2 network classes. Every line below was
+# verified EXACT by build_tools/verify_function.py; every symbol demangles with
+# c++filt to the entity named in the class header comment.
+#
+# sources: src/gflnet2/
+#
+# NOTE: 0x0041b308 / 0x0041b304 / 0x0041b300 are three shared `bx lr` stubs used
+# as slots by many gflnet2 classes. Each address is recorded ONCE here and must
+# not be recorded again by another batch.
+#
+# gflnet2::NetAdapter (1847) - only slots 0/1 are real; +0x8.. are the shared
+# __cxa_pure_virtual (0x00103e62)
+func_00407364 _ZN7gflnet210NetAdapterD1Ev
+func_00407354 _ZN7gflnet210NetAdapterD0Ev
+# gflnet2::ServerClient::ServerClientRequestManager (1849)
+func_00407f24 _ZN7gflnet212ServerClient26ServerClientRequestManagerD1Ev
+func_00407ed0 _ZN7gflnet212ServerClient26ServerClientRequestManagerD0Ev
+# gflnet2::NetWirelessCycleThread (1850)
+func_004086a0 _ZN7gflnet222NetWirelessCycleThreadD1Ev
+func_00408690 _ZN7gflnet222NetWirelessCycleThreadD0Ev
+func_004080b8 _ZN7gflnet222NetWirelessCycleThread3RunEv
+func_0041b308 _ZN7gflnet222NetWirelessCycleThread7vfunc_3Ev
+func_00407fc8 _ZN7gflnet222NetWirelessCycleThread16SendStagedBlocksEv
+func_00407f74 _ZN7gflnet222NetWirelessCycleThread13CaptureReportEv
+# gflnet2::dev::IrAdapter (1852)
+func_004097b8 _ZN7gflnet23dev9IrAdapterD1Ev
+func_00409758 _ZN7gflnet23dev9IrAdapterD0Ev
+func_00408eec _ZN7gflnet23dev9IrAdapter10InitializeEPN4gfl24heap11CtrHeapBaseE
+func_00409630 _ZN7gflnet23dev9IrAdapter7vfunc_3Ev
+func_004095cc _ZN7gflnet23dev9IrAdapter7vfunc_4Ev
+func_00409734 _ZN7gflnet23dev9IrAdapter4SendEPvj
+func_0040970c _ZN7gflnet23dev9IrAdapter7vfunc_6Ev
+func_00409198 _ZN7gflnet23dev9IrAdapter5StartEv
+func_004096d8 _ZN7gflnet23dev9IrAdapter7vfunc_8Ev
+func_004095d4 _ZN7gflnet23dev9IrAdapter11WaitReceiveEv
+func_004096e8 _ZN7gflnet23dev9IrAdapter7ReceiveEPvj
+func_004091a8 _ZN7gflnet23dev9IrAdapter8vfunc_11Ev
+func_00408ed4 _ZN7gflnet23dev9IrAdapter4StopEv
+func_00409650 _ZN7gflnet23dev9IrAdapter9TerminateEv
+func_004096c0 _ZN7gflnet23dev9IrAdapter8vfunc_14Ev
+func_0040972c _ZN7gflnet23dev9IrAdapter8vfunc_15Ev
+func_00409190 _ZN7gflnet23dev9IrAdapter8vfunc_16Ev
+# gflnet2::ndm::NdmManager (1853)
+func_00409a10 _ZN7gflnet23ndm10NdmManagerD1Ev
+func_004099a0 _ZN7gflnet23ndm10NdmManagerD0Ev
+# gflnet2::nex::NexMessageClient (1855)
+func_0040bf34 _ZN7gflnet23nex16NexMessageClientD1Ev
+func_0040bf08 _ZN7gflnet23nex16NexMessageClientD0Ev
+func_0040b7dc _ZN7gflnet23nex16NexMessageClient15DispatchMessageEPv
+# gflnet2::nex::NexRankingClient (1856) - slot +0x0 (0x0040d150) is BLOCKED: its
+# csv span (128 bytes) still swallows the un-split function at 0x0040d174, see
+# the batch report for the row to add
+func_0040d12c _ZN7gflnet23nex16NexRankingClientD0Ev
+# gflnet2::nex::NexDispatchThread (1857)
+func_0040d330 _ZN7gflnet23nex17NexDispatchThreadD1Ev
+func_0040d2e4 _ZN7gflnet23nex17NexDispatchThreadD0Ev
+func_0040d1f8 _ZN7gflnet23nex17NexDispatchThread3RunEv
+# gflnet2::nex::NexDataStoreClient (1858)
+func_0040ee40 _ZN7gflnet23nex18NexDataStoreClientD1Ev
+func_0040ee1c _ZN7gflnet23nex18NexDataStoreClientD0Ev
+# gflnet2::nex::CallContextCallback<T> (1860-1867) - only the per-class slots.
+# slot +0x8 (0x001867f4, span 12) is one shared nn::nex::Callback<> body used by
+# every instantiation (and by classes outside this batch): not ported here.
+# Template arguments were mangled with armcc itself.
+func_0040eef8 _ZN7gflnet23nex19CallContextCallbackIN6NetLib3P2P15NexRatingClientEED1Ev
+func_0040eef4 _ZN7gflnet23nex19CallContextCallbackIN6NetLib3P2P15NexRatingClientEED0Ev
+func_00579668 _ZN7gflnet23nex19CallContextCallbackIN6NetLib3P2P15NexRatingClientEE6InvokeEv
+func_0040ef00 _ZN7gflnet23nex19CallContextCallbackIN6NetLib4HTTP13NexHttpClientEED1Ev
+func_0040eefc _ZN7gflnet23nex19CallContextCallbackIN6NetLib4HTTP13NexHttpClientEED0Ev
+func_00579694 _ZN7gflnet23nex19CallContextCallbackIN6NetLib4HTTP13NexHttpClientEE7InvokeEv
+func_0040ef08 _ZN7gflnet23nex19CallContextCallbackIN6NetLib4Wifi19SubscriptionManagerEED1Ev
+func_0040ef04 _ZN7gflnet23nex19CallContextCallbackIN6NetLib4Wifi19SubscriptionManagerEED0Ev
+func_005796c0 _ZN7gflnet23nex19CallContextCallbackIN6NetLib4Wifi19SubscriptionManagerEE7InvokeEv
+func_0040ef10 _ZN7gflnet23nex19CallContextCallbackINS0_10NexManagerEED1Ev
+func_0040ef0c _ZN7gflnet23nex19CallContextCallbackINS0_10NexManagerEED0Ev
+func_005796ec _ZN7gflnet23nex19CallContextCallbackINS0_10NexManagerEE7InvokeEv
+func_0040ef18 _ZN7gflnet23nex19CallContextCallbackINS0_16NexMessageClientEED1Ev
+func_0040ef14 _ZN7gflnet23nex19CallContextCallbackINS0_16NexMessageClientEED0Ev
+func_00579718 _ZN7gflnet23nex19CallContextCallbackINS0_16NexMessageClientEE6InvokeEv
+func_0040ef20 _ZN7gflnet23nex19CallContextCallbackINS0_16NexRankingClientEED1Ev
+func_0040ef1c _ZN7gflnet23nex19CallContextCallbackINS0_16NexRankingClientEED0Ev
+func_00579744 _ZN7gflnet23nex19CallContextCallbackINS0_16NexRankingClientEE6InvokeEv
+func_0040ef28 _ZN7gflnet23nex19CallContextCallbackINS0_18NexDataStoreClientEED1Ev
+func_0040ef24 _ZN7gflnet23nex19CallContextCallbackINS0_18NexDataStoreClientEED0Ev
+func_00579770 _ZN7gflnet23nex19CallContextCallbackINS0_18NexDataStoreClientEE7InvokeEv
+func_0040ef30 _ZN7gflnet23nex19CallContextCallbackINS0_20NexMatchMakingClientEED1Ev
+func_0040ef2c _ZN7gflnet23nex19CallContextCallbackINS0_20NexMatchMakingClientEED0Ev
+func_0057979c _ZN7gflnet23nex19CallContextCallbackINS0_20NexMatchMakingClientEE7InvokeEv
+# gflnet2::nex::NexMatchMakingClient (1868)
+func_00411ff0 _ZN7gflnet23nex20NexMatchMakingClientD1Ev
+func_00411fb0 _ZN7gflnet23nex20NexMatchMakingClientD0Ev
+# gflnet2::nex::NexP2pStationManager (1870)
+func_00412414 _ZN7gflnet23nex20NexP2pStationManagerD1Ev
+func_00412404 _ZN7gflnet23nex20NexP2pStationManagerD0Ev
+# gflnet2::nex::NexMatchMakingNotificationListener (1875) - slot +0x8
+# (0x00412468) is BLOCKED: its csv span still contains the un-split constructor
+# at 0x00412580, see the batch report for the row to add
+func_00412594 _ZN7gflnet23nex34NexMatchMakingNotificationListenerD1Ev
+func_00412590 _ZN7gflnet23nex34NexMatchMakingNotificationListenerD0Ev
+# gflnet2::p2p::P2pManager (1876) - slot +0x0 (0x0036324c) is the shared
+# gfl2::proc::Manager state machine already recorded by batch_70
+func_004132e4 _ZN7gflnet23p2p10P2pManagerD1Ev
+func_004132b4 _ZN7gflnet23p2p10P2pManagerD0Ev
+func_00412ca4 _ZN7gflnet23p2p10P2pManager7vfunc_3Ev
+# gflnet2::p2p::RecvBuffer (1877)
+func_0041330c _ZN7gflnet23p2p10RecvBufferD1Ev
+func_00413308 _ZN7gflnet23p2p10RecvBufferD0Ev
+# gflnet2::p2p::IrP2pThread (1878) - slot +0xc is the shared 0x0041b308 body
+func_00413b04 _ZN7gflnet23p2p11IrP2pThreadD1Ev
+func_00413a98 _ZN7gflnet23p2p11IrP2pThreadD0Ev
+func_004138a0 _ZN7gflnet23p2p11IrP2pThread3RunEv
+func_0041b304 _ZN7gflnet23p2p11IrP2pThread7vfunc_4Ev
+func_0041b300 _ZN7gflnet23p2p11IrP2pThread7vfunc_5Ev
+# gflnet2::p2p::NetGameBase (1879)
+func_00415b40 _ZN7gflnet23p2p11NetGameBaseD1Ev
+func_00415a98 _ZN7gflnet23p2p11NetGameBaseD0Ev
+# gflnet2::p2p::P2pAutoScanThread (1881) - slots +0xc/+0x10/+0x14 are the shared
+# 0x0041b308 / 0x0041b304 / 0x0041b300 stubs already recorded above
+func_00416094 _ZN7gflnet23p2p17P2pAutoScanThreadD1Ev
+func_0041602c _ZN7gflnet23p2p17P2pAutoScanThreadD0Ev
+func_00415d84 _ZN7gflnet23p2p17P2pAutoScanThread3RunEv
+# gflnet2::p2p::LocalAutoMatchingThread (1884) - slots +0xc/+0x10/+0x14 are the
+# same shared stubs
+func_0041665c _ZN7gflnet23p2p23LocalAutoMatchingThreadD1Ev
+func_00416608 _ZN7gflnet23p2p23LocalAutoMatchingThreadD0Ev
+func_00416128 _ZN7gflnet23p2p23LocalAutoMatchingThread3RunEv

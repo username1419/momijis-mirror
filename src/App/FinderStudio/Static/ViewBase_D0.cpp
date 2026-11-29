@@ -24,11 +24,11 @@ extern "C"
 {
 __asm void _ZN3App12FinderStudio6Static8ViewBaseD0Ev()
 {
-    IMPORT func_00301810 // operator delete
+    IMPORT _ZdlPv // operator delete
     IMPORT _ZN3app2ui6UIViewD1Ev
     push {r4, lr}
     bl _ZN3app2ui6UIViewD1Ev
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

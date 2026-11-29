@@ -1,0 +1,12 @@
+// NetAppLib::JoinFestaUI::JoinFestaRecordSelectLowerView slot +0x38: tail call
+// to JoinFestaPlayerListLowerViewBase::Draw (pane submit + menu cursor).
+//
+// Retail span 0x0046a8d0 (4 bytes).
+extern "C"
+{
+__asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView4DrawEi()
+{
+    IMPORT _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8DrawEv
+    b _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8DrawEv
+}
+}

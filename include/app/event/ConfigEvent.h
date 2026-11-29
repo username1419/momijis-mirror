@@ -16,7 +16,7 @@ namespace event
     {
     public:
         virtual ~ConfigEvent(); // +0x00 0x00319cec, +0x04 0x00319cdc
-        virtual bool vfunc_2(); // +0x08 0x00319c64, always true
+        virtual bool IsReady(); // +0x08 0x00319c64, always true
     };
 } // namespace event
 } // namespace app

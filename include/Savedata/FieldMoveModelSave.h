@@ -9,8 +9,8 @@
 //
 //   +0x00 ~FieldMoveModelSave 0x004565b8  Complete destructor: stores the class vtable, nothing else to destroy.
 //   +0x04 ~FieldMoveModelSave 0x004565a8  Deleting destructor: stores the vtable then tail calls `operator delete`.
-//   +0x08 vfunc_2      0x00456590  Returns the payload pointer (this + 4).
-//   +0x0c vfunc_3      0x0045655c  Returns the payload size (0x1218).
+//   +0x08 GetPayload      0x00456590  Returns the payload pointer (this + 4).
+//   +0x0c GetPayloadSize      0x0045655c  Returns the payload size (0x1218).
 //   +0x10 Reset      0x00456580  Clears the 0x1218-byte payload.
 //   +0x14 CopyPayload      0x00456598  Copies 0x1218 payload bytes in from the caller.
 
@@ -22,8 +22,8 @@ namespace Savedata
         enum { kPayloadSize = 0x1218 };
 
         virtual ~FieldMoveModelSave();  // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();  // +0x08
-        virtual int vfunc_3();  // +0x0c
+        virtual void* GetPayload();  // +0x08
+        virtual int GetPayloadSize();  // +0x0c
         virtual void Reset(void* pHeap);  // +0x10
         virtual void CopyPayload(void* pSrc);  // +0x14
 

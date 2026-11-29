@@ -3,7 +3,7 @@
 //
 // Deleting destructor: replaces the vptr with 0x0063d9f4 and deletes[] the work block at +0x1c with _ZdaPv,
 // clearing the slot when it was set, then runs the two teardown halves func_0035fd50 and func_003f803c (the
-// object in r1) and branches to the deallocation leaf func_00301810. The two `nop`s around the second teardown
+// object in r1) and branches to the deallocation leaf _ZdlPv. The two `nop`s around the second teardown
 // call are retail's own words, not padding this port added.
 //
 // Image symbol: _ZN11ExtSavedata21RegulationExtSaveDataD0Ev
@@ -18,7 +18,7 @@
 //       delete[] m_pWork;        // _ZdaPv; the slot is then set to NULL
 //       func_0035fd50();         // member teardown
 //       func_003f803c(this);     // base teardown; retail passes the object in r1
-//   }                            // then func_00301810(this), the deallocation leaf
+//   }                            // then _ZdlPv(this), the deallocation leaf
 
 #include <ExtSavedata/RegulationExtSaveData.h>
 
@@ -26,7 +26,7 @@ extern "C"
 {
 __asm void _ZN11ExtSavedata21RegulationExtSaveDataD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT func_0035fd50
     IMPORT _ZdaPv
     IMPORT func_003f803c
@@ -48,7 +48,7 @@ L_0015cc98
     bl func_003f803c
     mov r0, r4
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
     DCD 0x0063d9f4
 }
 }

@@ -87,8 +87,8 @@ namespace App
             virtual void Update();                     // slot 0x34
             virtual void Draw(s32 display);            // slot 0x38
             virtual s32 ProcessTouchInput(void* pTouch, s32 b); // slot 0x54
-            virtual s32 vfunc_22(s32 param);           // slot 0x58
-            virtual s32 vfunc_23(s32 param);           // slot 0x5c
+            virtual s32 SetSelectedRowThunk(s32 param);           // slot 0x58
+            virtual s32 ProcessInputThunk(s32 param);           // slot 0x5c
             virtual void SetSelectedRow(s32 param);    // slot 0x60
             virtual s32 ProcessInput(void* pButton, void* pDevice); // slot 0x64
             // The app::ui::UIInputListener sub-vtable (slots at 0x00645964)
@@ -97,8 +97,8 @@ namespace App
             // slots 2, 3 and 5 have their own sub-object implementations
             // (vfunc_2/vfunc_3/vfunc_5).
             virtual s32 ScrollToItemThunk(s32 param);
-            virtual s32 vfunc_3(s32 param);
-            virtual void vfunc_5(s32 param);
+            virtual s32 GetColor(s32 param);
+            virtual void GetColorElement(s32 param);
 
             void SetupNoLoop();
             void SetupSkipMode(SkipMode mode);

@@ -6,7 +6,7 @@ extern "C"
 {
 __asm void _ZN7poke_3d5model21BaseModelResourceUnitD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT func_0036a730
     ldr r1, [pc, #20]
     push {r4, lr}
@@ -14,7 +14,7 @@ __asm void _ZN7poke_3d5model21BaseModelResourceUnitD0Ev()
     bl func_0036a730
     pop {r4, lr}
     sub r0, r0, #24
-    b func_00301810
+    b _ZdlPv
     DCD 0x0064c45c
 }
 }

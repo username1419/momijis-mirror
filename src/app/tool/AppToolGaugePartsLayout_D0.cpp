@@ -8,7 +8,7 @@ extern "C"
 {
 __asm void _ZN3app4tool23AppToolGaugePartsLayoutD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT func_00319178
     push {r4, lr}
     mov r4, r0
@@ -17,7 +17,7 @@ __asm void _ZN3app4tool23AppToolGaugePartsLayoutD0Ev()
     str r1, [r4]
     cmp r0, #0
     beq L_003052c8
-    bl func_00301810
+    bl _ZdlPv
     mov r0, #0
     str r0, [r4, #24]
 L_003052c8
@@ -27,6 +27,6 @@ L_003052c8
     bl func_00319178
     mov r0, r4
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

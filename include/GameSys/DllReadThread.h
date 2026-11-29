@@ -16,7 +16,7 @@ namespace GameSys
     {
     public:
         virtual ~DllReadThread();   // +0x00 complete, +0x04 deleting
-        virtual void vfunc_2();     // +0x08
+        virtual void vfunc_2();     // +0x08 (?pre_battle_scene_change in Ghidra; not a legal identifier)
 
     private:
         u8 m_unk04[0x54];           // 0x04

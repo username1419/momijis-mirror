@@ -33,9 +33,9 @@ namespace scenegraph
         public:
             virtual ~LocatorResourceNode();                     // +0x00 complete, +0x04 deleting
             virtual bool IsTransformType();                     // +0x08
-            virtual Inheritance* vfunc_3();                     // +0x0c 0x005ad878 GetInheritance
+            virtual Inheritance* GetInheritance();                     // +0x0c 0x005ad878 GetInheritance
             virtual void AddChild(void* pNode);                 // +0x10
-            virtual u32 vfunc_5();                              // +0x14 GetNameHash
+            virtual u32 GetNameHash();                              // +0x14 GetNameHash
         };
     } // namespace resource
 } // namespace scenegraph

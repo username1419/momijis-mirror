@@ -5,13 +5,13 @@
 
 // Field::EventAppCall (typeinfo 0x00626774, vtable 0x00649c80) : GameSys::GameEvent.
 // Field event that starts one of the App::* application processes requested by a
-// script (see vfunc_4).
+// script (see Update).
 //   +0x00 ~EventAppCall (complete)        0x00391984  vptr 0x00649c88 -> GameEvent dtor
 //   +0x04 ~EventAppCall (deleting)        0x00391968
-//   +0x08 vfunc_2 (returns 1)             0x00391408
-//   +0x0c vfunc_3 (empty)                 0x00391450
-//   +0x10 vfunc_4 (state machine)         0x00391454
-//   +0x14 vfunc_5 (release buffers)       0x00391410
+//   +0x08 IsReady (returns 1)             0x00391408
+//   +0x0c Start (empty)                 0x00391450
+//   +0x10 Update (state machine)         0x00391454
+//   +0x14 Finish (release buffers)       0x00391410
 //   +0x18 vfunc_6 inherited from GameSys::GameEvent 0x00407024
 namespace Field
 {
@@ -19,10 +19,10 @@ namespace Field
     {
     public:
         virtual ~EventAppCall();                        // +0x0 complete, +0x4 deleting
-        virtual bool vfunc_2();                         // +0x8  always true
-        virtual void vfunc_3();                         // +0xc  empty
-        virtual bool vfunc_4(void* pGameManager);       // +0x10 state at +0x4c
-        virtual void vfunc_5();                         // +0x14 frees +0x20 and +0xa0
+        virtual bool IsReady();                         // +0x8  always true
+        virtual void Start();                         // +0xc  empty
+        virtual bool Update(void* pGameManager);       // +0x10 state at +0x4c
+        virtual void Finish();                         // +0x14 frees +0x20 and +0xa0
 
     private:
         u8 m_unk4[8];           // 0x4

@@ -14,10 +14,10 @@ namespace Main
     {
     public:
         virtual ~StartEvent();                        // +0x0 complete, +0x4 deleting
-        virtual bool vfunc_2();                       // +0x8  always true
-        virtual void vfunc_3();                       // +0xc  stores the language
-        virtual bool vfunc_4(void* pArg);             // +0x10 boot state machine
-        virtual void vfunc_5();                       // +0x14 empty
+        virtual bool IsReady();                       // +0x8  always true
+        virtual void Start();                       // +0xc  stores the language
+        virtual bool Update(void* pArg);             // +0x10 boot state machine
+        virtual void Finish();                       // +0x14 empty
     };
 }
 

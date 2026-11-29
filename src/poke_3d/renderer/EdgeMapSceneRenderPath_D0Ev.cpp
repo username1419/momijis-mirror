@@ -6,11 +6,11 @@ extern "C"
 {
 __asm void _ZN7poke_3d8renderer22EdgeMapSceneRenderPathD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT _ZN7poke_3d8renderer22EdgeMapSceneRenderPathD1Ev
     push {r4, lr}
     bl _ZN7poke_3d8renderer22EdgeMapSceneRenderPathD1Ev
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

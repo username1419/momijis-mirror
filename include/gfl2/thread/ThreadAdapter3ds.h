@@ -25,15 +25,15 @@ public:
 
     virtual ~ThreadAdapter3ds(); // +0x00
     virtual void vfunc_2();      // +0x08 get priority
-    virtual void vfunc_3();      // +0x0c set priority
-    virtual void vfunc_4();      // +0x10 start, default stack
+    virtual void SetPriority();      // +0x0c set priority
+    virtual void Start();      // +0x10 start, default stack
     virtual void vfunc_5(u32 stackSize); // +0x14 start with stack size
-    virtual void vfunc_6();      // +0x18
-    virtual void vfunc_7();      // +0x1c
-    virtual void vfunc_8();      // +0x20
-    virtual void vfunc_9();      // +0x24
-    virtual void vfunc_10();     // +0x28
-    virtual void vfunc_11();     // +0x2c
+    virtual void Join();      // +0x18
+    virtual void Yield();      // +0x1c
+    virtual void SleepMilliseconds();      // +0x20
+    virtual void SleepMicroseconds();      // +0x24
+    virtual void TryJoin();     // +0x28
+    virtual void Signal();     // +0x2c
 
 private:
     // vptr at +0x0

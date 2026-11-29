@@ -9,13 +9,13 @@
 // in the tree declares it yet; it contributes only the vptr at +0x00).
 // The "narrow-band" network event: it assembles a request from the parameter
 // block at +0x20, walks four sub-records at +0xb4..+0xf4 through the state
-// machine in vfunc_4 and owns a regulation block at +0xfc.
+// machine in Update and owns a regulation block at +0xfc.
 //   +0x00 ~NBREvent complete  0x0043be80  restore both vptrs, free the parties
 //   +0x04 ~NBREvent deleting  0x0043bde4
-//   +0x08 vfunc_2             0x0043b8e4  true
-//   +0x0c vfunc_3             0x0043b8f4  Start
-//   +0x10 vfunc_4             0x0043b964  Update
-//   +0x14 vfunc_5             0x0043b8ec
+//   +0x08 IsReady             0x0043b8e4  true
+//   +0x0c Start             0x0043b8f4  Start
+//   +0x10 Update             0x0043b964  Update
+//   +0x14 Finish             0x0043b8ec
 // Ghidra's struct /NetEvent/NBR/NBREvent is 0x11c bytes; the offsets below are
 // its fields, named after it so the layout stays traceable.
 
@@ -34,10 +34,10 @@ namespace NetEvent
         {
         public:
             virtual ~NBREvent();     // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();  // +0x08 true
-            virtual void vfunc_3();  // +0x0c Start
-            virtual bool vfunc_4();  // +0x10 Update
-            virtual void vfunc_5();  // +0x14
+            virtual bool IsReady();  // +0x08 true
+            virtual void Start();  // +0x0c Start
+            virtual bool Update();  // +0x10 Update
+            virtual void Finish();  // +0x14
 
             u8 m_unk04[0x1c];              // +0x04
             NBREventRequest* m_pParam20;   // +0x20

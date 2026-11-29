@@ -50,7 +50,7 @@ namespace NetLib
         public:
             virtual ~DeliveryWifiSystem();  // +0x00 complete, +0x04 deleting
             virtual void vfunc_2(void* pArg);           // +0x08 update state machine
-            virtual void vfunc_3();                     // +0x0c
+            virtual void Stop();                        // +0x0c
             virtual void vfunc_4();                     // +0x10
             virtual bool vfunc_5();                     // +0x14
             virtual void vfunc_6();                     // +0x18
@@ -64,6 +64,7 @@ namespace NetLib
             virtual void vfunc_14(u32 a, u32 b);        // +0x38
             virtual void vfunc_15(u32 a);               // +0x3c
             virtual void vfunc_16();                    // +0x40
+            virtual void SignalRequest();
 
         private:
             u8 m_bInitialized04;                        // 0x04

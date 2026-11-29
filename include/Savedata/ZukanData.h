@@ -8,7 +8,7 @@
 // language flags) and a 0x44-byte tail at +0xf7c that the reset clears.
 //   +0x00 ~ZukanData complete  0x0045d130  empty
 //   +0x04 ~ZukanData deleting  0x0045d12c
-//   +0x08 vfunc_2              0x0045ce9c  returns this + 4
+//   +0x08 GetPayload              0x0045ce9c  returns this + 4
 //   +0x0c GetPayloadSize              0x0045c69c  returns 0xf78
 //   +0x10 Reset              0x0045ce34  reset the dex
 //   +0x14 CopyPayload              0x0045cea4  copy 0xf78 bytes in
@@ -24,12 +24,12 @@ public:
     };
 
     virtual ~ZukanData();             // +0x00 complete, +0x04 deleting
-    virtual void* vfunc_2();          // +0x08
+    virtual void* GetPayload();          // +0x08
     virtual int GetPayloadSize();            // +0x0c
     virtual void Reset();           // +0x10
     virtual void CopyPayload(void* pSrc); // +0x14
 
-    // The payload stays one 0xf78-byte block because vfunc_2 hands out its
+    // The payload stays one 0xf78-byte block because GetPayload hands out its
     // base address and CopyPayload copies all of it; the words Reset re-seeds are
     // this aliasing view, whose offsets come from 0x0045ce34's disassembly.
     struct PayloadHeader

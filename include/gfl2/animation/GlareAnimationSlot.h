@@ -34,6 +34,7 @@ class GlareAnimationSlot : public AnimationSlotBase
 public:
     virtual ~GlareAnimationSlot();  // +0x00 complete, +0x04 deleting
     virtual void vfunc_4();         // +0x10
+    virtual void ReleaseWorkData();
 
 private:
     GlareWorkData* pGlareAnim;  // 0x34

@@ -18,9 +18,9 @@ class CullingObjectNode
 {
 public:
     virtual ~CullingObjectNode();                          // +0x00 0x00331518 _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNodeD1Ev
-    virtual void vfunc_2();                                // +0x08 0x004b003c _ZNK4gfl215renderingengine10scenegraph4Node15IsTransformTypeEv
-    virtual void * vfunc_3(void);                          // +0x0c 0x005ad7c4 _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNode14GetInheritanceEv
-    virtual void vfunc_4();                                // +0x10 0x0032fc3c _ZN4gfl215renderingengine10scenegraph8instance13TransformNode8AddChildEPNS_7DagNodeE
+    virtual void IsTransformType();                                // +0x08 0x004b003c _ZNK4gfl215renderingengine10scenegraph4Node15IsTransformTypeEv
+    virtual void * GetInheritance(void);                          // +0x0c 0x005ad7c4 _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNode14GetInheritanceEv
+    virtual void AddChild();                                // +0x10 0x0032fc3c _ZN4gfl215renderingengine10scenegraph8instance13TransformNode8AddChildEPNS_7DagNodeE
     virtual void SetWorldTransformDirty(s32 dirty, bool);  // +0x14 0x003311f8 _ZN4gfl215renderingengine10scenegraph8instance17CullingObjectNode22SetWorldTransformDirtyEi
     virtual void vfunc_6();                                // +0x18 0x003311f4 _ZN4gfl215renderingengine10scenegraph8instance11DrawEnvNode7vfunc_6Ev
     void SetMoved(s32 param_1);                            // 0x00331220

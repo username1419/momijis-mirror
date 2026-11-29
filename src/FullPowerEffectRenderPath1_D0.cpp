@@ -9,10 +9,10 @@ extern "C"
 __asm void _ZN26FullPowerEffectRenderPath1D0Ev()
 {
     IMPORT _ZN26FullPowerEffectRenderPath1D1Ev
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, lr}
     bl _ZN26FullPowerEffectRenderPath1D1Ev
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

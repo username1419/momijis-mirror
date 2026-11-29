@@ -22,7 +22,7 @@ namespace gflnet2
         {
         public:
             virtual ~CallContextCallback();  // key function of every instantiation
-            virtual void vfunc_3();          // 0x005796c0 for T = NetLib::Wifi::SubscriptionManager
+            virtual void Invoke();          // 0x005796c0 for T = NetLib::Wifi::SubscriptionManager
 
         private:
             T* pObject;                  // 0x04

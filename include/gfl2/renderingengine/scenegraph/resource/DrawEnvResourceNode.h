@@ -36,9 +36,9 @@ namespace scenegraph
         public:
             virtual ~DrawEnvResourceNode();                     // +0x00 complete, +0x04 deleting
             virtual bool IsTransformType();                     // +0x08
-            virtual Inheritance* vfunc_3();                     // +0x0c
+            virtual Inheritance* GetInheritance();                     // +0x0c
             virtual void AddChild(void* pNode);                 // +0x10
-            virtual u32 vfunc_5();                              // +0x14 0x004b0924 GetNameHash
+            virtual u32 GetNameHash();                              // +0x14 0x004b0924 GetNameHash
 
         private:
             void* pAllocator;                                   // 0x04

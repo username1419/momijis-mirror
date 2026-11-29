@@ -17,11 +17,11 @@ class CTR_Stick
 public:
     CTR_Stick(CTR_PadSource* pPadSource, CTR_PadSample* pPadState);  // 0x0034fac0
 
-    // Empty frame-start hook; the stick is sampled in vfunc_3.
+    // Empty frame-start hook; the stick is sampled in GetRawState.
     void vfunc_2(void);         // 0x0034fabc, vtable slot 0x08
 
     // Converts the two raw stick axes of the pad sample into floats.
-    void vfunc_3(f32* pOut);                    // +0x0c 0x004b50e8 GetRawState
+    void GetRawState(f32* pOut);                    // +0x0c 0x004b50e8 GetRawState
 
 private:
     void* vtablePointer;                        // 0x00

@@ -59,9 +59,9 @@ namespace proc
     {
     public:
         virtual ~P2pMainIr();                                // 0x00419838 complete, 0x00419800 deleting
-        virtual bool vfunc_2();                              // 0x00419700
-        virtual bool vfunc_3();                              // 0x00419674
-        virtual bool vfunc_6();                              // 0x004196b0
+        virtual bool Initialize();                              // 0x00419700
+        virtual bool Update();                              // 0x00419674
+        virtual bool Finalize();                              // 0x004196b0
 
     private:
         u8 m_unk04[0x10];                                    // 0x4, step state

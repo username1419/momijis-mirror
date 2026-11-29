@@ -1,0 +1,30 @@
+# batch_22: Sound system (gfl2::sound::SoundSystem / nw::snd / nn::snd::CTR output
+# mode), Sound::SE/BGM level managers, shared ramps. See
+# /tmp/opencode/initgm/reports/batch_22.md.
+#
+# <stub> <image-symbol> <TU path> [semantic]
+#
+# NOTE: five spans in this batch contain a retail function that has no
+# code_bin_functions.csv row of its own. Those rows must be added BEFORE these
+# lines are integrated, otherwise the compiled section cannot fill the span:
+#   0025d508,FUN_0025d508,0,36     (func_0025d4f8)
+#   00364ccc,FUN_00364ccc,0,156    (func_00364cc0)
+#   00364ecc,FUN_00364ecc,0,56     (func_00364d9c)
+#   0036516c,FUN_0036516c,0,140    (func_003650fc)
+#   0057a810,FUN_0057a810,0,32     (func_0057a7c0)
+func_004a7990 func_004a7990 src/Sound/GetLevelCount.cpp
+func_0025bdbc func_0025bdbc libs/3ds_sdk/src/nn/snd/CTR_SetSoundOutputModeBody.cpp
+func_0025d4f8 _ZN2nn3snd3CTR18SetSoundOutputModeEi libs/3ds_sdk/src/nn/snd/CTR_SetSoundOutputMode.cpp
+func_00364cc0 _ZN2nw3snd11SoundSystem9SetOutputEj libs/3ds_sdk/src/nw/snd/SoundSystem_SetOutput.cpp
+func_00364f40 _ZN2nw3snd11SoundSystem13SetOutputFadeEif libs/3ds_sdk/src/nw/snd/SetOutputFade.cpp
+func_0057a7c0 StartInterpolation src/math/Interpolation.cpp
+func_002bd15c func_002bd15c libs/3ds_sdk/src/nw/snd/SetOutputModeFade.cpp semantic
+func_002bcee0 func_002bcee0 libs/3ds_sdk/src/nw/snd/SetOutputMode.cpp semantic
+func_002b84f4 _ZN2nw3snd19LimitPlayableSoundsEPvi libs/3ds_sdk/src/nw/snd/LimitPlayableSounds.cpp
+func_002ac77c _ZN2nw3snd10SoundActor10InitializeEPv libs/3ds_sdk/src/nw/snd/SoundActor_Initialize.cpp
+func_002ad604 _ZN2nw3snd12Sound3DActor5SetupEPvS2_ libs/3ds_sdk/src/nw/snd/Sound3DActor_Setup.cpp
+func_003bba64 _ZN5Sound14SELevelManagerC1EPvS1_S1_ src/Sound/SELevelManager_ctor.cpp
+func_003bbf78 _ZN5Sound15BGMLevelManagerC1EPvS1_S1_Pi src/Sound/BGMLevelManager_ctor.cpp
+func_00364d9c _ZN4gfl25sound11SoundSystem11SetListenerEPfS2_S2_ src/gfl2/sound/SoundSystem_SetListener.cpp
+func_003650fc _ZN4gfl25sound11SoundSystem13SetupListenerEv src/gfl2/sound/SoundSystem_SetupListener.cpp
+func_003654f4 _ZN4gfl25sound11SoundSystemC1EPv src/gfl2/sound/SoundSystem_ctor.cpp

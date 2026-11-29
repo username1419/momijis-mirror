@@ -2,7 +2,7 @@
 // retail span, 0x00304ac8..0x00304ad8).
 //
 // Runs the complete-object destructor at 0x00304ad8, then frees the object through
-// func_00301810 with a tail branch.
+// _ZdlPv with a tail branch.
 //
 // Image symbol: _ZN3app4tool21InfoWindowDataManagerD0Ev
 //
@@ -20,10 +20,10 @@ extern "C"
 __asm void _ZN3app4tool21InfoWindowDataManagerD0Ev()
 {
     IMPORT _ZN3app4tool21InfoWindowDataManagerD1Ev
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, lr}
     bl _ZN3app4tool21InfoWindowDataManagerD1Ev
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

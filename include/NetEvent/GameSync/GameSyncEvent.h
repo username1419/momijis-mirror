@@ -10,10 +10,10 @@
 // defines; +0x18 vfunc_6 is GameSys::GameEvent's shared `return 1`).
 //   +0x00 ~GameSyncEvent (complete) 0x0043cc38  tail call to the NetEventBase destructor
 //   +0x04 ~GameSyncEvent (deleting) 0x0043cc28
-//   +0x08 vfunc_2 IsReady        0x0043cbb0  true
-//   +0x0c vfunc_3 Start          0x0043cbbc  clears the state word
-//   +0x10 vfunc_4 Update         0x0043cbc8  two-phase wait for the game-sync process
-//   +0x14 vfunc_5 Finish         0x0043cbb8  empty
+//   +0x08 IsReady IsReady        0x0043cbb0  true
+//   +0x0c Start Start          0x0043cbbc  clears the state word
+//   +0x10 Update Update         0x0043cbc8  two-phase wait for the game-sync process
+//   +0x14 Finish Finish         0x0043cbb8  empty
 namespace NetEvent
 {
     namespace GameSync
@@ -22,10 +22,10 @@ namespace NetEvent
         {
         public:
             virtual ~GameSyncEvent();                  // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();                    // +0x08
-            virtual void vfunc_3();                    // +0x0c
-            virtual bool vfunc_4(void* pManager);      // +0x10
-            virtual void vfunc_5();                    // +0x14
+            virtual bool IsReady();                    // +0x08
+            virtual void Start();                    // +0x0c
+            virtual bool Update(void* pManager);      // +0x10
+            virtual void Finish();                    // +0x14
 
         private:
             u8 m_unk4[4];        // 0x4

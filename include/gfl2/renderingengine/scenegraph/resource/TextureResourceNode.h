@@ -22,6 +22,8 @@ class TextureResourceNode
 {
 public:
     virtual ~TextureResourceNode();    // +0x00 complete, +0x04 deleting
+    virtual void* GetNameHash(void);
+    virtual void* GetInheritance(void);
     void* vfunc_3(void);               // +0x0c 0x005ad884 GetInheritance
     void* vfunc_5(void);               // +0x14 0x004b092c
 

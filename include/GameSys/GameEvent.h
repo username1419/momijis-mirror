@@ -14,7 +14,7 @@
 //   +0x0c pure virtual        0x00103e62
 //   +0x10 pure virtual        0x00103e62
 //   +0x14 pure virtual        0x00103e62
-//   +0x18 vfunc_6             0x00407024  returns 1 (shared by every subclass)
+//   +0x18 VFunc6             0x00407024  returns 1 (shared by every subclass)
 namespace GameSys
 {
     class GameEvent
@@ -25,7 +25,7 @@ namespace GameSys
         virtual void vfunc_3() = 0;  // +0x0c
         virtual void vfunc_4() = 0;  // +0x10
         virtual void vfunc_5() = 0;  // +0x14
-        virtual bool vfunc_6();   // +0x18
+        virtual bool VFunc6();   // +0x18
     };
 }
 

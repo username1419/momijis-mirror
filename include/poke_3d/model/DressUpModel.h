@@ -20,17 +20,17 @@
 //   +0x0c vfunc_3              0x004c07e8  any child still reporting slot +0xc?
 //                                         else CharaModel::vfunc_3
 //   +0x10 vfunc_4              0x0042a574  forward the draw-check listener
-//   +0x14 vfunc_5              0x00420b90  forward to every created child
+//   +0x14 SetVisible              0x00420b90  forward to every created child
 //   +0x18 vfunc_6              0x004c0830  any created child with slot +0x18?
 //   +0x1c vfunc_7              0x0042a1f4
 //   +0x20 vfunc_8              0x00420d58
 //   +0x24 vfunc_9              0x004214f0
 //   +0x28 vfunc_10             0x0042abb0
 //   +0x2c vfunc_11             0x00420c04
-//   +0x34 vfunc_13             0x004211b8  ChangeAnimationById
+//   +0x34 ChangeAnimationById             0x004211b8  ChangeAnimationById
 //   +0x40 .. +0x64             0x00420cb0 / 0x00420e1c / 0x00421260 / 0x00421354
 //                              / 0x0042110c / 0x0042aae4 (+0x54 vfunc_21) / 0x004c2108
-//                              / 0x0042ac88 / 0x004c21c8 / 0x00420be8 (+0x64 vfunc_25,
+//                              / 0x0042ac88 / 0x004c21c8 / 0x00420be8 (+0x64 UpdateInterest,
 //                              UpdateInterest)
 //   +0x6c .. +0x78             0x004215b4 / 0x004214ac / 0x0042130c / 0x00420ee8
 //
@@ -54,8 +54,8 @@ namespace model
         };
 
         virtual ~DressUpModel();                                                       // +0x00 complete, +0x04 deleting
-        virtual void vfunc_13(u32 animId, u32 blendFrame, u32 animIndex, u32 bits);     // +0x34
-        virtual void vfunc_25();                                                       // +0x64
+        virtual void ChangeAnimationById(u32 animId, u32 blendFrame, u32 animIndex, u32 bits);     // +0x34
+        virtual void UpdateInterest();                                                       // +0x64
 
     private:
         // +0xd8..+0x114. DressUpModel's own members; nothing about them is proven

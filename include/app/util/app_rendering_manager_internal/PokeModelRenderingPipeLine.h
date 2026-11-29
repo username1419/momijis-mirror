@@ -11,7 +11,7 @@
 // and 4 walk.
 //   +0x00 vfunc_0 complete destructor              0x00316854
 //   +0x04 vfunc_1 deleting destructor              0x00316834
-//   +0x08 vfunc_2 Reset                            0x0031647c
+//   +0x08 IsReady Reset                            0x0031647c
 //   +0x0c vfunc_3                                  0x003163ac
 //   +0x10 vfunc_4                                  0x0031643c
 // The destructor is declared first so the slot defined in this tree is never the
@@ -27,7 +27,7 @@ class PokeModelRenderingPipeLine : public gfl2::renderingengine::renderer::Rende
 {
 public:
     virtual ~PokeModelRenderingPipeLine();  // +0x00 complete, +0x04 deleting
-    virtual bool vfunc_2();                 // +0x08
+    virtual bool IsReady();                 // +0x08
 
 private:
     u8 m_unk80[0x04];  // 0x80

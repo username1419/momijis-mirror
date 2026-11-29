@@ -8,11 +8,11 @@
 // drive:
 //   +0x00 ~NetAppPokeModelUtility  complete destructor   0x004782e4
 //   +0x04 ~NetAppPokeModelUtility  deleting destructor   0x004782a4
-//   +0x08 vfunc_2                  per-frame state machine  0x00477f00
+//   +0x08 Update                  per-frame state machine  0x00477f00
 //   +0x0c vfunc_3                  empty slot               0x00477ce0
 //
 // Only the slot order is declared here; no TU in the port reads this class's
-// fields through the header yet. vfunc_2's body comment records the offsets
+// fields through the header yet. Update's body comment records the offsets
 // (state byte +0x14, row array +0x10 with 0x40-byte rows) recovered from
 // retail.
 namespace NetAppLib
@@ -23,7 +23,7 @@ class NetAppPokeModelUtility
 {
 public:
     virtual ~NetAppPokeModelUtility(); // +0x00 complete, +0x04 deleting
-    virtual void vfunc_2();            // +0x08
+    virtual void Update();            // +0x08
     virtual void vfunc_3();            // +0x0c
 };
 } // namespace Util

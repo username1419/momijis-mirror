@@ -15,7 +15,7 @@ extern "C"
 {
 __asm void _ZN7poke_3d8renderer21OutLinePostRenderPathD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, r5, r6, lr}
     mov r6, r0
     ldr r0, [pc, #80]
@@ -42,7 +42,7 @@ __asm void _ZN7poke_3d8renderer21OutLinePostRenderPathD0Ev()
     bcc |L0042e938|
     mov r0, r6
     pop {r4, r5, r6, lr}
-    b func_00301810
+    b _ZdlPv
     DCD 0x0064c538
 }
 }

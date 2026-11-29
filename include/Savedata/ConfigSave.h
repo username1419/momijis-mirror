@@ -7,8 +7,8 @@
 // the 4-byte config word at +0x4 (language in bits 4..7, region flags above).
 //   +0x00 ~ConfigSave                    0x0044bc40  complete destructor, empty
 //   +0x04 ~ConfigSave                    0x0044bc3c  deleting destructor
-//   +0x08 vfunc_2                        0x0044bb98  returns this + 4
-//   +0x0c vfunc_3                        0x0044ba60  returns 4
+//   +0x08 GetPayload                        0x0044bb98  returns this + 4
+//   +0x0c GetPayloadSize                        0x0044ba60  returns 4
 //   +0x10 Reset                        0x0044bb14  clears the word, writes language/region
 //   +0x14 CopyPayload                        0x0044bba0  copies the word in
 namespace Savedata
@@ -19,8 +19,8 @@ namespace Savedata
         enum { kPayloadSize = 0x4 };
 
         virtual ~ConfigSave();                  // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();        // +0x08 payload pointer
-        virtual s32   vfunc_3();        // +0x0c payload size
+        virtual void* GetPayload();        // +0x08 payload pointer
+        virtual s32   GetPayloadSize();        // +0x0c payload size
         virtual void  Reset();        // +0x10 reset to defaults
         virtual void  CopyPayload(const void* pSrc);  // +0x14 copy payload in
 

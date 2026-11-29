@@ -12,13 +12,13 @@
 // _ZTVN3app4tool25AppToolHPGaugePartsLayoutE reference, and the class has no
 // header in the tree, so a definition would have to introduce the whole layout
 // here. Its two callees are still raw stubs: callee_identities.tsv names
-// func_00301810 operator delete and func_00319178 G2DUtil::StopAnime.
+// _ZdlPv operator delete and func_00319178 G2DUtil::StopAnime.
 
 extern "C"
 {
 __asm void _ZN3app4tool25AppToolHPGaugePartsLayoutD0Ev()
 {
-    IMPORT func_00301810        // operator delete
+    IMPORT _ZdlPv        // operator delete
     IMPORT func_00319178        // util::G2DUtil::StopAnime
     push {r4, lr}
     mov r4, r0
@@ -27,7 +27,7 @@ __asm void _ZN3app4tool25AppToolHPGaugePartsLayoutD0Ev()
     str r1, [r4]
     cmp r0, #0
     beq L_003057f4
-    bl func_00301810
+    bl _ZdlPv
     mov r0, #0
     str r0, [r4, #52]
 L_003057f4
@@ -37,6 +37,6 @@ L_003057f4
     bl func_00319178
     mov r0, r4
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

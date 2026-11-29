@@ -17,9 +17,9 @@ namespace Util
 class NetAppEffectBG
 {
 public:
-    virtual void vfunc_0(void);                  // +0x00 0x00476d20 _ZN9NetAppLib4Util14NetAppEffectBG13GetLayoutWorkEv
-    virtual void vfunc_1(void);                  // +0x04 0x00476aa8 _ZN9NetAppLib4Util14NetAppEffectBG11GetResourceEv
-    virtual void vfunc_2(void);                  // +0x08 0x0047a374 _ZN9NetAppLib4Util14NetAppEffectBG15GetResourceByIdEj
+    virtual void GetLayoutWork(void);                  // +0x00 0x00476d20 _ZN9NetAppLib4Util14NetAppEffectBG13GetLayoutWorkEv
+    virtual void GetResource(void);                  // +0x04 0x00476aa8 _ZN9NetAppLib4Util14NetAppEffectBG11GetResourceEv
+    virtual void GetResourceById(void);                  // +0x08 0x0047a374 _ZN9NetAppLib4Util14NetAppEffectBG15GetResourceByIdEj
     virtual ~NetAppEffectBG();                   // +0x0c 0x004774fc _ZN9NetAppLib4Util14NetAppEffectBGD1Ev
     void Update(void);                           // 0x0030d0c0
     void Cleanup(void);                          // 0x0030d644

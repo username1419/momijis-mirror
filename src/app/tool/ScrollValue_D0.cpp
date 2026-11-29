@@ -16,10 +16,10 @@ extern "C"
 {
 __asm void _ZN3app4tool11ScrollValueD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, lr}
     mov r0, r0
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

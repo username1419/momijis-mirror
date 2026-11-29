@@ -9,10 +9,10 @@
 // the slot offsets are GameSys::GameEvent's (+0x18 vfunc_6 is its shared `return 1`).
 //   +0x00 ~LiveEvent (complete) 0x0043cb40  tail call to GameEvent
 //   +0x04 ~LiveEvent (deleting) 0x0043cb30
-//   +0x08 vfunc_2 IsReady    0x0043c1b0  true
-//   +0x0c vfunc_3 Start      0x0043c300
-//   +0x10 vfunc_4 Update     0x0043c58c
-//   +0x14 vfunc_5 Finish     0x0043c1b8  releases the live event's sub-objects
+//   +0x08 IsReady IsReady    0x0043c1b0  true
+//   +0x0c Start Start      0x0043c300
+//   +0x10 Update Update     0x0043c58c
+//   +0x14 Finish Finish     0x0043c1b8  releases the live event's sub-objects
 namespace NetEvent
 {
     namespace Live
@@ -35,10 +35,10 @@ namespace NetEvent
         {
         public:
             virtual ~LiveEvent();                 // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();               // +0x08
-            virtual void vfunc_3();               // +0x0c
-            virtual bool vfunc_4(void* pManager); // +0x10
-            virtual void vfunc_5();               // +0x14
+            virtual bool IsReady();               // +0x08
+            virtual void Start();               // +0x0c
+            virtual bool Update(void* pManager); // +0x10
+            virtual void Finish();               // +0x14
 
         private:
             u8 m_unk4[0x20];              // 0x4

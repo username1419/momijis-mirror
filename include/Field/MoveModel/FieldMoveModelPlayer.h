@@ -13,19 +13,19 @@
 //                                                      notes in the report]
 //   +0x04 ~FieldMoveModelPlayer (deleting) 0x003b13e4
 //   +0x08 IsTransformType                  0x004b003c  inherited
-//   +0x0c vfunc_3                          0x005ad750  class descriptor 0x006a37d0
+//   +0x0c GetClassDescriptor                          0x005ad750  class descriptor 0x006a37d0
 //   +0x10 AddChild                         0x0032d2d0  inherited
 //   +0x14..+0x38                           FieldMoveModel's
-//   +0x3c vfunc_15                         0x003b1258  base + pose buffers
-//   +0x40 vfunc_16                         0x0039cafc  base + model node lookup
-//   +0x44 vfunc_17                         0x003b1204  base + clears ride state
-//   +0x48 vfunc_18                         0x003aa7fc  copies the ride pose
+//   +0x3c SetupPoseBuffer                         0x003b1258  base + pose buffers
+//   +0x40 CreateModel                         0x0039cafc  base + model node lookup
+//   +0x44 ResetRideState                         0x003b1204  base + clears ride state
+//   +0x48 UpdateRidePose                         0x003aa7fc  copies the ride pose
 //   +0x4c vfunc_19                         FieldMoveModel's
-//   +0x50 vfunc_20                         0x003aeb6c  animation frame bookkeeping
+//   +0x50 UpdateAnimation                         0x003aeb6c  animation frame bookkeeping
 //   +0x54..+0x8c                           FieldMoveModel's
-//   +0x5c vfunc_23                         0x003b02ec  base + player update
+//   +0x5c Update                         0x003b02ec  base + player update
 //   +0x80 vfunc_32                         0x003abd34  nop
-//   +0x90 vfunc_36                         0x003aec74  base + switch move code
+//   +0x90 SwitchMoveCode                         0x003aec74  base + switch move code
 // secondary vtable (this = subobject +0x8):
 //   +0x00 thunk D1 0x004d0ca4, +0x04 thunk D0 0x004d0c64, +0x08 FieldMoveModel's
 namespace Field
@@ -36,15 +36,15 @@ namespace Field
         {
         public:
             virtual ~FieldMoveModelPlayer();        // +0x0 complete, +0x4 deleting
-            virtual void* vfunc_3();                // +0x0c
-            virtual void vfunc_15();                // +0x3c
-            virtual void vfunc_16();                // +0x40
-            virtual void vfunc_17();                // +0x44
-            virtual void vfunc_18();                // +0x48
-            virtual void vfunc_20();                // +0x50
-            virtual void vfunc_23();                // +0x5c
-            virtual void vfunc_32();                // +0x80
-            virtual void vfunc_36();                // +0x90
+            virtual void* GetClassDescriptor();                // +0x0c
+            virtual void SetupPoseBuffer();                // +0x3c
+            virtual void CreateModel();                // +0x40
+            virtual void ResetRideState();                // +0x44
+            virtual void UpdateRidePose();                // +0x48
+            virtual void UpdateAnimation();                // +0x50
+            virtual void Update();                // +0x5c
+            virtual void IsModelNodeReady();                // +0x80
+            virtual void SwitchMoveCode();                // +0x90
         private:
             u8  m_unk4[0x1dc];          // 0x04
             u32 m_poseSize1e0;          // 0x1e0

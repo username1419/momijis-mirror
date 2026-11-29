@@ -8,7 +8,7 @@
 // NPC move code "walk back to the post".
 //   +0x00 ~FieldMoveCodeNpcReturn (complete)  0x003b4a7c  empty
 //   +0x04 ~FieldMoveCodeNpcReturn (deleting)  0x003b4a78  b operator delete
-//   +0x08 vfunc_2                             0x004bb700  base + work flags 3
+//   +0x08 SetupMoveCodeWork                             0x004bb700  base + work flags 3
 //   +0x0c, +0x10, +0x18, +0x20, +0x28..+0x4c OnUnresolved (shared panic stub 0x00548bd4)
 //   +0x14 vfunc_5, +0x1c vfunc_7, +0x24 vfunc_9 inherited from FieldMoveCodeNpc
 namespace Field
@@ -19,7 +19,7 @@ namespace Field
         {
         public:
             virtual ~FieldMoveCodeNpcReturn();      // +0x0 complete, +0x4 deleting
-            virtual void vfunc_2(void* pWork);      // +0x8
+            virtual void SetupMoveCodeWork(void* pWork);      // +0x8
         };
     }
 }

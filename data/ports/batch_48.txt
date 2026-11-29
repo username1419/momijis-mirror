@@ -1,0 +1,83 @@
+# batch_48 (RTTI 1002-1008): App::TrainerPass::PlayData,
+# App::FinderStudio::Static::{ParentView, MessageMenuView, ViewBase},
+# App::Tool::{MapManager, TalkWindow, NewPaneList}.
+#
+# 48 functions, all verified EXACT by build_tools/verify_function.py (and
+# re-checked as a set). Files live under include/App/... and src/App/...
+#
+# Skipped (inherited, not this batch's classes):
+#  - the five app::ui::UIView slots 0x0..0x10 shared by ParentView, ViewBase,
+#    TalkWindow and NewPaneList: CallbackFuncOnButtonSelected 0x002ede0c,
+#    CallbackFuncOnButtonLongPressed 0x002ede44, vfunc_2 0x002f2f28,
+#    CallbackFuncOnButtonSelectedBeforeAnime 0x002edea8,
+#    CallBackFuncOnButtonTouchTrigger 0x002ede7c.
+#  - the app::ui::UIView slots 0x1c..0x50 of ViewBase/TalkWindow/NewPaneList
+#    (OnSetInputEnabled 0x002eda88, IsButtonAnimation 0x004a9154, vfunc_9..12
+#    0x002ee270/0x002ee4f8/0x002ee474/0x002ee5a0, SetVisible 0x002ee274,
+#    IsVisible 0x004a9260, IsDrawing 0x004a9244, vfunc_18 0x002ee59c,
+#    Initalize2D 0x002ee290, DoInputAction 0x002ee3b4).
+#  - ParentView overrides nothing but the destructor pair, so it only
+#    contributes 0x002ca03c (D1) and 0x002ca00c (D0).
+#  - the app::ui::UIInputListener sub-vtable defaults shared by many classes:
+#    0x002ee1d4 (slot 0), 0x002ee1dc (slot 2), 0x002ee1ec (slot 3),
+#    0x002ee1f4 (slot 5), 0x002ee1e4 (slot 1) and 0x002ee1f8 (slot 4); they
+#    appear unchanged in 5..22 other vtables (PokeListDraw, ListMenu,
+#    MenuWindow, NetAppCursorView, ...), so they belong to that base class.
+#  - NewPaneList's UIInputListener slots 0 and 6 are non-virtual thunks into its
+#    own vfunc_21 / vfunc_25 (recorded below as _ZThn128_ symbols); TalkWindow
+#    has a separate body for its slot 6 (0x004c9244, IsButtonTrigger).
+#  - TalkWindow slot 0x84 (print::MsgCallback sub-vtable, 0x004ca190) is
+#    recorded as vfunc_27 because Ghidra's vfunc_0 name there collides with the
+#    UIInputListener slot-0 name.
+#
+# Every branch target is a plain func_XXXXXXXX stub of an unported function (all
+# present in build_tools/code_bin_functions.csv); no new shared symbols needed.
+# No slot had to be skipped for lying inside another function's span.
+func_002c9374 _ZN3App11TrainerPass8PlayDataD1Ev
+func_002c9370 _ZN3App11TrainerPass8PlayDataD0Ev
+func_002cf9a0 _ZN3App4Tool10MapManagerD1Ev
+func_002cf980 _ZN3App4Tool10MapManagerD0Ev
+func_002cae24 _ZN3App12FinderStudio6Static15MessageMenuViewD1Ev
+func_002cade0 _ZN3App12FinderStudio6Static15MessageMenuViewD0Ev
+func_002ca930 _ZN3App12FinderStudio6Static15MessageMenuView7OnEventEi
+func_002ca03c _ZN3App12FinderStudio6Static10ParentViewD1Ev
+func_002ca00c _ZN3App12FinderStudio6Static10ParentViewD0Ev
+func_002eeea0 _ZN3App12FinderStudio6Static8ViewBaseD1Ev
+func_002cc984 _ZN3App12FinderStudio6Static8ViewBaseD0Ev
+func_002cc888 _ZN3App12FinderStudio6Static8ViewBase6UpdateEv
+func_002cc6a8 _ZN3App12FinderStudio6Static8ViewBase4DrawEi
+func_002cc560 _ZN3App12FinderStudio6Static8ViewBase10InitializeEPvS3_S3_
+func_002cc92c _ZN3App12FinderStudio6Static8ViewBase8vfunc_22Ev
+func_002cc768 _ZN3App12FinderStudio6Static8ViewBase4ShowEv
+func_002cc71c _ZN3App12FinderStudio6Static8ViewBase4HideEv
+func_002cc884 _ZN3App12FinderStudio6Static8ViewBase8vfunc_25Ev
+func_002cc8d4 _ZN3App12FinderStudio6Static8ViewBase8vfunc_26Ev
+func_002cc8d8 _ZN3App12FinderStudio6Static8ViewBase8vfunc_27Ev
+func_002cc55c _ZN3App12FinderStudio6Static8ViewBase8vfunc_28Ev
+func_002cc8d0 _ZN3App12FinderStudio6Static8ViewBase8vfunc_29Ev
+func_002d0ce0 _ZN3App4Tool10TalkWindowD1Ev
+func_002d0cd0 _ZN3App4Tool10TalkWindowD0Ev
+func_002d098c _ZN3App4Tool10TalkWindow6UpdateEv
+func_002d08fc _ZN3App4Tool10TalkWindow4DrawEi
+func_002cfce0 _ZN3App4Tool10TalkWindow16StopMessageVoiceEv
+func_002d0538 _ZN3App4Tool10TalkWindow8vfunc_22Ev
+func_002cfddc _ZN3App4Tool10TalkWindow8IsButtonTriggerEPv
+func_002cfe20 _ZN3App4Tool10TalkWindow19AdvanceMessageStateEv
+func_002d0320 _ZN3App4Tool10TalkWindow6NoOp25Ev
+func_002d0574 _ZN3App4Tool10TalkWindow19ProcessMessageSoundEi
+func_004c9244 _ZN3App4Tool10TalkWindow15IsButtonTriggerEPv
+func_004ca190 _ZN3App4Tool10TalkWindow27ProcessMessageSoundCallbackEi
+func_002d3144 _ZN3App4Tool11NewPaneListD1Ev
+func_002d30a8 _ZN3App4Tool11NewPaneListD0Ev
+func_002d2ce8 _ZN3App4Tool11NewPaneList4DrawEi
+func_002d2cec _ZN3App4Tool11NewPaneList6UpdateEv
+func_002d14ec _ZN3App4Tool11NewPaneList17ProcessTouchInputEPvi
+func_002d10a8 _ZN3App4Tool11NewPaneList12ProcessInputEPvS2_
+func_002d1a98 _ZN3App4Tool11NewPaneList8ScrollToItemEi
+func_002d2c58 _ZN3App4Tool11NewPaneList8ScrollRequestEi
+func_002d2c9c _ZN3App4Tool11NewPaneList14SetSelectedRowEi
+func_002d14e4 _ZThn128_N3App4Tool11NewPaneList22ProcessTouchInputThunkEPvi
+func_002d10a0 _ZThn128_N3App4Tool11NewPaneList17ProcessInputThunkEPvS2_
+func_004c928c _ZN3App4Tool11NewPaneList17ScrollToItemThunkEi
+func_004c92f8 _ZN3App4Tool11NewPaneList18ScrollRequestThunkEi
+func_004c933c _ZN3App4Tool11NewPaneList19SetSelectedRowThunkEi

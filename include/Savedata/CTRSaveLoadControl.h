@@ -70,25 +70,25 @@ public:
     // +0x20: retail reads the request's data word in r1 and the observer in r2,
     // so the declaration names both argument types and mangles
     // ...7vfunc_8EjPNS_6detail12SaveObserverE.
-    virtual void vfunc_8(u32 nArg, detail::SaveObserver* pObserver);
-    virtual bool vfunc_9(u8* pResultOut); // +0x24
+    virtual void AttachNotifyObjectA(u32 nArg, detail::SaveObserver* pObserver);
+    virtual bool PollRequest4(u8* pResultOut); // +0x24
     // +0x28: the +0x20 sibling with control-request sub-kind 5, so it takes the
     // same two arguments retail reads (r1 data word, r2 observer) and mangles
     // ...8vfunc_10EjPNS_6detail12SaveObserverE.
-    virtual bool vfunc_10(u32 nArg, detail::SaveObserver* pObserver);
+    virtual bool AttachNotifyObjectB(u32 nArg, detail::SaveObserver* pObserver);
     virtual bool PollRequest5(u8* pResultOut); // +0x2c
-    virtual void vfunc_12();                   // +0x30
+    virtual void NotifySaveFinished();                   // +0x30
     // +0x34: retail's epilogue leaves this in r0 (`mov r0,r4` before the pop),
     // so the slot returns the controller; the return type is not mangled.
-    virtual CTRSaveLoadControl* vfunc_13();
-    virtual bool vfunc_14(u32 nArg0, u32 nArg1); // +0x38, the request's two words
-    virtual bool vfunc_15(u8* pResultOut);       // +0x3c
+    virtual CTRSaveLoadControl* CancelSave();
+    virtual bool StartCommitRequest(u32 nArg0, u32 nArg1); // +0x38, the request's two words
+    virtual bool PollCommitBackup(u8* pResultOut);       // +0x3c
     // +0x40: the stub record had no parameters although retail reads the heap
     // in r1; the pin now carries the signature retail implements and mangles
     // ...8vfunc_16EPN4gfl24heap11CtrHeapBaseE.
-    virtual s32 vfunc_16(gfl2::heap::CtrHeapBase* pHeap);
-    virtual void vfunc_17(); // +0x44
-    virtual void vfunc_18(); // +0x48
+    virtual s32 VerifyBackup(gfl2::heap::CtrHeapBase* pHeap);
+    virtual void GetSerializedSize(); // +0x44
+    virtual void SerializeEntries(); // +0x48
 
     // One 48-byte directory entry: the registered save container at +0x00,
     // its summed size at +0x08 (stored as a u64, high word zero) and the

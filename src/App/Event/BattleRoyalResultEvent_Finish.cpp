@@ -1,0 +1,10 @@
+// App::Event::BattleRoyalResultEvent Finish: clears the state word at +0x20.
+//
+// Retail span 0x002ddd9c..0x002ddda8 (12 bytes).
+#include <nn/types.h>
+#include <App/Event/BattleRoyalResultEvent.h>
+
+void App::Event::BattleRoyalResultEvent::Finish()
+{
+    m_state20 = 0;
+}

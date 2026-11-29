@@ -10,11 +10,11 @@
 // vtable 0x0064ce20).
 //   +0x00 ~EvolutionEvent complete  0x0043da70
 //   +0x04 ~EvolutionEvent deleting  0x0043da54
-//   +0x08 vfunc_2                   0x0043d614  true
-//   +0x0c vfunc_3                   0x0043d664  build the evolution request
-//   +0x10 vfunc_4                   0x0043d744  state machine
-//   +0x14 vfunc_5                   0x0043d61c  release
-//   +0x18 vfunc_6 (inherited)       0x00407024  GameSys::GameEvent, true
+//   +0x08 IsReady                   0x0043d614  true
+//   +0x0c Start                   0x0043d664  build the evolution request
+//   +0x10 Update                   0x0043d744  state machine
+//   +0x14 Finish                   0x0043d61c  release
+//   +0x18 VFunc6 (inherited)       0x00407024  GameSys::GameEvent, true
 namespace pml
 {
     class PokeParty;
@@ -28,11 +28,11 @@ namespace NetEvent
         {
         public:
             virtual ~EvolutionEvent();             // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();                // +0x08
-            virtual void vfunc_3();                // +0x0c
-            virtual bool vfunc_4(void* pArg);      // +0x10
-            virtual void vfunc_5();                // +0x14
-            virtual bool vfunc_6();                // +0x18 (GameSys::GameEvent)
+            virtual bool IsReady();                // +0x08
+            virtual void Start();                // +0x0c
+            virtual bool Update(void* pArg);      // +0x10
+            virtual void Finish();                // +0x14
+            virtual bool VFunc6();                // +0x18 (GameSys::GameEvent)
 
             u8 m_unk04[0x14];                      // +0x04
             u8 m_field18;                          // +0x18 base of the NetAppClearSettingUtility sub-object

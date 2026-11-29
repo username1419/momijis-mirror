@@ -13,7 +13,7 @@ namespace gfl2
 {
 namespace heap
 {
-    void GflHeapBase::vfunc_5()
+    void GflHeapBase::NoOp()
     {
     }
 

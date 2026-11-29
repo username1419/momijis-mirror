@@ -35,10 +35,12 @@ namespace Savedata
         enum { kPayloadSize = 0x228 };
 
         virtual ~GtsData();  // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();  // +0x08
-        virtual s32 vfunc_3();  // +0x0c
+        virtual void* GetPayload();  // +0x08
+        virtual s32 GetPayloadSize();  // +0x0c
         virtual void vfunc_4(void* pHeap);  // +0x10
         virtual void CopyPayload(void* pSrc);  // +0x14
+        virtual void Deserialize(void* pSrc);  // +0x18
+        virtual void Reset();  // +0x1c
 
         u32 GetDepositFlag();           // 0x004593e0
         u8 GetReturnPosNo();            // 0x004593f0

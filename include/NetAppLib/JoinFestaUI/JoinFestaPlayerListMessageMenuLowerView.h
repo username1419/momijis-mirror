@@ -6,9 +6,9 @@
 // Festival Plaza player-list message menu; owns five StrBufs ending at +0x108.
 //   +0x14 vfunc_5   0x0046f860  complete destructor
 //   +0x18 vfunc_6   0x0046f7f0  deleting destructor
-//   +0x38 vfunc_14  0x0046f70c  empty
-//   +0x58 vfunc_22  0x0046f0c4  menu animation state setter (0/3/4/2)
-//   +0x5c vfunc_23  0x0046f1e0  fill the menu window with the entries
+//   +0x38 Draw  0x0046f70c  empty
+//   +0x58 OnLayoutPaneEvent  0x0046f0c4  menu animation state setter (0/3/4/2)
+//   +0x5c AddItems  0x0046f1e0  fill the menu window with the entries
 namespace NetAppLib
 {
     namespace JoinFestaUI
@@ -18,9 +18,9 @@ namespace NetAppLib
         public:
             virtual void vfunc_5();   // +0x14
             virtual void vfunc_6();   // +0x18
-            virtual void vfunc_14();  // +0x38
-            virtual int  vfunc_22(int state);  // +0x58
-            virtual void vfunc_23(void* pMenu);  // +0x5c
+            virtual void Draw();  // +0x38
+            virtual int  OnLayoutPaneEvent(int state);  // +0x58
+            virtual void AddItems(void* pMenu);  // +0x5c
         };
     }
 }

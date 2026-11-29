@@ -44,7 +44,7 @@ namespace app
         public:
             virtual void CallbackFuncOnButtonSelected(u32 key);            // +0x00
             virtual void CallbackFuncOnButtonLongPressed(u32 key);         // +0x04
-            virtual void vfunc_2();                                        // +0x08
+            virtual void CallbackFuncOnButtonReleased();                                        // +0x08
             virtual void CallbackFuncOnButtonSelectedBeforeAnime(u32 key); // +0x0c
             virtual void CallBackFuncOnButtonTouchTrigger(u32 key);        // +0x10
             virtual ~UIResponder();                                        // +0x14

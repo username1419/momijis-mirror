@@ -28,14 +28,14 @@ namespace Field
         {
         public:
             virtual ~FieldMoveModelManager();              // +0x0 complete, +0x4 deleting
-            virtual void vfunc_2();                        // +0x8
-            virtual void vfunc_3();                        // +0xc
-            virtual void vfunc_4(void* pArg0, void* pArg1, void* pArg2, s32 arg3, s32 arg4); // +0x10
-            virtual void vfunc_5();                        // +0x14
-            virtual void vfunc_6(void* p);                 // +0x18
-            virtual void vfunc_7(void* p);                 // +0x1c
-            virtual void vfunc_8(void* p);                 // +0x20
-            virtual void vfunc_9();                        // +0x24
+            virtual void UpdateWalk();                        // +0x8
+            virtual void UpdateAnimation();                        // +0xc
+            virtual void PlaceModels(void* pArg0, void* pArg1, void* pArg2, s32 arg3, s32 arg4); // +0x10
+            virtual void HideNearbyModels();                        // +0x14
+            virtual void CopyTransformToNode(void* p);      // +0x18
+            virtual void RestorePositionFromNode();  // +0x1c
+            virtual void ApplyNodeTransform(void* p);                 // +0x20
+            virtual void Update(void* pArg);                        // +0x24
 
         private:
             u8 m_unk04[8];                                 // 0x04  parent / own scene node

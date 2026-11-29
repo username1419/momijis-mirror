@@ -1,0 +1,20 @@
+# batch_30 of the GameSys::InitializeGlobalModules call tree
+# <stub> <image-symbol> <translation-unit> [semantic]
+# exact lane
+func_001743b0 _ZN3ctr4cfgu10GetCountryEv libs/3ds_sdk/src/ctr/cfgu/GetCountry.cpp
+func_00366c54 _ZN4gfl26crypto3ctr20CTR_SHA256Calculator6CreateEPNS_4heap11CtrHeapBaseEjj src/gfl2/crypto/ctr/CTR_SHA256Calculator_Create.cpp
+func_00366d58 _ZN4gfl26crypto22CryptoThreadControllerC1EPNS_4heap11CtrHeapBaseEj src/gfl2/crypto/CryptoThreadController_ctor.cpp
+func_00366dac _ZN4gfl26crypto3ctr20CTR_SHA256CalcThreadC1Ev src/gfl2/crypto/ctr/CTR_SHA256CalcThread_ctor.cpp
+func_003671d0 _ZN4gfl26system4Date6GetNowEPS1_ src/gfl2/system/Date_GetNow.cpp
+func_003673e8 _ZN4gfl26system4DateC1Ev src/gfl2/system/Date_ctor.cpp
+func_003ba5d4 _ZN5Sound6System10SetOutput1EPv src/Sound/System_SetOutput.cpp
+func_003ba740 _ZN5Sound6System10SetOutput2EPv src/Sound/System_SetOutput.cpp
+func_003bcc1c _ZN5Sound17SoundUpdateThreadC1EPN4gfl24heap11CtrHeapBaseE src/Sound/SoundUpdateThread_ctor.cpp
+# functional lane (compiles, fits the retail span, bytes differ - see the report)
+func_00364cb4 _ZN5Sound6System7StopAllEPv src/Sound/System_SetOutput.cpp semantic
+func_003bb68c _ZN5Sound14SELevelManager9StartSlotEi src/Sound/LevelManager_StartSlot.cpp semantic
+func_003bb708 _ZN5Sound6System23SetMasterVolumeInternalEPvj src/Sound/System_SetMasterVolumeInternal.cpp semantic
+func_003b8850 _ZN5Sound6System10InitializeEPN4gfl24heap11CtrHeapBaseEj src/Sound/System_Initialize.cpp semantic
+func_003bd474 _ZN5Sound6System15SetMasterVolumeEj src/Sound/System_SetMasterVolume.cpp semantic
+func_004b7e54 _ZN4gfl26system31ConvertSystemTickToMicrosecondsEPKNS0_4DateE src/gfl2/system/ConvertSystemTickToMicroseconds.cpp semantic
+func_00366b8c _ZN4gfl26crypto15TemporaryBufferC1EPNS_4heap11CtrHeapBaseEi src/gfl2/crypto/TemporaryBuffer_ctor.cpp semantic

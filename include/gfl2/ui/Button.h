@@ -32,7 +32,7 @@ public:
     // Retail vtable order: Update is slot 0 (inherited, not overridden here).
     virtual ~Button();                           // +0x04 0x0034f41c D1 / +0x08 0x0034f40c D0
     virtual bool RawStateEquals();               // +0x0c 0x004b4f68 _ZN4gfl22ui6Button14RawStateEqualsEv
-    virtual void vfunc_4(void);                  // +0x10 0x004b4c4c _ZN4gfl22ui6Button11UpdateStateEPNS1_10InputStateEPjPj
+    virtual void UpdateState(void);                  // +0x10 0x004b4c4c _ZN4gfl22ui6Button11UpdateStateEPNS1_10InputStateEPjPj
     bool IsHold(u32 param_1, InputStateID param_2); // 0x001049f8
     void AddButtonAssignment(ButtonID param_1, ButtonID param_2); // 0x0034f1f8
     void RemoveButtonAssignment(ButtonID param_1, ButtonID param_2); // 0x0034f390

@@ -16,7 +16,7 @@
 // +0x38      matchmaking context (state byte at +0x48)
 // +0x80      nn::nex::CallContext (destroyed by the destructor)
 // +0x100     nn::nex::CallContext (destroyed by the destructor)
-// +0xf8..    listener flags written by the vfunc_9..vfunc_11 callbacks
+// +0xf8..    listener flags written by the OnEventF8..OnEventFA callbacks
 //
 // Only the slots ported so far are declared; every ported body is an
 // extern "C" __asm definition under src/gflnet2/p2p/proc/.
@@ -30,13 +30,13 @@ namespace gflnet2
             {
             public:
                 virtual ~P2pSimpleConnectionWifi();  // 0x00419240 complete, 0x004191e8 deleting
-                virtual bool vfunc_2();  // 0x00419190
-                virtual bool vfunc_3();  // 0x004187f4 (1220 bytes)
-                virtual bool vfunc_6();  // 0x004190d4
-                virtual void vfunc_8();  // 0x00418fec
-                virtual void vfunc_9();  // 0x004190b0
-                virtual void vfunc_10(); // 0x004190bc
-                virtual void vfunc_11(); // 0x004190c8
+                virtual bool Initialize();  // 0x00419190
+                virtual bool Update();  // 0x004187f4 (1220 bytes)
+                virtual bool Finalize();  // 0x004190d4
+                virtual void OnError();  // 0x00418fec
+                virtual void OnEventF8();  // 0x004190b0
+                virtual void OnEventF9(); // 0x004190bc
+                virtual void OnEventFA(); // 0x004190c8
             };
         }
     }

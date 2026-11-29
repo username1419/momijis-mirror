@@ -8,7 +8,7 @@ extern "C"
 {
 __asm void _ZN5imgdb9MpEncoderD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT func_003c0058
     push     {r4, lr}
     ldr      r2, [pc, #52]
@@ -26,7 +26,7 @@ __asm void _ZN5imgdb9MpEncoderD0Ev()
 l_003cea9c
     mov      r0, r4
     pop      {r4, lr}
-    b        func_00301810
+    b        _ZdlPv
     DCD 0x0064ae28
 }
 }

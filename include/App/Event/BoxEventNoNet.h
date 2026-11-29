@@ -30,10 +30,10 @@ namespace App
         {
         public:
             virtual ~BoxEventNoNet();// +0x0 complete, +0x4 deleting
-            virtual bool vfunc_2();                      // +0x8
-            virtual void vfunc_3(void* pArg);            // +0xc
-            virtual bool vfunc_4(void* pArg);          // +0x10
-            virtual void vfunc_5();                      // +0x14 Finish
+            virtual bool IsReady();                      // +0x8
+            virtual void Start(void* pArg);            // +0xc
+            virtual bool Update(void* pArg);          // +0x10
+            virtual void Finish();                      // +0x14 Finish
 
         private:
             // vptr at +0x0

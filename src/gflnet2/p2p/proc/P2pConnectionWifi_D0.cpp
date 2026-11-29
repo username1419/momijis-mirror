@@ -23,7 +23,7 @@ __asm void _ZN7gflnet23p2p4proc17P2pConnectionWifiD0Ev()
 {
     IMPORT _ZN2nn3nex11CallContextD1Ev
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     ldr	r1, [pc, #72]
     push	{r4, lr}
     str	r1, [r0], #44
@@ -44,7 +44,7 @@ __asm void _ZN7gflnet23p2p4proc17P2pConnectionWifiD0Ev()
 L_00417a44
     mov	r0, r4
     pop	{r4, lr}
-    b       func_00301810
+    b       _ZdlPv
     dcd     0x0064bf68
     dcd     0x00649304
 }

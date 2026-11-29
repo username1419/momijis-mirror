@@ -1,7 +1,7 @@
 // App::Event::ShopBuyEvent deleting destructor: destroys the embedded app::util::Heap at +0x50, then operator delete.
 //
 // C++ equivalent (Ghidra decompilation of the retail body):
-//   void App::Event::ShopBuyEvent::vfunc_1(undefined4 *param_1)
+//   void App::Event::ShopBuyEvent::D0(undefined4 *param_1)
 //   {
 //     int iVar1;
 //     *param_1 = DAT_002da530;

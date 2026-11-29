@@ -1,0 +1,6 @@
+# batch_43 - nngx shader-command-list table layout + CalcDescriptorDataSize
+# <stub> <symbol> <TU> [semantic]
+func_0049191c CalcDescriptorDataSize libs/3ds_sdk/src/nngx/CalcDescriptorDataSize.cpp
+func_0016dbfc _ZN4nngx25LayoutShaderCommandTablesEPNS_17ShaderCommandListEPv libs/3ds_sdk/src/nngx/LayoutShaderCommandTables.cpp semantic
+func_0016ea80 _ZN4nngx27BuildShaderNodeCommandWordsEPNS_17ShaderCommandListE libs/3ds_sdk/src/nngx/BuildShaderNodeCommandWords.cpp semantic
+func_0016e7e4 _ZN4nngx30BuildShaderCommandOffsetTablesEPNS_17ShaderCommandListE libs/3ds_sdk/src/nngx/BuildShaderCommandOffsetTables.cpp semantic

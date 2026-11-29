@@ -8,7 +8,7 @@
 // "friend" flag at +0x12a, input flag at +0x11d.
 //   +0x14 ~Class         0x0046eed4  complete destructor (D1)
 //   +0x18 ~Class         0x0046ee2c  deleting destructor (D0)
-//   +0x1c vfunc_7        0x0046e5f4  input enable (+0x11d)
+//   +0x1c OnSetInputEnabled        0x0046e5f4  input enable (+0x11d)
 //   +0x24 OnAddChild     0x0046d574  disable input
 //   +0x2c OnRemoveChild  0x0046dc1c  enable input
 //   +0x34 Update         0x0046ec70  -> JoinFestaPlayerListLowerViewBase::vfunc_13
@@ -29,7 +29,7 @@ namespace NetAppLib
         {
         public:
             virtual ~JoinFestaPlayerListSelectLowerViewBase();  // +0x14/+0x18
-            virtual void vfunc_7(bool enabled);   // +0x1c
+            virtual void OnSetInputEnabled(bool enabled);   // +0x1c
             virtual void OnAddChild();            // +0x24
             virtual void OnRemoveChild();         // +0x2c
             virtual void Update();                // +0x34
@@ -38,11 +38,9 @@ namespace NetAppLib
             virtual int  OnLayoutPaneEvent(unsigned int code);  // +0x58
             virtual int  OnKeyAction(void*, void*, void*);      // +0x5c
             virtual void CallBack_CursorMove(void*, const void*, unsigned int, unsigned int);  // +0x60
-            virtual void CallBack_CursorOff(void*, const void*, unsigned int, unsigned int);   // +0x64
+            virtual void CallBack_CursorOff();   // +0x64
             virtual void CallBack_ListWrite(void*, const void*, unsigned int, unsigned int);   // +0x68
-            virtual void CallBack_ItemChange(void*, unsigned int, unsigned int);               // +0x6c
-            virtual void CallBack_CursorOff();                                                 // primary vtable
-            virtual void CallBack_ItemChange();                                                // primary vtable
+            virtual void CallBack_ItemChange();               // +0x6c
             virtual void PaneListItemSelectListener(unsigned int index);  // +0x70
         };
     }

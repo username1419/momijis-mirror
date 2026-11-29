@@ -18,12 +18,12 @@ namespace App
         {
         public:
             virtual ~BattleRoyalResultEvent();// +0x0 complete, +0x4 deleting
-            virtual bool vfunc_2();                        // +0x8
-            virtual void vfunc_3(void* pGameManager);      // +0xc
-            virtual bool vfunc_4(void* pArg);              // +0x10
-            virtual void vfunc_5();                        // +0x14
-            virtual bool vfunc_6();                        // +0x18 inherited
-            virtual void vfunc_7();                        // +0x1c inherited
+            virtual bool IsReady();                        // +0x8
+            virtual void Start(void* pGameManager);      // +0xc
+            virtual bool Update(void* pArg);              // +0x10
+            virtual void Finish();                        // +0x14
+            virtual bool VFunc6();                        // +0x18 inherited
+            virtual void VFunc7();                        // +0x1c inherited
 
         private:
             u8 m_unk04[0x1c];   // 0x04 (NetEvent base, secondary vtable at +0x18)

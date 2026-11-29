@@ -19,7 +19,7 @@ namespace gfl2
                 {
                 public:
                     virtual ~DrawableNode();   // +0x00
-                    virtual void* vfunc_3();   // +0x0c, the class tag
+                    virtual void* GetInheritance();   // +0x0c, the class tag
                 };
             }
         }

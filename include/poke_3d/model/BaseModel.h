@@ -42,7 +42,7 @@ namespace model
         virtual ~BaseModel();                                                      // +0x00 complete / +0x04 deleting
         virtual void vfunc_2();                                                    // +0x08
         virtual void vfunc_3();                                                    // +0x0c
-        virtual void vfunc_4();                                                    // +0x10
+        virtual void SetDrawCheckListener();                                       // +0x10
         virtual void vfunc_5();                                                    // +0x14
         virtual void vfunc_6();                                                    // +0x18
         virtual void vfunc_7();                                                    // +0x1c

@@ -8,9 +8,9 @@
 // Base class: gflnet2::base::NetThread.
 //
 // +0x4  void *m_p4             login request
-// +0x8  object waited on by vfunc_2 (u32 at +0x0)
+// +0x8  object waited on by Run (u32 at +0x0)
 // +0x10 bool  m_bDone
-// +0x14 lock object entered/left by vfunc_2
+// +0x14 lock object entered/left by Run
 // +0x1c int   m_result          set to -1 by the destructor
 // +0x20 void *m_p20            thread object deleted by the destructor
 //
@@ -24,7 +24,7 @@ namespace friends
     {
     public:
         virtual ~FriendLoginThread();                        // 0x0041f288 complete, 0x0041f23c deleting
-        virtual bool vfunc_2();                              // 0x0041f0ec
+        virtual bool Run();                              // 0x0041f0ec
     };
 }
 }

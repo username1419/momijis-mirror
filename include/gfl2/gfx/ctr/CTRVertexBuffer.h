@@ -21,9 +21,9 @@ class CTRVertexBuffer
 {
 public:
     virtual ~CTRVertexBuffer();  // slot 0 +0x00 0x00350d74 _ZN4gfl23gfx3ctr15CTRVertexBufferD1Ev
-    virtual void* Lock(void);    // slot 2 +0x08 0x00350b28, pinned as vfunc_2: returns the +0x79c block
-    virtual void Unlock(void);   // slot 3 +0x0c 0x00350b30, pinned as vfunc_3, defined in this tree
-    virtual void* LockWrite(void); // slot 4 +0x10 0x00350b34, pinned as vfunc_4
+    virtual void* Lock(void);    // slot 2 +0x08 0x00350b28, pinned as Lock: returns the +0x79c block
+    virtual void Unlock(void);   // slot 3 +0x0c 0x00350b30, pinned as Unlock, defined in this tree
+    virtual void* LockWrite(void); // slot 4 +0x10 0x00350b34, pinned as CTRVertexBuffer::LockWrite
 };
 } // namespace ctr
 } // namespace gfx

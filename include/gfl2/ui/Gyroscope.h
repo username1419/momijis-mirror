@@ -19,7 +19,7 @@ public:
     // Retail reads r1..r3 (state buffer, current raw record, previous raw
     // record), so the override carries them even though Device spells the slot
     // with no parameters.
-    virtual void vfunc_4(f32* pState, const f32* pRawCurrent, const f32* pRawPrevious); // +0x10 0x004b51d0
+    virtual void UpdateState(f32* pState, const f32* pRawCurrent, const f32* pRawPrevious); // +0x10 0x004b51d0
 
 private:
     u8 m_unk48[0x4];                             // 0x48
