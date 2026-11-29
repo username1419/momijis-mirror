@@ -17,10 +17,10 @@ namespace App
         {
         public:
             virtual ~SuperTrainingEvent();// +0x0 complete, +0x4 deleting
-            virtual bool vfunc_2();                      // +0x8
-            virtual void vfunc_3(void* pGameManager);    // +0xc
-            virtual bool vfunc_4(void* pArg);            // +0x10
-            virtual void vfunc_5();                      // +0x14
+            virtual bool IsReady();                      // +0x8
+            virtual void Start(void* pGameManager);    // +0xc
+            virtual bool Update(void* pArg);            // +0x10
+            virtual void Finish();                      // +0x14
 
         private:
             u8 m_unk04[0x14];   // 0x04 (GameEvent base)

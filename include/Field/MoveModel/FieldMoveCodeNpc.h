@@ -10,7 +10,7 @@
 // (OnUnresolved panic, 0x00548bd4) because the game never calls them on an NPC.
 //   +0x00 ~FieldMoveCodeNpc (complete) 0x003adfbc  bare return
 //   +0x04 ~FieldMoveCodeNpc (deleting) 0x003adfb8  b operator delete
-//   +0x08 vfunc_2                      0x004bb460  allocates the move-code work
+//   +0x08 SetupMoveCodeWork                      0x004bb460  allocates the move-code work
 //   +0x0c .. +0x4c                     OnUnresolved, except the FieldMoveCodeBase
 //                                      slots +0x14, +0x1c and +0x24
 namespace Field
@@ -21,7 +21,7 @@ namespace Field
         {
         public:
             virtual ~FieldMoveCodeNpc();
-            virtual void vfunc_2(void* pWork);
+            virtual void SetupMoveCodeWork(void* pWork);
 
         private:
             u8 m_unk04[0x0c];       // 0x04

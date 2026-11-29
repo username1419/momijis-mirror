@@ -40,7 +40,7 @@ __asm void _ZN26FullPowerEffectRenderPath0D0Ev()
 {
     IMPORT func_0016386c
     IMPORT _ZN30FullPowerEffectRimShaderDriverD1Ev
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPathD1Ev
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     IMPORT _ZN4gfl23gfx20GLFixedSizeContainerIPN4gfl215renderingengine10scenegraph8instance12DrawableNodeEED1Ev
@@ -74,7 +74,7 @@ L_00162d48
     bl _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPathD1Ev
     pop {r4, r5, r6, r7, r8, lr}
     nop
-    b func_00301810
+    b _ZdlPv
     DCD 0x0063d8f8
 }
 }

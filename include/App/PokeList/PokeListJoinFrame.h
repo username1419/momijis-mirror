@@ -35,9 +35,9 @@ class PokeListJoinFrame
 public:
     virtual ~PokeListJoinFrame();       // +0x00 complete, +0x04 deleting
     virtual void vfunc_7();             // +0x1c
-    virtual void vfunc_8();             // +0x20
-    virtual s32 vfunc_9();              // +0x24 ExitFrame
-    virtual void vfunc_12();            // +0x30
+    virtual void CreateDraws();             // +0x20
+    virtual s32 ExitFrame();              // +0x24 ExitFrame
+    virtual void NotifyDrawClosed();            // +0x30
 
 private:
     // vptr at +0x0

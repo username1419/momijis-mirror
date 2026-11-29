@@ -24,7 +24,7 @@
 //   +0x18 DrawableNodeOverride             0x003f7394  returns &m_packList38
 //   +0x1c inherited from SceneRenderPath (0x0033ef5c, already ported)
 //   +0x20 inherited from SceneRenderPath (0x0033efa0, already ported)
-//   +0x24 vfunc_9                          0x003f738c  returns m_pNode68
+//   +0x24 GetCamera                          0x003f738c  returns m_pNode68
 namespace System
 {
     class ModelRenderPath  // : public gfl2::renderingengine::renderer::RenderingPipeLine::SceneRenderPath
@@ -34,7 +34,7 @@ namespace System
         virtual void Update(void* pDrawContext);   // +0x08
         virtual void Execute(void* pDrawContext);  // +0x0c
         virtual void* DrawableNodeOverride();      // +0x18
-        virtual void* vfunc_9();                   // +0x24
+        virtual void* GetCamera();                   // +0x24
 
     private:
         void* m_pDrawManager;   // 0x004

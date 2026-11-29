@@ -8,11 +8,11 @@
 // for the "play complete" notification.
 //   +0x00 ~SendPlayCompleteRequestSequence (complete)  0x003dc20c
 //   +0x04 ~SendPlayCompleteRequestSequence (deleting)  0x003dc1e0
-//   +0x08 vfunc_2()   0x003dc054  state machine, true when finished
-//   +0x0c vfunc_3()   0x003dbf78  returns true
-//   +0x10 vfunc_4()   0x003dbf80  clears the listener (+0x1c)
-//   +0x14 vfunc_5()   0x003dc048  state = 2
-//   +0x18 vfunc_6(void* pResponse, u32 result)  0x003dbf9c  raise NijiNetworkError
+//   +0x08 Update()   0x003dc054  state machine, true when finished
+//   +0x0c UpdateCancel()   0x003dbf78  returns true
+//   +0x10 ClearListener()   0x003dbf80  clears the listener (+0x1c)
+//   +0x14 Finish()   0x003dc048  state = 2
+//   +0x18 OnNexResult(void* pResponse, u32 result)  0x003dbf9c  raise NijiNetworkError
 //
 // Second base overrides (see IncPlayCountRequestSequence.h):
 //   +0x24 (slot 9)  vfunc2_9()                       0x004ccf94
@@ -25,11 +25,11 @@ namespace NetApp
         {
         public:
             virtual ~SendPlayCompleteRequestSequence();
-            virtual int vfunc_2();                          // +0x08
-            virtual s32 vfunc_3();                          // +0x0c
-            virtual void vfunc_4();                         // +0x10
-            virtual void vfunc_5();                         // +0x14
-            virtual void vfunc_6(void* pResponse, u32 result);  // +0x18
+            virtual int Update();                          // +0x08
+            virtual s32 UpdateCancel();                          // +0x0c
+            virtual void ClearListener();                         // +0x10
+            virtual void Finish();                         // +0x14
+            virtual void OnNexResult(void* pResponse, u32 result);  // +0x18
             virtual void vfunc2_9();                        // +0x24 (second base)
 
             u8 m_unk04[0x10];       // 0x04  base-class state, not modelled

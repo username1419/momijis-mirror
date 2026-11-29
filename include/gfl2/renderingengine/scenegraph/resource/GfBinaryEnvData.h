@@ -36,12 +36,12 @@ namespace scenegraph
         {
         public:
             virtual ~GfBinaryEnvData();                          // +0x00 complete, +0x04 deleting
-            virtual u32 vfunc_2();                               // +0x08 0x00334ee8 GetDataCount
-            virtual void* vfunc_3(u32 id);                       // +0x0c 0x00334e1c GetData
-            virtual void* vfunc_4(u32 id);                       // +0x10 0x00334afc GetSubData
-            virtual ExtendedDataTag vfunc_5(u32 id);             // +0x14 0x00334cac
-            virtual void vfunc_6(ExtendedDataTag* pTag);         // +0x18 0x00334b94
-            virtual bool vfunc_7();                              // +0x1c 0x00334f18 HasData
+            virtual u32 GetDataCount();                               // +0x08 0x00334ee8 GetDataCount
+            virtual void* GetData(u32 id);                       // +0x0c 0x00334e1c GetData
+            virtual void* GetDataSize(u32 id);                       // +0x10 0x00334afc GetSubData
+            virtual ExtendedDataTag GetDataTag(u32 id);             // +0x14 0x00334cac
+            virtual void GetOwnTag(ExtendedDataTag* pTag);         // +0x18 0x00334b94
+            virtual bool HasData();                              // +0x1c 0x00334f18 HasData
 
         private:
             void* pData;                                         // 0x04 the parsed directory

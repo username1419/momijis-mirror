@@ -26,7 +26,10 @@ namespace NetEvent
         class MiracleTradeEvent
         {
         public:
-            void vfunc_5(); // vtable +0x14, releases the trade sub-objects
+            void Finish();  // vtable +0x14, releases the trade sub-objects
+
+        public:
+            bool IsReady(); // vtable +0x08, always true
 
         private:
             u8 m_unk00[0x24];                // 0x00

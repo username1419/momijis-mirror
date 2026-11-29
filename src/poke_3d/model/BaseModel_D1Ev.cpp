@@ -45,7 +45,7 @@ extern "C"
 {
 __asm void _ZN7poke_3d5model9BaseModelD1Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT _ZdaPv
     IMPORT func_0036b6bc
     IMPORT func_0036f88c
@@ -68,7 +68,7 @@ __asm void _ZN7poke_3d5model9BaseModelD1Ev()
     bl func_0036f88c
     nop
     nop
-    bl func_00301810
+    bl _ZdlPv
     str r5, [r4, #32]
 |L0042b354|
     ldr r0, [r4, #204]
@@ -77,7 +77,7 @@ __asm void _ZN7poke_3d5model9BaseModelD1Ev()
     bl func_0036b6bc
     nop
     nop
-    bl func_00301810
+    bl _ZdlPv
     str r5, [r4, #204]
 |L0042b374|
     ldr r0, [r4, #212]

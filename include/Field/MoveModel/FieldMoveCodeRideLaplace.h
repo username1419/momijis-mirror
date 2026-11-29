@@ -8,11 +8,11 @@
 // Riding move code for Laplace (the player rides the Pokemon on water).
 //   +0x00 ~FieldMoveCodeRideLaplace (complete)  0x003b5298  b FieldMoveCodePlayer::~ (0x003ae48c)
 //   +0x04 ~FieldMoveCodeRideLaplace (deleting)  0x003b5288  base dtor inlined + operator delete
-//   +0x08 vfunc_2                               0x004bb90c  base + snapshot 0x20 rotations, work+0x4 = 0xf
+//   +0x08 ResetMoveCodeWork                               0x004bb90c  base + snapshot 0x20 rotations, work+0x4 = 0xf
 //   +0x0c..+0x18, +0x20, +0x2c, +0x30          OnUnresolved (shared panic stub 0x00548bd4)
 //   +0x1c vfunc_7                               inherited from FieldMoveCodeNpc (0x004bb4ec)
-//   +0x24 vfunc_9                               0x004bb908  empty
-//   +0x28 vfunc_10                              0x004bb97c  returns the move code id 0xf
+//   +0x24 OnUnresolved                               0x004bb908  empty
+//   +0x28 GetMoveCodeId                              0x004bb97c  returns the move code id 0xf
 namespace Field
 {
     namespace MoveModel
@@ -22,9 +22,9 @@ namespace Field
         public:
             enum { kMoveCodeId = 0xf };
             virtual ~FieldMoveCodeRideLaplace();    // +0x0 complete, +0x4 deleting
-            virtual void vfunc_2(void* pWork);      // +0x8
-            virtual void vfunc_9();                 // +0x24 empty
-            virtual s32 vfunc_10();                 // +0x28 returns kMoveCodeId
+            virtual void ResetMoveCodeWork(void* pWork);      // +0x8
+            virtual void OnUnresolved();                 // +0x24 empty
+            virtual s32 GetMoveCodeId();                 // +0x28 returns kMoveCodeId
         };
     }
 }

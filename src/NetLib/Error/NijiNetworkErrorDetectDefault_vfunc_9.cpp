@@ -1,7 +1,7 @@
 // NetLib::Error::NijiNetworkErrorDetectDefault vtable 0x0064b60c slot 0x24: set result 1 on the error object at this+0x18 and hand it to
 // NetLib::Error::NijiNetworkErrorManager::SetNetworkError.
 // C++ equivalent:
-//   void NetLib::Error::NijiNetworkErrorDetectDefault::vfunc_9()
+//   void NetLib::Error::NijiNetworkErrorDetectDefault::ReportResult1()
 //   { m_err.SetResult(1); m_pManager->SetNetworkError(&m_err); }
 extern "C"
 {

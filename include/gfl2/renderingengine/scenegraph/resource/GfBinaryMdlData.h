@@ -23,10 +23,10 @@ namespace scenegraph
             virtual ~GfBinaryMdlData();   // +0x00
             // Declared in slot order: the called slot's vtable index is the
             // declaration order, so the skipped slots stay out.
-            virtual u32 vfunc_2();            // +0x08 count word at +0xc
-            virtual void* vfunc_3(u32 index); // +0x0c entry at index
-            virtual u32 vfunc_4(u32 index); // +0x10 0x00334f84 indexed entry accessor
-            virtual bool vfunc_7();           // +0x1c has entry 0
+            virtual u32 GetDataCount();            // +0x08 count word at +0xc
+            virtual void* GetData(u32 index); // +0x0c entry at index
+            virtual u32 GetDataSize(u32 index); // +0x10 0x00334f84 indexed entry accessor
+            virtual bool HasData();           // +0x1c has entry 0
 
         private:
             void* pData;        // 0x4 the model blob, entries are variable length

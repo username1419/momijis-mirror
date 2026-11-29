@@ -20,8 +20,8 @@ public:
     CTR_Button(CTR_PadSource* pPadSource, CTR_PadSample* pPadState);  // 0x0034d70c
     void EnableCirclePad();                      // 0x0034d6f0
     void DisableCirclePad();                     // 0x0034d6fc
-    u32 vfunc_4(void);                           // +0x10 0x004b3ffc raw button record size
-    u32 vfunc_5(void);                           // +0x14 0x004b4004 state-buffer size
+    u32 GetRawStateSize(void);                           // +0x10 0x004b3ffc raw button record size
+    u32 GetStateSize(void);                           // +0x14 0x004b4004 state-buffer size
 
 private:
     void* vtablePointer;                        // 0x00

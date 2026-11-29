@@ -17,10 +17,10 @@ namespace app
         {
         public:
             virtual ~FieldStrInputEvent();            // +0x0 complete, +0x4 deleting
-            virtual bool vfunc_2();                   // +0x8  always true
-            virtual void vfunc_3();                   // +0xc  empty
-            virtual bool vfunc_4(void* pArg);         // +0x10 state machine
-            virtual void vfunc_5();                   // +0x14 empty
+            virtual bool IsReady();                   // +0x8  always true
+            virtual void Start();                   // +0xc  empty
+            virtual bool Update(void* pArg);         // +0x10 state machine
+            virtual void Finish();                   // +0x14 empty
         };
     }
 }

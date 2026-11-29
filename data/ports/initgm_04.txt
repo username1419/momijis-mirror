@@ -1,0 +1,14 @@
+func_00168d68 _ZN2nn2fs3CTR6MPCore6detail19CalcMountBufferSizeEjjbPv libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/CalcMountBufferSize.cpp
+func_00168d28 _ZN2nn2fs3CTR6MPCore6detail26CalcMountBufferSizeDefaultEjjb libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/CalcMountBufferSizeDefault.cpp
+func_00360818 _ZN4gfl24heap28GflHeapAllocMemoryBlockAlignEPNS0_11CtrHeapBaseEii src/gfl2/heap/GflHeapAllocMemoryBlockAlign.cpp
+func_0030295c __cxa_guard_acquire src/cxa_guard_acquire.cpp
+func_00117888 __aeabi_uidivmod src/aeabi_uidivmod.cpp
+func_00176144 _ZN2nn3fnd12UnitHeapBase10InitializeEjjjjj libs/3ds_sdk/src/nn/fnd/UnitHeapBase_Initialize.cpp
+func_0016b930 _ZN2nn2fs3CTR6MPCore6detail17AllocArchiveObjectEv libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/AllocArchiveObject.cpp
+func_0016bb78 _ZN2nn2fs3CTR6MPCore6detail19ContentRomFsArchiveC2Ev libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/ContentRomFsArchive_ctor.cpp
+func_0016c04c _ZN2nn2fs3ipc10FileSystem11GetPriorityEPjS3_ libs/3ds_sdk/src/nn/fs/ipc/FileSystem_GetPriority.cpp
+func_00168348 _ZN2nn2fs6detail14FileSystemBase11GetPriorityEPj libs/3ds_sdk/src/nn/fs/detail/FileSystemBase_GetPriority.cpp
+func_001692b4 _ZN2nn2fs3CTR6MPCore6detail12RomFsArchive10InitializeEPNS3_5IFileEjjPvjb libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/RomFsArchive_Initialize.cpp
+func_0016ba18 _ZN2nn2fs3CTR6MPCore6detail7OpenRomEPPvjjS4_jbS4_ libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/OpenRom.cpp
+func_0016ac68 _ZN2nn2fs3CTR6MPCore6detail15RegisterArchiveEPcPvhh libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/RegisterArchive.cpp
+func_0016d19c _ZN2nn2fs8MountRomEPcjjPvjb libs/3ds_sdk/src/nn/fs/MountRom.cpp

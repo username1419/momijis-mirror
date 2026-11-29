@@ -35,7 +35,7 @@ extern "C"
 {
 __asm void _ZN5imgdb9MpDecoderD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT func_003c0058
     push     {r4, r5, r6, lr}
     mov      r4, r0
@@ -75,7 +75,7 @@ l_003ce4a0
     mov      r0, r4
     strb     r5, [r4, #12]
     pop      {r4, r5, r6, lr}
-    b        func_00301810
+    b        _ZdlPv
     DCD 0x0064ae18
 }
 }

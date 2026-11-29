@@ -17,7 +17,7 @@ struct CtrHeapBase;
 // gfl2::thread::Event at +0x8.
 //   +0x00 ~SoundUpdateThread (complete) 0x003bcd14  kills the thread (vptr 0x0064abc0)
 //   +0x04 ~SoundUpdateThread (deleting) 0x003bcca0
-//   +0x08 vfunc_2                      0x003bdf7c  watch callback: waits on the
+//   +0x08 Run                      0x003bdf7c  watch callback: waits on the
 //                                                  event, then updates the SE/BGM
 //                                                  managers under the sound
 //                                                  critical section
@@ -30,7 +30,7 @@ namespace Sound
         SoundUpdateThread(gfl2::heap::CtrHeapBase* pHeap);
 
         virtual ~SoundUpdateThread();  // +0x0 complete, +0x4 deleting
-        virtual void vfunc_2();        // +0x8
+        virtual void Run();        // +0x8
 
     private:
         void* m_pThread;        // 0x4, gfl2::thread::Thread*

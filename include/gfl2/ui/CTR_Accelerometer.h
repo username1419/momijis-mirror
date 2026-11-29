@@ -26,7 +26,7 @@ class CTR_Accelerometer
 {
 public:
     // The scale the implementer applies to the raw axes.
-    s16 vfunc_9(void);                    // +0x24 0x004b4aec GetGain
+    s16 GetGain(void);                    // +0x24 0x004b4aec GetGain
 
 private:
     void* vtablePointer;                  // 0x00

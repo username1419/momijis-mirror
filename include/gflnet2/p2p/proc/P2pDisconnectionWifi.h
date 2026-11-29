@@ -25,13 +25,17 @@ namespace gflnet2
             {
             public:
                 virtual ~P2pDisconnectionWifi();  // 0x00417e58 complete, 0x00417e20 deleting
-                virtual bool vfunc_2();  // 0x00417dec
+                virtual bool Initialize();  // 0x00417dec
                 virtual bool vfunc_3();  // 0x00417b70
                 virtual bool vfunc_6();  // 0x00417dd0
                 virtual void vfunc_8();  // 0x00417dc4
                 virtual void vfunc_9();  // 0x00417db8
                 virtual void vfunc2_3();  // secondary vtable, offset-to-top -0x2c, slot 3: 0x004ce770
                 virtual void vfunc2_8();  // secondary vtable, slot 8: 0x004ce764
+                virtual void NotifyDisconnectComplete();
+                virtual void NotifyDisconnected();
+                virtual void OnDisconnectComplete();
+                virtual void OnDisconnected();
 
             private:
                 u8 m_unk04[0x34];         // 0x04

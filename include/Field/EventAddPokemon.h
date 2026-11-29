@@ -7,10 +7,10 @@
 // Gives the player a pokemon from a field event.
 //   +0x00 ~EventAddPokemon (complete) 0x00398268  tail call to GameEvent dtor
 //   +0x04 ~EventAddPokemon (deleting) 0x00398258
-//   +0x08 vfunc_2 (returns 1)         0x00397f34
-//   +0x0c vfunc_3                     0x00397f68  event work buffer at +0x68
-//   +0x10 vfunc_4 (state machine)     0x00397f80
-//   +0x14 vfunc_5                     0x00397f3c  releases the object at +0x74
+//   +0x08 IsReady (returns 1)         0x00397f34
+//   +0x0c Start                     0x00397f68  event work buffer at +0x68
+//   +0x10 Update (state machine)     0x00397f80
+//   +0x14 Finish                     0x00397f3c  releases the object at +0x74
 //   +0x18 vfunc_6 inherited from GameSys::GameEvent 0x00407024
 namespace Field
 {
@@ -18,10 +18,10 @@ namespace Field
     {
     public:
         virtual ~EventAddPokemon();
-        virtual bool vfunc_2();
-        virtual void vfunc_3();
-        virtual bool vfunc_4(void* pArg);
-        virtual void vfunc_5();
+        virtual bool IsReady();
+        virtual void Start();
+        virtual bool Update(void* pArg);
+        virtual void Finish();
 
     private:
         u8 m_unk4[0x14];        // 0x4

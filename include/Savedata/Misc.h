@@ -9,8 +9,8 @@
 //
 //   +0x00 ~Misc        0x004579e8  Complete destructor: empty (`bx r`).
 //   +0x04 ~Misc        0x004579e4  Deleting destructor: tail call to `operator delete` only.
-//   +0x08 vfunc_2      0x004578ac  Returns the payload pointer (this + 4).
-//   +0x0c vfunc_3      0x0045740c  Returns the payload size (0x1fc).
+//   +0x08 GetPayload      0x004578ac  Returns the payload pointer (this + 4).
+//   +0x0c GetPayloadSize      0x0045740c  Returns the payload size (0x1fc).
 //   +0x10 Reset      0x00457740  Initialises the misc block: clears the payload, sets the language flag
 //   +0x14 CopyPayload      0x004578b4  Copies 0x1fc payload bytes in from the caller.
 
@@ -45,13 +45,13 @@ namespace Savedata
         };
 
         virtual ~Misc();  // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();  // +0x08
-        virtual s32 vfunc_3();  // +0x0c
+        virtual void* GetPayload();  // +0x08
+        virtual s32 GetPayloadSize();  // +0x0c
         virtual void Reset(void* pHeap);  // +0x10
         virtual void CopyPayload(void* pSrc);  // +0x14
 
         // One buffer, two views: the save interface reads the payload as bytes
-        // (vfunc_2 hands out the pointer, vfunc_3 the size) while Reset writes
+        // (GetPayload hands out the pointer, GetPayloadSize the size) while Reset writes
         // the fields above.
         union
         {

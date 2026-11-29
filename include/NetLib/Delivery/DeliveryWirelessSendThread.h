@@ -9,7 +9,7 @@
 // every gfl2::thread::ThreadInterface implementation:
 //   +0x00 ~DeliveryWirelessSendThread() complete 0x003f49f4
 //   +0x04 ~DeliveryWirelessSendThread() deleting 0x003f4978
-//   +0x08 vfunc_2                               0x003f45c8  thread body
+//   +0x08 ThreadMain                               0x003f45c8  thread body
 // Layout used by the ported code: +0x04 the shared transport object (its heap at
 // +0x10), +0x0c a 0xa4-byte message record, +0xb0 the 0x14000-byte send buffer,
 // +0xb4 the send/beacon object, +0xb8 its current length, +0xc0/+0xc4 the
@@ -22,7 +22,7 @@ namespace NetLib
         {
         public:
             virtual ~DeliveryWirelessSendThread();  // +0x00 complete, +0x04 deleting
-            virtual void vfunc_2();                 // +0x08 thread body
+            virtual void ThreadMain();                 // +0x08 thread body
         };
     }
 }

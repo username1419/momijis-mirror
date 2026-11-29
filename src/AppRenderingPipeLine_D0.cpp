@@ -19,7 +19,7 @@ extern "C"
 {
 __asm void _ZN20AppRenderingPipeLineD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, r5, r6, lr}
     mov r4, r0
     ldr r2, =0x0063d880
@@ -46,6 +46,6 @@ del
     mov r0, r0
     pop {r4, r5, r6, lr}
     nop
-    b func_00301810
+    b _ZdlPv
 }
 }

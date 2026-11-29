@@ -9,10 +9,10 @@
 // the slot offsets are GameSys::GameEvent's (+0x18 vfunc_6 is its shared `return 1`).
 //   +0x00 ~JoinFestaPlayerListSelectEvent (complete) 0x00439ecc  tail call to GameEvent
 //   +0x04 ~JoinFestaPlayerListSelectEvent (deleting) 0x00439ebc
-//   +0x08 vfunc_2 IsReady    0x00439e64  true
-//   +0x0c vfunc_3 Start      0x00439e70
-//   +0x10 vfunc_4 Update     0x00439e90
-//   +0x14 vfunc_5 Finish     0x00439e6c  empty
+//   +0x08 IsReady IsReady    0x00439e64  true
+//   +0x0c Start Start      0x00439e70
+//   +0x10 Update Update     0x00439e90
+//   +0x14 Finish Finish     0x00439e6c  empty
 namespace NetEvent
 {
     namespace JoinFestaPlayerListSelect
@@ -21,10 +21,10 @@ namespace NetEvent
         {
         public:
             virtual ~JoinFestaPlayerListSelectEvent();      // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();                         // +0x08
-            virtual void vfunc_3();                         // +0x0c
-            virtual bool vfunc_4(void* pManager);           // +0x10
-            virtual void vfunc_5();                         // +0x14
+            virtual bool IsReady();                         // +0x08
+            virtual void Start();                         // +0x0c
+            virtual bool Update(void* pManager);           // +0x10
+            virtual void Finish();                         // +0x14
 
         private:
             u8 m_unk4[0x1c];     // 0x4

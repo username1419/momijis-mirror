@@ -8,11 +8,11 @@
 // Single base: GameSys::GameEvent (no secondary vtable).
 //   +0x00 ~TradeDemoEvent complete  0x0043e0a8  GameSys::GameEvent::D1
 //   +0x04 ~TradeDemoEvent deleting  0x0043e098
-//   +0x08 vfunc_2                   0x0043dd3c  true
-//   +0x0c vfunc_3                   0x0043dd48  start one of the two helpers
-//   +0x10 vfunc_4                   0x0043dd8c  state machine
-//   +0x14 vfunc_5                   0x0043dd44  empty
-//   +0x18 vfunc_6 (inherited)       0x00407024  GameSys::GameEvent, true
+//   +0x08 IsReady                   0x0043dd3c  true
+//   +0x0c Start                   0x0043dd48  start one of the two helpers
+//   +0x10 Update                   0x0043dd8c  state machine
+//   +0x14 Finish                   0x0043dd44  empty
+//   +0x18 VFunc6 (inherited)       0x00407024  GameSys::GameEvent, true
 namespace NetEvent
 {
     namespace TradeDemo
@@ -21,11 +21,11 @@ namespace NetEvent
         {
         public:
             virtual ~TradeDemoEvent();             // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();                // +0x08
-            virtual void vfunc_3();                // +0x0c
-            virtual bool vfunc_4(void* pArg);      // +0x10
-            virtual void vfunc_5();                // +0x14
-            virtual bool vfunc_6();                // +0x18 (GameSys::GameEvent)
+            virtual bool IsReady();                // +0x08
+            virtual void Start();                // +0x0c
+            virtual bool Update(void* pArg);      // +0x10
+            virtual void Finish();                // +0x14
+            virtual bool VFunc6();                // +0x18 (GameSys::GameEvent)
 
         private:
             u8 m_unk04[0x04];    // 0x04

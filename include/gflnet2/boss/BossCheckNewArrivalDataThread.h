@@ -22,7 +22,7 @@ namespace boss
     {
     public:
         virtual ~BossCheckNewArrivalDataThread();            // 0x0041db78 complete, 0x0041db2c deleting
-        virtual bool vfunc_2();                              // 0x0041da24
+        virtual bool Run();                              // 0x0041da24
     };
 }
 }

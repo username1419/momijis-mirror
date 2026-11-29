@@ -8,8 +8,8 @@
 // 0x1b3-byte Pokemon records starting at +0x4).
 //   +0x00 ~BoxPokemon complete  0x0044ba48  empty
 //   +0x04 ~BoxPokemon deleting  0x0044ba44
-//   +0x08 vfunc_2               0x0044ba1c  returns this + 4
-//   +0x0c vfunc_3               0x0044ad60  returns 0x36600
+//   +0x08 GetPayload               0x0044ba1c  returns this + 4
+//   +0x0c GetPayloadSize               0x0044ad60  returns 0x36600
 //   +0x10 Reset               0x0044b968  serialise all boxes
 //   +0x14 CopyPayload               0x0044ba24  copy 0x36600 bytes in
 namespace Savedata
@@ -20,8 +20,8 @@ namespace Savedata
         enum { kPayloadSize = 0x36600 };
 
         virtual ~BoxPokemon();     // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();   // +0x08
-        virtual s32 vfunc_3();     // +0x0c
+        virtual void* GetPayload();   // +0x08
+        virtual s32 GetPayloadSize();     // +0x0c
         virtual void Reset(void* pHeap);  // +0x10
         virtual void CopyPayload(void* pSrc);   // +0x14
 

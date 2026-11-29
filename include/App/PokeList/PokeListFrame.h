@@ -17,22 +17,22 @@ namespace App
         {
         public:
             virtual ~PokeListFrame();                  // +0x0 complete, +0x4 deleting
-            virtual void vfunc_2();                    // +0x8 inherited
-            virtual void vfunc_3();                    // +0xc inherited
-            virtual void vfunc_4();                    // +0x10 inherited
-            virtual void vfunc_5();                    // +0x14 inherited
-            virtual void vfunc_6();                    // +0x18 inherited
-            virtual void vfunc_7();                    // +0x1c
-            virtual void vfunc_8(void* pArg);          // +0x20
-            virtual int vfunc_9(int nArg);             // +0x24
-            virtual void vfunc_10();                   // +0x28
-            virtual void vfunc_11(int nArg);           // +0x2c
-            virtual void vfunc_12(int nArg);           // +0x30
-            virtual void vfunc_13();                   // +0x34
-            virtual void vfunc_14(int* pArg);          // +0x38 inherited
-            virtual void vfunc_15(int nArg, int nVal); // +0x3c inherited
-            virtual void vfunc_16(int nArg, int nVal); // +0x40 inherited
-            virtual void vfunc_17(int nArg);           // +0x44 inherited
+            virtual void InitFunc();                    // +0x8 inherited
+            virtual void UpdateFunc();                    // +0xc inherited
+            virtual void DrawFunc();                    // +0x10 inherited
+            virtual void EndFunc();                    // +0x14 inherited
+            virtual void VFunc6();                    // +0x18 inherited
+            virtual void IsFinished();                    // +0x1c
+            virtual void CreateDraws(void* pArg);          // +0x20
+            virtual int ExitFrame(int nArg);             // +0x24
+            virtual void UpdateDraws();                   // +0x28
+            virtual void DrawDraws(int nArg);           // +0x2c
+            virtual void NotifyDrawClosed(int nArg);           // +0x30
+            virtual void NotifyCursorPaneChanged();                   // +0x34
+            virtual void VFunc14(int* pArg);          // +0x38 inherited
+            virtual void VFunc15(int nArg, int nVal); // +0x3c inherited
+            virtual void VFunc16(int nArg, int nVal); // +0x40 inherited
+            virtual void VFunc17(int nArg);           // +0x44 inherited
 
             // secondary base vtable 0x00646098 (+0x18 offset-to-top)
             virtual void vfunc2_0();                   // +0x0

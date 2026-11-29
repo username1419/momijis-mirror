@@ -28,9 +28,9 @@ class CTRBlendStateObject : public BlendStateObject
 {
 public:
     virtual ~CTRBlendStateObject();                  // +0x00 complete, +0x04 deleting
-    virtual void vfunc_3(u32 targetIndex, u8 mask);  // +0x0c 0x00351644
-    virtual void vfunc_4(f32 alphaTestRef);          // +0x10 0x003513d0
-    virtual void vfunc_6(u32 enable);                // +0x18 0x00351614
+    virtual void SetColorMask(u32 targetIndex, u8 mask);  // +0x0c 0x00351644
+    virtual void SetAlphaRef(f32 alphaTestRef);          // +0x10 0x003513d0
+    virtual void SetAlphaTestEnable(u32 enable);                // +0x18 0x00351614
 
 private:
     u8 aStateSnapshot[34];                        // 0x2c cached register image

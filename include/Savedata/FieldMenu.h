@@ -9,8 +9,8 @@
 // selection field and the nickname buffer).
 //   +0x00 ~FieldMenu complete  0x0045baec  empty
 //   +0x04 ~FieldMenu deleting  0x0045bae8
-//   +0x08 vfunc_2              0x0045baac  returns this + 4
-//   +0x0c vfunc_3              0x0045afa8  returns 0x4c
+//   +0x08 GetPayload              0x0045baac  returns this + 4
+//   +0x0c GetPayloadSize              0x0045afa8  returns 0x4c
 //   +0x10 Reset              0x0045b9b8  reset the menu to defaults
 //   +0x14 CopyPayload              0x0045bab4  copy 0x4c bytes in
 namespace Savedata
@@ -81,8 +81,8 @@ public:
     };
 
     virtual ~FieldMenu();                 // +0x00 complete, +0x04 deleting
-    virtual void* vfunc_2();              // +0x08
-    virtual s32 vfunc_3();                // +0x0c
+    virtual void* GetPayload();              // +0x08
+    virtual s32 GetPayloadSize();                // +0x0c
     virtual void Reset();                 // +0x10
     virtual void CopyPayload(void* pSrc); // +0x14
 

@@ -21,9 +21,9 @@ namespace gflnet2
             {
             public:
                 virtual ~P2pMainWireless();  // 0x00416f24 complete, 0x00416eec deleting
-                virtual bool vfunc_2();  // 0x00416ee4
-                virtual bool vfunc_3();  // 0x00416e30
-                virtual bool vfunc_6();  // 0x00416edc
+                virtual bool Initialize();  // 0x00416ee4
+                virtual bool Update();  // 0x00416e30
+                virtual bool Finalize();  // 0x00416edc
             };
         }
     }

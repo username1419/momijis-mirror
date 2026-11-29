@@ -18,7 +18,7 @@ namespace Field
         {
         public:
             virtual ~FieldMoveCodeBase();
-            virtual void vfunc_2();
+            virtual void ResetMoveCodeWork();
             virtual void vfunc_3();
             virtual void vfunc_4();
             virtual void vfunc_5();

@@ -24,6 +24,8 @@ namespace imgdb
         virtual s32 vfunc_4();              // +0x10 is mounted (image symbol)
         virtual s64 GetSize();              // +0x14
         virtual s32 vfunc_4_2();            // base view (this+4) is-mounted: 0x004cf644
+        virtual s32 IsMounted();
+        virtual s32 IsMounted_2();
 
     private:
         u32 m_unk04;            // 0x4

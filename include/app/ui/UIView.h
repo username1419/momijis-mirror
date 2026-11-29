@@ -54,16 +54,16 @@ namespace app
         class UIView : public UIResponder
         {
         public:
-            virtual void vfunc_9();                       // +0x24
-            virtual void vfunc_10();                      // +0x28
-            virtual void vfunc_11();                      // +0x2c
-            virtual void vfunc_12();                      // +0x30
+            virtual void OnAddChild();                       // +0x24
+            virtual void OnAddedToSuperView();                      // +0x28
+            virtual void OnRemoveChild();                      // +0x2c
+            virtual void OnRemovedFromSuperView();                      // +0x30
             virtual void Update();                        // +0x34
             virtual void Draw(s32 display) = 0;           // +0x38
             virtual void SetVisible(bool visible);        // +0x3c
             virtual bool IsVisible() const;               // +0x40
             virtual bool IsDrawing() const;               // +0x44
-            virtual void vfunc_18();                      // +0x48
+            virtual void CreateNumFont();                      // +0x48
             virtual void Initalize2D(app::util::Heap* pHeap, void* pLytSys,
                                      u32 lytResId, const void* pLytResData,
                                      u32 lytwkResId, const void* pLytwkData,

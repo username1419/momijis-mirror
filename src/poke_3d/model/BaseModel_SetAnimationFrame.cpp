@@ -6,7 +6,7 @@
 //
 // Image symbol: _ZN7poke_3d5model9BaseModel17SetAnimationFrameEjjf
 //
-// Lane: assembly. Same shape as BaseModel::vfunc_15 (0x0042ad98): the temporary's
+// Lane: assembly. Same shape as BaseModel::SetAnimationFrame (0x0042ad98): the temporary's
 // lifetime ends with retail's `mov r0, r0` interworking nop between the
 // return-value move and the frame release, a body shape
 // notes/asm_to_cpp.md lists as unreachable from source. The pin also spells the

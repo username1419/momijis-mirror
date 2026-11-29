@@ -29,6 +29,7 @@ namespace gflnet2
             virtual void vfunc_10();  // 0x0041204c
             virtual void vfunc_11();  // 0x00412054
             virtual void vfunc_12();  // 0x00412058
+            virtual void NotifyEventCD();
         };
     }
 }

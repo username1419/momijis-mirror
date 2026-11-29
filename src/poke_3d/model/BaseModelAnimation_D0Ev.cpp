@@ -1,7 +1,7 @@
 // poke_3d::model::BaseModelAnimation::D0 @ 0x004255b8 (retail span
 // 0x004255b8..0x004255bc, 4 bytes).
 // Deleting destructor: the animation helper holds nothing that outlives it, so the
-// whole slot is the tail call that frees the object (func_00301810, operator
+// whole slot is the tail call that frees the object (_ZdlPv, operator
 // delete).
 //
 // Image symbol: _ZN7poke_3d5model18BaseModelAnimationD0Ev
@@ -14,7 +14,7 @@ extern "C"
 {
 __asm void _ZN7poke_3d5model18BaseModelAnimationD0Ev()
 {
-    IMPORT func_00301810
-    b func_00301810
+    IMPORT _ZdlPv
+    b _ZdlPv
 }
 }

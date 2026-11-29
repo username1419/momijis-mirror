@@ -8,8 +8,8 @@
 // a window of one) into a buffer, through nn::fs's user file system.
 //   +0x00 ~FileReader (complete) 0x003be9d8  (vptr 0x0064abd4)
 //   +0x04 ~FileReader (deleting) 0x003be980
-//   +0x08 vfunc_2               0x003be5c0  forwards to vfunc_3 with a zeroed range
-//   +0x0c vfunc_3               0x003be5ec  open/seek/read, sets the state byte at +0x28
+//   +0x08 ReadAll               0x003be5c0  forwards to Read with a zeroed range
+//   +0x0c Read               0x003be5ec  open/seek/read, sets the state byte at +0x28
 //
 // Layout: +0x04 nn::fs file system object, +0x08 buffer, +0x0c capacity,
 // +0x10 flag, +0x14 buffer (owned unless +0x8 is set), +0x18 length,
@@ -20,8 +20,8 @@ namespace imgdb
     {
     public:
         virtual ~FileReader();                            // +0x0 complete, +0x4 deleting
-        virtual bool vfunc_2(int a2, const wchar_t* pPath); // +0x8 whole file: zeroed window
-        virtual bool vfunc_3(int a2, const wchar_t* pPath, s64 offset, u32 size); // +0xc
+        virtual bool ReadAll(int a2, const wchar_t* pPath); // +0x8 whole file: zeroed window
+        virtual bool Read(int a2, const wchar_t* pPath, s64 offset, u32 size); // +0xc
 
     private:
         u32 m_unk04;            // 0x4

@@ -22,7 +22,7 @@ namespace boss
     {
     public:
         virtual ~BossFileReadThread();                       // 0x0041ced0 complete, 0x0041ce74 deleting
-        virtual bool vfunc_2();                              // 0x0041ccc8 (not ported: needs a csv entry for 0x00265c60)
+        virtual bool Run();                              // 0x0041ccc8 (not ported: needs a csv entry for 0x00265c60)
     };
 }
 }

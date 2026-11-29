@@ -1,0 +1,128 @@
+# batch_50 (rtti 1022-1040): App::Tool::MsgCursor and App::Event::{Kisekae,
+# MyAlbum, ShopBuy, TownMap, BoxEventNoNet, Congrats, RideDemo, ShopSell,
+# FieldDemo, PokeTrade, Staffroll, BattleTree, PokeIsland, PokeParure,
+# LunaSolDive, MantainSurf, TrainerPass}Event.
+#
+# Skipped (see the batch report):
+#  - slot 6 (0x00407024) of every class: inherited from GameSys::GameEvent
+#    (rtti 1845, batch_85) - not re-ported.
+#  - ten complete-object destructors whose code_bin_functions.csv span
+#    swallows an un-split function (the retail body is 4..48 bytes but the
+#    span is 16..324); each needs a csv row at the second address first:
+#    0x002d95ac MsgCursor      body   4 span 116, next fn 0x002d95b0
+#    0x002db2a8 CongratsEvent  body   4 span 112, next fn 0x002db2ac
+#    0x002db3a4 RideDemoEvent  body   4 span 116, next fn 0x002db3a8
+#    0x002db4c8 ShopSellEvent  body   4 span  16, next fn 0x002db4cc
+#    0x002db8e0 FieldDemoEvent body  16 span 324, next fn 0x002db8f0
+#    0x002dbc48 PokeTradeEvent body  48 span 152, next fn 0x002dbc78
+#    0x002dbf0c StaffrollEvent body  16 span 160, next fn 0x002dbf1c
+#    0x002dc94c PokeIslandEvent body 40 span 260, next fn 0x002dc974
+#    0x002dd51c LunaSolDiveEvent body 4 span 112, next fn 0x002dd520
+#    0x002dd7fc TrainerPassEvent body 4 span 164, next fn 0x002dd800
+func_002d95a8 _ZN3App4Tool9MsgCursorD0Ev
+func_00407058 _ZN3App5Event12KisekaeEventD1Ev
+func_002d9cb4 _ZN3App5Event12KisekaeEventD0Ev
+func_002d9b10 _ZN3App5Event12KisekaeEvent7IsReadyEv
+func_002d9b1c _ZN3App5Event12KisekaeEvent5StartEPv
+func_002d9c90 _ZN3App5Event12KisekaeEvent7UpdateEv
+func_002d9b18 _ZN3App5Event12KisekaeEvent6FinishEv
+func_002d9edc _ZN3App5Event12MyAlbumEventD1Ev
+func_002d9ecc _ZN3App5Event12MyAlbumEventD0Ev
+func_002d9d9c _ZN3App5Event12MyAlbumEvent7IsReadyEv
+func_002d9da8 _ZN3App5Event12MyAlbumEvent5StartEv
+func_002d9dac _ZN3App5Event12MyAlbumEvent6UpdateEPv
+func_002d9da4 _ZN3App5Event12MyAlbumEvent6FinishEv
+func_002da534 _ZN3App5Event12ShopBuyEventD1Ev
+func_002da510 _ZN3App5Event12ShopBuyEventD0Ev
+func_002da0f8 _ZN3App5Event12ShopBuyEvent7IsReadyEv
+func_002da2c8 _ZN3App5Event12ShopBuyEvent5StartEv
+func_002da2cc _ZN3App5Event12ShopBuyEvent6UpdateEv
+func_002da100 _ZN3App5Event12ShopBuyEvent6FinishEv
+func_002da6c4 _ZN3App5Event12TownMapEventD1Ev
+func_002da6b4 _ZN3App5Event12TownMapEventD0Ev
+func_002da5c8 _ZN3App5Event12TownMapEvent7IsReadyEv
+func_002da5d4 _ZN3App5Event12TownMapEvent5StartEv
+func_002da5d8 _ZN3App5Event12TownMapEvent6UpdateEPv
+func_002da5d0 _ZN3App5Event12TownMapEvent6FinishEv
+func_002daf6c _ZN3App5Event13BoxEventNoNetD1Ev
+func_002daf40 _ZN3App5Event13BoxEventNoNetD0Ev
+func_002daa34 _ZN3App5Event13BoxEventNoNet7IsReadyEv
+func_002daa88 _ZN3App5Event13BoxEventNoNet5StartEv
+func_002daae8 _ZN3App5Event13BoxEventNoNet6UpdateEPv
+func_002daa3c _ZN3App5Event13BoxEventNoNet7FinishEv
+func_002db298 _ZN3App5Event13CongratsEventD0Ev
+func_002db008 _ZN3App5Event13CongratsEvent7IsReadyEv
+func_002db014 _ZN3App5Event13CongratsEvent5StartEv
+func_002db018 _ZN3App5Event13CongratsEvent6UpdateEPv
+func_002db010 _ZN3App5Event13CongratsEvent6FinishEv
+func_002db394 _ZN3App5Event13RideDemoEventD0Ev
+func_002db318 _ZN3App5Event13RideDemoEvent7IsReadyEv
+func_002db324 _ZN3App5Event13RideDemoEvent5StartEv
+func_002db328 _ZN3App5Event13RideDemoEvent6UpdateEPv
+func_002db320 _ZN3App5Event13RideDemoEvent6FinishEv
+func_002db4b8 _ZN3App5Event13ShopSellEventD0Ev
+func_002db418 _ZN3App5Event13ShopSellEvent7IsReadyEv
+func_002db424 _ZN3App5Event13ShopSellEvent5StartEv
+func_002db428 _ZN3App5Event13ShopSellEvent6UpdateEPv
+func_002db420 _ZN3App5Event13ShopSellEvent6FinishEv
+func_002db8c4 _ZN3App5Event14FieldDemoEventD0Ev
+func_002db4d8 _ZN3App5Event14FieldDemoEvent7IsReadyEv
+func_002db4e4 _ZN3App5Event14FieldDemoEvent5StartEPv
+func_002db554 _ZN3App5Event14FieldDemoEvent6UpdateEPv
+func_002db4e0 _ZN3App5Event14FieldDemoEvent6FinishEv
+func_002dbc14 _ZN3App5Event14PokeTradeEventD0Ev
+func_002dba24 _ZN3App5Event14PokeTradeEvent7IsReadyEv
+func_002dba30 _ZN3App5Event14PokeTradeEvent5StartEv
+func_002dba34 _ZN3App5Event14PokeTradeEvent6UpdateEPv
+func_002dba2c _ZN3App5Event14PokeTradeEvent6FinishEv
+func_002dbef0 _ZN3App5Event14StaffrollEventD0Ev
+func_002dbce0 _ZN3App5Event14StaffrollEvent7IsReadyEv
+func_002dbcec _ZN3App5Event14StaffrollEvent5StartEPv
+func_002dbd4c _ZN3App5Event14StaffrollEvent6UpdateEPv
+func_002dbce8 _ZN3App5Event14StaffrollEvent6FinishEv
+func_002dc05c _ZN3App5Event15BattleTreeEventD1Ev
+func_002dc04c _ZN3App5Event15BattleTreeEventD0Ev
+func_002dbfac _ZN3App5Event15BattleTreeEvent7IsReadyEv
+func_002dbfb8 _ZN3App5Event15BattleTreeEvent5StartEPv
+func_002dc028 _ZN3App5Event15BattleTreeEvent6UpdateEPv
+func_002dbfb4 _ZN3App5Event15BattleTreeEvent6FinishEv
+func_002dc920 _ZN3App5Event15PokeIslandEventD0Ev
+func_002dc060 _ZN3App5Event15PokeIslandEvent7IsReadyEv
+func_002dc068 _ZN3App5Event15PokeIslandEvent7StartEv
+func_002dc0a8 _ZN3App5Event15PokeIslandEvent6UpdateEPv
+func_003be444 _ZN3App5Event15PokeIslandEvent6FinishEv
+func_002dccb4 _ZN3App5Event15PokeParureEventD1Ev
+func_002dcca4 _ZN3App5Event15PokeParureEventD0Ev
+func_002dcb24 _ZN3App5Event15PokeParureEvent7IsReadyEv
+func_002dcb30 _ZN3App5Event15PokeParureEvent5StartEv
+func_002dcb34 _ZN3App5Event15PokeParureEvent6UpdateEPv
+func_002dcb2c _ZN3App5Event15PokeParureEvent6FinishEv
+func_002dd50c _ZN3App5Event16LunaSolDiveEventD0Ev
+func_002dd038 _ZN3App5Event16LunaSolDiveEvent7IsReadyEv
+func_002dd044 _ZN3App5Event16LunaSolDiveEvent5StartEv
+func_002dd048 _ZN3App5Event16LunaSolDiveEvent6UpdateEPv
+func_002dd040 _ZN3App5Event16LunaSolDiveEvent6FinishEv
+func_002dd698 _ZN3App5Event16MantainSurfEventD1Ev
+func_002dd688 _ZN3App5Event16MantainSurfEventD0Ev
+func_002dd58c _ZN3App5Event16MantainSurfEvent7IsReadyEv
+func_002dd598 _ZN3App5Event16MantainSurfEvent5StartEv
+func_002dd59c _ZN3App5Event16MantainSurfEvent6UpdateEPv
+func_002dd594 _ZN3App5Event16MantainSurfEvent6FinishEv
+func_002dd7ec _ZN3App5Event16TrainerPassEventD0Ev
+func_002dd720 _ZN3App5Event16TrainerPassEvent7IsReadyEv
+func_002dd72c _ZN3App5Event16TrainerPassEvent5StartEv
+func_002dd730 _ZN3App5Event16TrainerPassEvent6UpdateEPv
+func_002dd728 _ZN3App5Event16TrainerPassEvent6FinishEv
+# --- ten complete-object destructors pinned after adding the csv rows the
+# batch report asked for (0x002d95b0, 0x002db2ac, 0x002db3a8, 0x002db4cc,
+# 0x002db8f0, 0x002dbc78, 0x002dbf1c, 0x002dc974, 0x002dd520, 0x002dd800).
+func_002d95ac _ZN3App4Tool9MsgCursorD1Ev
+func_002db2a8 _ZN3App5Event13CongratsEventD1Ev
+func_002db3a4 _ZN3App5Event13RideDemoEventD1Ev
+func_002db4c8 _ZN3App5Event13ShopSellEventD1Ev
+func_002db8e0 _ZN3App5Event14FieldDemoEventD1Ev
+func_002dbc48 _ZN3App5Event14PokeTradeEventD1Ev
+func_002dbf0c _ZN3App5Event14StaffrollEventD1Ev
+func_002dc94c _ZN3App5Event15PokeIslandEventD1Ev
+func_002dd51c _ZN3App5Event16LunaSolDiveEventD1Ev
+func_002dd7fc _ZN3App5Event16TrainerPassEventD1Ev

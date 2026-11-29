@@ -8,9 +8,9 @@
 // fade manager swaps in while a screen transition blends two targets.
 //   +0x00 ~CrossFadeRenderingPipeLine() complete  0x0035fc8c
 //   +0x04 ~CrossFadeRenderingPipeLine() deleting  0x0035fc40
-//   +0x08 vfunc_3                                 0x0035fc00
-//   +0x10 vfunc_4 Begin: counts the Begin calls   0x0035fc14
-//   +0x18 vfunc_2                                 0x0035fc30
+//   +0x08 GetRenderTarget                                 0x0035fc00
+//   +0x10 Begin Begin: counts the Begin calls   0x0035fc14
+//   +0x18 Reset                                 0x0035fc30
 // Only the slots with a definition in this tree are declared. The destructor
 // comes first so the slot defined here is never the class's key function
 // (notes/asm_to_cpp.md); no TU in this tree may emit _ZTV<CrossFadeRenderingPipeLine>.
@@ -22,9 +22,9 @@ class CrossFadeRenderingPipeLine : public renderingengine::renderer::RenderingPi
 {
 public:
     virtual ~CrossFadeRenderingPipeLine();  // +0x00 complete, +0x04 deleting
-    void* vfunc_3();                        // +0x08 vtable slot 2
-    virtual bool vfunc_4();                 // +0x10 vtable slot 3
-    bool vfunc_2();                         // +0x18 vtable slot 4
+    void* GetRenderTarget();                        // +0x08 vtable slot 2
+    virtual bool Begin();                 // +0x10 vtable slot 3
+    bool Reset();                         // +0x18 vtable slot 4
 
 private:
     s32 dwBeginCount;     // 0x80 Begin calls made so far

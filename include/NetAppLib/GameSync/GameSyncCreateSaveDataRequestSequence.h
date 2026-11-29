@@ -40,6 +40,7 @@ namespace NetAppLib
             virtual void vfunc_6();                           // +0x18
             virtual void vfunc_7();                           // +0x1c
             virtual void vfunc_8();                           // +0x20
+            virtual bool OnCreateFinished();
 
             u8 m_unk04;            // 0x04
             u8 m_unk05[3];         // 0x05

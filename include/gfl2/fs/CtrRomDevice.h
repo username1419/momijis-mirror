@@ -28,9 +28,9 @@ namespace fs
                                const char* pPath, u32 a, u32 b, bool priority); // 0x003443d4
 
         virtual ~CtrRomDevice();    // +0x00 0x00344700 _ZN4gfl22fs12CtrRomDeviceD1Ev
-        virtual u32 vfunc_2(void);  // +0x08 0x004b29c4 _ZN4gfl22fs12CtrRomDevice7vfunc_2Ev, the device kind 2
-        virtual void vfunc_3(void); // +0x0c 0x00344524 Close (pinned as vfunc_3)
-        virtual void vfunc_4(void); // +0x10 0x004b29cc _ZN4gfl22fs12CtrRomDevice9BuildPathEPvS2_jS2_
+        virtual u32 GetDeviceType(void);  // +0x08 0x004b29c4 _ZN4gfl22fs12CtrRomDevice7GetDeviceTypeEv, the device kind 2
+        virtual void Close(void); // +0x0c 0x00344524 Close (pinned as Close)
+        virtual void BuildPath(void); // +0x10 0x004b29cc _ZN4gfl22fs12CtrRomDevice9BuildPathEPvS2_jS2_
 
     private:
         // vptr at +0x0

@@ -1,0 +1,11 @@
+# batch_33 of the GameSys::InitializeGlobalModules call tree
+# <stub> <image-symbol> <translation-unit> [semantic]
+func_0016f254 nngxSetDefault libs/3ds_sdk/src/nn/gx/SetDefault.cpp
+func_00279108 nngxSetDefaultColor libs/3ds_sdk/src/nn/gx/SetDefaultColor.cpp semantic
+func_00354600 _ZN4gfl23gfx3ctr5CTRGL14CreateInstanceEPS2_ src/gfl2/gfx/ctr/CTRGL_CreateInstance.cpp semantic
+func_004d9d54 nngxInitRenderState libs/3ds_sdk/src/nn/gx/InitRenderState.cpp semantic
+func_00542204 nngxAllocateNode libs/3ds_sdk/src/nn/gx/AllocateNode.cpp
+func_004d22d0 nngxInitStateList libs/3ds_sdk/src/nn/gx/InitStateList.cpp
+func_0056130c nngxAllocCmdlistStorage libs/3ds_sdk/src/nn/gx/AllocCmdlistStorage.cpp semantic
+func_0053b6fc nngxInitCmdlistStorage libs/3ds_sdk/src/nn/gx/InitCmdlistStorage.cpp semantic
+func_00108b84 __aeabi_memcpy4 src/aeabi_memcpy4.cpp

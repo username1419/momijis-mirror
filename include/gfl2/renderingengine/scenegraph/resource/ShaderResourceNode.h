@@ -29,7 +29,7 @@ namespace scenegraph
             // Returns the word at +0x94 unchanged. Nothing tests it, so an unset
             // field is handed back as it stands and the caller decides what the
             // word means.
-            virtual UNK_RETURN vfunc_5(void); // +0x14 0x004b091c
+            virtual UNK_RETURN GetNameHash(void); // +0x14 0x004b091c
 
         private:
             u8 m_unk04[0x90];               // 0x04

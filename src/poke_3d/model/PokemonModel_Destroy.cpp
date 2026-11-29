@@ -18,7 +18,7 @@ extern "C"
 {
 __asm void _ZN7poke_3d5model12PokemonModel7DestroyEv()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT func_00369cf4
     IMPORT _ZN7poke_3d5model9BaseModel7DestroyEv
     push {r4, r5, r6, r7, r8, lr}
@@ -65,7 +65,7 @@ __asm void _ZN7poke_3d5model12PokemonModel7DestroyEv()
     bl func_00369cf4
     nop
     nop
-    bl func_00301810
+    bl _ZdlPv
     str r8, [r7, #524]
 |L004236b0|
     mov r0, r6

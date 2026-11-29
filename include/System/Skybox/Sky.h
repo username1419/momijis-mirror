@@ -10,7 +10,7 @@
 //   +0x00 ~Sky complete 0x003fd4d4
 //   +0x04 ~Sky deleting 0x003fd4a8
 //   +0x08 vfunc_2      0x003ff304  create the buffers and enable the part
-//   +0x0c vfunc_3      0x003fd358  release the three parts
+//   +0x0c Release      0x003fd358  release the three parts
 //   +0x10 vfunc_4      0x00429bd8  draw the part (position + draw call)
 //   +0x14 vfunc_5      0x003ff2e8  inherited (PartsBase, already ported)
 namespace System
@@ -22,7 +22,7 @@ namespace System
         public:
             virtual ~Sky();                       // +0x00 complete, +0x04 deleting
             virtual void Create(void* pParam);   // +0x08
-            virtual void vfunc_3();               // +0x0c
+            virtual void Release();               // +0x0c
             virtual void Update(void* pDrawContext);  // +0x10
 
         private:

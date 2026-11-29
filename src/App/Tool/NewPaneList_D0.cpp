@@ -25,7 +25,7 @@ __asm void _ZN3App4Tool11NewPaneListD0Ev()
 {
     IMPORT _ZdaPv
     IMPORT _ZN3app2ui6UIViewD1Ev
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     ldr r2, =0x006458f4
     push {r4, r5, r6, lr}
     mov r4, r0
@@ -67,6 +67,6 @@ del
     bl _ZN3app2ui6UIViewD1Ev
     pop {r4, r5, r6, lr}
     nop
-    b func_00301810
+    b _ZdlPv
 }
 }

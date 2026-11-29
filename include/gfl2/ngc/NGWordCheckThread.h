@@ -36,7 +36,7 @@ public:
     {
     public:
         virtual ~ThreadFunc();  // +0x00, lives in ThreadFunc_D0/D1
-        virtual void vfunc_2(); // +0x08
+        virtual void Run(); // +0x08
 
     private:
         friend class NGWordCheckThread;

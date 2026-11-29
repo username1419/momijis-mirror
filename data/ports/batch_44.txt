@@ -1,0 +1,99 @@
+# batch_44 (rtti 932-945): nw::lyt Picture / TextBox / Bounding / DrawInfo /
+# Material, nw::snd SoundActor / Sound3DActor / SoundArchive / Sound3DEngine /
+# Sound3DManager / RomSoundArchive.
+#
+# Skipped (see the batch report):
+#  - slots inherited from nw::lyt::Pane (batch_43): 0x004a12ec, 0x002a27d0,
+#    0x002a274c, 0x002a284c, 0x002a26f8, 0x002a27ec, 0x002a2984, 0x002a21cc,
+#    0x002a29fc, 0x002a2a78 and the SoundActor slots Sound3DActor inherits
+#    (0x002ac8a4, 0x002ac880, 0x002ac8d8).
+#  - nw::lyt::Bounding vfunc_17 0x002aa928: csv span swallows 0x002aa940.
+#  - nw::snd::SoundActor vfunc_4 0x002ac7dc: csv span swallows 0x002ac81c.
+#  - nw::snd::Sound3DActor vfunc_4 0x002ad644: csv span swallows 0x002ad7a8.
+#  - nw::snd::Sound3DEngine vfunc_2 0x002adf8c: csv span swallows 0x002adff0.
+#  - nw::snd::RomSoundArchive vfunc_1 0x002ae424: span swallows 0x002ae434;
+#    vfunc_4 0x002b67d8: span swallows 0x002b6840.
+#  - nw::snd::RomSoundArchive slot 0x0 0x002b6b08: 4-byte alignment nop (the
+#    real body starts at 0x002b6b0c, nw::snd::internal::FsSoundArchiveBase).
+#  - nw::snd::SoundArchive +0x8..0x14: __cxa_pure_virtual.
+func_002a9680 _ZN2nw3lyt7PictureD1Ev
+func_002a9614 _ZN2nw3lyt7PictureD0Ev
+func_004a1bf8 _ZN2nw3lyt7Picture7GetRuntimeTypeInfoEv
+func_004a1bc0 _ZN2nw3lyt7Picture8GetColorEPjPS1_j
+func_002a9170 _ZN2nw3lyt7Picture7SetColorEjPKj
+func_004a1c04 _ZN2nw3lyt7Picture18GetVtxColorElementEj
+func_002a9198 _ZN2nw3lyt7Picture18SetVtxColorElementEjh
+func_004a1be8 _ZN2nw3lyt7Picture7vfunc_9Ev
+func_004a1bb0 _ZN2nw3lyt7Picture8vfunc_10Ej
+func_002a9180 _ZN2nw3lyt7Picture8vfunc_17EPv
+func_004a1bd0 _ZN2nw3lyt7Picture8vfunc_18EPv
+func_002a91b0 _ZN2nw3lyt7Picture8vfunc_21Ev
+func_002aa850 _ZN2nw3lyt7TextBoxD1Ev
+func_002aa840 _ZN2nw3lyt7TextBoxD0Ev
+func_004a1dc4 _ZN2nw3lyt7TextBox18GetRuntimeTypeInfoEv
+func_004a1c2c _ZN2nw3lyt7TextBox8GetColorEPjPS1_j
+func_002a9804 _ZN2nw3lyt7TextBox7SetColorEjPKj
+func_004a1dd0 _ZN2nw3lyt7TextBox18GetVtxColorElementEj
+func_002a9cf0 _ZN2nw3lyt7TextBox18SetVtxColorElementEjh
+func_004a1cf4 _ZN2nw3lyt7TextBox7vfunc_9Ev
+func_004a1c1c _ZN2nw3lyt7TextBox8vfunc_10Ej
+func_002a9818 _ZN2nw3lyt7TextBox12CalculateMtxEPNS0_12CalcMtxParamEj
+func_002a986c _ZN2nw3lyt7TextBox8vfunc_17Ev
+func_004a1cdc _ZN2nw3lyt7TextBox8vfunc_18EPv
+func_002a96e0 _ZN2nw3lyt7TextBox8DrawTextEPvS2_
+func_002a9a00 _ZN2nw3lyt7TextBox8vfunc_22Ejj
+func_002a9a14 _ZN2nw3lyt7TextBox8vfunc_23EPvjj
+func_002a9a64 _ZN2nw3lyt7TextBox9AllocTextEjjPvi
+func_002a9990 _ZN2nw3lyt7TextBox11ReleaseTextEv
+func_002aa284 _ZN2nw3lyt7TextBox7SetTextEPvj
+func_002aa330 _ZN2nw3lyt7TextBox12SetTextRangeEPvjj
+func_002a9884 _ZN2nw3lyt7TextBox13FillDrawParamEPj
+func_002a9d24 _ZN2nw3lyt7TextBox16BuildDrawCommandEPvPiPj
+func_002aa008 _ZN2nw3lyt7TextBox8BindTextEPvPj
+func_002aa96c _ZN2nw3lyt8BoundingD1Ev
+func_002aa95c _ZN2nw3lyt8BoundingD0Ev
+func_004a1e14 _ZN2nw3lyt8Bounding18GetRuntimeTypeInfoEv
+func_004a1dfc _ZN2nw3lyt8Bounding8vfunc_18EPv
+func_004a1e20 _ZN2nw3lyt8DrawInfo18GetRuntimeTypeInfoEv
+func_002aab34 _ZN2nw3lyt8DrawInfo7~DrawInfoEv
+func_002aab30 _ZN2nw3lyt8DrawInfoD0Ev
+func_002ac0b4 _ZN2nw3lyt8MaterialD1Ev
+func_002ac07c _ZN2nw3lyt8MaterialD0Ev
+func_002aab68 _ZN2nw3lyt8Material7vfunc_2EPv
+func_002ab1b8 _ZN2nw3lyt8Material7vfunc_3EPv
+func_002aca80 _ZN2nw3snd10SoundActorD1Ev
+func_002ac9e8 _ZN2nw3snd10SoundActorD0Ev
+func_002ac8a4 _ZN2nw3snd10SoundActor5StartEPvS2_iS2_
+func_002ac880 _ZN2nw3snd10SoundActor4StopEv
+func_002ac8d8 _ZN2nw3snd10SoundActor16StartSoundDetailEPvS2_S2_S2_Pc
+func_002ad9dc _ZN2nw3snd12Sound3DActorD1Ev
+func_002ad9ac _ZN2nw3snd12Sound3DActorD0Ev
+func_004d186c _ZThn92_N2nw3snd12Sound3DActorD1Ev
+func_004d1838 _ZThn92_N2nw3snd12Sound3DActorD0Ev
+func_002ad88c _ZN2nw3snd12Sound3DActor15GetSound3DParamEPf
+func_004d1810 _ZThn92_N2nw3snd12Sound3DActor15GetSound3DParamEPf
+func_002add14 _ZN2nw3snd12SoundArchiveD1Ev
+func_002add04 _ZN2nw3snd12SoundArchiveD0Ev
+func_002ae02c _ZN2nw3snd13Sound3DEngineD1Ev
+func_002ae028 _ZN2nw3snd13Sound3DEngineD0Ev
+func_002add24 _ZN2nw3snd13Sound3DEngine13UpdateDefaultEPv
+func_002add9c _ZN2nw3snd13Sound3DEngine6UpdateEPvPfS2_jS3_
+func_002ae2f4 _ZN2nw3snd14Sound3DManagerD1Ev
+func_002ae2e0 _ZN2nw3snd14Sound3DManagerD0Ev
+func_004ceb78 _ZThn4_N2nw3snd14Sound3DManagerD1Ev
+func_004ceb5c _ZThn4_N2nw3snd14Sound3DManagerD0Ev
+func_002ae1a0 _ZN2nw3snd14Sound3DManager7vfunc_2EPvS2_S2_
+func_002ae164 _ZN2nw3snd14Sound3DManager7vfunc_3EPvS2_
+func_002ae114 _ZN2nw3snd14Sound3DManager11AllocRecordEi
+func_004ceb08 _ZThn4_N2nw3snd14Sound3DManager11AllocRecordEi
+func_002ae100 _ZN2nw3snd14Sound3DManager10FreeRecordEPv
+func_004ceaf4 _ZThn4_N2nw3snd14Sound3DManager10FreeRecordEPv
+func_004a48bc _ZN2nw3snd15RomSoundArchive7GetFileAddressEv
+func_004a48c4 _ZN2nw3snd15RomSoundArchive7GetFileStreamSizeEv
+func_004a47a0 _ZN2nw3snd15RomSoundArchive7vfunc_5Ev
+func_002aa928 _ZN2nw3lyt8Bounding8vfunc_17Ev
+func_002ac7dc _ZN2nw3snd10SoundActor10StartSoundEPvS2_S2_Pc
+func_002ad644 _ZN2nw3snd12Sound3DActor12StartSound3DEPvS2_S2_f
+func_002adf8c _ZN2nw3snd13Sound3DEngine8UpdateExEPvS2_S2_f
+func_002ae424 _ZN2nw3snd15RomSoundArchiveD0Ev
+func_002b67d8 _ZN2nw3snd15RomSoundArchive14OpenFileStreamEPvjjS2_

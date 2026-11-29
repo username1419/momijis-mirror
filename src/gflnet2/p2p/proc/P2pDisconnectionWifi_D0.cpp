@@ -3,7 +3,7 @@
 // pointer 0x00649304).
 //
 // Deleting destructor: repoints the vptr, frees the heap block at +0x14 and clears the
-// pointer, then tail-calls func_00301810 to release the object.
+// pointer, then tail-calls _ZdlPv to release the object.
 //
 // Image symbol: _ZN7gflnet23p2p4proc20P2pDisconnectionWifiD0Ev
 //
@@ -20,7 +20,7 @@ extern "C"
 __asm void _ZN7gflnet23p2p4proc20P2pDisconnectionWifiD0Ev()
 {
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push	{r4, lr}
     mov	r4, r0
     ldr	r1, [pc, #36]
@@ -34,7 +34,7 @@ __asm void _ZN7gflnet23p2p4proc20P2pDisconnectionWifiD0Ev()
 L_00417e48
     mov	r0, r4
     pop	{r4, lr}
-    b       func_00301810
+    b       _ZdlPv
     dcd     0x00649304
 }
 }

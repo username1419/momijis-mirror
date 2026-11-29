@@ -74,11 +74,11 @@ namespace scenegraph
         {
         public:
             virtual ~GfBinaryMdlDataPack();                     // +0x00 complete, +0x04 deleting
-            virtual u32 vfunc_2();                              // +0x08 GetDataCount
-            virtual void* vfunc_3(u32 index);                   // +0x0c GetData
-            virtual u32 vfunc_4();                              // +0x10 GetDataSize
-            virtual void vfunc_5(ExtendedDataTag* pTag);        // +0x14 GetDataTag
-            virtual ExtendedDataTag vfunc_6();                  // +0x18 0x00337d04 GetOwnTag
+            virtual u32 GetDataCount();                              // +0x08 GetDataCount
+            virtual void* GetData(u32 index);                   // +0x0c GetData
+            virtual u32 GetDataSize();                              // +0x10 GetDataSize
+            virtual void vfunc_5(void);                            // +0x14 GetDataTag
+            virtual ExtendedDataTag GetOwnTag();                  // +0x18 0x00337d04 GetOwnTag
 
         private:
             void* pData;                                        // 0x04

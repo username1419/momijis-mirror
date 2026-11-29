@@ -23,9 +23,9 @@ public:
     // function, so no ported slot emits _ZTV.
     virtual ~EventAdapter3ds();  // +0x00
 
-    virtual void vfunc_2();      // +0x08 signal
+    virtual void Signal();      // +0x08 signal
     virtual s32 Wait();          // +0x0c wait, returns 1
-    virtual bool vfunc_4();      // +0x10 reports the signal state
+    virtual bool IsSignaled();      // +0x10 reports the signal state
     virtual void Clear();        // +0x14 clear
 
 private:
@@ -49,7 +49,7 @@ public:
     // 0x003679ac: pAdapter = new (pHeap) EventAdapter3ds().
     void Initialize();
 
-    void Signal();  // 0x00367a1c: pAdapter->vfunc_2()
+    void Signal();  // 0x00367a1c: pAdapter->Signal()
 
     s32 Wait();  // 0x003679d0: pAdapter->Wait()
 

@@ -16,12 +16,12 @@ extern "C"
 {
 __asm void _ZN7poke_3d5model24DressUpModelResourceUnitD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT _ZN7poke_3d5model21BaseModelResourceUnitD1Ev
     push {r4, lr}
     bl _ZN7poke_3d5model21BaseModelResourceUnitD1Ev
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
     mov r1, #0
     str r1, [r0]
     str r1, [r0, #4]

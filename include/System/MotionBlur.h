@@ -23,10 +23,10 @@
 //   +0x0c vfunc_3                    0x003f5d48  capture the colour buffer
 //   +0x10 vfunc_4                    0x003f58ec  no-op
 //   +0x14 vfunc_5                    inherited from SceneRenderPath (0x0033eb14)
-//   +0x18 vfunc_6                    0x003f596c  returns &m_packE c
+//   +0x18 DrawableNodeOverride                    0x003f596c  returns &m_packE c
 //   +0x1c SetRenderTargetOverride    inherited from SceneRenderPath (0x0033ef5c)
 //   +0x20 vfunc_8                    0x003f5974  no-op
-//   +0x24 vfunc_9                    0x003f5864  returns &m_unk44
+//   +0x24 GetCamera                    0x003f5864  returns &m_unk44
 namespace System
 {
     class MotionBlur  // : public gfl2::renderingengine::renderer::RenderingPipeLine::SceneRenderPath
@@ -36,9 +36,9 @@ namespace System
         virtual void Update(void* pDrawContext);  // +0x08
         virtual void Execute(void* pDrawContext);  // +0x0c
         virtual void vfunc_4();                    // +0x10
-        virtual void* vfunc_6();                   // +0x18
+        virtual void* DrawableNodeOverride();                   // +0x18
         virtual void vfunc_8();                    // +0x20
-        virtual void* vfunc_9();                   // +0x24
+        virtual void* GetCamera();                   // +0x24
 
         // The two embedded AnimationPackLists: slot 0x18 answers the one at
         // +0xec, slot 0x24 the one at +0x44.  Inline so the class layout stays

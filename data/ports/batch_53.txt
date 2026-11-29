@@ -1,0 +1,88 @@
+# batch_53 (RTTI 1059-1064): App::PokeList::{PokeListUpperDraw, PokeListSimpleDraw,
+# PokeListSimpleFrame, PokeListJoinUpperDraw, PokeListWazaSodateyaDraw}.
+#
+# 50 functions, every one byte-verified EXACT with build_tools/verify_function.py.
+# Files: src/App/PokeList/<Class>_<slot>.cpp, one __asm function per TU.
+#
+# Hierarchy (from the .typeinfo section):
+#   PokeListUpperDraw      = app::ui::UIView + app::ui::UIInputListener (+0x80)
+#   PokeListSimpleDraw     : PokeListBaseDraw + UIInputListener (+0x80)
+#   PokeListJoinUpperDraw  = app::ui::UIView + app::ui::UIInputListener (+0x80)
+#   PokeListWazaSodateyaDraw : PokeListBaseDraw + UIInputListener (+0x80)
+#   PokeListSimpleFrame    = applib::frame::CellSuper + App::PokeList::PokeListDrawListener (+0x18)
+#
+# NOT ported here (inherited; owned by their base classes / other batches):
+#  - app::ui::UIResponder/UIView slots 0x0..0x10 and 0x1c..0x50 of the four Draw classes
+#    (0x002ede0c, 0x002ede44, 0x002f2f28, 0x002edea8, 0x002ede7c, 0x002eda88, 0x004a9154,
+#    0x002ee270, 0x002ee4f8, 0x002ee474, 0x002ee5a0, 0x002ee274, 0x004a9260, 0x004a9244,
+#    0x002ee59c, 0x002ee290, 0x002ee3b4) - app::ui::UIView / UIResponder are batch 54's class.
+#  - UIInputListener sub-vtable defaults 0x002ee1d4, 0x002ee1e4, 0x002ee1ec, 0x002ee1f8,
+#    0x002ee1f4 (shared by many vtables; batch 54).
+#  - PokeListBaseDraw slots 0x34 / 0x38 (0x002e859c / 0x002e84e8), inherited by
+#    PokeListSimpleDraw and PokeListWazaSodateyaDraw - recorded in batch_52 as
+#    PokeListBaseDraw::vfunc_13 / ::vfunc_14.
+#  - PokeListBaseFrame slots (0x002e99d0, 0x002e9254, 0x002e99c4, 0x002e98bc, 0x002e96b0,
+#    0x002e970c, 0x002e9870, 0x002e96b8, 0x002e97cc) and the four PokeListDrawListener thunks
+#    (0x004ccafc, 0x004ccbc4, 0x004ccaa8, 0x004ccbb4), inherited by PokeListSimpleFrame -
+#    recorded in batch_52.
+#  - no __cxa_pure_virtual slots in these five vtables.
+#
+# Notes:
+#  - PokeListSimpleDraw vfunc_26's literal pool word 0x005e6e60 and PokeListWazaSodateyaDraw
+#    vfunc_26's 0x0061cf1c are emitted as explicit DCD at the end of the AREA (armasm does not
+#    place a pool there by itself); same for the <pc,#imm> loads that reach them.
+#  - 0x002eab04 (PokeListSimpleDraw vfunc_23) and 0x002ebcf8 (WazaSodateyaDraw Thunk_vfunc_28
+#    falls through into it) are plain func_XXXXXXXX stubs of unported functions.
+#  - 0x00105500 is ported as operator new (see data/decompiled_functions.txt line 34), so every
+#    allocation branches to _ZnwjPN4gfl24heap11CtrHeapBaseE, not func_00105500.
+
+func_002ea158 _ZN3App8PokeList17PokeListUpperDrawD1Ev
+func_002ea148 _ZN3App8PokeList17PokeListUpperDrawD0Ev
+func_002ea098 _ZN3App8PokeList17PokeListUpperDraw6UpdateEv
+func_002e9f4c _ZN3App8PokeList17PokeListUpperDraw8DrawEv
+func_002eb054 _ZN3App8PokeList18PokeListSimpleDrawD1Ev
+func_002eb044 _ZN3App8PokeList18PokeListSimpleDrawD0Ev
+func_002ea830 _ZN3App8PokeList18PokeListSimpleDraw13CreateNumFontEv
+func_002ea758 _ZN3App8PokeList18PokeListSimpleDraw8vfunc_21Ev
+func_002eac4c _ZN3App8PokeList18PokeListSimpleDraw7EndFuncEv
+func_002ea868 _ZN3App8PokeList18PokeListSimpleDraw11UpdateStateEv
+func_002eaf80 _ZN3App8PokeList18PokeListSimpleDraw8DrawListEi
+func_002eac88 _ZN3App8PokeList18PokeListSimpleDraw11CreateDrawsEv
+func_002ea660 _ZN3App8PokeList18PokeListSimpleDraw12SetupButtonsEPN3app4tool13ButtonManagerE
+func_002ea75c _ZN3App8PokeList18PokeListSimpleDraw19OnCursorPaneChangedEi
+func_002ea5c0 _ZN3App8PokeList18PokeListSimpleDraw15OnButtonTriggerEPN4gfl22ui6ButtonE
+func_004c97a4 _ZThn128_N3App8PokeList18PokeListSimpleDraw8vfunc_28Ev
+func_004c9704 _ZThn128_N3App8PokeList18PokeListSimpleDraw8vfunc_29Ev
+func_002eb258 _ZN3App8PokeList19PokeListSimpleFrameD1Ev
+func_002eb248 _ZN3App8PokeList19PokeListSimpleFrameD0Ev
+func_002eb11c _ZN3App8PokeList19PokeListSimpleFrame7vfunc_7Ev
+func_002eb120 _ZN3App8PokeList19PokeListSimpleFrame11CreateDrawsEv
+func_002eb058 _ZN3App8PokeList19PokeListSimpleFrame7ExitFrameEv
+func_002eb18c _ZN3App8PokeList19PokeListSimpleFrame11UpdateDrawsEv
+func_002eb0ac _ZN3App8PokeList19PokeListSimpleFrame8DrawDrawsEv
+func_002eb098 _ZN3App8PokeList19PokeListSimpleFrame8NotifyDrawClosedEv
+func_002eb0c0 _ZN3App8PokeList19PokeListSimpleFrame23NotifyCursorPaneChangedEi
+func_002eb20c _ZN3App8PokeList19PokeListSimpleFrame8NotifyFinishedEv
+func_002eb204 _ZN3App8PokeList19PokeListSimpleFrame8IsFinishedEv
+func_004ccc20 _ZThn24_N3App8PokeList19PokeListSimpleFrame8vfunc_12Ev
+func_004ccc34 _ZThn24_N3App8PokeList19PokeListSimpleFrame8vfunc_13Ev
+func_004ccc98 _ZThn24_N3App8PokeList19PokeListSimpleFrame8vfunc_18Ev
+func_004ccc90 _ZThn24_N3App8PokeList19PokeListSimpleFrame8vfunc_19Ev
+func_002eb9c4 _ZN3App8PokeList21PokeListJoinUpperDrawD1Ev
+func_002eb9b4 _ZN3App8PokeList21PokeListJoinUpperDrawD0Ev
+func_002eb7f0 _ZN3App8PokeList21PokeListJoinUpperDraw6UpdateEv
+func_002eb708 _ZN3App8PokeList21PokeListJoinUpperDraw8DrawEi
+func_002ec208 _ZN3App8PokeList24PokeListWazaSodateyaDrawD1Ev
+func_002ec1f8 _ZN3App8PokeList24PokeListWazaSodateyaDrawD0Ev
+func_002ebe1c _ZN3App8PokeList24PokeListWazaSodateyaDraw8CreateNumFontEv
+func_002ebc3c _ZN3App8PokeList24PokeListWazaSodateyaDraw8vfunc_21Ev
+func_002ebe44 _ZN3App8PokeList24PokeListWazaSodateyaDraw7EndFuncEv
+func_002eb9c8 _ZN3App8PokeList24PokeListWazaSodateyaDraw11UpdateStateEv
+func_002ec180 _ZN3App8PokeList24PokeListWazaSodateyaDraw8DrawListEv
+func_002ebebc _ZN3App8PokeList24PokeListWazaSodateyaDraw11CreateDrawsEv
+func_002ebb48 _ZN3App8PokeList24PokeListWazaSodateyaDraw12SetupButtonsEPN3app4tool13ButtonManagerE
+func_002ebc40 _ZN3App8PokeList24PokeListWazaSodateyaDraw14CreateSubDrawsEv
+func_002ebcf8 _ZN3App8PokeList24PokeListWazaSodateyaDraw19OnCursorPaneChangedEi
+func_002ebaa8 _ZN3App8PokeList24PokeListWazaSodateyaDraw15OnButtonTriggerEPN4gfl22ui6ButtonE
+func_002ebcf0 _ZThn128_N3App8PokeList24PokeListWazaSodateyaDraw19OnCursorPaneChangedEi
+func_004c9878 _ZThn128_N3App8PokeList24PokeListWazaSodateyaDraw15OnButtonTriggerEPN4gfl22ui6ButtonE

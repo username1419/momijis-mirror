@@ -22,10 +22,10 @@ namespace Savedata
         enum { kPayloadSize = 0x6408 };
 
         virtual ~JoinFestaPersonalSave();  // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();  // +0x08
-        virtual int vfunc_3();  // +0x0c
-        virtual void vfunc_4(void* pHeap);  // +0x10
-        virtual void CopyPayload(void* pSrc);  // +0x14
+        virtual void* GetPayload();       // +0x08
+        virtual s32 GetPayloadSize();     // +0x0c
+        virtual void Reset();             // +0x10
+        virtual void Deserialize(void* pSrc); // +0x14
 
         u32 m_unk04;                   // +0x04
         u8 m_payload08[kPayloadSize];  // +0x08

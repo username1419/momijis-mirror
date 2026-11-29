@@ -8,7 +8,7 @@
 // Move code "look at the player and turn back" (NPC branch).
 //   +0x00 ~FieldMoveCodeNpcLookReturn (complete)  0x003b605c  empty
 //   +0x04 ~FieldMoveCodeNpcLookReturn (deleting)  0x003b6058  b operator delete
-//   +0x08 vfunc_2                                 0x004bbb90  base + sets work flags 0x1
+//   +0x08 SetupMoveCodeWork                                 0x004bbb90  base + sets work flags 0x1
 //   +0x0c vfunc_3                                 OnUnresolved (panic)
 //   +0x10 vfunc_4                                 OnUnresolved
 //   +0x14 vfunc_5                                 FieldMoveCodeBase (inherited)
@@ -25,7 +25,7 @@ namespace Field
         {
         public:
             virtual ~FieldMoveCodeNpcLookReturn();   // +0x0 complete, +0x4 deleting
-            virtual void vfunc_2(void* pWork);       // +0x8
+            virtual void SetupMoveCodeWork(void* pWork);       // +0x8
         };
     }
 }

@@ -15,10 +15,10 @@ class GameOverAppEvent: public GameSys::GameEvent
 {
 public:
     virtual ~GameOverAppEvent();                 // +0x00 0x0031a42c _ZN3app5event16GameOverAppEventD1Ev
-    virtual void vfunc_2(void);                   // +0x08 0x0031a358 _ZN3app5event16GameOverAppEvent7IsReadyEv
-    virtual void vfunc_3(void);                  // +0x0c 0x0031a364 _ZN3app5event16GameOverAppEvent7vfunc_3Ev
-    virtual void vfunc_4(void);                   // +0x10 0x0031a368 _ZN3app5event16GameOverAppEvent6UpdateEPv
-    virtual void vfunc_5(void);                  // +0x14 0x0031a360 _ZN3app5event16GameOverAppEvent7vfunc_5Ev
+    virtual void IsReady(void);                   // +0x08 0x0031a358 _ZN3app5event16GameOverAppEvent7IsReadyEv
+    virtual void Start(void);                  // +0x0c 0x0031a364 _ZN3app5event16GameOverAppEvent7StartEv
+    virtual void Update(void);                   // +0x10 0x0031a368 _ZN3app5event16GameOverAppEvent6UpdateEPv
+    virtual void Finish(void);                  // +0x14 0x0031a360 _ZN3app5event16GameOverAppEvent7FinishEv
 
 private:
     u8 m_unk4[0x4];                              // 0x4

@@ -22,7 +22,7 @@ class ArrayResourceNode
 public:
     // The class tag: the address of the static Inheritance record at
     // 0x006a38c0, which every framework cast on an array node compares against.
-    void* vfunc_3(void);                  // +0x0c 0x005ad83c GetInheritance
+    void* GetInheritance(void);                  // +0x0c 0x005ad83c GetInheritance
 };
 } // namespace resource
 } // namespace scenegraph

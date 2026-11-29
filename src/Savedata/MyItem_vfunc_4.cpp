@@ -1,4 +1,4 @@
-// Clears the 0xe28-byte item-pouch payload.
+// Clears the 0xe28-byte item-pouch payload (all seven ITEM_ST arrays).
 //
 // Retail span 0x00458698 (16 bytes).
 extern "C"

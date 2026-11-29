@@ -1,4 +1,4 @@
-// Savedata::CTRSaveLoadControl::vfunc_16 @ 0x00455c2c (544-byte retail span,
+// Savedata::CTRSaveLoadControl::VerifyBackup @ 0x00455c2c (544-byte retail span,
 // 0x00455c2c..0x00455e4c; the compiled section is zero-padded to fit).
 //
 // Save interface slot +0x40, named VerifyBackup in the Ghidra program: verifies
@@ -8,7 +8,7 @@
 // FsCtrBackupFile comparing its stored size, and finally reports a failed slot
 // close through nn::err.
 //
-// Image symbol: _ZN8Savedata18CTRSaveLoadControl8vfunc_16EPN4gfl24heap11CtrHeapBaseE
+// Image symbol: _ZN8Savedata18CTRSaveLoadControl12VerifyBackupEPN4gfl24heap11CtrHeapBaseE
 //
 // The stub record had no parameters although retail reads the heap in r1; the
 // pin now carries the signature retail implements, so the definition is a
@@ -91,7 +91,7 @@ namespace Savedata
 // media's mount state and slot, then walks every registered directory entry
 // through a temporary backup file comparing its stored size. Retail returns
 // through a single epilogue, so the checks assign `result` instead of returning.
-s32 CTRSaveLoadControl::vfunc_16(gfl2::heap::CtrHeapBase* pHeap)
+s32 CTRSaveLoadControl::VerifyBackup(gfl2::heap::CtrHeapBase* pHeap)
 {
     s32 mountId;
     s32 slotId;

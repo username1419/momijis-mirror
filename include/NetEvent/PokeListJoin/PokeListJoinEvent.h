@@ -10,7 +10,7 @@
 // the raw data tail.
 //   +0x00 ~PokeListJoinEvent (complete)
 //   +0x04 ~PokeListJoinEvent (deleting)
-//   +0x08 vfunc_2  always ready
+//   +0x08 IsReady  always ready
 namespace NetEvent
 {
     namespace PokeListJoin
@@ -19,7 +19,7 @@ namespace NetEvent
         {
         public:
             virtual ~PokeListJoinEvent();  // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();        // +0x08
+            virtual bool IsReady();        // +0x08
         };
     }
 }

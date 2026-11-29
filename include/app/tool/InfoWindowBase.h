@@ -31,11 +31,11 @@ public:
     virtual void ProcessState();                 // +0x54 0x002f5b74 _ZN3app4tool14InfoWindowBase12ProcessStateEv
     virtual void vfunc_22();                     // +0x58 pure (0x00103e62)
     virtual void vfunc_23();                     // +0x5c pure (0x00103e62)
-    virtual void vfunc_24();                     // +0x60 pure (0x00103e62)
-    virtual void vfunc_25();                     // +0x64 pure (0x00103e62)
-    virtual void vfunc_26(u8 value);             // +0x68 0x002f5c48 _ZN3app4tool14InfoWindowBase8vfunc_26Eh
-    virtual void vfunc_27();                     // +0x6c 0x002f5af8 _ZN3app4tool14InfoWindowBase8vfunc_27Ev
-    virtual void vfunc_28();                     // +0x70 pure (0x00103e62)
+    virtual void OnSetInputEnabled();                     // +0x60 pure (0x00103e62)
+    virtual void IsButtonAnimation();                     // +0x64 pure (0x00103e62)
+    virtual void SetButtonSelectSe(u8 value);             // +0x68 0x002f5c48 _ZN3app4tool14InfoWindowBase8SetButtonSelectSeEh
+    virtual void DrawLytWk();                     // +0x6c 0x002f5af8 _ZN3app4tool14InfoWindowBase8DrawLytWkEv
+    virtual void OnRemoveChild();                     // +0x70 pure (0x00103e62)
     virtual void WaitForRelease();               // +0x74 0x002f5c50 _ZN3app4tool14InfoWindowBase14WaitForReleaseEv
     virtual void vfunc_30();                     // +0x78 pure (0x00103e62)
     virtual void vfunc_31();                     // +0x7c pure (0x00103e62)

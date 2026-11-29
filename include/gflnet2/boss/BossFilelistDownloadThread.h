@@ -22,7 +22,7 @@ namespace boss
     {
     public:
         virtual ~BossFilelistDownloadThread();               // 0x0041d9c4 complete, 0x0041d964 deleting
-        virtual bool vfunc_2();                              // 0x0041d644
+        virtual bool Run();                              // 0x0041d644
     };
 }
 }

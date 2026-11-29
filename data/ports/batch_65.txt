@@ -1,0 +1,134 @@
+# gfl2::fs::AsyncFileManager::ArcFileCloseReqElem (1389)
+func_00347f70 _ZN4gfl22fs16AsyncFileManager19ArcFileCloseReqElemD1Ev
+func_00347f6c _ZN4gfl22fs16AsyncFileManager19ArcFileCloseReqElemD0Ev
+func_005ad8e0 _ZN4gfl22fs16AsyncFileManager19ArcFileCloseReqElem7getTypeEv
+# gfl2::fs::AsyncFileManager::FileEasyReadReqElem (1390)
+func_00347f78 _ZN4gfl22fs16AsyncFileManager19FileEasyReadReqElemD1Ev
+func_00347f74 _ZN4gfl22fs16AsyncFileManager19FileEasyReadReqElemD0Ev
+func_005ad8e8 _ZN4gfl22fs16AsyncFileManager19FileEasyReadReqElem7getTypeEv
+# gfl2::fs::AsyncFileManager::ArcFileNameTableInfo (1391)
+func_00348364 _ZN4gfl22fs16AsyncFileManager20ArcFileNameTableInfoD1Ev
+func_0034832c _ZN4gfl22fs16AsyncFileManager20ArcFileNameTableInfoD0Ev
+# gfl2::fs::AsyncFileManager::ArcFileLoadDataReqElem (1392)
+func_003485cc _ZN4gfl22fs16AsyncFileManager22ArcFileLoadDataReqElemD1Ev
+func_003485c8 _ZN4gfl22fs16AsyncFileManager22ArcFileLoadDataReqElemD0Ev
+func_005ad8f0 _ZN4gfl22fs16AsyncFileManager22ArcFileLoadDataReqElem7getTypeEv
+# gfl2::fs::AsyncFileManager::ArcFileLoadDataBufReqElem (1393)
+func_00348a44 _ZN4gfl22fs16AsyncFileManager25ArcFileLoadDataBufReqElemD1Ev
+func_00348a40 _ZN4gfl22fs16AsyncFileManager25ArcFileLoadDataBufReqElemD0Ev
+func_005ad8f8 _ZN4gfl22fs16AsyncFileManager25ArcFileLoadDataBufReqElem7getTypeEv
+# gfl2::fs::AsyncFileManager::ArcFileLoadDataPieceBufReqElem (1394)
+func_00348f6c _ZN4gfl22fs16AsyncFileManager30ArcFileLoadDataPieceBufReqElemD1Ev
+func_00348f68 _ZN4gfl22fs16AsyncFileManager30ArcFileLoadDataPieceBufReqElemD0Ev
+func_005ad900 _ZN4gfl22fs16AsyncFileManager30ArcFileLoadDataPieceBufReqElem7getTypeEv
+# gfl2::fs::AsyncFileManager (1395)
+func_003492bc _ZN4gfl22fs16AsyncFileManagerD1Ev
+func_003492ac _ZN4gfl22fs16AsyncFileManagerD0Ev
+# gfl2::fs::IArcFileAccessor (1396)
+func_0034968c _ZN4gfl22fs16IArcFileAccessorD1Ev
+func_00349688 _ZN4gfl22fs16IArcFileAccessorD0Ev
+# gfl2::fs::FsCtrBackupSystem (1397)
+func_00349be0 _ZN4gfl22fs17FsCtrBackupSystemD1Ev
+func_00349b84 _ZN4gfl22fs17FsCtrBackupSystemD0Ev
+# gfl2::fs::File (1398)
+func_0034a220 _ZN4gfl22fs4FileD1Ev
+func_0034a1e8 _ZN4gfl22fs4FileD0Ev
+func_0034b728 _ZN4gfl22fs4File5CloseEv
+func_0034a14c _ZN4gfl22fs4File4OpenEPvS2_Pci
+# gfl2::fs::List (1399)
+func_0034a2fc _ZN4gfl22fs4ListD1Ev
+func_0034a2f8 _ZN4gfl22fs4ListD0Ev
+# gfl2::fs::ver6::ArcFileAccessor (1400)
+func_0034a3dc _ZN4gfl22fs4ver615ArcFileAccessorD1Ev
+func_0034a3a0 _ZN4gfl22fs4ver615ArcFileAccessorD0Ev
+func_0034a318 _ZN4gfl22fs4ver615ArcFileAccessor10InitializeEPv
+func_004b3b4c _ZN4gfl22fs4ver615ArcFileAccessor12GetDataCountEv
+func_004b38c4 _ZN4gfl22fs4ver615ArcFileAccessor11GetDataSizeEti
+func_004b39d0 _ZN4gfl22fs4ver615ArcFileAccessor15GetRealDataSizeEti
+func_004b3920 _ZN4gfl22fs4ver615ArcFileAccessor14GetMaxDataSizeEv
+func_004b3974 _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_7Ev
+func_004b390c _ZN4gfl22fs4ver615ArcFileAccessor7vfunc_8Ev
+func_004b3934 _ZN4gfl22fs4ver615ArcFileAccessor23GetOffsetFromArchiveTopEti
+func_004b3998 _ZN4gfl22fs4ver615ArcFileAccessor8vfunc_10Ev
+func_004b3990 _ZN4gfl22fs4ver615ArcFileAccessor8vfunc_11Ev
+func_004b39a0 _ZN4gfl22fs4ver615ArcFileAccessor8vfunc_12Ev
+func_004b39c8 _ZN4gfl22fs4ver615ArcFileAccessor8vfunc_13Ev
+func_004b39b8 _ZN4gfl22fs4ver615ArcFileAccessor8vfunc_14Ev
+func_004b39b0 _ZN4gfl22fs4ver615ArcFileAccessor8vfunc_15Ev
+func_004b39c0 _ZN4gfl22fs4ver615ArcFileAccessor8vfunc_16Ev
+func_004b39a8 _ZN4gfl22fs4ver615ArcFileAccessor8vfunc_17Ev
+func_004b3988 _ZN4gfl22fs4ver615ArcFileAccessor8vfunc_18Ev
+# gfl2::fs::ArcFile (1401)
+func_0034b1e0 _ZN4gfl22fs7ArcFileD1Ev
+func_0034b1d0 _ZN4gfl22fs7ArcFileD0Ev
+func_0034aec4 _ZN4gfl22fs7ArcFile5CloseEv
+func_0034adb4 _ZN4gfl22fs7ArcFile7OpenEv
+# gfl2::fs::FileBase (1403)
+func_0034b85c _ZN4gfl22fs8FileBaseD1Ev
+func_0034b7c8 _ZN4gfl22fs8FileBaseD0Ev
+func_0034b6a0 _ZN4gfl22fs8FileBase5CloseEv
+# gfl2::qr::QREncodeData (1405)
+func_0034bb88 _ZN4gfl22qr12QREncodeDataD1Ev
+func_0034bb48 _ZN4gfl22qr12QREncodeDataD0Ev
+# gfl2::qr::QRRGBImageInfo (1406)
+func_0034bd08 _ZN4gfl22qr14QRRGBImageInfoD1Ev
+func_0034bcac _ZN4gfl22qr14QRRGBImageInfoD0Ev
+# gfl2::qr::ctr::CTR_QREncoder (1408)
+func_0034c104 _ZN4gfl22qr3ctr13CTR_QREncoderD1Ev
+func_0034c09c _ZN4gfl22qr3ctr13CTR_QREncoderD0Ev
+func_0034bd60 _ZN4gfl22qr3ctr13CTR_QREncoder5StartEPvj
+func_0034bdc4 _ZN4gfl22qr3ctr13CTR_QREncoder6EncodeEPv
+func_0034be34 _ZN4gfl22qr3ctr13CTR_QREncoder9IsRunningEv
+# SKIP 0x0034be44 vfunc_4: csv span 0x34be44..0x34c09c (600 B) swallows the un-split CTR_QREncoder constructor at 0x34c020 (124 B); add a row and re-run gen_stubs.py, then the portable span is 0x34be44..0x34c020 (476 B)
+# gfl2::qr::ctr::CTR_QREncodeThread (1409)
+func_0034c1fc _ZN4gfl22qr3ctr18CTR_QREncodeThreadD1Ev
+func_0034c1f8 _ZN4gfl22qr3ctr18CTR_QREncodeThreadD0Ev
+func_0034c168 _ZN4gfl22qr3ctr18CTR_QREncodeThread7vfunc_2Ev
+# gfl2::qr::ctr::CTR_QREncodeExecutor (1410)
+func_0034c418 _ZN4gfl22qr3ctr20CTR_QREncodeExecutorD0Ev
+# SKIP 0x0034c41c vfunc_0: empty 4-byte destructor; csv span 0x34c41c..0x34c530 (276 B) swallows the un-split functions at 0x34c420 and 0x34c4a8 (pixel-stride image flips)
+# gfl2::ro::RoManager (1411)
+func_0034d6b4 _ZN4gfl22ro9RoManagerD1Ev
+func_0034d674 _ZN4gfl22ro9RoManagerD0Ev
+# gfl2::ui::CTR_Button (1412)
+func_0034d730 _ZN4gfl22ui10CTR_ButtonD1Ev
+func_0034d72c _ZN4gfl22ui10CTR_ButtonD0Ev
+func_0034d708 _ZN4gfl22ui10CTR_Button7vfunc_2Ev
+func_004b3e84 _ZN4gfl22ui10CTR_Button11GetRawStateEPj
+func_004b3ffc _ZN4gfl22ui10CTR_Button7GetRawStateSizeEv
+func_004b4004 _ZN4gfl22ui10CTR_Button7GetStateSizeEv
+# gfl2::ui::TouchPanel (1413)
+func_0034f974 _ZN4gfl22ui10TouchPanelD1Ev
+func_0034d8c8 _ZN4gfl22ui10TouchPanelD0Ev
+func_004b41b4 _ZN4gfl22ui10TouchPanel7RawStateEqualsEv
+func_004b404c _ZN4gfl22ui10TouchPanel11UpdateStateEPNS0_15TouchPanelStateEPNS0_15CTR_TouchSampleES5_
+# SKIP 0x0034f420 vfunc_0: inherited Device::Update (already ported as func_0034f420)
+# gfl2::ui::LogRecorder (1414)
+func_0034d9b8 _ZN4gfl22ui11LogRecorderD1Ev
+func_0034d974 _ZN4gfl22ui11LogRecorderD0Ev
+# gfl2::ui::RepeatTimer (1415)
+func_0034da54 _ZN4gfl22ui11RepeatTimerD1Ev
+func_0034da50 _ZN4gfl22ui11RepeatTimerD0Ev
+# gfl2::ui::CTR_CrossKey (1416)
+func_0034f1d0 _ZN4gfl22ui12CTR_CrossKeyD1Ev
+func_0034daa8 _ZN4gfl22ui12CTR_CrossKeyD0Ev
+func_0034da78 _ZN4gfl22ui12CTR_CrossKey7vfunc_2Ev
+func_004b4390 _ZN4gfl22ui12CTR_CrossKey7GetRawStateEPf
+func_004b4bf4 _ZN4gfl22ui12CTR_CrossKey7GetRawStateSizeEv
+func_004b4bfc _ZN4gfl22ui12CTR_CrossKey7GetStateSizeEv
+func_004b4468 _ZN4gfl22ui12CTR_CrossKey7GetModeEv
+func_0034da58 _ZN4gfl22ui12CTR_CrossKey7SetModeEv
+func_004b4470 _ZN4gfl22ui12CTR_CrossKey7GetStickParamEv
+func_0034da5c _ZN4gfl22ui12CTR_CrossKey7SetStickParamEv
+# gfl2::ui::VectorDevice (1417)
+func_0034dae8 _ZN4gfl22ui12VectorDeviceD1Ev
+func_0034dad8 _ZN4gfl22ui12VectorDeviceD0Ev
+func_004b46bc _ZN4gfl22ui12VectorDevice14RawStateEqualsEv
+func_004b460c _ZN4gfl22ui12VectorDevice11UpdateStateEPNS0_17VectorDeviceStateEPfS4_
+# SKIP 0x0034f420 vfunc_0: inherited Device::Update (already ported as func_0034f420)
+# gfl2::ui::Accelerometer (1418)
+func_0034db1c _ZN4gfl22ui13AccelerometerD1Ev
+func_0034db0c _ZN4gfl22ui13AccelerometerD0Ev
+func_004b4824 _ZN4gfl22ui13Accelerometer11UpdateStateEPNS0_18AccelerometerStateES3_
+# SKIP 0x0034f420 vfunc_0: inherited Device::Update (already ported as func_0034f420)
+# SKIP 0x004b50ac vfunc_3: inherited Device::RawStateEquals

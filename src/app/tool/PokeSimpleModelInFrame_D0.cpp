@@ -17,7 +17,7 @@ extern "C"
 //            operator delete(this);
 __asm void _ZN3app4tool22PokeSimpleModelInFrameD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT func_00310434
     ldr r1, =0x00646ed0
     push {r4, lr}
@@ -30,6 +30,6 @@ __asm void _ZN3app4tool22PokeSimpleModelInFrameD0Ev()
     mov r0, r4
     mov r0, r0
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

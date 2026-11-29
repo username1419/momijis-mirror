@@ -10,7 +10,7 @@
 // declared here; the table itself lives in the raw data tail.
 //   +0x00 ~Event (complete)
 //   +0x04 ~Event (deleting)
-//   +0x08 vfunc_2  always ready
+//   +0x08 IsReady  always ready
 namespace NetEvent
 {
     namespace BattleVideoPlayer
@@ -19,7 +19,7 @@ namespace NetEvent
         {
         public:
             virtual ~Event();        // +0x00 complete, +0x04 deleting
-            virtual bool vfunc_2();  // +0x08
+            virtual bool IsReady();  // +0x08
         };
     }
 }

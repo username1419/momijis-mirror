@@ -21,9 +21,9 @@ namespace Savedata
         enum { kPayloadSize = 0x200 };
 
         virtual ~TurtleSalmonSave();  // +0x00 complete, +0x04 deleting
-        virtual void* vfunc_2();  // +0x08
-        virtual s32 vfunc_3();  // +0x0c
-        virtual void vfunc_4(void* pHeap);  // +0x10
+        virtual void* GetPayload();       // +0x08
+        virtual s32 GetPayloadSize();     // +0x0c
+        virtual void Reset();             // +0x10
 
         u8 m_payload04[kPayloadSize];  // +0x04
     };

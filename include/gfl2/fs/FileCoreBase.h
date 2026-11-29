@@ -12,11 +12,11 @@
 // vtable 0x00648584:
 //   +0x00 ~FileCoreBase (complete)  0x003450bc
 //   +0x04 ~FileCoreBase (deleting)  0x00345028
-//   +0x08 vfunc_2 (Open)            0x00344734  a default (success) Result
+//   +0x08 Open (Open)            0x00344734  a default (success) Result
 //   +0x0c vfunc_3 (Close)           0x003447a0  a default (success) Result
-//   +0x10 vfunc_4                   0x004b2b7c
-//   +0x14 vfunc_5                   0x00344758
-//   +0x18 vfunc_6                   0x003447c4
+//   +0x10 GetSize                   0x004b2b7c
+//   +0x14 Read                   0x00344758
+//   +0x18 Write                   0x003447c4
 //   +0x1c vfunc_7                   0x0034477c
 //   +0x20 vfunc_8                   0x004b2ae4
 namespace gfl2
@@ -27,9 +27,9 @@ class FileCoreBase
 {
 public:
     virtual ~FileCoreBase();  // +0x00 complete, +0x04 deleting
-    virtual Result vfunc_2(); // +0x08 0x00344734
-    virtual Result vfunc_4(); // +0x10 0x004b2b7c
-    virtual Result vfunc_6(); // +0x18 0x003447c4
+    virtual Result Open(); // +0x08 0x00344734
+    virtual Result GetSize(); // +0x10 0x004b2b7c
+    virtual Result Write(); // +0x18 0x003447c4
 
 private:
     // vptr at +0x0. The fields below are the ones the ported release path

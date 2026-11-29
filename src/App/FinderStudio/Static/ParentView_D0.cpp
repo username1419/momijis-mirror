@@ -17,7 +17,7 @@ extern "C"
 __asm void _ZN3App12FinderStudio6Static10ParentViewD0Ev()
 {
     IMPORT _ZN3app2ui6UIViewD1Ev
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, lr}
     mov r4, r0
     ldr r0, =0x0064572c
@@ -28,6 +28,6 @@ __asm void _ZN3App12FinderStudio6Static10ParentViewD0Ev()
     mov r0, r4
     bl _ZN3app2ui6UIViewD1Ev
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

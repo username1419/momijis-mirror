@@ -17,8 +17,8 @@ class DeviceImplementerForAccelerometer
 {
 public:
     void vfunc_2(void);                   // +0x08 0x0034f1d8 frame-start hook, empty
-    u32 vfunc_4(void);                    // +0x10 0x004b4c04 raw sample record size
-    u32 vfunc_5(void);                    // +0x14 0x004b4c0c derived state record size
+    u32 GetRawStateSize(void);            // +0x10 0x004b4c04 raw sample record size
+    u32 GetStateSize(void);               // +0x14 0x004b4c0c derived state record size
 
 private:
     void* vtablePointer;                  // 0x00

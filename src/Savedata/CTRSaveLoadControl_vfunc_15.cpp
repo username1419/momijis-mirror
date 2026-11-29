@@ -1,11 +1,11 @@
-// Savedata::CTRSaveLoadControl::vfunc_15 @ 0x004557a0 (retail span
+// Savedata::CTRSaveLoadControl::PollCommitBackup @ 0x004557a0 (retail span
 // 0x004557a0..0x004557d4, 52 bytes).
 //
 // Vtable slot +0x3c. Polls control request kind 6; once it has finished, runs the
 // completion helper and copies the result byte at +0x1c out through the caller's
 // pointer. Returns whether the request finished.
 //
-// Image symbol: _ZN8Savedata18CTRSaveLoadControl8vfunc_15EPh (the stub record
+// Image symbol: _ZN8Savedata18CTRSaveLoadControl16PollCommitBackupEPh (the stub record
 // spelled this slot `...Ev` although retail reads the result pointer in r1; it is
 // repinned to the declaration retail implements, the way +0x24 vfunc_9 was).
 
@@ -23,7 +23,7 @@ extern "C" void func_004562a0(void* pThis);
 
 namespace Savedata
 {
-bool CTRSaveLoadControl::vfunc_15(u8* pResultOut)
+bool CTRSaveLoadControl::PollCommitBackup(u8* pResultOut)
 {
     if (func_00455bb8(this, 6) == 0)
     {

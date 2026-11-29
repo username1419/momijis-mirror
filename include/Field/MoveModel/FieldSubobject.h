@@ -11,18 +11,18 @@
 //   +0x00 ~FieldSubobject (complete) 0x003adfa4  tail call to TransformNode dtor
 //   +0x04 ~FieldSubobject (deleting) 0x003adf84
 //   +0x08 IsTransformType            0x004b003c  inherited from scenegraph::Node
-//   +0x0c vfunc_3                    0x005ad75c  returns the class descriptor 0x006a37dc
+//   +0x0c GetClassDescriptor                    0x005ad75c  returns the class descriptor 0x006a37dc
 //   +0x10 AddChild                   0x0032fc3c  inherited from instance::TransformNode
-//   +0x14 vfunc_5                    0x0032fc14  inherited from instance::CameraNode
-//   +0x18 vfunc_6                    0x003ad45c  creates the model
-//   +0x1c vfunc_7                    0x003ad3dc  releases the model and the allocator
-//   +0x20 vfunc_8                    0x003adf14  frame counter
-//   +0x24 vfunc_9                    0x003ad27c  forwards to the model's slot 5
-//   +0x28 vfunc_10                   0x004bb39c  forwards to the model's slot 6
-//   +0x2c vfunc_11                   0x003ad2a0  scale/quaternion/position of the model
-//   +0x30 vfunc_12                   0x004bb3d0  position vector (own copy when no model)
-//   +0x34 vfunc_13                   0x004bb444  is the model instance node present
-//   +0x38 vfunc_14                   0x004bb42c  the model instance node
+//   +0x14 SetWorldTransformDirty                    0x0032fc14  inherited from instance::CameraNode
+//   +0x18 CreateModel                    0x003ad45c  creates the model
+//   +0x1c Release                    0x003ad3dc  releases the model and the allocator
+//   +0x20 UpdateFrame                    0x003adf14  frame counter
+//   +0x24 SetVisible                    0x003ad27c  forwards to the model's slot 5
+//   +0x28 IsVisible                   0x004bb39c  forwards to the model's slot 6
+//   +0x2c SetTransform                   0x003ad2a0  scale/quaternion/position of the model
+//   +0x30 GetPosition                   0x004bb3d0  position vector (own copy when no model)
+//   +0x34 IsModelNodeReady                   0x004bb444  is the model instance node present
+//   +0x38 GetModelNode                   0x004bb42c  the model instance node
 //   +0x3c vfunc_15                   0x003ad3d8  bare return
 //   +0x40 vfunc_16                   0x003ad3a0  returns 1
 namespace Field
@@ -34,18 +34,18 @@ namespace Field
         public:
             virtual ~FieldSubobject();
             virtual bool IsTransformType();                 // inherited from scenegraph::Node
-            virtual void* vfunc_3();
+            virtual void* GetClassDescriptor();
             virtual void AddChild(void* pChild);            // inherited, see above
-            virtual void vfunc_5(bool bFlag);               // inherited, see above
-            virtual void vfunc_6(void* pHeap, u32 arg, void* pFactory, u32* pModelId);
-            virtual void vfunc_7();
-            virtual void vfunc_8();
-            virtual void vfunc_9(void* pArg);
-            virtual bool vfunc_10(void* pArg);
-            virtual void vfunc_11(void* pTransform);
-            virtual void* vfunc_12();
-            virtual bool vfunc_13();
-            virtual void* vfunc_14();
+            virtual void SetWorldTransformDirty(bool bFlag);               // inherited, see above
+            virtual void CreateModel(void* pHeap, u32 arg, void* pFactory, u32* pModelId);
+            virtual void Release();
+            virtual void UpdateFrame();
+            virtual void SetVisible(void* pArg);
+            virtual bool IsVisible(void* pArg);
+            virtual void SetTransform(void* pTransform);
+            virtual void* GetPosition();
+            virtual bool IsModelNodeReady();
+            virtual void* GetModelNode();
             virtual void vfunc_15();
             virtual u32 vfunc_16();
 

@@ -31,7 +31,7 @@ namespace renderingengine
             public:
                 virtual ~SceneRenderPath(); // +0x00 complete, +0x04 deleting
                 virtual void vfunc_2();     // +0x08 0x0033e714 empty
-                virtual void vfunc_3();     // +0x0c
+                virtual void Execute();     // +0x0c
                 virtual void vfunc_4();     // +0x10 0x0033e708 (inherited)
                 virtual u32 vfunc_5();      // +0x14 0x0033eb14 returns 0
             };

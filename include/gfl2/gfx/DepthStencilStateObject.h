@@ -26,9 +26,9 @@ public:
     virtual u32 GetDepthFunc(void);                                       // slot 4 +0x10 0x004b525c
     virtual void SetDepthTestEnable(u32 enable);                          // slot 5 +0x14 0x0034fdb4
     virtual void SetDepthWriteEnable(u32 enable);                         // slot 6 +0x18 0x0034fdac
-    // Pinned as vfunc_7 in the image; the readable name carries the retail spelling.
+    // Pinned as GetDepthWriteEnable in the image; the readable name carries the retail spelling.
     virtual u32 GetDepthWriteEnable(void)
-        __asm("_ZN4gfl23gfx23DepthStencilStateObject7vfunc_7Ev");          // slot 7 +0x1c 0x004b5264
+        __asm("_ZN4gfl23gfx23DepthStencilStateObject7GetDepthWriteEnableEv");          // slot 7 +0x1c 0x004b5264
     virtual void SetStencilEnable(u32 enable);                            // slot 8 +0x20 0x0034fdc4
     virtual void vfunc_9(u32 value);                                      // slot 9 +0x24 0x0034fdcc
     virtual void SetStencilFunc(u32 face, u8 func, u8 ref, u8 readMask);  // slot 10 +0x28 0x0034fd30

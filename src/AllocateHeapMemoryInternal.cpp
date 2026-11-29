@@ -47,7 +47,7 @@ void* AllocateHeapMemoryInternal(gfl2::heap::CtrHeapBase* pHeap, u32 size, s32 a
     void* pBuf = pHeap->AllocateMemory(size + adjustSize, alignment);
     if (pBuf == NULL)
     {
-        pHeap->vfunc_3();
+        pHeap->GetSize();
         GFL_ASSERT(0);
         GFL_ASSERT_STOP(0);
         return NULL;

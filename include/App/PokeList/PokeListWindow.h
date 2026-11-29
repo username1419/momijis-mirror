@@ -14,7 +14,7 @@ namespace App
         class PokeListWindow
         {
         public:
-            virtual bool vfunc_0(void* pArg);   // +0x0
+            virtual bool OnCellAction(void* pArg);   // +0x0
             virtual ~PokeListWindow();          // +0x4 complete, +0x8 deleting
         };
     }

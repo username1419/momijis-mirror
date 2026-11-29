@@ -21,8 +21,8 @@ class ArcFile
 {
 public:
     virtual ~ArcFile();                          // +0x00 0x0034b1e0 _ZN4gfl22fs7ArcFileD1Ev
-    virtual void vfunc_2(void);                  // +0x08 0x0034aec4 _ZN4gfl22fs7ArcFile5CloseEv
-    virtual Result vfunc_3(void);                // +0x0c 0x0034adb4 _ZN4gfl22fs7ArcFile7vfunc_3Ev
+    virtual void Close(void);                  // +0x08 0x0034aec4 _ZN4gfl22fs7ArcFile5CloseEv
+    virtual Result Open(void);                // +0x0c 0x0034adb4 _ZN4gfl22fs7ArcFile7OpenEv
     void ResolveEntry(void);                     // 0x0034af28
     // Result is an 8-byte composite, so the callee returns it through the hidden
     // sret pointer in r0.

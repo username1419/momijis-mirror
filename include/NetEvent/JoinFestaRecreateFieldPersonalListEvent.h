@@ -9,20 +9,20 @@
 // the slot offsets are GameSys::GameEvent's (+0x18 vfunc_6 is its shared `return 1`).
 //   +0x00 ~JoinFestaRecreateFieldPersonalListEvent (complete) 0x0043abe0
 //   +0x04 ~JoinFestaRecreateFieldPersonalListEvent (deleting) 0x0043abd0
-//   +0x08 vfunc_2 IsReady    0x0043aab4  true
-//   +0x0c vfunc_3 Start      0x0043aac0  empty
-//   +0x10 vfunc_4 Update     0x0043aac4
-//   +0x14 vfunc_5 Finish     0x0043aabc
+//   +0x08 IsReady IsReady    0x0043aab4  true
+//   +0x0c Start Start      0x0043aac0  empty
+//   +0x10 Update Update     0x0043aac4
+//   +0x14 Finish Finish     0x0043aabc
 namespace NetEvent
 {
     class JoinFestaRecreateFieldPersonalListEvent
     {
     public:
         virtual ~JoinFestaRecreateFieldPersonalListEvent();      // +0x00 complete, +0x04 deleting
-        virtual bool vfunc_2();                                  // +0x08
-        virtual void vfunc_3();                                  // +0x0c
-        virtual bool vfunc_4(void* pManager);                    // +0x10
-        virtual void vfunc_5();                                  // +0x14
+        virtual bool IsReady();                                  // +0x08
+        virtual void Start();                                  // +0x0c
+        virtual bool Update(void* pManager);                    // +0x10
+        virtual void Finish();                                  // +0x14
 
     private:
         u8 m_unk4[4];       // 0x4

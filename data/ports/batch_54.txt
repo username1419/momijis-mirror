@@ -1,0 +1,124 @@
+# batch_54 (rtti 1065-1081): App::PokeList::{PokeListWazaSodateyaFrame,Proc,
+# PlateDraw}, App::FieldMenu::PlayData, app::ui::{UIResponder,UIView},
+# app::bag::PlayData, app::sort::{StringItem,StringWaza,StringBinary,
+# StringTokusei,StringMonsName}, app::tool::{IconObject,LytTexData,MenuCursor,
+# MenuWindow}.
+#
+# app::ui::UIResponder (rtti 1069) and app::ui::UIView (rtti 1071) are ported in
+# full here; their slots 0x002ede0c, 0x002ede44, 0x002f2f28, 0x002edea8,
+# 0x002ede7c, 0x002eda88, 0x004a9154, 0x002ee270, 0x002ee4f8, 0x002ee474,
+# 0x002ee5a0, 0x002ee59c, 0x002ee274, 0x004a9260, 0x004a9244, 0x002ee290,
+# 0x002ee3b4 are the ones every other class inherits, so they must not be
+# ported again.  The 6 app::ui::UIInputListener defaults
+# (0x002ee1d4/1e4/1dc/1ec/1f8/1f4) are ported here too because no batch owns
+# that interface and every secondary "listener" vtable embeds them; its slot 6
+# (0x002ee1cc) is batch 58's, see the report.
+#
+# Coordinator actions for these classes:
+#  - three already-integrated TUs still branch to a stub label that this batch
+#    replaces: src/App/PokeList/PokeListBaseDraw_vfunc_13.cpp (`func_002ee87c`
+#    -> _ZN3app2ui6UIView6UpdateEv) and src/App/PokeList/PokeListUpperDraw_
+#    vfunc_5.cpp / _vfunc_6.cpp (`func_002eeea4` -> _ZN3app2ui6UIViewD1Ev).
+#  - code_bin_functions.csv spans that swallow an un-split function, so these
+#    slots could not be pinned (see the report):
+#      0x002ec748 App::PokeList::Proc complete destructor  (needs a row at
+#                 0x002ec77c for the switch dispatcher that follows it)
+#      0x002efad0 app::tool::IconObject complete destructor (needs a row at
+#                 0x002efb20 for the `ldr r0,[r0,#32]; bx lr` getter)
+#
+# Skipped (see the batch report):
+#  - app::ui::UIView slot 0x38 (0x00103e62) is __cxa_pure_virtual: declared
+#    pure in the header, not ported.
+#  - app::ui::UIInputListener slot 6 0x002ee1cc: owned by batch 58.
+#  - App::PokeList::Proc secondary vtable slots 0x10/0x1c/0x24
+#    (0x004064bc, 0x004bf5e8, 0x004064c0): shared defaults of the listener base
+#    (two vtables each), not Proc's.
+func_002ede0c _ZN3app2ui11UIResponder28CallbackFuncOnButtonSelectedEj
+func_002ede44 _ZN3app2ui11UIResponder31CallbackFuncOnButtonLongPressedEj
+func_002f2f28 _ZN3app2ui11UIResponder7CallbackFuncOnButtonReleasedEv
+func_002edea8 _ZN3app2ui11UIResponder39CallbackFuncOnButtonSelectedBeforeAnimeEj
+func_002ede7c _ZN3app2ui11UIResponder32CallBackFuncOnButtonTouchTriggerEj
+func_002edfac _ZN3app2ui11UIResponderD1Ev
+func_002edf68 _ZN3app2ui11UIResponderD0Ev
+func_002eda88 _ZN3app2ui11UIResponder17OnSetInputEnabledEb
+func_004a9154 _ZN3app2ui11UIResponder17IsButtonAnimationEv
+func_002eeea4 _ZN3app2ui6UIViewD1Ev
+func_002eee90 _ZN3app2ui6UIViewD0Ev
+func_002ee270 _ZN3app2ui6UIView10OnAddChildEv
+func_002ee4f8 _ZN3app2ui6UIView8OnAddedToSuperViewEv
+func_002ee474 _ZN3app2ui6UIView8OnRemoveChildEv
+func_002ee5a0 _ZN3app2ui6UIView8OnRemovedFromSuperViewEv
+func_002ee59c _ZN3app2ui6UIView8CreateNumFontEv
+func_002ee87c _ZN3app2ui6UIView6UpdateEv
+func_002ee274 _ZN3app2ui6UIView10SetVisibleEb
+func_004a9260 _ZN3app2ui6UIView9IsVisibleEv
+func_004a9244 _ZN3app2ui6UIView9IsDrawingEv
+func_002ee290 _ZN3app2ui6UIView11Initalize2DEPvS2_jS2_jS2_jii
+func_002ee3b4 _ZN3app2ui6UIView13DoInputActionEv
+func_002ee1d4 _ZN3app2ui15UIInputListener7OnTouchEv
+func_002ee1e4 _ZN3app2ui15UIInputListener7OnTouchRepeatEv
+func_002ee1dc _ZN3app2ui15UIInputListener7OnKeyEv
+func_002ee1ec _ZN3app2ui15UIInputListener7OnButtonLongPressedEv
+func_002ee1f8 _ZN3app2ui15UIInputListener7OnButtonSelectedBeforeAnimeEv
+func_002ee1f4 _ZN3app2ui15UIInputListener7OnButtonTouchTriggerEv
+func_002ed5dc _ZN3App9FieldMenu8PlayDataD1Ev
+func_002ed5d8 _ZN3App9FieldMenu8PlayDataD0Ev
+func_002ef084 _ZN3app3bag8PlayDataD1Ev
+func_002ef080 _ZN3app3bag8PlayDataD0Ev
+func_002ef538 _ZN3app4sort10StringItemD1Ev
+func_002ef0c4 _ZN3app4sort10StringItemD0Ev
+func_002ef13c _ZN3app4sort10StringWazaD1Ev
+func_002ef12c _ZN3app4sort10StringWazaD0Ev
+func_002ef53c _ZN3app4sort12StringBinaryD1Ev
+func_002ef4d8 _ZN3app4sort12StringBinaryD0Ev
+func_002ef5dc _ZN3app4sort13StringTokuseiD1Ev
+func_002ef5cc _ZN3app4sort13StringTokuseiD0Ev
+func_002ef648 _ZN3app4sort14StringMonsNameD1Ev
+func_002ef638 _ZN3app4sort14StringMonsNameD0Ev
+func_002ecfa0 _ZN3App8PokeList9PlateDrawD1Ev
+func_002ecf1c _ZN3App8PokeList9PlateDrawD0Ev
+func_002efa78 _ZN3app4tool10IconObjectD0Ev
+func_002f03d0 _ZN3app4tool10LytTexDataD1Ev
+func_002f0378 _ZN3app4tool10LytTexDataD0Ev
+func_002f0cf4 _ZN3app4tool10MenuCursorD1Ev
+func_002f0cb0 _ZN3app4tool10MenuCursorD0Ev
+func_002f1f80 _ZN3app4tool10MenuWindowD1Ev
+func_002f1eb0 _ZN3app4tool10MenuWindowD0Ev
+func_002f1514 _ZN3app4tool10MenuWindow6UpdateEv
+func_002f12a8 _ZN3app4tool10MenuWindow4DrawEi
+# func_002f1904 _ZN3app4tool10MenuWindow8vfunc_21Ev  -- superseded:
+# catchup_02 re-split the slot at 0x002f1900 (the vtable entry) and the
+# 164-byte body at 0x002f1904 is a raw stub again (TODO: re-port).
+func_002f11ec _ZN3app4tool10MenuWindow14NotifyListenerEv
+func_002f0da8 _ZN3app4tool10MenuWindow11OnKeyActionEPvS2_
+func_004c9a3c _ZThn128_N3app4tool10MenuWindow14NotifyListenerEv
+func_004c9a58 _ZThn128_N3app4tool10MenuWindow8vfunc_21Ev
+func_004c9918 _ZThn128_N3app4tool10MenuWindow11OnKeyActionEPvS2_
+func_002ec370 _ZN3App8PokeList25PokeListWazaSodateyaFrameD1Ev
+func_002ec360 _ZN3App8PokeList25PokeListWazaSodateyaFrameD0Ev
+func_002ec2bc _ZN3App8PokeList25PokeListWazaSodateyaFrame7vfunc_7Ev
+func_002ec2c0 _ZN3App8PokeList25PokeListWazaSodateyaFrame11CreateDrawsEv
+func_002ec20c _ZN3App8PokeList25PokeListWazaSodateyaFrame7ExitFrameEv
+func_002ec324 _ZN3App8PokeList25PokeListWazaSodateyaFrame8UpdateDrawsEv
+func_002ec260 _ZN3App8PokeList25PokeListWazaSodateyaFrame8DrawDrawsEv
+func_002ec24c _ZN3App8PokeList25PokeListWazaSodateyaFrame16NotifyDrawClosedEv
+func_002ec274 _ZN3App8PokeList25PokeListWazaSodateyaFrame8NotifyCursorPaneChangedEv
+func_004ccca4 _ZThn24_N3App8PokeList25PokeListWazaSodateyaFrame16NotifyDrawClosedEv
+func_004cccb8 _ZThn24_N3App8PokeList25PokeListWazaSodateyaFrame8vfunc_13Ev
+func_002ec3a8 _ZN3App8PokeList4Proc13NotifyDeletedEPv
+func_002ec70c _ZN3App8PokeList4ProcD0Ev
+func_002ec4b8 _ZN3App8PokeList4Proc8InitFuncEv
+func_002ec374 _ZN3App8PokeList4Proc7UpdateFuncEv
+func_0031249c _ZN3App8PokeList4Proc8DrawFuncEiii
+func_002ec3ec _ZN3App8PokeList4Proc7VFunc6Ev
+func_002ec3f4 _ZN3App8PokeList4Proc7EndFuncEv
+func_004cebb0 _ZN3App8PokeList4Proc7vfunc_8Ev
+func_004cece0 _ZThn4_N3App8PokeList4ProcD1Ev
+func_004ceca4 _ZThn4_N3App8PokeList4ProcD0Ev
+func_002ec4b0 _ZThn4_N3App8PokeList4Proc8InitFuncEv
+func_004ceb94 _ZThn4_N3App8PokeList4Proc7vfunc_4Ev
+func_004cec74 _ZThn4_N3App8PokeList4Proc8DrawFuncEii
+# --- two destructors pinned after adding the csv rows 002ec77c (0xb8) and
+# 002efb20 (8) that swallowed un-split neighbours.
+func_002ec748 _ZN3App8PokeList4ProcD1Ev
+func_002efad0 _ZN3app4tool10IconObjectD1Ev

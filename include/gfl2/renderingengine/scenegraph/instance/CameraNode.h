@@ -25,9 +25,9 @@ namespace gfl2
                 {
                 public:
                     virtual ~CameraNode();                    // +0x0 complete, +0x4 deleting
-                    virtual void* vfunc_3();                  // +0xc  returns 0x006a37f4
+                    virtual void* GetInheritance();                  // +0xc  returns 0x006a37f4
                     virtual void AddChild(DagNode* pChild);   // +0x10
-                    virtual void vfunc_5(bool bFlag);         // +0x14 flag update
+                    virtual void SetWorldTransformDirty(bool bFlag);         // +0x14 flag update
                 };
             }
         }

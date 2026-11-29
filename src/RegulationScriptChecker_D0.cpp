@@ -13,7 +13,7 @@
 // Lane: asm. The body opens by storing the fixed vptr literal 0x0063d8e8
 // (`ldr r2, =0x0063d8e8` / `str r2, [r0]`), which the compiler owns and no C++
 // statement reproduces, and it ends in the deleting-destructor epilogue
-// `pop {r4, r5, r6, lr}` / `sub r0, r0, #0x20` / `b func_00301810` that only a
+// `pop {r4, r5, r6, lr}` / `sub r0, r0, #0x20` / `b _ZdlPv` that only a
 // destructor definition emits.
 //
 // C++ equivalent:
@@ -33,7 +33,7 @@ __asm void _ZN23RegulationScriptCheckerD0Ev()
 {
     IMPORT _ZdaPv
     IMPORT func_00327534 // ~PokeParty
-    IMPORT func_00301810 // operator delete
+    IMPORT _ZdlPv // operator delete
     push {r4, r5, r6, lr}
     mov r4, r0
     ldr r2, =0x0063d8e8
@@ -60,6 +60,6 @@ singleton
     bl func_00327534
     pop {r4, r5, r6, lr}
     sub r0, r0, #0x20
-    b func_00301810
+    b _ZdlPv
 }
 }

@@ -1,0 +1,2 @@
+# early_02 ports -- <stub> <image-symbol>, one per verified function.
+func_001f99a4 _ZN2nn3nex21_DOC_PromotionRefereeD1Ev

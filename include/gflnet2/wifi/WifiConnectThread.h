@@ -21,7 +21,7 @@ namespace wifi
     {
     public:
         virtual ~WifiConnectThread();                        // 0x0041e88c complete, 0x0041e840 deleting
-        virtual void vfunc_2();                              // 0x0041e780
+        virtual void Run();                              // 0x0041e780
 
     private:
         bool m_bReconnect;   // 0x04

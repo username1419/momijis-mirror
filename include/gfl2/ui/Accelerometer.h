@@ -16,7 +16,7 @@ class Accelerometer: public Device
 public:
     // Retail vtable order: Update is slot 0 (inherited, not overridden here).
     virtual ~Accelerometer();                    // +0x04 0x0034db1c D1 / +0x08 0x0034db0c D0
-    virtual void vfunc_4(void);                  // +0x10 0x004b4824
+    virtual void UpdateState(void);                  // +0x10 0x004b4824
 
 private:
     u8 m_unk48[0x4];                             // 0x48

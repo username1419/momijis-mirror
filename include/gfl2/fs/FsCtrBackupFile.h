@@ -20,11 +20,11 @@ namespace fs
         virtual void Write(void);    // +0x14 0x00346ca8 _ZN4gfl22fs15FsCtrBackupFile5WriteEv
         virtual void Seek(void);     // +0x18 0x00346bf8 _ZN4gfl22fs15FsCtrBackupFile4SeekEv
         virtual void GetSize(void);  // +0x1c 0x004b2cfc _ZN4gfl22fs15FsCtrBackupFile7GetSizeEv
-        virtual void vfunc_8(void);  // +0x20 0x004b2c6c _ZN4gfl22fs15FsCtrBackupFile11GetPositionEv
-        virtual bool vfunc_9(void);  // +0x24 0x004b2c90 _ZN4gfl22fs15FsCtrBackupFile7vfunc_9Ev, IsOpen
-        virtual void vfunc_10(void); // +0x28 0x004b2ca0 _ZN4gfl22fs15FsCtrBackupFile10IsReadModeEv
-        virtual void vfunc_11(void); // +0x2c 0x004b2d50 _ZN4gfl22fs15FsCtrBackupFile11IsWriteModeEv
-        virtual void vfunc_12(void); // +0x30 0x003468d8 _ZN4gfl22fs15FsCtrBackupFile8vfunc_12Ev
+        virtual void GetPosition(void);  // +0x20 0x004b2c6c _ZN4gfl22fs15FsCtrBackupFile11GetPositionEv
+        virtual bool IsOpen(void);  // +0x24 0x004b2c90 _ZN4gfl22fs15FsCtrBackupFile7IsOpenEv, IsOpen
+        virtual void IsReadMode(void); // +0x28 0x004b2ca0 _ZN4gfl22fs15FsCtrBackupFile10IsReadModeEv
+        virtual void IsWriteMode(void); // +0x2c 0x004b2d50 _ZN4gfl22fs15FsCtrBackupFile11IsWriteModeEv
+        virtual void SetPriority(void); // +0x30 0x003468d8 _ZN4gfl22fs15FsCtrBackupFile8SetPriorityEv
 
         // The error byte written by the open/copy/close slots and read by every
         // caller that reports a file failure; 0 means the last operation succeeded.

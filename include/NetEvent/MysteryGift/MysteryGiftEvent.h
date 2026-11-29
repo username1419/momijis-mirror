@@ -15,7 +15,8 @@ namespace NetEvent
         class MysteryGiftEvent
         {
         public:
-            bool vfunc_2(); // vtable +0x08, always true
+            bool IsReady();  // vtable +0x08, always true
+            void Start();    // vtable +0x0c
         };
     }
 }

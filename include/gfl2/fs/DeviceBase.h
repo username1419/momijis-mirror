@@ -16,7 +16,7 @@ public:
     DeviceBase();                                // +0x00 0x00342348 (vptr + flag init)
 
     virtual ~DeviceBase();                       // +0x00 0x00342364 _ZN4gfl22fs10DeviceBaseD1Ev
-    virtual u32 vfunc_2(void);                   // +0x08 0x004b2860 _ZN4gfl22fs10DeviceBase7vfunc_2Ev
+    virtual u32 GetDeviceType(void);                   // +0x08 0x004b2860 _ZN4gfl22fs10DeviceBase7GetDeviceTypeEv
     virtual void Close();                        // +0x0c 0x00342324 _ZN4gfl22fs10DeviceBase5CloseEv
     virtual void BuildPath();                    // +0x10 0x004b2868 _ZN4gfl22fs10DeviceBase9BuildPathEv
 

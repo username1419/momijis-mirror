@@ -18,18 +18,18 @@ namespace BattleVideoPlayer
 class VideoDataManager
 {
 public:
-    virtual void vfunc_0(void);                  // +0x00 0x00472ebc _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_0Ev
-    virtual void vfunc_1(void);                  // +0x04 0x00471700 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_1Ev
-    virtual void vfunc_2(void);                  // +0x08 0x004717d4 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_2Ev
-    virtual void vfunc_3(void);                  // +0x0c 0x00472770 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_3Ev
-    virtual void vfunc_4(void);                  // +0x10 0x00471868 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_4Ev
-    virtual void vfunc_5(void);                  // +0x14 0x00471830 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_5Ev
-    virtual void vfunc_6(void);                  // +0x18 0x0047218c _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_6Ev
-    virtual void vfunc_7(void);                  // +0x1c 0x00472684 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_7Ev
-    virtual void vfunc_8(void);                  // +0x20 0x0047284c _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_8Ev
-    virtual void vfunc_9(void);                  // +0x24 0x00472884 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_9Ev
-    virtual void vfunc_10(void);                 // +0x28 0x004734f0 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager8vfunc_10Ev
-    virtual void vfunc_11(void);                 // +0x2c 0x004734e0 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager8vfunc_11Ev
+    virtual void OnRequestError(void);                  // +0x00 0x00472ebc _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnRequestErrorEv
+    virtual void OnSyncResult(void);                  // +0x04 0x00471700 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnSyncResultEv
+    virtual void OnDeleteResult(void);                  // +0x08 0x004717d4 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnDeleteResultEv
+    virtual void OnDeleteResultNoData(void);                  // +0x0c 0x00472770 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnDeleteResultNoDataEv
+    virtual void OnUploadResult(void);                  // +0x10 0x00471868 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnUploadResultEv
+    virtual void OnUploadFailed(void);                  // +0x14 0x00471830 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnUploadFailedEv
+    virtual void OnDownloadResult(void);                  // +0x18 0x0047218c _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnDownloadResultEv
+    virtual void OnDownloadResultNoData(void);                  // +0x1c 0x00472684 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnDownloadResultNoDataEv
+    virtual void OnIncPlayCountResult(void);                  // +0x20 0x0047284c _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnIncPlayCountResultEv
+    virtual void OnSendPlayCompleteResult(void);                  // +0x24 0x00472884 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7OnSendPlayCompleteResultEv
+    virtual void vfunc_10(void);                 // +0x28 0x004734f0 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager8~VideoDataManagerEv
+    virtual void vfunc_11(void);                 // +0x2c 0x004734e0 _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager8~VideoDataManagerEv
     void InitOnline(void);                       // 0x00470fec
     void LoadOnline(void);                       // 0x00471088
     void WaitUpload(void);                       // 0x00471098

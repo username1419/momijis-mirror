@@ -37,7 +37,7 @@ __asm void _ZN3app4tool17ScrollPaneManagerD0Ev()
 {
     IMPORT _ZN3app2ui6UIViewD1Ev
     IMPORT _ZN2nw2ut8internal12LinkListImpl10eraseRangeEPNS0_12LinkListNodeES4_
-    IMPORT func_00301810 // _ZdlPv (operator delete)
+    IMPORT _ZdlPv // _ZdlPv (operator delete)
     IMPORT func_00301ab4 // __aeabi_vec_delete
     IMPORT _ZN4gfl24heap22GflHeapFreeMemoryBlockEPv
     push {r4, lr}
@@ -58,6 +58,6 @@ __asm void _ZN3app4tool17ScrollPaneManagerD0Ev()
     mov r0, r4
     bl _ZN3app2ui6UIViewD1Ev
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

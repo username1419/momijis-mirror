@@ -30,11 +30,11 @@ namespace fs
         virtual void Write(void);                           // +0x14
         virtual void Seek(void);                            // +0x18
         virtual u64 GetSize(void);                          // +0x1c, compared against the entry's u64 size
-        virtual void vfunc_8(void);                         // +0x20
+        virtual void GetPosition(void);                         // +0x20
         virtual bool IsOpen(void);                          // +0x24, 0x004b2c90
-        virtual void vfunc_10(void);
-        virtual void vfunc_11(void);
-        virtual void vfunc_12(void);
+        virtual void IsReadMode(void);
+        virtual void IsWriteMode(void);
+        virtual void SetPriority(void);
 
         u8 GetErrorState(void) const { return m_errorState25; }
 

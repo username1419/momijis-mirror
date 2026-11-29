@@ -1,7 +1,7 @@
 // App::Event::LunaSolDiveEvent deleting destructor: tail-calls operator delete (no member needs tearing down).
 //
 // C++ equivalent (Ghidra decompilation of the retail body):
-//   void App::Event::LunaSolDiveEvent::vfunc_1(CommonMessageWindowManipulator *param_1)
+//   void App::Event::LunaSolDiveEvent::D0(CommonMessageWindowManipulator *param_1)
 //   {
 //     operator_delete(param_1);
 //     return;

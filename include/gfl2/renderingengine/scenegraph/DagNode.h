@@ -21,7 +21,7 @@ namespace gfl2
             {
             public:
                 virtual ~DagNode();                       // +0x0 complete, +0x4 deleting
-                virtual void* vfunc_3();                  // +0xc  returns 0x006a37e8
+                virtual void* GetInheritance();                  // +0xc  returns 0x006a37e8
                 virtual void AddChild(DagNode* pChild);   // +0x10
             };
         }

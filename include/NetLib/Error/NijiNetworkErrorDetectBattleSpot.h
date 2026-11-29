@@ -20,9 +20,9 @@
 //   0x04 ~BattleSpot() complete   0x003f1c80  bare nop, falls into the inherited
 //                                            NijiNetworkErrorDetectDefault body
 //   0x08 ~BattleSpot() deleting   0x003f1e50  base dtor + operator delete
-//   0x0c vfunc_3                  0x003f1d3c  "result 4, not an error" + session-left
-//   0x14 vfunc_5                  0x003f1ccc  "error code" + session-left
-//   0x30 vfunc_12                 0x003f1da8  same as vfunc_3
+//   0x0c ReportResult4                  0x003f1d3c  "result 4, not an error" + session-left
+//   0x14 ReportErrorType12                  0x003f1ccc  "error code" + session-left
+//   0x30 ReportResult4                 0x003f1da8  same as ReportResult4
 //   the remaining slots are inherited from NijiNetworkErrorDetectDefault.
 // Group 2 slot 0x00 0x004cf1c4 vfunc2_0 "result 4, not an error" + session-left
 // Group 3 slot 0x04 0x004d0e28 vfunc3_1 "error code" + session-left
@@ -46,8 +46,8 @@ namespace NetLib
             void* m_pErrorManager;                  // +0x24
 
             virtual ~NijiNetworkErrorDetectBattleSpot();  // +0x04 complete, +0x08 deleting
-            virtual void vfunc_3();                       // +0x0c
-            virtual void vfunc_5(u32 errorCode);          // +0x14
+            virtual void ReportResult4();                       // +0x0c
+            virtual void ReportErrorType12(u32 errorCode);          // +0x14
             virtual void vfunc_12();                      // +0x30
         };
     }

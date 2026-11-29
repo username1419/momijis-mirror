@@ -9,7 +9,7 @@
 // C++ equivalent:
 //   InfoWindowBookType::~InfoWindowBookType()
 //   {
-//       InfoWindowBase::vfunc_29();
+//       InfoWindowBase::WaitForRelease();
 //       // then ~InfoWindowBase()
 //   }
 //

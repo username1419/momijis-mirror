@@ -8,7 +8,7 @@
 // Move code "walk up to the player" (NPC branch).
 //   +0x00 ~FieldMoveCodeNpcMeet (complete)  0x003aeb50  empty
 //   +0x04 ~FieldMoveCodeNpcMeet (deleting)  0x003aeb4c  b operator delete
-//   +0x08 vfunc_2                           0x004bb5fc  base + sets work flags 0x04
+//   +0x08 SetupMoveCodeWork                           0x004bb5fc  base + sets work flags 0x04
 //   +0x0c .. +0x4c                          OnUnresolved (shared stub 0x00548bd4);
 //                                           vfunc_5/vfunc_7/vfunc_9 are
 //                                           FieldMoveCodeBase's
@@ -20,7 +20,7 @@ namespace Field
         {
         public:
             virtual ~FieldMoveCodeNpcMeet();    // +0x0 complete, +0x4 deleting
-            virtual void vfunc_2(void* pWork);  // +0x8
+            virtual void SetupMoveCodeWork(void* pWork);  // +0x8
         };
     }
 }

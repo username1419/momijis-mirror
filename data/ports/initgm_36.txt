@@ -1,0 +1,7 @@
+func_004d5428 _ZN4nngx16InitGpuRegistersEPj libs/3ds_sdk/src/nngx/InitGpuRegisters.cpp semantic
+func_0053b9b4 _ZN4nngx19InitSubStateModulesEPv libs/3ds_sdk/src/nngx/InitSubStateModules.cpp
+func_0027aa28 GetGSPGPUHandle libs/3ds_sdk/src/nngx/GetGSPGPUHandle.cpp
+func_0027aa08 _ZN2nn2os36GetPerformAdditionalHWInitializationEv libs/3ds_sdk/src/nn/os/GetPerformAdditionalHWInitialization.cpp
+func_00172530 _ZN4gfl24heap12MemoryRegion8AllocateEPNS0_11MemoryBlockEjj src/gfl2/heap/MemoryRegion_Allocate.cpp semantic
+func_001721ac _ZN2nn3svc14MapMemoryBlockEPN4gfl24heap11MemoryBlockEjjj libs/3ds_sdk/src/nn/svc/MapMemoryBlock.cpp semantic
+func_002798ac SetCmdBuffer libs/3ds_sdk/src/nngx/SetCmdBuffer.cpp semantic

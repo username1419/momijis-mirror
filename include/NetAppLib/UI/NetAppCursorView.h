@@ -20,22 +20,22 @@ class NetAppCursorView
 public:
     virtual void CallbackFuncOnButtonSelected(u32); // +0x00 0x002ede0c _ZN3app2ui11UIResponder28CallbackFuncOnButtonSelectedEj
     virtual void CallbackFuncOnButtonLongPressed(u32); // +0x04 0x002ede44 _ZN3app2ui11UIResponder31CallbackFuncOnButtonLongPressedEj
-    virtual void vfunc_2();                      // +0x08 0x002f2f28 _ZN3app2ui11UIResponder7vfunc_2Ev
+    virtual void CallbackFuncOnButtonReleased();                      // +0x08 0x002f2f28 _ZN3app2ui11UIResponder7CallbackFuncOnButtonReleasedEv
     virtual void CallbackFuncOnButtonSelectedBeforeAnime(u32); // +0x0c 0x002edea8 _ZN3app2ui11UIResponder39CallbackFuncOnButtonSelectedBeforeAnimeEj
     virtual void CallBackFuncOnButtonTouchTrigger(u32); // +0x10 0x002ede7c _ZN3app2ui11UIResponder32CallBackFuncOnButtonTouchTriggerEj
     virtual ~NetAppCursorView();                 // +0x14 0x0047411c _ZN9NetAppLib2UI16NetAppCursorViewD1Ev
     virtual void OnSetInputEnabled(u8);          // +0x1c 0x002eda88 _ZN3app2ui11UIResponder17OnSetInputEnabledEb
     virtual void IsButtonAnimation();            // +0x20 0x004a9154 _ZN3app2ui11UIResponder17IsButtonAnimationEv
-    virtual void vfunc_9();                      // +0x24 0x002ee270 _ZN3app2ui6UIView10OnAddChildEv
-    virtual void vfunc_10();                     // +0x28 0x002ee4f8 _ZN3app2ui6UIView8vfunc_10Ev
-    virtual void vfunc_11();                     // +0x2c 0x002ee474 _ZN3app2ui6UIView8vfunc_11Ev
-    virtual void vfunc_12();                     // +0x30 0x002ee5a0 _ZN3app2ui6UIView8vfunc_12Ev
+    virtual void OnAddChild();                      // +0x24 0x002ee270 _ZN3app2ui6UIView10OnAddChildEv
+    virtual void OnAddedToSuperView();                     // +0x28 0x002ee4f8 _ZN3app2ui6UIView8OnAddedToSuperViewEv
+    virtual void OnRemoveChild();                     // +0x2c 0x002ee474 _ZN3app2ui6UIView8OnRemoveChildEv
+    virtual void OnRemovedFromSuperView();                     // +0x30 0x002ee5a0 _ZN3app2ui6UIView8OnRemovedFromSuperViewEv
     virtual void Update(void);                   // +0x34 0x00473fe8 _ZN9NetAppLib2UI16NetAppCursorView6UpdateEv
     virtual void Draw(u8);                       // +0x38 0x00473fc8 _ZN9NetAppLib2UI16NetAppCursorView4DrawEv
     virtual void SetVisible(bool);              // +0x3c 0x002ee274 _ZN3app2ui6UIView10SetVisibleEb
     virtual void IsVisible();                   // +0x40 0x004a9260 _ZN3app2ui6UIView9IsVisibleEv
     virtual void IsDrawing(void);                // +0x44 0x004c7404 _ZN9NetAppLib2UI16NetAppCursorView9IsDrawingEv
-    virtual void vfunc_18();                     // +0x48 0x002ee59c _ZN3app2ui6UIView8vfunc_18Ev
+    virtual void CreateNumFont();                     // +0x48 0x002ee59c _ZN3app2ui6UIView8CreateNumFontEv
     virtual void Initalize2D();                 // +0x4c 0x002ee290 _ZN3app2ui6UIView11Initalize2DEPvS2_jS2_jS2_jii
     virtual void DoInputAction();               // +0x50 0x002ee3b4 _ZN3app2ui6UIView13DoInputActionEv
     virtual void Create2DOneLayout();           // +0x54 0x0047c380 _ZN9NetAppLib6System22NetApplicationViewBase17Create2DOneLayoutEP19ApplicationWorkBaseijfhPNS_7Message14MessageUtilityEj

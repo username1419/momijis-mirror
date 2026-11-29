@@ -9,10 +9,10 @@
 // pokemon of Let's Go style encounters).
 //   +0x00 ~EventSymbolEncount (complete) 0x003a6a24  tail call to GameEvent dtor
 //   +0x04 ~EventSymbolEncount (deleting) 0x003a6a14
-//   +0x08 vfunc_2                        0x003a695c  returns 1
-//   +0x0c vfunc_3                        0x003a6618  allocates the arc-file heap (+0x24)
-//   +0x10 vfunc_4                        0x003a6990  state machine, calls the wild battle
-//   +0x14 vfunc_5                        0x003a6964  releases the object at +0x30
+//   +0x08 IsReady                        0x003a695c  returns 1
+//   +0x0c Start                        0x003a6618  allocates the arc-file heap (+0x24)
+//   +0x10 Update                        0x003a6990  state machine, calls the wild battle
+//   +0x14 Finish                        0x003a6964  releases the object at +0x30
 //   +0x18 vfunc_6                        0x00407024  inherited from GameSys::GameEvent
 namespace Field
 {
@@ -22,10 +22,10 @@ namespace Field
         {
         public:
             virtual ~EventSymbolEncount();
-            virtual bool vfunc_2();
-            virtual void vfunc_3(/* GameManager* */ void* pManager);
-            virtual bool vfunc_4(void* pArg);
-            virtual void vfunc_5();
+            virtual bool IsReady();
+            virtual void Start(/* GameManager* */ void* pManager);
+            virtual bool Update(void* pArg);
+            virtual void Finish();
 
         private:
             u8  m_unk04[0x14];      // 0x04

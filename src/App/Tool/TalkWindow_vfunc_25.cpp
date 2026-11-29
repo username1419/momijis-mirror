@@ -9,7 +9,7 @@
 
 #include <App/Tool/TalkWindow.h>
 
-// C++ shape: void App::Tool::TalkWindow::vfunc_25() { }
+// C++ shape: void App::Tool::TalkWindow::IsButtonTrigger() { }
 __asm void App::Tool::TalkWindow::NoOp25()
 {
     bx lr

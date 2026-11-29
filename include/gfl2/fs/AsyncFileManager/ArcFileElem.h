@@ -18,7 +18,7 @@ class ArcFileElem
 {
 public:
     virtual ~ArcFileElem();                      // +0x00 0x00346f1c _ZN4gfl22fs16AsyncFileManager11ArcFileElemD1Ev
-    virtual u32 vfunc_2(void);                   // +0x08 0x005ad908 getType (pinned as vfunc_2)
+    virtual u32 getType(void);                   // +0x08 0x005ad908 getType (pinned as getType)
 
 private:
     // vptr at +0x0

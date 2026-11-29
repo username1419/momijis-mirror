@@ -7,11 +7,11 @@
 // base Field::MoveModel::FieldMoveCodeBase). Move code of the player character.
 //   +0x00 ~FieldMoveCodePlayer                    0x003ae48c  bare return
 //   +0x04 deleting variant                        0x003ae484  b operator delete
-//   +0x08 vfunc_2 (reset the player move work)    0x004bb50c
+//   +0x08 ResetMoveCodeWork (reset the player move work)    0x004bb50c
 //   +0x0c..+0x20 unresolved-slot stub (shared)    0x00548bd4
 //   +0x1c vfunc_7 inherited from FieldMoveCodeBase 0x004bb4ec
-//   +0x24 vfunc_9 (bare return)                   0x004bb508
-//   +0x28 vfunc_10 (return 1)                     0x004bb5c8
+//   +0x24 OnUnresolved (bare return)                   0x004bb508
+//   +0x28 GetMoveCodeId (return 1)                     0x004bb5c8
 //   +0x2c, +0x30 unresolved-slot stub (shared)    0x00548bd4
 namespace Field
 {
@@ -21,9 +21,9 @@ namespace Field
         {
         public:
             virtual ~FieldMoveCodePlayer();    // +0x0 complete, +0x4 deleting
-            virtual void vfunc_2(void* pWork); // +0x08 reset the player move work
-            virtual void vfunc_9();            // +0x24
-            virtual s32 vfunc_10();            // +0x28 move code id (1)
+            virtual void ResetMoveCodeWork(void* pWork); // +0x08 reset the player move work
+            virtual void OnUnresolved();            // +0x24
+            virtual s32 GetMoveCodeId();            // +0x28 move code id (1)
         };
     }
 }

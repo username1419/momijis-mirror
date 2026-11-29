@@ -18,7 +18,7 @@ class OutLinePostRenderPath
 public:
     virtual ~OutLinePostRenderPath();            // +0x00 0x0042e988 _ZN7poke_3d8renderer21OutLinePostRenderPathD1Ev
     virtual void vfunc_2();                      // +0x08 0x0033e714 _ZN4gfl215renderingengine8renderer17RenderingPipeLine11PresentPath7vfunc_2Ev
-    virtual void vfunc_3();                      // +0x0c 0x0042e2bc _ZN7poke_3d8renderer21OutLinePostRenderPath7ExecuteEPv
+    virtual void Execute();                      // +0x0c 0x0042e2bc _ZN7poke_3d8renderer21OutLinePostRenderPath7ExecuteEPv
     virtual void vfunc_4();                      // +0x10 0x0033e708 _ZN4gfl215renderingengine8renderer17RenderingPipeLine11PresentPath7vfunc_4Ev
     void SetEdgeMapTexture(u8, Texture * param_2); // 0x0042e2b0
     void SetEnable(u8, u8);                      // 0x0042e8dc

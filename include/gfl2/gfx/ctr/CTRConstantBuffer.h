@@ -11,7 +11,7 @@
 //
 //   +0x00 ~CTRConstantBuffer (complete)  0x0035135c
 //   +0x04 ~CTRConstantBuffer (deleting)  0x00351314
-//   +0x08 vfunc_2 (Lock)                 0x0035119c  returns NULL
+//   +0x08 Lock (Lock)                 0x0035119c  returns NULL
 //   +0x0c vfunc_3 (Unlock)               0x003511a4  empty
 //   +0x10 vfunc_4 (Write)                0x003511a8  copies the caller's block
 namespace gfl2
@@ -26,9 +26,9 @@ class CTRConstantBuffer
 {
 public:
     virtual ~CTRConstantBuffer();                         // +0x00 complete, +0x04 deleting
-    virtual void* vfunc_2();                              // +0x08 Lock, never owns storage
-    virtual void vfunc_3();                               // +0x0c 0x003511a4
-    virtual void vfunc_4(const void* pSrc, u32 size);     // +0x10 0x003511a8
+    virtual void* Lock();                              // +0x08 Lock, never owns storage
+    virtual void Unlock();                               // +0x0c 0x003511a4
+    virtual void CTRConstantBuffer::LockWrite(const void* pSrc, u32 size);     // +0x10 0x003511a8
 
 private:
     // vptr at +0x0

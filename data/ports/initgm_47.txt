@@ -1,0 +1,27 @@
+# batch_47 of the GameSys::InitializeGlobalModules call tree
+# <stub> <image-symbol> <translation-unit> [semantic]
+#
+# NOTE: two of these rows need a stub-table split before integration, because
+# their retail span currently contains un-split neighbouring functions:
+#   * func_0017747c: real function is 296 bytes (0x0017747c..0x001775a4);
+#     the row says 704. Add  001775a4,FUN_001775a4,0,240  and
+#                            00177694,FUN_00177694,0,168  (296+240+168 = 704).
+#   * func_0017a12c: real function is 52 bytes (0x0017a12c..0x0017a160);
+#     the row says 108. Add  0017a160,FUN_0017a160,0,56   (52+56 = 108).
+# Both sections are byte-identical to retail over their real spans.
+func_0017747c _ZN2nn2os6detail20RegisterInputDevicesEPvPc src/hid/RegisterInputDevices.cpp
+func_0017773c _ZN2nn2os20RegisterInputDevicesEv src/hid/RegisterInputDevices_Entry.cpp
+func_0034e7f4 _ZN4gfl22ui13DeviceManagerC1Ev src/gfl2/ui/DeviceManager_ctor.cpp
+func_00179c08 GetHIDPadData src/hid/GetHIDData.cpp
+func_001791d8 _Z24InitializePadFilterParamPt src/gfl2/ui/_Z24InitializePadFilterParamPt.cpp
+func_0017a12c _Z19InitializePadSourcePij src/gfl2/ui/_Z19InitializePadSourcePij.cpp
+func_00177770 GetHIDTouchData src/hid/GetHIDData.cpp
+func_00177758 GetHIDData src/hid/GetHIDData.cpp
+func_0034f1bc _ZN4gfl22ui32DeviceImplementerForVectorDeviceC1Ev src/gfl2/ui/DeviceImplementerForVectorDevice_ctor.cpp
+func_0034da7c _ZN4gfl22ui12CTR_CrossKeyC1EPNS0_13CTR_PadSourceEPNS0_13CTR_PadSampleE src/gfl2/ui/CTR_CrossKey_ctor.cpp
+func_0034da6c _ZN4gfl22ui12CTR_CrossKey16DisableCirclePadEv src/gfl2/ui/CTR_CrossKey_DisableCirclePad.cpp
+func_0034da34 _ZN4gfl22ui11RepeatTimerC1Ejj src/gfl2/ui/RepeatTimer_ctor.cpp
+func_0034d948 _ZN4gfl22ui11LogRecorderC1EPNS0_17DeviceImplementerE src/gfl2/ui/LogRecorder_ctor.cpp
+func_0034fb88 _ZN4gfl22ui9LogPlayerC1EPNS0_11LogRecorderE src/gfl2/ui/LogPlayer_ctor.cpp
+func_0034f690 _ZN4gfl22ui6DeviceC1EPNS_4heap11CtrHeapBaseEPNS0_17DeviceImplementerE src/gfl2/ui/Device_ctor.cpp
+func_0034dab8 _ZN4gfl22ui12VectorDeviceC1EPNS_4heap11CtrHeapBaseEPNS0_17DeviceImplementerE src/gfl2/ui/VectorDevice_ctor.cpp

@@ -16,7 +16,7 @@ class ExtSaveThread
 {
 public:
     virtual ~ExtSaveThread();                    // +0x00 0x0034648c _ZN4gfl22fs13ExtSaveThreadD1Ev
-    virtual void vfunc_2(void);                  // +0x08 0x003463d4 _ZN4gfl22fs13ExtSaveThread7vfunc_2Ev
+    virtual void Run(void);                  // +0x08 0x003463d4 _ZN4gfl22fs13ExtSaveThread7RunEv
 
 private:
     // vptr at +0x0

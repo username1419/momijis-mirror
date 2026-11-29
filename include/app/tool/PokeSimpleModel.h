@@ -47,9 +47,9 @@ namespace app
             PokeTool::PokeModel* m_pModel; // 0x48, NULL while not created
 
             virtual ~PokeSimpleModel();                  // +0x00
-            virtual void vfunc_2();                      // +0x08
-            virtual bool vfunc_3();                      // +0x0c
-            virtual void vfunc_4(s32 value);             // +0x10
+            virtual void Finish();                      // +0x08
+            virtual bool IsFinished();                      // +0x0c
+            virtual void SetOnDisplay(s32 value);             // +0x10
             virtual void Update();                       // +0x14
         };
     }

@@ -1,0 +1,28 @@
+# batch_12: nn::snd::CTR master-manager / Dspsnd bring-up, nw::snd player pools,
+# driver command buffer. See /tmp/opencode/initgm/reports/batch_12.md.
+#
+# <stub> <image-symbol> <TU path> [semantic]
+#
+# NOTE: func_0025bd50 and func_0025bd90 are byte-exact only against their real
+# spans (32 and 8 bytes). The stub table currently gives them 64 and 44 bytes
+# because two retail functions (0x0025bd70, 0x0025bd98; merged Ghidra bodies
+# FUN_0025cae0 / FUN_0025d4e8) have no row of their own. Add those rows BEFORE
+# integrating these two lines:
+#   0025bd70,FUN_0025bd70,0,32
+#   0025bd98,FUN_0025bd98,0,36
+func_0025ae18 _ZN2nn3snd3CTR10InitializeEv libs/3ds_sdk/src/nn/snd/CTR_Initialize.cpp semantic
+func_002be5b4 _ZN2nw3snd8internal18GetPlayerParamPoolEv libs/3ds_sdk/src/nw/snd/internal/PlayerParamPool_Get.cpp
+func_002be704 _ZN2nw3snd8internal22GetPlayerParamPoolSizeEji libs/3ds_sdk/src/nw/snd/internal/PlayerPool.cpp
+func_002bc864 _ZN2nw3snd8internal17GetPlayerHeapPoolEv libs/3ds_sdk/src/nw/snd/internal/PlayerHeapPool_Get.cpp
+func_002bc8f8 _ZN2nw3snd8internal21GetPlayerHeapPoolSizeEji libs/3ds_sdk/src/nw/snd/internal/PlayerPool.cpp
+func_002ad4e8 _ZN2nw3snd11SoundSystem18GetRequiredMemSizeEPv libs/3ds_sdk/src/nw/snd/SoundSystem_GetRequiredMemSize.cpp semantic
+func_0025bd1c _ZN2nn3snd3CTR6detail24GetChannelAssignmentPairEPviPjS4_ libs/3ds_sdk/src/nn/snd/CTR_MasterVolume.cpp
+func_0025c668 _ZN2nn3snd3CTR20GetChannelAssignmentEiPjS2_ libs/3ds_sdk/src/nn/snd/CTR_MasterVolumeWrappers.cpp
+func_0025bdcc func_0025bdcc libs/3ds_sdk/src/nn/snd/CTR_MasterVolume.cpp
+func_0025d52c _ZN2nn3snd3CTR6detail16SetChannelActiveEiii libs/3ds_sdk/src/nn/snd/CTR_MasterVolumeWrappers.cpp
+func_0025bd50 func_0025bd50 libs/3ds_sdk/src/nn/snd/CTR_MasterVolume.cpp
+func_0025cad4 _ZN2nn3snd3CTR15SetMasterVolumeEf libs/3ds_sdk/src/nn/snd/CTR_MasterVolumeWrappers.cpp
+func_0025bd90 func_0025bd90 libs/3ds_sdk/src/nn/snd/CTR_MasterVolume.cpp
+func_0025d43c _ZN2nn3snd3CTR18GetSoundOutputModeEv libs/3ds_sdk/src/nn/snd/CTR_MasterVolumeWrappers.cpp
+func_002bca68 _ZN2nw3snd8internal21InitializeSoundOutputEPv libs/3ds_sdk/src/nw/snd/internal/InitializeSoundOutput.cpp semantic
+func_002b8e40 _ZN2nw3snd8internal6driver17InitCommandBufferEPv libs/3ds_sdk/src/nw/snd/internal/driver/InitCommandBuffer.cpp semantic

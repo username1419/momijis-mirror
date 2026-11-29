@@ -25,7 +25,7 @@ extern "C"
 {
 __asm void _ZN5imgdb26PhotoHeaderImageInfoReaderD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push     {r4, lr}
     mov      r4, r0
     ldr      r0, [pc, #68]
@@ -47,7 +47,7 @@ l_003c6d48
     str      r0, [r4, #24]
     mov      r0, r4
     pop      {r4, lr}
-    b        func_00301810
+    b        _ZdlPv
     DCD 0x0064abd4
 }
 }

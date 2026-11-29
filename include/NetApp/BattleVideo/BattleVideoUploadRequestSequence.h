@@ -34,12 +34,12 @@ namespace NetApp
             virtual int vfunc_3();                           // +0xc
             virtual void vfunc_4(int nValue);                 // +0x10
             virtual void vfunc_5(void* pA, void* pB);         // +0x14
-            virtual void vfunc_6(void* pList, void* pC, void* pD);  // +0x18
+            virtual void OnUploadResult(void* pList, void*, void*); // +0x18
             virtual void vfunc_7(void* pA, int nErrorCode);   // +0x1c
             virtual void vfunc_8();                          // +0x20
             virtual void vfunc_9(int nErrorCode);            // +0x24
             virtual void vfunc_10(void* pA, int nErrorCode);  // +0x28
-            virtual void vfunc_11();                         // +0x2c
+            virtual void SetStateAborted();                  // +0x2c
             // second vtable (sub-object at +0x18)
             virtual void vfunc2_0(void* pA, void* pB);        // +0x0  (0x004cd058)
             virtual void vfunc2_11(void* pList, void* pC, void* pD);  // +0x2c (0x004cd16c)
@@ -49,6 +49,7 @@ namespace NetApp
             virtual void vfunc3_1(int nErrorCode);           // +0x4  (0x004cd908)
             virtual void vfunc3_2(void* pA, int nErrorCode);  // +0x8  (0x004cd8c0)
             virtual void vfunc3_3();                         // +0xc  (0x004cd984)
+            virtual void SetResultError_Validation(int);
 
             u8 m_unk04[0x10];       // 0x04
             u32 dwState;            // 0x14

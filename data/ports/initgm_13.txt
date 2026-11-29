@@ -1,0 +1,27 @@
+# batch_13 - nw::snd::internal::driver command queue/buffer + SoundThread +
+# player-param pools + armlib Thrift vec-ctor. See
+# /tmp/opencode/initgm/reports/batch_13.md.
+#
+# REQUIRED BEFORE INTEGRATION: two retail stub-table rows are missing, so two
+# spans below are wrong. Add them to build_tools/code_bin_functions.csv and
+# re-run gen_stubs.py:
+#   002bb10c,FUN_002bb10c,0,124     # inside func_002bb0b4's span (span -> 0x58)
+#   002bb8c0,FUN_002bb8c0,0,12      # inside func_002bb820's span (span -> 0xa0)
+# FUN_002bb10c already exists in Ghidra (0x2bb10c..0x2bb187); 0x2bb8c0 is 12
+# bytes of unanalysed code (bx lr / vstr s0,[r0,#0x104] / bx lr).
+func_002b8990 _ZN2nw3snd8internal6driver24GetCommandBufferInstanceEv libs/3ds_sdk/src/nw/snd/internal/driver/GetCommandBufferInstance.cpp
+func_0056194c _ZN2nw3snd8internal6driver12CommandQueue10InitializeEPjj libs/3ds_sdk/src/nw/snd/internal/driver/CommandQueue_Initialize.cpp
+func_002b86c8 _ZN2nw3snd8internal6driver18SetupCommandBufferEPNS2_13CommandBufferEPjj libs/3ds_sdk/src/nw/snd/internal/driver/SetupCommandBuffer.cpp
+func_002b8dc4 _ZN2nw3snd8internal6driver25GetCommandBufferInstance2Ev libs/3ds_sdk/src/nw/snd/internal/driver/GetCommandBufferInstance2.cpp
+func_002bb820 _ZN2nw3snd8internal6driver11SoundThread9GetOrInitEPS3_ libs/3ds_sdk/src/nw/snd/internal/driver/SoundThread_GetOrInit.cpp semantic
+func_002bb0b4 _ZN2nw3snd8internal6driver11SoundThread11GetInstanceEv libs/3ds_sdk/src/nw/snd/internal/driver/SoundThread_GetInstance.cpp
+func_002bb0ac _ZN2nw3snd8internal6driver11SoundThread25InitializeCriticalSectionEv libs/3ds_sdk/src/nw/snd/internal/driver/SoundThread_InitializeCriticalSection.cpp
+func_00100050 __aeabi_vec_ctor_nocookie_nodtor libs/3ds_sdk/src/std/aeabi_vec_ctor_nocookie_nodtor.cpp
+func_002b4c3c _ZN2nw3snd8internal6driver23GetCommandQueueInstanceEv libs/3ds_sdk/src/nw/snd/internal/driver/GetCommandQueueInstance.cpp
+func_00561928 _ZN2nw3snd8internal6driver22InitializeCommandQueueEPNS2_12CommandQueueE libs/3ds_sdk/src/nw/snd/internal/driver/InitializeCommandQueue.cpp
+func_002bb050 _ZN2nw3snd8internal15InitPlayerParamEPNS1_11PlayerParamE libs/3ds_sdk/src/nw/snd/internal/InitPlayerParam.cpp
+func_00289610 _ZN2nw2ut8internal12LinkListImpl6insertEPNS0_12LinkListNodeES4_ libs/3ds_sdk/src/nw/ut/internal/LinkListImpl_insert.cpp
+func_002be53c _ZN2nw3snd8internal19InitPlayerParamPoolEPvPNS1_11PlayerParamEj libs/3ds_sdk/src/nw/snd/internal/InitPlayerParamPool.cpp semantic
+func_002c471c _ZN2nw3snd8internal12InitFreeListEPjjjj libs/3ds_sdk/src/nw/snd/internal/InitFreeList.cpp
+func_002bc824 _ZN2nw3snd8internal18InitPlayerHeapPoolEPvS2_j libs/3ds_sdk/src/nw/snd/internal/InitPlayerHeapPool.cpp semantic
+func_002c2bec func_002c2bec libs/3ds_sdk/src/nw/snd/internal/func_002c2bec.cpp

@@ -25,7 +25,7 @@ extern "C"
 {
 __asm void _ZN3app4tool19LytTexReplaceSystemD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT _ZdaPv
     push {r4, r5, r6, lr}
     mov r5, r0
@@ -60,6 +60,6 @@ L_003035d4
 L_003035e8
     mov r0, r5
     pop {r4, r5, r6, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

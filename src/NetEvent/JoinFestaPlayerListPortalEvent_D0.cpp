@@ -6,7 +6,7 @@
 //
 // Ghidra decompilation of the retail body (the C++ shape this asm
 // reproduces):
-// void NetEvent::JoinFestaPlayerListPortalEvent::vfunc_0(int *param_1)
+// void NetEvent::JoinFestaPlayerListPortalEvent::VFunc0(int *param_1)
 //
 // {
 //   int iVar1;
@@ -15,7 +15,7 @@
 //   param_1[6] = DAT_0043a514 + 0x28;
 //   *param_1 = iVar1;
 //   __aeabi_vec_dtor(param_1 + 0x16,DAT_0043a518,0x248,3);
-//   NetEventBase::vfunc_0(param_1);
+//   NetEventBase::VFunc0(param_1);
 //   return;
 // }
 extern "C"

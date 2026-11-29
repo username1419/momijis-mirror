@@ -96,7 +96,7 @@ namespace Field
         {
         public:
             virtual void OnBoxEvent(int a2, unsigned a3, unsigned a4, unsigned a5);
-            virtual void vfunc_1();   // +0x04 shared no-op
+            virtual void SetTargetPokemonId();   // +0x04 shared no-op
 
         private:
             u8 m_unk4[4];           // 0x4

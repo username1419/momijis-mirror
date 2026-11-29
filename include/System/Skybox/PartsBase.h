@@ -8,8 +8,8 @@
 // SunMoon and CloudySky).
 //   +0x00 ~PartsBase complete      0x003ff554
 //   +0x04 ~PartsBase deleting      0x003ff4c4
-//   +0x08 vfunc_2                  0x003feecc  empty
-//   +0x0c vfunc_3                  0x003ff3d8  empty
+//   +0x08 Create                  0x003feecc  empty
+//   +0x0c Release                  0x003ff3d8  empty
 //   +0x10 vfunc_4                  0x003ff2f8  empty (its span also holds the
 //                                             unreferenced 8-byte accessor at
 //                                             0x003ff2fc: `ldrsb r0,[r0,#16]`)
@@ -23,8 +23,8 @@ namespace System
         {
         public:
             virtual ~PartsBase();                 // +0x00 complete, +0x04 deleting
-            virtual void vfunc_2();               // +0x08
-            virtual void vfunc_3();               // +0x0c
+            virtual void Create();               // +0x08
+            virtual void Release();               // +0x0c
             virtual void Update(void* pPosition); // +0x10
             virtual void SetValue(float value);   // +0x14
 

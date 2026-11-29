@@ -1,0 +1,14 @@
+# batch_38 - nngx command-list / GSP interrupt wait (InitializeGlobalModules tree)
+func_00548940 _ZN4nngx22CmdlistDisplayTransferEjjjjjjj libs/3ds_sdk/src/nngx/CmdlistDisplayTransfer.cpp
+func_00279d08 _ZN4nngx11TextureCopyEPvS0_jttttj libs/3ds_sdk/src/nngx/TextureCopy.cpp
+func_00548980 _ZN4nngx18CmdlistTextureCopyEjjjjjjjj libs/3ds_sdk/src/nngx/CmdlistTextureCopy.cpp
+func_0055f750 _ZN4nngx14ExecuteCmdlistEv libs/3ds_sdk/src/nngx/ExecuteCmdlist.cpp
+func_0027a9e8 _ZN4nngx20LeaveCriticalSectionEv libs/3ds_sdk/src/nngx/LeaveCriticalSection.cpp
+func_00547b9c _ZN4nngx10EndCmdlistEv libs/3ds_sdk/src/nngx/EndCmdlist.cpp
+func_00546bac nngxGetVramEndAddr libs/3ds_sdk/src/nngx/GetVramEndAddr.cpp
+func_0010ef8c func_0010ef8c libs/3ds_sdk/src/nn/svc/get_system_tick_pad.cpp
+func_005460e0 nngxDeleteCmdlists libs/3ds_sdk/src/nngx/DeleteCmdlists.cpp
+func_00108304 _ZN2nn2os10LightEvent4WaitEv libs/3ds_sdk/src/nn/os/LightEvent_Wait.cpp
+# needs a stub-table row for 0x0027a340 (the shared wait body this tail-branches to;
+# Ghidra folded it into FUN_0027a1e8, so it has no symbol of its own):
+func_00279898 _ZN4nngx16WaitGspInterruptEv libs/3ds_sdk/src/nngx/WaitGspInterrupt.cpp

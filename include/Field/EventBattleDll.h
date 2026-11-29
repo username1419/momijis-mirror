@@ -8,10 +8,10 @@
 // script.
 //   +0x00 ~EventBattleDll (complete)  0x00395bd8  tail call to GameEvent dtor 0x0040705c
 //   +0x04 ~EventBattleDll (deleting)  0x00395bc8
-//   +0x08 vfunc_2 (returns 1)         0x00395a1c
-//   +0x0c vfunc_3 (empty)             0x00395a28
-//   +0x10 vfunc_4 (state machine)     0x00395a2c
-//   +0x14 vfunc_5 (empty)             0x00395a24
+//   +0x08 IsReady (returns 1)         0x00395a1c
+//   +0x0c Start (empty)             0x00395a28
+//   +0x10 Update (state machine)     0x00395a2c
+//   +0x14 Finish (empty)             0x00395a24
 //   +0x18 vfunc_6 inherited from GameSys::GameEvent 0x00407024
 namespace Field
 {
@@ -19,10 +19,10 @@ namespace Field
     {
     public:
         virtual ~EventBattleDll();
-        virtual bool vfunc_2();
-        virtual void vfunc_3();
-        virtual bool vfunc_4(void* pArg);
-        virtual void vfunc_5();
+        virtual bool IsReady();
+        virtual void Start();
+        virtual bool Update(void* pArg);
+        virtual void Finish();
     };
 }
 

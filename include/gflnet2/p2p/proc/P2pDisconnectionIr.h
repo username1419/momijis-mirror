@@ -20,9 +20,9 @@ namespace gflnet2
             {
             public:
                 virtual ~P2pDisconnectionIr();  // 0x00417b3c complete, 0x00417b04 deleting
-                virtual bool vfunc_2();  // 0x00417afc
-                virtual bool vfunc_3();  // 0x00417aac
-                virtual bool vfunc_6();  // 0x00417af4
+                virtual bool Initialize();  // 0x00417afc
+                virtual bool Update();  // 0x00417aac
+                virtual bool Finalize();  // 0x00417af4
             };
         }
     }

@@ -48,7 +48,7 @@ namespace app
                 GeneralLowerView* pOwner; // 0x04, owning view
 
                 virtual ~DefaultResourceProvider();               // +0x00 / +0x04
-                virtual void* vfunc_2(u32 resId, u32 resType);    // +0x08
+                virtual void* GetResource(u32 resId, u32 resType);    // +0x08
             };
 
             // The two objects at +0x9c/+0xa0, each released through its own
@@ -68,10 +68,10 @@ namespace app
             u32 m_buttonAssign[6];         // 0x120..0x137
 
             virtual ~GeneralLowerView();
-            virtual void vfunc_13();                            // +0x34
+            virtual void Update();                              // +0x34
             virtual void vfunc_14(s32 display);                 // +0x38
-            virtual bool vfunc_17() const;                      // +0x44
-            virtual void vfunc_21(s32 kind);                    // +0x54
+            virtual bool IsDrawing() const;                     // +0x44
+            virtual void SetCursorIndex(s32 kind);                    // +0x54
             virtual s32 vfunc_22(s32 kind);                     // +0x58
             virtual s32 vfunc_23(void* pButton, void* pVector,
                                   void* pVector2);              // +0x5c

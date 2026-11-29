@@ -33,7 +33,7 @@ public:
     // defined in their own TUs; the third keeps its D0 spelling. The
     // constructor publishes the vptr through `_ZTV+8`, so neither vfunc needs a
     // definition here.
-    virtual void vfunc_0(); // +0x00 0x0036324c
+    virtual void Update(); // +0x00 0x0036324c
     virtual void vfunc_1(); // +0x04 0x00363380
 
 private:

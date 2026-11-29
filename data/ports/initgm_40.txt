@@ -1,0 +1,18 @@
+# batch_40 - nngx shader/matrix command-block builders + gfl2::gfx CTRGL/GLMemory
+# <stub> <symbol> <TU> [semantic]
+func_0016f314 func_0016f314 libs/3ds_sdk/src/nngx/ShaderCommandBlocks.cpp semantic
+func_0016ef24 func_0016ef24 libs/3ds_sdk/src/nngx/ShaderCommandBlocks.cpp
+func_0016f8bc func_0016f8bc libs/3ds_sdk/src/nngx/ShaderCommandBlocks.cpp
+func_0016ecfc func_0016ecfc libs/3ds_sdk/src/nngx/ShaderCommandBlocks.cpp semantic
+func_0016f108 _ZN4nngx23BuildMatrixCommandBlockEPj libs/3ds_sdk/src/nngx/ShaderCommandBlocks.cpp semantic
+func_003530ec _ZN4gfl23gfx3ctr5CTRGL11SetupMatrixEPPj src/gfl2/gfx/ctr/CTRGL_SetupMatrix.cpp semantic
+func_00357864 _ZN4gfl23gfx8GLMemory12GetAllocatorEv src/gfl2/gfx/GLMemory_GetAllocator.cpp semantic
+func_00354804 _ZN4gfl23gfx7SurfaceC1EPKNS0_11SurfaceDescE src/gfl2/gfx/Surface_Surface.cpp semantic
+func_0034fdf0 _ZN4gfl23gfx3ctr5CTRGL18CreateRenderTargetEPNS0_7SurfaceEPKNS0_11SurfaceDescEj src/gfl2/gfx/ctr/CTRGL_CreateRenderTarget.cpp semantic
+func_00278c00 _ZN4gfl26system16InitializeConfigEPNS0_6ConfigE src/gfl2/system/InitializeConfig.cpp semantic
+func_00547adc nngxSetDisplayMode libs/3ds_sdk/src/nngx/SetDisplayMode.cpp semantic
+func_003542d8 _ZN4gfl23gfx3ctr5CTRGL10InitializeEPNS1_11CTRGLConfigE src/gfl2/gfx/ctr/CTRGL_Initialize.cpp semantic
+func_0035781c _ZN4gfl23gfx14GetFormatWidthEj src/gfl2/gfx/Format.cpp
+func_00357840 _ZN4gfl23gfx15GetFormatHeightEj src/gfl2/gfx/Format.cpp
+func_003577b4 _ZN4gfl23gfx18IsFormatCompressedEj src/gfl2/gfx/Format.cpp
+func_00352568 _ZN4gfl23gfx8GLMemory12CreateMemoryEPNS0_3ctr5CTRGLEh src/gfl2/gfx/GLMemory_CreateMemory.cpp semantic

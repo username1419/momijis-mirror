@@ -33,7 +33,7 @@ __asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequenceD0Ev()
 {
     IMPORT func_003da410
     IMPORT func_0019220c
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     ldr r1, =0x0064b0e0
     push {r4, lr}
     mov r4, r0
@@ -72,6 +72,6 @@ __asm void _ZN6NetApp11BattleVideo30BattleVideoSyncRequestSequenceD0Ev()
     bl func_0019220c
     sub r0, r4, #52
     pop {r4, lr}
-    b func_00301810
+    b _ZdlPv
 }
 }

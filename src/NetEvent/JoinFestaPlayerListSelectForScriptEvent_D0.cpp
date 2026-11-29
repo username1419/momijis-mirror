@@ -19,7 +19,7 @@
 //   iVar1 = NetAppLib::JoinFestaUI::JoinFestaPlayerData::~JoinFestaPlayerData
 //                     ((JoinFestaPlayerData *)(param_1 + 0x176));
 //   __aeabi_vec_dtor(iVar1 + -0x5a8,DAT_0043aab0,0x2d0,2);
-//   NetEventBase::vfunc_0((void *)(iVar1 + -0x5d8));
+//   NetEventBase::VFunc0((void *)(iVar1 + -0x5d8));
 //   return;
 // }
 extern "C"

@@ -38,10 +38,10 @@ public:
     // the slot returns the connection pointer (a covariant-return forwarder).
     virtual NexHttpConnection* vfunc_0(void); // +0x00 0x003ec2c0
     virtual void vfunc_1(void);               // +0x04 0x003ec2a8
-    virtual void vfunc_2(void);               // +0x08 0x003ebd9c
-    virtual void vfunc_3(void);               // +0x0c 0x001cf198
-    virtual void vfunc_4(void);               // +0x10 0x003ec220
-    virtual void vfunc_5(void);               // +0x14 0x003ebf78
+    virtual void ApplyToRequest(void);               // +0x08 0x003ebd9c
+    virtual void SetOutFlag(void);               // +0x0c 0x001cf198
+    virtual void SetHandle(void);               // +0x10 0x003ec220
+    virtual void AppendData(void);               // +0x14 0x003ebf78
 
 private:
     NexHttpResponse m_response; // 0x04

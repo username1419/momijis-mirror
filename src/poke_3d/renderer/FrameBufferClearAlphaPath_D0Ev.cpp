@@ -17,7 +17,7 @@ extern "C"
 {
 __asm void _ZN7poke_3d8renderer25FrameBufferClearAlphaPathD0Ev()
 {
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, r5, r6, lr}
     mov r4, r0
     ldr r2, [pc, #76]
@@ -42,7 +42,7 @@ __asm void _ZN7poke_3d8renderer25FrameBufferClearAlphaPathD0Ev()
 |L00430694|
     mov r0, r4
     pop {r4, r5, r6, lr}
-    b func_00301810
+    b _ZdlPv
     DCD 0x0064c61c
 }
 }

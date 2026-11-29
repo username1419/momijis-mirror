@@ -26,11 +26,11 @@ namespace gflnet2
             {
             public:
                 virtual ~P2pMainWifi();  // 0x00416c00 complete, 0x00416bc8 deleting
-                virtual bool vfunc_2();  // 0x00416ba0
-                virtual bool vfunc_3();  // 0x00416a78
-                virtual bool vfunc_6();  // 0x00416b84
-                virtual void vfunc_8();  // 0x00412c50
-                virtual void vfunc_9();  // 0x00416b48 (+0x24)
+                virtual bool Initialize();  // 0x00416ba0
+                virtual bool Update();  // 0x00416a78
+                virtual bool Finalize();  // 0x00416b84
+                virtual void OnSessionFinished();  // 0x00412c50
+                virtual void OnMatchmakeResult();  // 0x00416b48 (+0x24)
             };
         }
     }

@@ -12,7 +12,7 @@
 //   +0x08..+0x1c  FieldFacialAnimeBase's      0x003ae4b0 .. 0x003ae648
 //   +0x20 vfunc_8  (set model, stop playback) 0x003b145c
 //   +0x24 vfunc_9  (per-frame update)         0x004204a4
-//   +0x28 vfunc_10 (get talk state)           0x003b15a8
+//   +0x28 GetTalkState (get talk state)           0x003b15a8
 //   +0x2c vfunc_11 (set talking)              0x003b150c
 //   +0x30 vfunc_12 (play expression)          0x003b14a4
 //   +0x34 vfunc_13 (reset)                    0x003b1470
@@ -24,7 +24,7 @@ namespace Field
         {
         public:
             virtual ~FieldFacialAnimeMouth();      // +0x0 complete, +0x4 deleting
-            virtual s32 vfunc_10();                // +0x28 get talk state
+            virtual s32 GetTalkState();                // +0x28 get talk state
             s8 m_talking118;                       // 0x118 0 = not talking
             u8 m_unk119[3];                       // 0x119
             u32 m_unk11c;                         // 0x11c

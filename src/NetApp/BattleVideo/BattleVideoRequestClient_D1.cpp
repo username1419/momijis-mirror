@@ -12,7 +12,7 @@ __asm void _ZN6NetApp11BattleVideo24BattleVideoRequestClientD1Ev()
     IMPORT _ZN4gfl24base17SingletonAccessorIN7gflnet212ServerClient26ServerClientRequestManagerEE11GetInstanceEv
     IMPORT func_00407ae8
     IMPORT __aeabi_vec_dtor
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     push {r4, r5, r6, lr}
     mov r4, r0
     ldr r0, =0x0064b06c
@@ -36,7 +36,7 @@ __asm void _ZN6NetApp11BattleVideo24BattleVideoRequestClientD1Ev()
     blx __aeabi_vec_dtor
     mov r0, r5
     nop
-    bl func_00301810
+    bl _ZdlPv
     mov r0, #0
     str r0, [r4, #20]
 |L_003dac28|

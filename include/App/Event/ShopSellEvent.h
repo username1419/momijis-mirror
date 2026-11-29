@@ -16,7 +16,7 @@ namespace App
         class ShopSellEvent
         {
         public:
-            // The message block the shop window is built from; vfunc_4 zeroes it
+            // The message block the shop window is built from; Update zeroes it
             // and stamps the kind byte. Layout from retail's stores only.
             struct MessageBlock
             {
@@ -27,10 +27,10 @@ namespace App
             };
 
             virtual ~ShopSellEvent();// +0x0 complete, +0x4 deleting
-            virtual bool vfunc_2();                      // +0x8
-            virtual void vfunc_3();                      // +0xc
-            virtual bool vfunc_4(void* pManager);        // +0x10 Update
-            virtual void vfunc_5();                      // +0x14
+            virtual bool IsReady();                      // +0x8
+            virtual void Start();                      // +0xc
+            virtual bool Update(void* pManager);        // +0x10 Update
+            virtual void Finish();                      // +0x14
 
         private:
             // vptr at +0x0

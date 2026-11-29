@@ -19,7 +19,7 @@ class ArcFileLoadDataPieceBufReqElem
 {
 public:
     virtual ~ArcFileLoadDataPieceBufReqElem();   // +0x00 0x00348f6c _ZN4gfl22fs16AsyncFileManager30ArcFileLoadDataPieceBufReqElemD1Ev
-    virtual u32 vfunc_2(void);                   // +0x08 0x005ad900 getType (pinned as vfunc_2)
+    virtual u32 getType(void);                   // +0x08 0x005ad900 getType (pinned as vfunc_2)
 
 private:
     // vptr at +0x0

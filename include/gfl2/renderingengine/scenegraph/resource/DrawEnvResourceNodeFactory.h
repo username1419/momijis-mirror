@@ -24,8 +24,8 @@ class DrawEnvResourceNodeFactory
 public:
     virtual void vfunc_0();                                      // +0x00 0x00339cbc empty
     virtual void vfunc_1();                                      // +0x04 0x00339ca8 release
-    virtual void* vfunc_2(void* pHeap, void* pRequest, u32 arg);  // +0x08 0x00339a98 CreateResourceNode
-    virtual bool vfunc_3(u32 lowWord, u32 highWord);             // +0x0c 0x00339c0c own tag test
+    virtual void* CreateResourceNode(void* pHeap, void* pRequest, u32 arg);  // +0x08 0x00339a98 CreateResourceNode
+    virtual bool IsFactoryType(u32 lowWord, u32 highWord);             // +0x0c 0x00339c0c own tag test
 
 private:
     gfl2::gfx::IGLAllocator* pAllocator;                         // 0x04

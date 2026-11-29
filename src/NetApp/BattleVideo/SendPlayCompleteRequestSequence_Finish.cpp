@@ -1,0 +1,9 @@
+// NetApp::BattleVideo::SendPlayCompleteRequestSequence slot +0x14: state = 2.
+//
+// Retail span 0x003dc048 (12 bytes).
+#include <NetApp/BattleVideo/SendPlayCompleteRequestSequence.h>
+
+void NetApp::BattleVideo::SendPlayCompleteRequestSequence::Finish()
+{
+    dwState = 2;
+}

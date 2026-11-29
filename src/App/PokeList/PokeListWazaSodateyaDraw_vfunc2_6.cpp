@@ -1,4 +1,4 @@
-// App::PokeList::PokeListWazaSodateyaDraw::vfunc_29 (non-virtual thunk to the
+// App::PokeList::PokeListWazaSodateyaDraw::Thunk_Thunk_vfunc_29 (non-virtual thunk to the
 // app::ui::UIInputListener sub-object) @ 0x004c9878 (retail span
 // 0x004c9878..0x004c9918, 160 bytes).
 // The move-tutor list's button trigger, reached through the listener sub-object

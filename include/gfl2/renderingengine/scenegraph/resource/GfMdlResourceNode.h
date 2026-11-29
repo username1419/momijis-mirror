@@ -21,6 +21,7 @@ class GfMdlResourceNode
 {
 public:
     virtual ~GfMdlResourceNode();      // +0x00 complete, +0x04 deleting
+    virtual void* GetInheritance(void);
     void* vfunc_3(void);               // +0x0c 0x005ad848 GetInheritance
 };
 }

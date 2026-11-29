@@ -7,7 +7,7 @@
 //
 // Base class: gfl2::proc::BaseProcess.
 //
-// +0x4  int  m_state            step counter read by vfunc_3 / vfunc_6
+// +0x4  int  m_state            step counter read by Update / Finalize
 // +0x14 void *m_p14             buffer released by the destructor
 // +0x30 nn::nex::CallContext    member destroyed by the destructor (~CallContext @ 0x0017df78)
 // +0x40 bool m_bConnected
@@ -24,9 +24,9 @@ namespace proc
     {
     public:
         virtual ~P2pDisconnectionWireless();                 // 0x004193ec complete, 0x004193a4 deleting
-        virtual bool vfunc_2();                              // 0x0041939c, always true
-        virtual bool vfunc_3();                              // 0x00419294
-        virtual bool vfunc_6();                              // 0x00419304
+        virtual bool Initialize();                              // 0x0041939c, always true
+        virtual bool Update();                              // 0x00419294
+        virtual bool Finalize();                              // 0x00419304
     };
 }
 }

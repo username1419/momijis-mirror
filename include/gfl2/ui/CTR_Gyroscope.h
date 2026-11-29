@@ -17,16 +17,16 @@ class CTR_Gyroscope
 {
 public:
     // Forwards the caller's matrix record into the gyroscope source block.
-    void vfunc_27(void* pData);           // +0x6c 0x0034dbf4
-    void* vfunc_6(void);                  // +0x18 0x004b4944 the record vfunc_7 fills
+    void SetTransform(void* pData);           // +0x6c 0x0034dbf4
+    void* GetGainVector(void);                  // +0x18 0x004b4944 the record vfunc_7 fills
 
     // Reads the source block's correction-rate pair and returns its first word,
     // defaulting both to zero when the block has never been filled.
-    f32 vfunc_33(void);                   // +0x84 0x004b4954
+    f32 GetCorrectionRate(void);                   // +0x84 0x004b4954
 
     // Returns the second member of the gyroscope correction-rate pair, or 0.0f
     // while the source block has not been filled.
-    f32 vfunc_35(void);                   // +0x8c 0x004b4988
+    f32 GetCorrectionDeadZone(void);                   // +0x8c 0x004b4988
 
 private:
     void* vtablePointer;                  // 0x00

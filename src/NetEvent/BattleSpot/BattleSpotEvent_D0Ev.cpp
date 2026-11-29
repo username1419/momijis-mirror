@@ -19,7 +19,7 @@ extern "C"
 __asm void _ZN8NetEvent10BattleSpot15BattleSpotEventD0Ev()
 {
     IMPORT func_0015e72c
-    IMPORT func_00301810
+    IMPORT _ZdlPv
     IMPORT func_00327534
     IMPORT func_003e3774
     IMPORT _ZN8NetEvent12NetEventBaseD1Ev
@@ -36,7 +36,7 @@ __asm void _ZN8NetEvent10BattleSpot15BattleSpotEventD0Ev()
     cmp r0, #0
     beq |L004325b0|
     bl func_0015e72c
-    bl func_00301810
+    bl _ZdlPv
     str r7, [r5, #528]
 |L004325b0|
     ldr r0, [r5, #364]
@@ -45,7 +45,7 @@ __asm void _ZN8NetEvent10BattleSpot15BattleSpotEventD0Ev()
     bl func_00327534
     nop
     nop
-    bl func_00301810
+    bl _ZdlPv
     str r7, [r5, #364]
 |L004325d0|
     mov r4, #0
@@ -64,7 +64,7 @@ __asm void _ZN8NetEvent10BattleSpot15BattleSpotEventD0Ev()
     bl func_00327534
     nop
     nop
-    bl func_00301810
+    bl _ZdlPv
 |L0043260c|
     add r4, r4, #1
     cmp r4, #4
@@ -78,7 +78,7 @@ __asm void _ZN8NetEvent10BattleSpot15BattleSpotEventD0Ev()
     bl _ZN8NetEvent12NetEventBaseD1Ev
     pop {r4, r5, r6, r7, r8, lr}
     nop
-    b func_00301810
+    b _ZdlPv
     DCD 0x0064c638
     DCD 0x0066f8c8
 }
