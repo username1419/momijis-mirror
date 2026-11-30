@@ -1,2 +1,0 @@
-func_0027d93c _ZN6System30SetScreenCapturePostPermissionENS_27ScreenCapturePostPermissionE src/System/SetScreenCapturePostPermission.cpp
-func_003fb58c _ZN7GameSys23InitializeGlobalModulesEv src/GameSys/InitializeGlobalModules.cpp semantic

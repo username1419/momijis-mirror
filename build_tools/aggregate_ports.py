@@ -4,12 +4,10 @@
 Output: notes/ports_exact.txt and notes/ports_semantic.txt, each
         <func_id> <symbol> <tu_path>
 Sources: data/decompiled_functions.txt (exact lane, authoritative),
-         data/semantic_functions.txt (functional lane, authoritative),
-         data/ports/*.txt (batch records; exact lane unless already
-         listed as semantic).
+         data/semantic_functions.txt (functional lane, authoritative).
 TU paths resolved from build_tools/temp/tu_direct_index.tsv (live TUs only).
 """
-import os, sys, re, glob, subprocess
+import os, sys, re, subprocess
 
 REPO = '/home/dm/projects/rev_eng/pkmn_us/source_repo'
 DATA = os.path.join(REPO, 'data')
@@ -139,28 +137,6 @@ for func_id, sym, tu in parse(os.path.join(DATA, 'semantic_functions.txt'), True
         seen_sem.add(key)
         semantic_raw.append((func_id, sym, tu))
 
-sem_keys = set((f, s) for f, s, _ in semantic_raw)
-exact_keys = set((f, s) for f, s, _ in exact_raw)
-exact_funcids = set(f for f, s, _ in exact_raw)
-sem_funcids = set(f for f, s, _ in semantic_raw)
-
-# Port batches: exact lane unless already listed in a lane file.
-added_exact = 0
-dup = 0
-for path in sorted(glob.glob(os.path.join(DATA, 'ports', '*.txt'))):
-    for func_id, sym, tu in parse(path, True):
-        key = (func_id, sym)
-        if key in exact_keys or key in sem_keys:
-            dup += 1
-            continue
-        if func_id in exact_funcids or func_id in sem_funcids:
-            dup += 1
-            continue
-        exact_keys.add(key)
-        exact_funcids.add(func_id)
-        exact_raw.append((func_id, sym, tu))
-        added_exact += 1
-
 # Warm the demangler for every symbol once, then resolve TU paths.
 all_syms = [s for _, s, _ in exact_raw] + [s for _, s, _ in semantic_raw]
 _demangle_bulk([s for s in set(all_syms) if s.startswith('_Z')])
@@ -182,5 +158,4 @@ np_sem, nu_sem = write(os.path.join(OUT_DIR, 'ports_semantic.txt'), semantic, 'S
 
 print(f'exact lane:    {np_exact} ports ({nu_exact} unresolved TU)')
 print(f'semantic lane: {np_sem} ports ({nu_sem} unresolved TU)')
-print(f'port batches: +{added_exact} exact, {dup} already listed')
 print(f'total: {np_exact + np_sem}')

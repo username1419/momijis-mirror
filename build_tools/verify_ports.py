@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate every recorded port (data/ports/*.txt) against retail bytes.
+"""Validate every recorded port (the lane files) against retail bytes.
 
 Compiles each translation unit under src/ once, maps every defined image symbol
 to its section, then byte-compares the recorded symbols with the retail bytes at
@@ -7,7 +7,7 @@ their stub address (span from build_tools/code_bin_functions.csv, linker-resolve
 words masked).
 
 Usage:
-    verify_ports.py [ports-file ...]      # default: data/ports/*.txt
+    verify_ports.py [ports-file ...]      # default: exact + semantic lanes
 """
 import concurrent.futures
 import csv
@@ -92,8 +92,9 @@ def compile_one(cpp):
 
 
 def main():
-    files = [a for a in sys.argv[1:] if not a.startswith('--')] or \
-        sorted(glob.glob(os.path.join(REPO, 'data', 'ports', '*.txt')))
+    files = [a for a in sys.argv[1:] if not a.startswith('--')] or [
+        os.path.join(REPO, 'data', name)
+        for name in ('decompiled_functions.txt', 'semantic_functions.txt')]
     want = []
     for f in files:
         for line in open(f):

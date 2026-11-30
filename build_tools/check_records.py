@@ -2,7 +2,8 @@
 """Bulk-verify the rename: every port record must still name a defined symbol.
 
 `verify_ports.py` compiles the whole tree (long). This is the cheap half: for
-every `data/ports/*.txt` record, the mangled symbol must appear in some TU under
+every port record in `data/decompiled_functions.txt` and
+`data/semantic_functions.txt`, the mangled symbol must appear in some TU under
 `src/` or `libs/3ds_sdk/src/` exactly as recorded. A record whose symbol is
 only spelled differently (partial rename) is reported.
 
@@ -25,14 +26,12 @@ def main():
                     p = os.path.join(dirpath, fn)
                     with open(p, encoding='utf-8', errors='replace') as f:
                         text[p] = f.read()
-    d = os.path.join(REPO, 'data', 'ports')
     recs = []
-    for fn in sorted(os.listdir(d)):
-        if fn.endswith('.txt'):
-            for line in open(os.path.join(d, fn)):
-                fld = line.split()
-                if len(fld) >= 2 and fld[0].startswith('func_'):
-                    recs.append((fn, fld[0], fld[1]))
+    for fn in ('decompiled_functions.txt', 'semantic_functions.txt'):
+        for line in open(os.path.join(REPO, 'data', fn)):
+            fld = line.split()
+            if len(fld) >= 2 and fld[0].startswith('func_'):
+                recs.append((fn, fld[0], fld[1]))
     miss, multi = [], []
     for fn, stub, sym in recs:
         hits = [p for p, t in text.items() if sym in t]
