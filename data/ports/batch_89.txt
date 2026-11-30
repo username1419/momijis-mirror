@@ -17,7 +17,7 @@
 # poke_3d::renderer::EdgeMapSceneRenderPath (rtti 1934),
 # poke_3d::renderer::OutLinePostRenderPath (rtti 1932) and
 # poke_3d::model::BaseModel (rtti 1928), all listed in batch_90.txt.
-# 0x00548bd4 is the shared OnUnresolved body (_Z12OnUnresolvedv).
+# 0x00548bd4 is the shared OnUnresolved body (OnUnresolved).
 
 # nn::nex::Callback<nn::nex::StepSequenceJob, nn::nex::StepSequenceJob::Step*>
 # (vtable 0x00644074) slot +0x8. One shared 12-byte body that is also slot +0x8

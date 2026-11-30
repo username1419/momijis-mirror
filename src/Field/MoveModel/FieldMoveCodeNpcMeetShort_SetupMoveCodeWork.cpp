@@ -4,7 +4,7 @@
 // generic NPC setup on the record, then sets bits 0x14 in the record's move flags,
 // which retail keeps in the work block at +0x00 and mirrors at +0x2c.
 //
-// Image symbol: _ZN5Field9MoveModel25FieldMoveCodeNpcMeetShort7SetupMoveCodeWorkEPv
+// Image symbol: _ZN5Field9MoveModel25FieldMoveCodeNpcMeetShort17SetupMoveCodeWorkEPv
 #include <Field/MoveModel/FieldMoveCodeNpcMeetShort.h>
 
 // Field::MoveModel::FieldMoveCodeNpc::SetupMoveCodeWork: the generic NPC move-code setup,

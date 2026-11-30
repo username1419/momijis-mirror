@@ -18,10 +18,10 @@ extern "C"
 {
 __asm void _ZN3app4tool22PokeSimpleModelInFrame6FinishEv()
 {
-    IMPORT _ZN3app4tool15PokeSimpleModel7FinishEv
+    IMPORT _ZN3app4tool15PokeSimpleModel6FinishEv
     push {r4, lr}
     mov r4, r0
-    bl _ZN3app4tool15PokeSimpleModel7FinishEv
+    bl _ZN3app4tool15PokeSimpleModel6FinishEv
     add r0, r4, #76
     pop {r4, lr}
     mov r1, #0

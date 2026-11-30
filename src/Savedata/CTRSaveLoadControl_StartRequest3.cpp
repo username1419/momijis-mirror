@@ -3,7 +3,7 @@
 // Primary vtable slot +0x14: enqueues control request (15, 3) carrying the
 // caller's two words and reports success.
 //
-// Image symbol: _ZN8Savedata18CTRSaveLoadControl13StartRequest3Ev
+// Image symbol: _ZN8Savedata18CTRSaveLoadControl13StartRequest3Ejj
 //
 // PROBE: two real parameters instead of the pinned empty list.
 

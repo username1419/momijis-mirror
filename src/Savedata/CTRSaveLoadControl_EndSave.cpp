@@ -6,7 +6,7 @@
 // clears the save state: it marks the packet manager's data unavailable
 // (func_0048f1ec, the 0x0048ee54 twin) and drops the home-sleep condition bit 4.
 //
-// Image symbol: _ZN8Savedata18CTRSaveLoadControl7EndSaveEv
+// Image symbol: _ZN8Savedata18CTRSaveLoadControl7EndSaveEPh
 //
 // The request poller is a raw stub, so it is reached by image symbol; the
 // condition writer is declared in System/HomeSleepAndPowerSystem.h.

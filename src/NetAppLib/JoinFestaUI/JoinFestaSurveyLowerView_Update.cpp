@@ -16,14 +16,14 @@
 #include <nn/types.h>
 #include <NetAppLib/JoinFestaUI/JoinFestaSurveyLowerView.h>
 
-extern "C" void _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_13Ev();
+extern "C" void _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase6UpdateEv();
 
 // app::tool::PaneList::MainExScroll @ 0x003098dc.
 extern "C" u32 func_003098dc(void* pPaneList);
 
 void NetAppLib::JoinFestaUI::JoinFestaSurveyLowerView::Update()
 {
-    _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_13Ev();
+    _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase6UpdateEv();
 
     u8* pSelf = (u8*)this;
     void* pOwner;

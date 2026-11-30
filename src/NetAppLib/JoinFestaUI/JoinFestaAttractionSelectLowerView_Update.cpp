@@ -10,7 +10,7 @@
 
 // The base class is not modelled as a base of this one, so retail's direct branch
 // to its implementation (not a vtable dispatch) is declared by image symbol.
-extern "C" void _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_13Ev(void* pThis);
+extern "C" void _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase6UpdateEv(void* pThis);
 
 namespace NetAppLib
 {
@@ -18,7 +18,7 @@ namespace JoinFestaUI
 {
 void JoinFestaAttractionSelectLowerView::Update()
 {
-    _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_13Ev(this);
+    _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase6UpdateEv(this);
 }
 } // namespace JoinFestaUI
 } // namespace NetAppLib

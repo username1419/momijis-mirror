@@ -2,6 +2,7 @@
 // +0x10 and tail-call it.
 //
 // Retail span 0x00459f6c (20 bytes).
+// Image symbol: _ZN8Savedata8SaveData15ClearAllSectorsEv
 #include <nn/types.h>
 #include <Savedata/SaveData.h>
 

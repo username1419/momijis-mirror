@@ -2,6 +2,7 @@
 // sectors plus the header).
 //
 // Retail span 0x004c550c (8 bytes).
+// Image symbol: _ZN8Savedata8SaveData13GetHeaderSizeEv
 #include <nn/types.h>
 #include <Savedata/SaveData.h>
 

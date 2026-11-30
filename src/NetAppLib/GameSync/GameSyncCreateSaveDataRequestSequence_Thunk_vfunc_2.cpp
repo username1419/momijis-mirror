@@ -4,7 +4,7 @@
 // Empty non-virtual thunk for the +0x18 sub-object (its vtable slot 0x08): the
 // slot is a no-op in retail, so its body is the return.
 //
-// Image symbol: _ZThn24__ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7OnCreateFinished_ListenerEv
+// Image symbol: _ZThn24_ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence25OnCreateFinished_ListenerEv
 //
 // Lane: asm. A `_ZThn24_` thunk for a base the class body would have to declare
 // (this class has no header), and the 4-byte body is the bare `bx lr` epilogue.
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZThn24__ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence7OnCreateFinished_ListenerEv()
+__asm void _ZThn24_ZN9NetAppLib8GameSync37GameSyncCreateSaveDataRequestSequence25OnCreateFinished_ListenerEv()
 {
     bx lr
 }

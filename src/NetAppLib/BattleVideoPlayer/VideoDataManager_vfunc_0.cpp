@@ -3,9 +3,10 @@
 // step tables at 0x00119cxx/0x00119exx; r1 selects the completion mode.
 //
 // Retail span 0x00472ebc (332 bytes, ends with the offset literal pool).
+// Image symbol: _ZN9NetAppLib17BattleVideoPlayer16VideoDataManager7vfunc_0Ev
 extern "C"
 {
-__asm void _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_0Ev()
+__asm void _ZN9NetAppLib17BattleVideoPlayer16VideoDataManager7vfunc_0Ev()
 {
     ldr r3, =0x00119cd1
     push {r4, r5, r6, lr}

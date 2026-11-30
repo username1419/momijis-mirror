@@ -15,11 +15,11 @@ extern "C"
 //            return pResult;
 __asm void _ZN3app4tool22PokeSimpleModelInFrame10IsFinishedEv()
 {
-    IMPORT _ZN3app4tool15PokeSimpleModel7IsFinishedEv
+    IMPORT _ZN3app4tool15PokeSimpleModel10IsFinishedEv
     IMPORT func_003fa340
     push {r4, r5, r6, lr}
     mov r4, r0
-    bl _ZN3app4tool15PokeSimpleModel7IsFinishedEv
+    bl _ZN3app4tool15PokeSimpleModel10IsFinishedEv
     mov r5, r0
     mov r1, #0
     add r0, r4, #76

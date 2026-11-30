@@ -11,9 +11,13 @@
 #   methods      PascalCase           (Initialize, GetServiceHandle, ReleaseDevices)
 #   unknown slot vfunc_<slot>         (vfunc_3, vfunc_4) in vtable order
 #   unknown func FUN_<address>        (FUN_003fc208), thunk_FUN_<address>
-#   members      camelCase            (gameManager, crossKeyCount)
-#   pointers     p<Name>              (pArcFileHeap, pButton)
-#   unknown data m_unk<offset>        (m_unk0a)
+#   members      <type prefix><Name>  (dwCrossKeyCount, pNijiExtSaveSystem)
+#   locals/args  <type prefix><Name>  Win32 Hungarian: b bool, n 16-bit,
+#                dw 32-bit unsigned/enum, i/s 32-bit signed, f float,
+#                ll 64-bit, p/pp pointer, a array, h Handle, sz string,
+#                u UNK* placeholder, then PascalCase noun
+#                (dwCount, nWidth, pArcFileHeap, ppCtrGl); m_unk<offset>
+#                (m_unk0a) for an unknown raw data slot
 #   unknown type UNK_TYPE / UNK_SIZE1 / UNK_SIZE2 / UNK_SIZE8 / UNK_RETURN from
 #                <non_matchings.h> for a slot whose width is known, type is not
 #   null pointer NULL                 never 0 or nullptr, when the operand is a

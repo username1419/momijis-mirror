@@ -13,11 +13,11 @@ extern "C"
 {
 __asm void _ZN5Field9MoveModel31FieldMoveCodeNpcLookShortReturn17SetupMoveCodeWorkEPv()
 {
-    IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev
+    IMPORT _ZN5Field9MoveModel16FieldMoveCodeNpc7SetupMoveCodeWorkEv
     IMPORT func_003aea3c
     push	{r4, lr}
     mov	r4, r1
-    bl	_ZN5Field9MoveModel16FieldMoveCodeNpc7vfunc_2Ev
+    bl	_ZN5Field9MoveModel16FieldMoveCodeNpc7SetupMoveCodeWorkEv
     mov	r1, #56
     mov	r0, r4
     bl	func_003aea3c

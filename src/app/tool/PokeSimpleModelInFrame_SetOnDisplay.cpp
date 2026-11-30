@@ -18,7 +18,7 @@ extern "C"
 {
 __asm void _ZN3app4tool22PokeSimpleModelInFrame12SetOnDisplayEi()
 {
-    IMPORT _ZN3app4tool15PokeSimpleModel7vfunc_4Ei
+    IMPORT _ZN3app4tool15PokeSimpleModel12SetOnDisplayEi
     IMPORT func_004bf2f8
     push {r4, r5, r6, lr}
     mov r4, r0
@@ -28,7 +28,7 @@ __asm void _ZN3app4tool22PokeSimpleModelInFrame12SetOnDisplayEi()
     mov r6, r0
     mov r1, r5
     mov r0, r4
-    bl _ZN3app4tool15PokeSimpleModel7vfunc_4Ei
+    bl _ZN3app4tool15PokeSimpleModel12SetOnDisplayEi
     ldrb r0, [r4, #48]
     cmp r0, #2
     bne L_003fa534

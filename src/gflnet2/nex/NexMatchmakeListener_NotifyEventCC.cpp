@@ -4,7 +4,7 @@
 // vtable slot 0x28. Empty default of the matchmaking listener: the P2p process classes
 // that embed the listener never override it, so the slot only has to return.
 //
-// Image symbol: _ZN7gflnet23nex20NexMatchmakeListener7NotifyEventCCEv
+// Image symbol: _ZN7gflnet23nex20NexMatchmakeListener13NotifyEventCCEv
 //
 // Lane: asm. The pinned symbol spells the slot with a length prefix of 7
 // (`7vfunc_10`) while the member declared in include/gflnet2/nex/NexMatchmakeListener.h,
@@ -18,7 +18,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN7gflnet23nex20NexMatchmakeListener7NotifyEventCCEv()
+__asm void _ZN7gflnet23nex20NexMatchmakeListener13NotifyEventCCEv()
 {
     bx      lr
 }

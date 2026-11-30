@@ -13,9 +13,9 @@
 // tail branch retail has.
 #include <NetAppLib/JoinFestaUI/JoinFestaRankingLowerView.h>
 
-extern "C" void _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_17Ev();
+extern "C" void _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase9IsDrawingEv();
 
 void NetAppLib::JoinFestaUI::JoinFestaRankingLowerView::IsDrawing()
 {
-    _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_17Ev();
+    _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase9IsDrawingEv();
 }

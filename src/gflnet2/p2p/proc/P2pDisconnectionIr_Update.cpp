@@ -11,11 +11,12 @@
 //   }
 //
 // Retail span 0x00417aac..0x00417af3 (72 bytes, literal pool at +0x44).
+// Image symbol: _ZN7gflnet23p2p4proc18P2pDisconnectionIr7vfunc_3Ev
 #include <gflnet2/p2p/proc/P2pDisconnectionIr.h>
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc17P2pDisconnectionIr7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc18P2pDisconnectionIr7vfunc_3Ev()
 {
     IMPORT func_00409578
     push	{r4, r5, r6, lr}

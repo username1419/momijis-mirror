@@ -10,7 +10,7 @@
 
 // The header does not record the player-list base the ranking view reuses, so the
 // shared update is named by its pinned symbol and the call passes this in r0.
-extern "C" void _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8DrawEv();
+extern "C" void _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_14Ev();
 
 namespace NetAppLib
 {
@@ -18,7 +18,7 @@ namespace JoinFestaUI
 {
     void JoinFestaRankingLowerView::Draw()
     {
-        _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8DrawEv();
+        _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8vfunc_14Ev();
     }
 } // namespace JoinFestaUI
 } // namespace NetAppLib
