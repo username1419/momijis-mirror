@@ -94,7 +94,8 @@ def compile_one(cpp):
 def main():
     files = [a for a in sys.argv[1:] if not a.startswith('--')] or [
         os.path.join(REPO, 'data', name)
-        for name in ('decompiled_functions.txt', 'semantic_functions.txt')]
+        for name in ('decompiled_functions.txt', 'asm_functions.txt',
+                     'semantic_functions.txt')]
     want = []
     for f in files:
         for line in open(f):

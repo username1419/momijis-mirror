@@ -68,7 +68,8 @@ def parse_address(text):
 def read_ports():
     """{address: symbol} for the recorded ports (standalone and offset labels)."""
     out = {}
-    for name in ('decompiled_functions.txt', 'semantic_functions.txt'):
+    for name in ('decompiled_functions.txt', 'asm_functions.txt',
+                 'semantic_functions.txt'):
         path = os.path.join(REPO, 'data', name)
         if not os.path.exists(path):
             continue

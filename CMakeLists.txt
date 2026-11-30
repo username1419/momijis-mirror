@@ -237,6 +237,7 @@ endif()
 if(MOMIJIS_STUB_BUILD)
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
         ${CMAKE_CURRENT_SOURCE_DIR}/data/decompiled_functions.txt
+        ${CMAKE_CURRENT_SOURCE_DIR}/data/asm_functions.txt
         ${CMAKE_CURRENT_SOURCE_DIR}/data/semantic_functions.txt
         ${CMAKE_CURRENT_SOURCE_DIR}/data/extra_labels.csv
         ${CMAKE_CURRENT_SOURCE_DIR}/data/data_declarations.txt

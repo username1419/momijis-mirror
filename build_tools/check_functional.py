@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Verify a functional-lane build (semantic ports allowed to differ from retail).
+"""Verify a build against retail, lane by lane.
 
-The functional lane accepts source that compiles and behaves correctly without
-reproducing ARMCC 4.1's bytes (data/semantic_functions.txt). Those functions are
-still linked at their retail address, so two things must hold:
+Three port lists share one link treatment (`:gdef:` region pinned at the retail
+address) and differ only in what is required of their bytes:
 
-  1. every semantic section fits its retail span (next function address - its
-     own), otherwise the following scattered region is overwritten;
-  2. every byte outside the semantic spans is still identical to retail
-     (the exact lane and the raw stubs are untouched).
+  data/decompiled_functions.txt  exact lane, C/C++     must equal retail
+  data/asm_functions.txt         exact lane, __asm TU   must equal retail
+  data/semantic_functions.txt    functional lane        must fit its retail span
 
-This checker reads the sizes from the armlink image symbol table
-(`--symbols`, build/release/momijis.axf.map), so nothing else is needed beyond
-the built code.bin and the retail one.
+An asm-lane record is also checked against the section armlink placed its
+symbol in: it must be `.emb_text`, the section armcc merges a TU's `__asm`
+functions into. (The reverse is not checked - `.emb_text` also holds C++
+functions with an asm label or a relocated TU.)
 
 Usage:
     check_functional.py [--built ...] [--retail ...] [--map ...]
                         [--functions ...] [--semantic ...] [--exact ...]
+                        [--asm ...]
 Exit code 0 = the build is a valid functional image.
 """
 import argparse
@@ -88,7 +88,7 @@ def span_of(addrs, addr):
 
 
 def parse_symbols(mapfile):
-    """{symbol: (addr, size)} from the armlink image symbol table."""
+    """{symbol: (addr, size, section)} from the armlink image symbol table."""
     syms = {}
     pat = re.compile(r'^\s{4}(\S+)\s+0x([0-9a-fA-F]{8})\s+(\S+(?: \S+)?)\s+(\d+)\s+(\S+)$')
     for line in open(mapfile):
@@ -100,7 +100,8 @@ def parse_symbols(mapfile):
             continue
         if not kind.startswith(('ARM Code', 'Thumb Code', 'Code', 'Data')):
             continue
-        syms[name] = (int(addr, 16), int(size))
+        sec = re.search(r'\(([^)]*)\)$', obj)
+        syms[name] = (int(addr, 16), int(size), sec.group(1) if sec else '')
     return syms
 
 
@@ -120,11 +121,15 @@ def main():
         REPO, 'build_tools', 'code_bin_functions.csv'))
     ap.add_argument('--semantic', default=os.path.join(REPO, 'data', 'semantic_functions.txt'))
     ap.add_argument('--exact', default=os.path.join(REPO, 'data', 'decompiled_functions.txt'))
+    ap.add_argument('--asm', default=os.path.join(REPO, 'data', 'asm_functions.txt'),
+                    help='exact lane, embedded-__asm ports (default '
+                         'data/asm_functions.txt)')
     ap.add_argument('--max-report', type=int, default=10)
     args = ap.parse_args()
 
     for label, path in (('built', args.built), ('retail', args.retail),
-                        ('map', args.mapfile), ('functions', args.functions)):
+                        ('map', args.mapfile), ('functions', args.functions),
+                        ('asm', args.asm)):
         if not os.path.isfile(path):
             sys.exit(f'error: {label} file missing: {path}')
 
@@ -137,6 +142,7 @@ def main():
     addrs, names = load_spans(args.functions)
     syms = parse_symbols(args.mapfile)
     exact = read_list(args.exact)
+    asm = read_list(args.asm)
     semantic = read_list(args.semantic)
     mode = args.mode
     if mode == 'auto':
@@ -147,7 +153,8 @@ def main():
     failures = []
     allowed = []
 
-    print(f'{mode} build check: {len(exact)} exact, {len(semantic)} semantic port(s)')
+    print(f'{mode} build check: {len(exact)} exact, {len(asm)} asm, '
+          f'{len(semantic)} semantic port(s)')
     for stub, sym in semantic:
         addr = stub_addr(stub, names)
         if addr is None:
@@ -172,19 +179,28 @@ def main():
         print(f'  semantic {stub} {sym}: {size}/{span} bytes used, '
               f'{span - size} byte gap')
 
-    for stub, sym in exact:
-        addr = stub_addr(stub, names)
-        if addr is None:
-            failures.append(f'{stub} {sym}: unknown stub name')
-            continue
-        ent = syms.get(sym)
-        if ent is None:
-            failures.append(f'{stub} {sym}: symbol missing from the image')
-            continue
-        size = ent[1]
-        lo = addr - BASE
-        if built[lo:lo + size] != retail[lo:lo + size]:
-            failures.append(f'{stub} {sym}: exact port differs from retail')
+    for lane, ports in (('exact', exact), ('asm', asm)):
+        for stub, sym in ports:
+            addr = stub_addr(stub, names)
+            if addr is None:
+                failures.append(f'{stub} {sym}: unknown stub name')
+                continue
+            ent = syms.get(sym)
+            if ent is None:
+                failures.append(f'{stub} {sym}: symbol missing from the image')
+                continue
+            size, section = ent[1], ent[2]
+            lo = addr - BASE
+            if built[lo:lo + size] != retail[lo:lo + size]:
+                failures.append(f'{stub} {sym}: {lane} port differs from retail')
+            # armcc merges a TU's __asm functions into one .emb_text section,
+            # which is also where C++ keeps an asm-labelled function
+            # (`__cpp(...)` in an exact TU) and a relocated TU (`--cpu` level),
+            # so only the asm lane is enforced: its symbol has to be there
+            if lane == 'asm' and section != '.emb_text':
+                failures.append(f'{stub} {sym}: lane asm, but the symbol is in '
+                                f'section {section or "?"} (not .emb_text) - '
+                                'move it to data/decompiled_functions.txt')
 
     allowed.sort()
     merged = []

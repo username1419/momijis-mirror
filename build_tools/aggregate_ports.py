@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Aggregate port definitions into two lane files: exact and semantic.
+"""Aggregate port definitions into three lane files: exact, asm and semantic.
 
-Output: notes/ports_exact.txt and notes/ports_semantic.txt, each
-        <func_id> <symbol> <tu_path>
+Output: notes/ports_exact.txt, notes/ports_asm.txt and notes/ports_semantic.txt,
+        each <func_id> <symbol> <tu_path>
 Sources: data/decompiled_functions.txt (exact lane, authoritative),
+         data/asm_functions.txt (exact lane, embedded-__asm, authoritative),
          data/semantic_functions.txt (functional lane, authoritative).
 TU paths resolved from build_tools/temp/tu_direct_index.tsv (live TUs only).
 """
@@ -121,6 +122,8 @@ def parse(path, allow_tu):
 
 exact_raw = []   # (func_id, sym, tu) in order, deduped
 seen_exact = set()
+asm_raw = []
+seen_asm = set()
 semantic_raw = []
 seen_sem = set()
 
@@ -131,6 +134,12 @@ for func_id, sym, tu in parse(os.path.join(DATA, 'decompiled_functions.txt'), Fa
         seen_exact.add(key)
         exact_raw.append((func_id, sym, tu))
 
+for func_id, sym, tu in parse(os.path.join(DATA, 'asm_functions.txt'), False):
+    key = (func_id, sym)
+    if key not in seen_asm:
+        seen_asm.add(key)
+        asm_raw.append((func_id, sym, tu))
+
 for func_id, sym, tu in parse(os.path.join(DATA, 'semantic_functions.txt'), True):
     key = (func_id, sym)
     if key not in seen_sem:
@@ -138,9 +147,11 @@ for func_id, sym, tu in parse(os.path.join(DATA, 'semantic_functions.txt'), True
         semantic_raw.append((func_id, sym, tu))
 
 # Warm the demangler for every symbol once, then resolve TU paths.
-all_syms = [s for _, s, _ in exact_raw] + [s for _, s, _ in semantic_raw]
+all_syms = [s for _, s, _ in exact_raw] + [s for _, s, _ in asm_raw] \
+    + [s for _, s, _ in semantic_raw]
 _demangle_bulk([s for s in set(all_syms) if s.startswith('_Z')])
 exact = [(f, s, resolve(s, f, tu)) for f, s, tu in exact_raw]
+asm = [(f, s, resolve(s, f, tu)) for f, s, tu in asm_raw]
 semantic = [(f, s, resolve(s, f, tu)) for f, s, tu in semantic_raw]
 
 def write(path, rows, title):
@@ -154,8 +165,10 @@ def write(path, rows, title):
     return len(rows_sorted), nostub
 
 np_exact, nu_exact = write(os.path.join(OUT_DIR, 'ports_exact.txt'), exact, 'Exact-lane ports')
+np_asm, nu_asm = write(os.path.join(OUT_DIR, 'ports_asm.txt'), asm, 'Exact-lane __asm ports')
 np_sem, nu_sem = write(os.path.join(OUT_DIR, 'ports_semantic.txt'), semantic, 'Semantic-lane ports')
 
 print(f'exact lane:    {np_exact} ports ({nu_exact} unresolved TU)')
+print(f'asm lane:      {np_asm} ports ({nu_asm} unresolved TU)')
 print(f'semantic lane: {np_sem} ports ({nu_sem} unresolved TU)')
-print(f'total: {np_exact + np_sem}')
+print(f'total: {np_exact + np_asm + np_sem}')

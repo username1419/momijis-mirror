@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Keep recorded port symbols at the exact spelling the retail image carries.
 
-Every symbol in data/decompiled_functions.txt and data/semantic_functions.txt is
-linked by a `:gdef:` scatter region. If the compiled translation unit emits a
-different mangled name the region stays empty and the image silently shifts, so
-the recorded name has to be the image's name.
+Every symbol in data/decompiled_functions.txt, data/asm_functions.txt and
+data/semantic_functions.txt is linked by a `:gdef:` scatter region. If the
+translation unit emits a different mangled name the region stays empty and the
+image silently shifts, so the recorded name has to be the image's name.
 
 The retail image's names come from build_tools/symbol_search.py's index (RTTI,
 static.crs exports and every CRO's exports/imports, with a cache). For each
@@ -33,6 +33,7 @@ import symbol_search
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXACT = os.path.join(REPO, 'data', 'decompiled_functions.txt')
+ASM = os.path.join(REPO, 'data', 'asm_functions.txt')
 SEMANTIC = os.path.join(REPO, 'data', 'semantic_functions.txt')
 
 # armlink's --symbols table. Embedded-__asm ports live in .emb_text, which the
@@ -111,7 +112,7 @@ def main():
     fixes = {}       # path -> {lineno: new_symbol}
     exact_hits = free = 0
 
-    for path in (EXACT, SEMANTIC):
+    for path in (EXACT, ASM, SEMANTIC):
         if not os.path.exists(path):
             continue
         for lineno, stub, sym, offset in read_ports(path):
