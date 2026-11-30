@@ -1,19 +1,15 @@
-// Savedata::ZukanData::GetPayloadSize @ 0x0045c69c (retail span 0x0045c69c..0x0045c6a8, 12 bytes:
-// 8 of code plus the size pool word).
-// Vtable slot +0x0c: reports the payload size 0xf78.
+// Savedata::ZukanData::GetPayloadSize @ 0x0045c69c (12-byte retail span,
+// 0x0045c69c..0x0045c6a8: 8 of code plus the 0xf78 size pool word).
+// Vtable slot +0x0c of the Pokedex save block: reports the payload size that
+// GetPayload hands out and CopyPayload fills, matching the Record and
+// BoxPokemon size getters.
 //
 // Image symbol: _ZN8Savedata9ZukanData14GetPayloadSizeEv
-//
-// Embedded asm: the return value is a pool word loaded after the branch (`ldr r0, [pc]` then
-// `bx lr`), not an immediate the C++ return would fold.
+#include <nn/types.h>
 
-extern "C"
+#include <Savedata/ZukanData.h>
+
+s32 Savedata::ZukanData::GetPayloadSize()
 {
-// C++ shape: return kPayloadSize;
-__asm void _ZN8Savedata9ZukanData14GetPayloadSizeEv()
-{
-    ldr r0, [pc]
-    bx lr
-    DCD 0x00000f78
-}
+    return kPayloadSize;
 }
