@@ -38,6 +38,21 @@ def find_tool(name):
     return name
 
 
+# ARMCC_PATH / ARMCC_ARGS override the wrapper and the flags for one run, e.g.
+#   ARMCC_PATH=../.toolchains/armcc/4.1/b921/bin/armcc.exe \
+#   ARMCC_ARGS="-O3 -Otime" verify_function.py ...
+# The alternate compiler needs the RVCT include/lib variables; the wrapper
+# script exports them when the stock build tree is in place.
+if os.environ.get('ARMCC_PATH'):
+    _CC = os.path.abspath(os.environ['ARMCC_PATH'])
+    if _CC.endswith('.exe'):
+        CC = 'sh ' + os.path.join(os.path.dirname(os.path.abspath(__file__)), 'armcc_run.sh') + ' /usr/bin/wine ' + _CC
+    else:
+        CC = _CC
+if os.environ.get('ARMCC_ARGS'):
+    FLAGS = os.environ['ARMCC_ARGS']
+
+
 OBJDUMP = find_tool('arm-none-eabi-objdump')
 OBJCOPY = find_tool('arm-none-eabi-objcopy')
 
@@ -61,7 +76,7 @@ def retail_bytes(addr, size):
 
 
 def compile_tu(cpp, out):
-    cmd = [CC] + FLAGS.split() + [
+    cmd = CC.split() + FLAGS.split() + [
         '-I', 'include', '-I', 'libs/3ds_sdk/include', '-c', cpp, '-o', out]
     p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
     if p.returncode != 0:

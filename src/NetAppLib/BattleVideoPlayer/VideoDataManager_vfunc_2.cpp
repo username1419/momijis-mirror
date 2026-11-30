@@ -1,9 +1,10 @@
 // NetAppLib::BattleVideoPlayer::VideoDataManager slot +0x8 (vfunc_2): mark the first sub-state done and retire the second.
 //
 // Retail span 0x004717d4 (92 bytes (offset literals at the end)).
+// Image symbol: _ZN9NetAppLib17BattleVideoPlayer16VideoDataManager7vfunc_2Ev
 extern "C"
 {
-__asm void _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_2Ev()
+__asm void _ZN9NetAppLib17BattleVideoPlayer16VideoDataManager7vfunc_2Ev()
 {
 
     ldr r1, =0x00119cd4

@@ -22,7 +22,7 @@
 
 #include <PokeTool/PokeModel.h>
 
-extern "C" void _ZN7poke_3d5model9BaseModel7vfunc_4Ev(void* pThis, void* pArg);
+extern "C" void _ZN7poke_3d5model9BaseModel20SetDrawCheckListenerEv(void* pThis, void* pArg);
 
 // The two extra models are opaque here (only the slot the body calls is known),
 // so the call goes through the vtable word retail reads.
@@ -30,7 +30,7 @@ typedef void (*Vfunc4Fn)(void* pThis, void* pArg);
 
 extern "C" void _ZN8PokeTool9PokeModel7SetDrawCheckListenerEv(void* pThis, void* pArg)
 {
-    _ZN7poke_3d5model9BaseModel7vfunc_4Ev(pThis, pArg);
+    _ZN7poke_3d5model9BaseModel20SetDrawCheckListenerEv(pThis, pArg);
 
     u8* pBase129c = (u8*)pThis + 0x1000;
     void* pModel = *(void**)(pBase129c + 0x29c);

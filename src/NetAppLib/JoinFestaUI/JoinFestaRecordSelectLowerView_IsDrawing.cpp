@@ -14,7 +14,7 @@ extern "C"
 {
 __asm void _ZN9NetAppLib11JoinFestaUI30JoinFestaRecordSelectLowerView9IsDrawingEv()
 {
-    IMPORT _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8IsDrawingEv
-    b _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase8IsDrawingEv
+    IMPORT _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase9IsDrawingEv
+    b _ZN9NetAppLib11JoinFestaUI32JoinFestaPlayerListLowerViewBase9IsDrawingEv
 }
 }

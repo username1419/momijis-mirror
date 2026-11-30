@@ -11,6 +11,6 @@ func_0025a7ac _ZN4gfl26system4Date20ConvertTickToRawTimeEv src/gfl2/system/Date_
 func_00177330 _ZN4gfl26system4Date18AddScaledTickDeltaEPxS2_ src/gfl2/system/Date_AddScaledTickDelta.cpp semantic
 func_00177298 _ZN4gfl26system4Date9GetNowRawEPy src/gfl2/system/Date_GetNowRaw.cpp semantic
 func_003670f0 _ZN7GameSys10DeviceDate10InitializeEv src/GameSys/DeviceDate_Initialize.cpp semantic
-func_003bd034 _ZN5Sound17GetCriticalSectionEv src/Sound/GetCriticalSection.cpp
+func_003bd034 _ZN5Sound18GetCriticalSectionEv src/Sound/GetCriticalSection.cpp
 func_002adcd0 _ZN2nw3snd12SoundArchiveC1Ev libs/3ds_sdk/src/nw/snd/SoundArchive_ctor.cpp
 func_002b9654 _ZN2nw3snd8internal23InitSoundArchiveRecordsEPv libs/3ds_sdk/src/nw/snd/InitSoundArchiveRecords.cpp

@@ -3,6 +3,7 @@
 // (App::Event::*, Field::Event*, NetEvent::*, app::event::*, ...).
 //
 // Retail span 0x00407024..0x0040702c (8 bytes).
+// Image symbol: _ZN7GameSys9GameEvent6VFunc6Ev
 #include <GameSys/GameEvent.h>
 
 bool GameSys::GameEvent::VFunc6()

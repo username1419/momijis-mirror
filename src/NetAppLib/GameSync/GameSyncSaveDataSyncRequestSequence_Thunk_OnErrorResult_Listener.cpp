@@ -7,7 +7,7 @@
 // network error singleton and forwarded to the object at +0x20 through its
 // vtable slot 0x04; +0x10 is then set to 1 to mark the request as answered.
 //
-// Image symbol: _ZThn24__ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence22OnErrorResult_ListenerEv
+// Image symbol: _ZThn24__ZN9NetAppLib8GameSync35GameSyncSaveDataRequestSequence22OnErrorResult_ListenerEv
 //
 // Lane: asm. The symbol carries the compiler's own thunk spelling (`_ZThn24_`),
 // which no C++ definition can mangle to, and retail keeps the whole slot body
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZThn24__ZN9NetAppLib8GameSync35GameSyncSaveDataSyncRequestSequence22OnErrorResult_ListenerEv()
+__asm void _ZThn24__ZN9NetAppLib8GameSync35GameSyncSaveDataRequestSequence22OnErrorResult_ListenerEv()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
     IMPORT func_003f07f8 // SetResultErrorCode

@@ -13,7 +13,7 @@
 
 extern "C"
 {
-__asm void _ZN6System6Skybox3Sky7vfunc_3Ev()
+__asm void _ZN6System6Skybox3Sky7ReleaseEv()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

@@ -14,11 +14,12 @@
 //   }
 //
 // Retail span 0x00418fec..0x004190af (196 bytes, literal pool at +0xb8).
+// Image symbol: _ZN7gflnet23p2p4proc23P2pSimpleConnectionWifi7vfunc_8Ev
 #include <gflnet2/p2p/proc/P2pSimpleConnectionWifi.h>
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc21P2pSimpleConnectionWifi7vfunc_8Ev()
+__asm void _ZN7gflnet23p2p4proc21P2pSimpleConnectionWifi8vfunc_8Ev()
 {
     IMPORT func_0024227c
     IMPORT func_00412d1c

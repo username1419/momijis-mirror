@@ -3,7 +3,7 @@ func_00279710 InitializeGPUDevice libs/3ds_sdk/src/nngx/InitializeGPUDevice.cpp
 func_0027a578 _ZN4nngx21IsGspRelayQueueSharedEv libs/3ds_sdk/src/nngx/IsGspRelayQueueShared.cpp
 func_0027a650 func_0027a650 libs/3ds_sdk/src/nngx/func_0027a650.cpp
 func_0027a604 _ZN4nngx13SetGpuHandlerEPvj libs/3ds_sdk/src/nngx/SetGpuHandler.cpp
-func_0027a508 _ZN3ctr30WriteHWRegsWithMask_HandlelessEjjjj libs/3ds_sdk/src/nngx/WriteHWRegsWithMask_Handleless.cpp
+func_0027a508 _ZN3ctr30WriteHWRegsWithMask_HandlelessEjPjS0_j libs/3ds_sdk/src/nngx/WriteHWRegsWithMask_Handleless.cpp
 func_0055f6f8 _ZN4nngx15EndCommandBlockEPNS_11CommandListEPNS_13CommandRecordE libs/3ds_sdk/src/nngx/EndCommandBlock.cpp
 func_0027a9d8 _ZN4nngx20EnterCriticalSectionEv libs/3ds_sdk/src/nngx/EnterCriticalSection.cpp
 func_0027aa18 GetGSPGPUStruct libs/3ds_sdk/src/nngx/GetGSPGPUStruct.cpp

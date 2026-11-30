@@ -3,6 +3,7 @@
 // every subclass that does not re-implement it.
 //
 // Retail span 0x004bf5e8..0x004bf5f0 (8 bytes).
+// Image symbol: _ZN7GameSys8GameProc7vfunc_7Ev
 #include <GameSys/GameProc.h>
 
 bool GameSys::GameProc::vfunc_7()

@@ -6,7 +6,7 @@
 // pointer at +0x14 of the client is cleared first, and the +0xf8/+0xfd flags gate
 // the middle state.
 //
-// Image symbol: _ZN7gflnet23p2p4proc21P2pSimpleConnectionWifi7FinalizeEv
+// Image symbol: _ZN7gflnet23p2p4proc23P2pSimpleConnectionWifi8FinalizeEv
 //
 // Lane: asm. include/gflnet2/p2p/proc/P2pSimpleConnectionWifi.h declares no data
 // members (the layout is a comment block), so the step word at +0x4, the client at
@@ -55,7 +55,7 @@
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc21P2pSimpleConnectionWifi7FinalizeEv()
+__asm void _ZN7gflnet23p2p4proc23P2pSimpleConnectionWifi8FinalizeEv()
 {
     IMPORT func_004116d4
     IMPORT func_004125f8

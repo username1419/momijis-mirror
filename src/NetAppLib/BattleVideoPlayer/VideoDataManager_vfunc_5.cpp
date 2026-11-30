@@ -1,9 +1,10 @@
 // NetAppLib::BattleVideoPlayer::VideoDataManager slot +0x14 (vfunc_5): note the 0x00119e7c download as done (3) and set its follow-up to 2.
 //
 // Retail span 0x00471830 (56 bytes (offset literals at the end)).
+// Image symbol: _ZN9NetAppLib17BattleVideoPlayer16VideoDataManager7vfunc_5Ev
 extern "C"
 {
-__asm void _ZN9NetAppLib15BattleVideoPlayer16VideoDataManager7vfunc_5Ev()
+__asm void _ZN9NetAppLib17BattleVideoPlayer16VideoDataManager7vfunc_5Ev()
 {
 
     ldr r1, =0x00119e7c

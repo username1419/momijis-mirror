@@ -3,7 +3,7 @@
 // Clears the 0x6408-byte Festival Plaza player payload. The slot runs when a save
 // block is reset before the player list is filled from the cartridge.
 //
-// Image symbol: _ZN8Savedata21JoinFestaPersonalSave7ResetEv
+// Image symbol: _ZN8Savedata21JoinFestaPersonalSave5ResetEv
 //
 // include/Savedata/JoinFestaPersonalSave.h spells the slot `vfunc_4(void*)`,
 // which mangles as `Pv` rather than the pinned `Ev`, so the class is restated
