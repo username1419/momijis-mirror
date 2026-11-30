@@ -1,2 +1,0 @@
-func_00456dbc _ZN8Savedata3BOX3PadEv
-func_00459540 _ZN8Savedata8GameTime3PadEv

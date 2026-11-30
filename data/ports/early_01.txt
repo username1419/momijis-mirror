@@ -1,7 +1,0 @@
-# early_01 ports -- <stub> <image-symbol>, one per verified function.
-# RTTI 12-14 (__cxxabiv1::__*_type_info) and 24-202 (nn::fs / nn::fnd / nn::nex)
-# were already fully ported when this batch was picked up: 96/96 vtable-slot
-# entries verify EXACT against retail, and every remaining vtable word is either
-# __cxa_pure_virtual (0x103e62, declared = 0) or one of the six Thumb
-# __cxxabiv1 destructors, which stay raw stubs on purpose (see the batch report).
-# No new ports.

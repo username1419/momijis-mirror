@@ -1,7 +1,0 @@
-func_004d2314 _ZN4nngx13InitSubState1EPj libs/3ds_sdk/src/nngx/InitSubState1.cpp
-func_0053b770 _ZN4nngx13InitSubState2EPj libs/3ds_sdk/src/nngx/InitSubState2.cpp
-func_004d1da0 _ZN4nngx13WriteRegisterEjjj libs/3ds_sdk/src/nngx/WriteRegister.cpp
-func_004d1e68 _ZN4nngx22WriteRegisterFromArrayEjjPj libs/3ds_sdk/src/nngx/WriteRegisterFromArray.cpp
-func_0053b36c _ZN4nngx13InitSubState0EPj libs/3ds_sdk/src/nngx/InitSubState0.cpp
-func_00545b94 nngxBindCmdlist libs/3ds_sdk/src/nngx/BindCmdlist.cpp
-func_00117770 __aeabi_memmove4 src/aeabi_memmove4.cpp
