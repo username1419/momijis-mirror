@@ -160,6 +160,7 @@ def main():
     root = os.path.join(repo, 'libs', '3ds_sdk', 'src')
     out = os.path.join(repo, 'libs', '3ds_sdk', 'ported_sources.cmake')
     symbols = read_symbols([os.path.join(repo, 'data', 'decompiled_functions.txt'),
+                            os.path.join(repo, 'data', 'asm_functions.txt'),
                             os.path.join(repo, 'data', 'semantic_functions.txt')])
     paths = scan(root, symbols, existing(out)) if os.path.isdir(root) else []
     text = render(paths)

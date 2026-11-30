@@ -2,10 +2,10 @@
 """Bulk-verify the rename: every port record must still name a defined symbol.
 
 `verify_ports.py` compiles the whole tree (long). This is the cheap half: for
-every port record in `data/decompiled_functions.txt` and
-`data/semantic_functions.txt`, the mangled symbol must appear in some TU under
-`src/` or `libs/3ds_sdk/src/` exactly as recorded. A record whose symbol is
-only spelled differently (partial rename) is reported.
+every port record in `data/decompiled_functions.txt`, `data/asm_functions.txt`
+and `data/semantic_functions.txt`, the mangled symbol must appear in some TU
+under `src/` or `libs/3ds_sdk/src/` exactly as recorded. A record whose symbol
+is only spelled differently (partial rename) is reported.
 
 `--links` additionally reports records whose symbol appears in more than one TU.
 """
@@ -27,7 +27,8 @@ def main():
                     with open(p, encoding='utf-8', errors='replace') as f:
                         text[p] = f.read()
     recs = []
-    for fn in ('decompiled_functions.txt', 'semantic_functions.txt'):
+    for fn in ('decompiled_functions.txt', 'asm_functions.txt',
+               'semantic_functions.txt'):
         for line in open(os.path.join(REPO, 'data', fn)):
             fld = line.split()
             if len(fld) >= 2 and fld[0].startswith('func_'):

@@ -23,17 +23,20 @@ address of the label; the stub AREA that owns it is derived. # comments and blan
 lines are allowed. Those symbols must NOT be defined as C++ objects in src/data/:
 they have no scatter region and would collide with the stub bytes.
 
-Functions already ported to C/C++ are listed in data/decompiled_functions.txt
-(as "<stub-name> <image-symbol>" for standalone functions, or
-"<host-stub> <offset> <image-symbol>" for an offset label ported out of a host
-AREA, one per line, # comments allowed); they get no stub .s / GLOBAL_ASM ref,
-and the scatter/keep entries pin the compiled section under <image-symbol>
-instead. Use build_tools/replace_stub.py to move a function onto this list.
+Ports are declared in one of three lane files, all with the same record forms
+and all linked the same way (no stub .s / GLOBAL_ASM ref, :gdef: region pinned
+at the retail address):
 
-data/semantic_functions.txt lists functional-lane ports ("<stub> <symbol>"),
-i.e. source that compiles but does not reproduce retail bytes. They are handled
-exactly like the exact ones here (no stub, region pinned at the retail address);
-the difference is only in verification (check_functional.py).
+  data/decompiled_functions.txt  exact lane: C/C++ that reproduces retail bytes
+  data/asm_functions.txt         exact lane: embedded-__asm TUs
+  data/semantic_functions.txt    functional lane: compiles, bytes differ
+
+Only verification separates them: the first two must be byte-identical
+(check_functional.py), a semantic section only has to fit its retail span.
+Records are "<stub-name> <image-symbol>" for standalone functions, or
+"<host-stub> <offset> <image-symbol>" for an offset label ported out of a host
+AREA, one per line, # comments allowed. Use build_tools/replace_stub.py to move
+a function onto one of these lists.
 
 Usage:
     gen_stubs.py [funcs.csv] [code.bin] [repo_root]
@@ -148,6 +151,11 @@ addr_of = {v: k for k, v in name_of.items()}
 #                              the host AREA shrinks at <offset> and <symbol> gets
 #                              its own scatter region at host_addr + <offset>
 #
+# data/asm_functions.txt is the exact lane's embedded-__asm half: records, link
+# and verification are identical to the compiled ones above, only the TU is
+# written as assembler (check_functional.py reports a non-.emb_text TU under a
+# lane-asm record as misplaced).
+#
 # data/semantic_functions.txt holds the same "<stub> <symbol>" form for the
 # functional lane: source that compiles but does NOT reproduce retail bytes.
 # They are linked identically (no stub, :gdef: region pinned at the retail
@@ -172,6 +180,31 @@ if os.path.exists(dec_path):
                               file=sys.stderr)
                 elif len(parts) >= 2:
                     DECOMPILED[parts[0]] = parts[1]
+
+# data/asm_functions.txt: embedded-__asm TUs of the exact lane. Same records,
+# same link treatment; see the header.
+ASM = {}
+asm_path = os.path.join(data_dir, 'asm_functions.txt')
+if os.path.exists(asm_path):
+    with open(asm_path) as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith('#'):
+                parts = line.split()
+                if len(parts) not in (2, 3):
+                    raise SystemExit(f'error: bad line in {asm_path}: {line!r}')
+                if parts[0] in DECOMPILED:
+                    raise SystemExit(f'error: {parts[0]} is in both '
+                                     f'{dec_path} and {asm_path}')
+                if len(parts) == 3:
+                    host_addr = addr_of.get(parts[0])
+                    if host_addr is None:
+                        print(f'warning: unknown host stub {parts[0]} in '
+                              f'{asm_path}', file=sys.stderr)
+                    elif (host_addr, int(parts[1], 0), parts[2]) not in PORTED_LABELS:
+                        PORTED_LABELS.append((host_addr, int(parts[1], 0), parts[2]))
+                else:
+                    ASM[parts[0]] = parts[1]
 
 # Global declarations exported by export_statics.py / export_rodata.py
 # (static_variables.h, strings_table.h, rodata_table.h). The C++ definition files
@@ -217,9 +250,10 @@ if os.path.exists(sem_path):
                 parts = line.split()
                 if len(parts) not in (2, 3):
                     raise SystemExit(f'error: bad line in {sem_path}: {line!r}')
-                if parts[0] in DECOMPILED:
+                if parts[0] in DECOMPILED or parts[0] in ASM:
                     raise SystemExit(f'error: {parts[0]} is in both '
-                                     f'{dec_path} and {sem_path}')
+                                     f'{sem_path} and one of the exact-lane '
+                                     'lists')
                 SEMANTIC[parts[0]] = parts[1]
                 if len(parts) == 3:
                     SEM_TU[parts[0]] = parts[2]
@@ -508,17 +542,23 @@ for i, (addr, name, thumb) in enumerate(funcs):
         continue
     # a bootstrap-named function (BOOTSTRAP) is recorded under its func_XXXXXXXX
     # stub name, its AREA name is the bootstrap symbol
-    rec = nm if (nm in DECOMPILED or nm in SEMANTIC) else f'func_{addr:08x}'
-    if rec in DECOMPILED or rec in SEMANTIC:
+    rec = (nm if (nm in DECOMPILED or nm in ASM or nm in SEMANTIC)
+           else f'func_{addr:08x}')
+    if rec in DECOMPILED or rec in ASM or rec in SEMANTIC:
         # Ported: no stub AREA. The preceding stub's span still ends here
         # (end == funcs[i+1][0]), so the compiled section slots in cleanly.
         if addr & 3:
             print(f'warning: {nm} is not 4-aligned; cannot pin a compiled '
                   'section - keeping it stubbed', file=sys.stderr)
         else:
-            sym = DECOMPILED.get(rec, SEMANTIC.get(rec))
+            if rec in DECOMPILED:
+                sym, kind = DECOMPILED[rec], 'exact'
+            elif rec in ASM:
+                sym, kind = ASM[rec], 'asm'
+            else:
+                sym, kind = SEMANTIC[rec], 'semantic'
             decompiled_entries.append((addr, nm, sym))
-            ported_kind[sym] = 'exact' if rec in DECOMPILED else 'semantic'
+            ported_kind[sym] = kind
         continue
     end = funcs[i + 1][0] if i + 1 < len(funcs) else BASE + len(CODE)
     if addr & 3:
@@ -908,9 +948,10 @@ if DATA_DECLS:
           f"{_n_skipped} unreferenced declarations skipped)")
 if decompiled_entries:
     exact = [n for _a, n, s in decompiled_entries if ported_kind[s] == 'exact']
+    asm = [n for _a, n, s in decompiled_entries if ported_kind[s] == 'asm']
     sem = [n for _a, n, s in decompiled_entries if ported_kind[s] == 'semantic']
     print(f'excluded {len(decompiled_entries)} ported function(s) from stubs '
-          f'({len(exact)} exact, {len(sem)} semantic)')
+          f'({len(exact)} exact, {len(asm)} asm, {len(sem)} semantic)')
     if sem:
         print('  semantic: ' + ', '.join(sem))
     if pads:

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Reconstruction progress for the functionality-matching objective.
 
-Counts the retail function inventory against the two port lists:
+Counts the retail function inventory against the three port lists:
 
   data/decompiled_functions.txt   exact lane: compiled bytes equal retail
+  data/asm_functions.txt          exact lane: embedded-__asm bytes equal retail
   data/semantic_functions.txt     functional lane: compiles and behaves, bytes
                                   differ (allowed only if the section fits)
 
@@ -366,13 +367,19 @@ def source_map(symbols):
     return out
 
 
-def build_manifest(addrs_sorted, inventory, exact, semantic, with_source, kinds):
+def build_manifest(addrs_sorted, inventory, exact, asm, semantic, with_source,
+                   kinds):
     by_addr = {}
     for stub, sym, offset in exact:
         addr = stub_addr(stub)
         if addr is None:
             continue
         by_addr.setdefault(addr, []).append((stub, sym, 'exact', offset))
+    for stub, sym, offset in asm:
+        addr = stub_addr(stub)
+        if addr is None:
+            continue
+        by_addr.setdefault(addr, []).append((stub, sym, 'asm', offset))
     for stub, sym, _offset in semantic:
         addr = stub_addr(stub)
         if addr is None:
@@ -491,20 +498,20 @@ def find_holes(addrs, inventory):
     return out
 
 
-def bank_progress(inventory, exact, semantic, kinds):
+def bank_progress(inventory, exact, asm, semantic, kinds):
     """One dict per 1 MB address bank: totals and per-lane C++ function counts.
 
     Only ports the armlink map places in a compiled split section count as C++;
-    embedded-assembly transcriptions (`__asm`) stay in the "left" remainder.
-    The inventory's final `typeinfo` row is a marker for the non-code tail, not
-    a function, so it is not charted.
+    embedded-assembly transcriptions (`__asm`, the asm lane) stay in the "left"
+    remainder. The inventory's final `typeinfo` row is a marker for the non-code
+    tail, not a function, so it is not charted.
     """
     def cpp_addrs(ports):
         return {stub_addr(stub) for stub, sym, _off in ports
                 if kinds.get(sym) == 'cpp'} - {None}
 
     exact_cpp = cpp_addrs(exact)
-    semantic_cpp = cpp_addrs(semantic)
+    semantic_cpp = cpp_addrs(semantic) | cpp_addrs(asm)
     groups = {}
     for addr in sorted(inventory):
         name, size = inventory[addr]
@@ -869,9 +876,10 @@ def main():
     inventory = load_inventory()
     addrs = sorted(inventory)
     exact = load_ports(os.path.join(REPO, 'data', 'decompiled_functions.txt'))
+    asm = load_ports(os.path.join(REPO, 'data', 'asm_functions.txt'))
     semantic = load_ports(os.path.join(REPO, 'data', 'semantic_functions.txt'))
 
-    ported = {stub_addr(stub) for stub, _sym, _offset in exact + semantic}
+    ported = {stub_addr(stub) for stub, _sym, _offset in exact + asm + semantic}
     ported.discard(None)
     rows = stub_rows(addrs, inventory, ported) if (args.by or args.top or args.holes) else []
 
@@ -881,33 +889,37 @@ def main():
         rows.extend(cro['rows'])
 
     sections = load_code_sections(args.map) if os.path.exists(args.map) else {}
-    kinds = classify_ports(exact + semantic, sections)
-    ports = list(exact) + list(semantic)
+    kinds = classify_ports(exact + asm + semantic, sections)
+    ports = list(exact) + list(asm) + list(semantic)
     unclassified = [p for p in ports if p[1] not in kinds]
     if not sections:
         print(f'note: {display_path(args.map)} not found - '
               f'asm/non-asm split unavailable', file=sys.stderr)
     else:
         newest_list = max(os.path.getmtime(os.path.join(REPO, 'data', f))
-                          for f in ('decompiled_functions.txt', 'semantic_functions.txt'))
+                          for f in ('decompiled_functions.txt',
+                                    'asm_functions.txt', 'semantic_functions.txt'))
         if os.path.getmtime(args.map) < newest_list:
             print('note: the armlink map is older than the port lists - '
                   'rebuild before trusting the asm/non-asm split', file=sys.stderr)
 
-    entries = build_manifest(addrs, inventory, exact, semantic,
+    entries = build_manifest(addrs, inventory, exact, asm, semantic,
                              not args.no_source, kinds)
     total = len(entries)
-    exact_n = sum(e['kind'] == 'exact' for e in entries)
-    semantic_n = sum(e['kind'] == 'semantic' for e in entries)
-    stub_n = total - exact_n - semantic_n
-    asm_n = sum(e['source_kind'] == 'asm' for e in entries)
-    cpp_n = sum(e['source_kind'] == 'cpp' for e in entries)
+    # the lane is the port list the record lives in (build_manifest reports it);
+    # the armlink section only says which source TU was written as assembler
+    lane = {e['stub']: e['kind'] for e in entries}
+    exact_n = sum(kind == 'exact' for kind in lane.values())
+    asm_n = sum(kind == 'asm' for kind in lane.values())
+    semantic_n = sum(kind == 'semantic' for kind in lane.values())
+    stub_n = total - exact_n - asm_n - semantic_n
+    cpp_n = exact_n + semantic_n
     total_bytes = sum(e['retail_size'] for e in entries)
-    exact_bytes = sum(e['retail_size'] for e in entries if e['kind'] == 'exact')
-    semantic_bytes = sum(e['retail_size'] for e in entries if e['kind'] == 'semantic')
-    cpp_bytes = sum(e['retail_size'] for e in entries
-                    if e['kind'] in ('exact', 'semantic')
-                    and e['source_kind'] == 'cpp')
+    exact_bytes = sum(e['retail_size'] for e in entries
+                      if lane[e['stub']] == 'exact')
+    semantic_bytes = sum(e['retail_size'] for e in entries
+                         if lane[e['stub']] == 'semantic')
+    cpp_bytes = exact_bytes + semantic_bytes
 
     cro_entries = []
     if cro:
@@ -927,7 +939,7 @@ def main():
     # stubs absent from the inventory)
     problems = []
     known = set(addrs)
-    for label, ports in (('exact', exact), ('semantic', semantic)):
+    for label, ports in (('exact', exact), ('asm', asm), ('semantic', semantic)):
         seen = set()
         for stub, sym, offset in ports:
             addr = stub_addr(stub)
@@ -949,17 +961,19 @@ def main():
         'cro_functions': cro_functions,
         'all_functions': total + cro_functions,
         'exact': exact_n,
+        'asm': asm_n,
         'semantic': semantic_n,
         'stub': stub_n,
-        'source_backed': exact_n + semantic_n,
-        'asm': asm_n,
+        'source_backed': exact_n + asm_n + semantic_n,
         'non_asm': cpp_n,
         'unclassified': len(unclassified),
         'exact_percent': round(pct(exact_n, total), 2),
-        'source_percent': round(pct(exact_n + semantic_n, total), 2),
+        'source_percent': round(pct(exact_n + asm_n + semantic_n, total), 2),
         'asm_percent': round(pct(asm_n, total), 2),
         'non_asm_percent': round(pct(cpp_n, total), 2),
         'byte_percent': round(pct(exact_bytes + semantic_bytes, total_bytes), 2),
+        'asm_bytes': sum(e['retail_size'] for e in entries
+                         if lane[e['stub']] == 'asm'),
         'total_bytes': total_bytes,
         'exact_bytes': exact_bytes,
         'semantic_bytes': semantic_bytes,
@@ -990,7 +1004,7 @@ def main():
         path = args.svg if os.path.isabs(args.svg) else os.path.join(REPO, args.svg)
         os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
         write_svg(path, stats,
-                  bank_progress(inventory, exact, semantic, kinds))
+                  bank_progress(inventory, exact, asm, semantic, kinds))
         print(f'wrote {display_path(path)}', file=sys.stderr)
 
     cro_svg = args.cro_svg
@@ -1038,16 +1052,23 @@ def main():
     else:
         print(f'functions        {total:>6}')
         print(f'  exact ports    {exact_n:>6}  ({pct(exact_n, total):.2f}%)')
+        print(f'  asm ports      {asm_n:>6}  ({pct(asm_n, total):.2f}%)')
         print(f'  semantic ports {semantic_n:>6}')
         print(f'  raw stubs      {stub_n:>6}')
-        print(f'source-backed    {exact_n + semantic_n:>6}  '
-              f'({pct(exact_n + semantic_n, total):.2f}% of functions, '
+        print(f'source-backed    {exact_n + asm_n + semantic_n:>6}  '
+              f'({pct(exact_n + asm_n + semantic_n, total):.2f}% of functions, '
               f'{pct(exact_bytes + semantic_bytes, total_bytes):.2f}% of bytes)')
         if sections:
             print(f'  non-asm        {cpp_n:>6}  '
                   f'({pct(cpp_n, total):.2f}% of the {total} discovered)')
             print(f'  asm            {asm_n:>6}  '
                   f'({pct(asm_n, total):.2f}% of the {total} discovered)')
+            misplaced = [p for p in asm if p[1] in kinds
+                         and kinds[p[1]] != 'asm']
+            if misplaced:
+                print(f'  wrong lane     {len(misplaced):>6}  '
+                      '(asm-lane record whose symbol is not in .emb_text; '
+                      f'first: {misplaced[0][0]} {misplaced[0][1]})')
             if unclassified:
                 print(f'  not in map     {len(unclassified):>6}  '
                       f'(rebuild to classify)')
