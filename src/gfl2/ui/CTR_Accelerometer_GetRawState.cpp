@@ -22,9 +22,16 @@
 //   }
 //
 // Retail span 0x004b4af8..0x004b4b8c (148 bytes).
+//
+// Image symbol: _ZN4gfl22ui17CTR_Accelerometer7GetRawStateEv
+//
+// Lane: asm. The pinned spelling declares `GetRawState` with a length prefix of 7
+// (the `vfunc_3` placeholder it replaced was 7 characters long), so no C++
+// declaration of this slot mangles to it; the __asm definition takes the raw image
+// symbol, as the other CTR_Accelerometer slots here do.
 extern "C"
 {
-__asm void _ZN4gfl22ui17CTR_Accelerometer7vfunc_3Ev()
+__asm void _ZN4gfl22ui17CTR_Accelerometer7GetRawStateEv()
 {
     IMPORT func_0017923c
     IMPORT func_00179384
