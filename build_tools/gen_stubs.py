@@ -171,7 +171,7 @@ if os.path.exists(dec_path):
             line = line.strip()
             if line and not line.startswith('#'):
                 parts = line.split()
-                if len(parts) == 3:
+                if len(parts) == 3 and not parts[2].endswith(('.c', '.cpp')):
                     host_addr = addr_of.get(parts[0])
                     if host_addr is not None:
                         PORTED_LABELS.append((host_addr, int(parts[1], 0), parts[2]))
@@ -535,6 +535,7 @@ if SEMANTIC:
 entries = []          # (addr, name, end) of the AREAs actually emitted
 folded = []           # (host_addr, offset, name) labels inside their host AREA
 decompiled_entries = []  # (addr, name, symbol) ported to C/C++; no stub emitted
+PORTED_BY_ADDR = {}   # addr -> image symbol, for stub bytes that call into a port
 ported_kind = {}      # symbol -> 'exact' | 'semantic'
 for i, (addr, name, thumb) in enumerate(funcs):
     nm = name_of[addr]
@@ -559,6 +560,8 @@ for i, (addr, name, thumb) in enumerate(funcs):
                 sym, kind = SEMANTIC[rec], 'semantic'
             decompiled_entries.append((addr, nm, sym))
             ported_kind[sym] = kind
+            if not sym.startswith('func_'):
+                PORTED_BY_ADDR[addr] = sym
         continue
     end = funcs[i + 1][0] if i + 1 < len(funcs) else BASE + len(CODE)
     if addr & 3:
