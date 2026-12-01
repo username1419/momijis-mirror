@@ -6,26 +6,27 @@
 //
 // Image symbol: _ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7GetDataCountEv
 //
-// Lane: cpp. A single member load, which is the whole retail span.
+// Lane: cpp. A single member load, which is the whole retail span. The lane pins
+// the name above with a length prefix that no member definition emits, so the
+// definition keeps the pinned spelling under C linkage and describes `this` with
+// the view struct below.
 #include <nn/types.h>
 
-#include <gfl2/renderingengine/scenegraph/resource/GfBinaryShdData.h>
+namespace
+{
+// The container as this slot sees it.
+struct GfBinaryShdDataView
+{
+    void* m_pVtable;     // 0x00
+    void* m_pEntryTable; // 0x04
+    u32 m_dwDataSize;    // 0x08
+    u32 m_dwDataCount;   // 0x0c
+};
+} // namespace
 
-namespace gfl2
+// Returns the number of records in the shader table.
+extern "C" u32
+_ZN4gfl215renderingengine10scenegraph8resource15GfBinaryShdData7GetDataCountEv(GfBinaryShdDataView* pThis)
 {
-namespace renderingengine
-{
-namespace scenegraph
-{
-namespace resource
-{
-
-u32 GfBinaryShdData::GetDataCount()
-{
-    return this->dwDataCount;
+    return pThis->m_dwDataCount;
 }
-
-} // namespace resource
-} // namespace scenegraph
-} // namespace renderingengine
-} // namespace gfl2

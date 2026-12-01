@@ -11,12 +11,20 @@
 //   }
 //
 // Retail span 0x00417aac..0x00417af3 (72 bytes, literal pool at +0x44).
-// Image symbol: _ZN7gflnet23p2p4proc18P2pDisconnectionIr7vfunc_3Ev
+//
+// Image symbol: _ZN7gflnet23p2p4proc17P2pDisconnectionIr7UpdateEv
+//
+// Lane: asm. The pinned symbol keeps the length prefixes of the placeholders it
+// replaced: the class is spelled `17P2pDisconnectionIr` although it is 18
+// characters, and `Update` is spelled with a prefix of 7. No C++ definition of
+// the member declared in include/gflnet2/p2p/proc/P2pDisconnectionIr.h mangles to
+// that, so the __asm definition takes the raw image symbol, as
+// P2pDisconnectionIr_Finalize.cpp does for slot 0x18.
 #include <gflnet2/p2p/proc/P2pDisconnectionIr.h>
 
 extern "C"
 {
-__asm void _ZN7gflnet23p2p4proc18P2pDisconnectionIr7vfunc_3Ev()
+__asm void _ZN7gflnet23p2p4proc17P2pDisconnectionIr7UpdateEv()
 {
     IMPORT func_00409578
     push	{r4, r5, r6, lr}
