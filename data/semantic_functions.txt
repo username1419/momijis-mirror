@@ -292,3 +292,4 @@ func_002b7bbc _ZN2nw3snd8internal18SoundArchiveLoader8LoadBankEjPvjj
 func_004a7a04 _ZN2nw3snd8internal15GetGroupSectionEPv libs/3ds_sdk/src/nw/snd/internal/GroupFileView.cpp
 func_004a799c _ZN2nw3snd8internal16GetGroupSection1EPv libs/3ds_sdk/src/nw/snd/internal/GroupFileView.cpp
 func_004a7a70 _ZN2nw3snd8internal16GetGroupSection2EPv libs/3ds_sdk/src/nw/snd/internal/GroupFileView.cpp
+func_005617bc _ZN2nn2fs3CTR6MPCore6detail18FindUserFileSystemEPKw libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/FindUserFileSystem.cpp
