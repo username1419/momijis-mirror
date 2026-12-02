@@ -565,12 +565,42 @@ for i, (addr, name, thumb) in enumerate(funcs):
         continue
     end = funcs[i + 1][0] if i + 1 < len(funcs) else BASE + len(CODE)
     if addr & 3:
+        if not entries or addr == entries[-1][0]:
+            raise SystemExit(f'error: {nm} at {addr:#010x} has no host AREA '
+                             'span to fold into')
         folded.append((entries[-1][0], addr - entries[-1][0], nm))
         entries[-1] = (entries[-1][0], entries[-1][1], end)
+    elif end <= addr:
+        # armlink accepts an empty AREA, so a stale span would silently emit a
+        # zero-byte stub instead of failing: a start address at or past its
+        # successor's means code_bin_functions.csv rows are out of order.
+        raise SystemExit(f'error: {nm} at {addr:#010x} has an empty span '
+                         f'(next function {end:#010x}); fix the size/rows in '
+                         'code_bin_functions.csv')
     else:
         entries.append((addr, nm, end))
 
 entries.sort()
+
+# Every emitted file is a build input (the stub .s files are DEPENDS of the 55
+# preproc.py custom commands, see CMakeLists.txt), so only touch a file when its
+# content actually changed: an unconditional rewrite makes ninja reassemble all
+# the nonmatch TUs and relink on every run.
+def write_if_changed(path, data):
+    try:
+        with open(path, 'rb') as f:
+            if f.read() == data:
+                return False
+    except FileNotFoundError:
+        pass
+    with open(path, 'wb') as f:
+        f.write(data)
+    return True
+
+
+def write_text_if_changed(path, text):
+    return write_if_changed(path, text.encode())
+
 
 # extra labels resolve against the emitted AREAs, so the generated __bss AREA is
 # created first: a label whose address is past the image end belongs in it (ZI,
@@ -761,26 +791,6 @@ for h, o, s in EXTRA_LABELS:
     LABELS_BY_HOST.setdefault(h, []).append((o, s))
 for _labels in LABELS_BY_HOST.values():
     _labels.sort()
-
-# Every emitted file is a build input (the stub .s files are DEPENDS of the 55
-# preproc.py custom commands, see CMakeLists.txt), so only touch a file when its
-# content actually changed: an unconditional rewrite makes ninja reassemble all
-# the nonmatch TUs and relink on every run.
-def write_if_changed(path, data):
-    try:
-        with open(path, 'rb') as f:
-            if f.read() == data:
-                return False
-    except FileNotFoundError:
-        pass
-    with open(path, 'wb') as f:
-        f.write(data)
-    return True
-
-
-def write_text_if_changed(path, text):
-    return write_if_changed(path, text.encode())
-
 
 # 1. per-function raw-byte .s files. ARM functions are emitted as DCB; Thumb
 #    functions as DCI halfwords, which makes armasm set the Thumb bit on the

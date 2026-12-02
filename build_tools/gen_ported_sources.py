@@ -128,10 +128,24 @@ def scan(root, symbols, baseline):
     # Class_vfunc_N.cpp, Class_Dtor.cpp); match the stem against the demangled
     # identity. Over-inclusion is safe, under-inclusion leaves an empty region.
     pairs = demangled_pairs(symbols)
+    # A class name shared by several unrelated classes (`File` is
+    # nn::fs::ipc::File, the FileServerArchive nested File, ...; `System` is
+    # gfl2::system::System, nw::snd::System, ...) selects about as much of the
+    # tree as it has recorded methods, so it is no evidence that a file was
+    # named after that one class. Matching on it also compiles a second copy of
+    # an already-listed TU (the same object name twice on the link line), which
+    # shadows the :gdef:-pinned copy and leaves its section with no Execution
+    # region. Classes like `FileSystem` (4 methods, 10 files) stay usable.
+    METHODS = {}
+    for cls, _method in pairs:
+        METHODS[cls] = METHODS.get(cls, 0) + 1
+    STEMS = [os.path.splitext(os.path.basename(p))[0].lower() for p in files]
+    ambiguous = {cls for cls, n in METHODS.items()
+                 if n > 1 and sum(1 for s in STEMS if cls in s) >= n}
     for path in files:
         stem = os.path.splitext(os.path.basename(path))[0].lower()
         if any((len(method) >= 3 and method in stem)
-               or (len(cls) >= 3 and cls in stem)
+               or (len(cls) >= 3 and cls in stem and cls not in ambiguous)
                for cls, method in pairs):
             found.add(os.path.abspath(path))
     return sorted(p for p in found if os.path.isfile(p))
