@@ -293,3 +293,8 @@ func_004a7a04 _ZN2nw3snd8internal15GetGroupSectionEPv libs/3ds_sdk/src/nw/snd/in
 func_004a799c _ZN2nw3snd8internal16GetGroupSection1EPv libs/3ds_sdk/src/nw/snd/internal/GroupFileView.cpp
 func_004a7a70 _ZN2nw3snd8internal16GetGroupSection2EPv libs/3ds_sdk/src/nw/snd/internal/GroupFileView.cpp
 func_005617bc _ZN2nn2fs3CTR6MPCore6detail18FindUserFileSystemEPKw libs/3ds_sdk/src/nn/fs/CTR/MPCore/detail/FindUserFileSystem.cpp
+func_001083cc _ZN2nn3fnd19InitializeLightLockEPNS_2os15CriticalSectionE libs/3ds_sdk/src/nn/fnd/InitializeLightLock.cpp
+func_001055b8 _ZN2nn3fnd25InitializeLightLockAtomicEPNS_2os15CriticalSectionE libs/3ds_sdk/src/nn/fnd/InitializeLightLockAtomic.cpp
+func_00108448 _ZN2nn3fnd16ReleaseLightLockEPNS_2os15CriticalSectionE libs/3ds_sdk/src/nn/fnd/ReleaseLightLock.cpp
+func_00108cdc _ZN2nn3fnd15UnlockLightLockEPNS_2os15CriticalSectionE libs/3ds_sdk/src/nn/fnd/UnlockLightLock.cpp
+func_00108d28 _ZN2nn3fnd16TryLockLightLockEPNS_2os15CriticalSectionE libs/3ds_sdk/src/nn/fnd/TryLockLightLock.cpp
