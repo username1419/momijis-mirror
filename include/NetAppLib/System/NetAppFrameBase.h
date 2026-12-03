@@ -3,12 +3,12 @@
 
 #include <nn/types.h>
 
-// NetAppLib::System::NetAppFrameBase (vtable 0x0064e5c4, 0x44 bytes of slots),
-// the frame the NetAppLib application work runs through. 0x24 bytes; the field
-// offsets come from the class record in code.bin.
+// NetAppLib::System::NetAppFrameBase (typeinfo 0x00628018, vtable 0x0064e0fc,
+// 0x44 bytes of slots), the frame the NetAppLib application work runs through.
+// 0x24 bytes; the field offsets come from the class record in code.bin.
 //   +0x00 ~NetAppFrameBase             +0x04 deleting destructor
 //   +0x08 InitFunc / UpdateFunc / DrawFunc / EndFunc
-//   +0x18 IsFinished / Suspend / Resume / exitFrame
+//   +0x18 IsFinished / Suspend / Resume / exitFrame(int)
 //   +0x28 IsInitComplete / IsEndComplete
 //   +0x30 OnInitComplete (vfunc_12) / OnEnd
 //   +0x38 NotifyUpdate / OnWlanSwitchEnabled / OnWlanSwitchDisabled
@@ -26,20 +26,17 @@ public:
     virtual void UpdateFunc();   // +0x0c
     virtual void DrawFunc();     // +0x10
     virtual void EndFunc();      // +0x14
-    virtual void IsFinished();   // +0x18
+    virtual bool IsFinished();   // +0x18  returns false
     virtual void Suspend();      // +0x1c
     virtual void Resume();       // +0x20
-    virtual void exitFrame();    // +0x24
+    virtual void exitFrame(s32 reason); // +0x24
     virtual void IsInitComplete(); // +0x28
-    virtual bool IsEndComplete();  // +0x2c
+    virtual bool IsEndComplete();  // +0x2c  returns true
     virtual void OnInitComplete(); // +0x30  vfunc_12
     virtual void OnEnd();          // +0x34
     virtual void NotifyUpdate();   // +0x38
     virtual void OnWlanSwitchEnabled();  // +0x3c
     virtual void OnWlanSwitchDisabled(); // +0x40
-
-    // The image pins the empty +0x40 body under the slot spelling.
-    void vfunc_16();
 
 private:
     s32 m_nState;              // 0x04

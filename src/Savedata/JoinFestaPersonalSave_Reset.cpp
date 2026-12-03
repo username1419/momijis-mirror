@@ -4,29 +4,14 @@
 // block is reset before the player list is filled from the cartridge.
 //
 // Image symbol: _ZN8Savedata21JoinFestaPersonalSave5ResetEv
-//
-// include/Savedata/JoinFestaPersonalSave.h spells the slot `vfunc_4(void*)`,
-// which mangles as `Pv` rather than the pinned `Ev`, so the class is restated
-// here under its image name.
 #include <string.h>
 
 #include <nn/types.h>
 
+#include <Savedata/JoinFestaPersonalSave.h>
+
 namespace Savedata
 {
-class JoinFestaPersonalSave
-{
-public:
-    virtual ~JoinFestaPersonalSave();
-    virtual void* vfunc_2();
-    virtual s32 vfunc_3();
-    virtual void Reset();
-
-private:
-    u32 m_unk04;            // 0x04
-    u8 m_payload08[0x6408]; // 0x08
-};
-
 void JoinFestaPersonalSave::Reset()
 {
     memset(m_payload08, 0, sizeof(m_payload08));

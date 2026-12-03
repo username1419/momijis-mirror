@@ -13,6 +13,26 @@
 //   +0x10 Reset                 0x003a9160  clears the payload
 namespace Field
 {
+    // The 0xe00-byte scratch payload, named where an EventWork accessor reaches it.
+    struct EventWorkPayload
+    {
+        u8 m_block000[2000]; // 0x000..0x7cf
+        u8 m_block7d0[616];  // 0x7d0..0xa37
+        u8 m_b0a38;          // 0xa38
+        u8 m_b0a39;          // 0xa39
+        u16 m_n0a3a;         // 0xa3a
+        u32 m_dw0a3c;        // 0xa3c
+        u32 m_dw0a40;        // 0xa40
+        u32 m_dw0a44;        // 0xa44
+        u32 m_dw0a48;        // 0xa48
+        u32 m_dw0a4c;        // 0xa4c
+        u32 m_dw0a50;        // 0xa50
+        u16 m_n0a54;         // 0xa54
+        u8 m_block0a56[0x3aa]; // 0xa56..0xdff
+    };
+
+    typedef char __size_check_EventWorkPayload[(sizeof(EventWorkPayload) == 0xe00) ? 1 : -1];
+
     class EventWork
     {
     public:
@@ -23,8 +43,7 @@ namespace Field
         virtual u32 GetDataSize();    // +0xc returns kWorkSize
         virtual void Reset();         // +0x10
 
-    private:
-        u8 m_work[kWorkSize];         // 0x04
+        EventWorkPayload m_work;      // 0x04
     };
 }
 
