@@ -4,5 +4,5 @@
 
 void* Field::EventWork::GetData()
 {
-    return m_work;
+    return &m_work;
 }

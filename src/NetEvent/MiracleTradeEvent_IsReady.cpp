@@ -4,24 +4,7 @@
 // the trade itself is driven from vfunc_4.
 //
 // Image symbol: _ZN8NetEvent12MiracleTrade17MiracleTradeEvent7IsReadyEv
-
-// The class has no project header; only this slot is defined here, and the
-// destructor stays declared so it is not this TU's key function.
-namespace NetEvent
-{
-namespace MiracleTrade
-{
-    class MiracleTradeEvent
-    {
-    public:
-        virtual ~MiracleTradeEvent();
-        virtual bool IsReady();
-        virtual void vfunc_3();
-        virtual bool vfunc_4(void* pArg);
-        virtual void vfunc_5();
-    };
-} // namespace MiracleTrade
-} // namespace NetEvent
+#include <NetEvent/MiracleTrade/MiracleTradeEvent.h>
 
 bool NetEvent::MiracleTrade::MiracleTradeEvent::IsReady()
 {

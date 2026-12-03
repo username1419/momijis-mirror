@@ -5,46 +5,20 @@
 // when a save block is reset.
 //
 // Image symbol: _ZN8Savedata7GtsData7ResetEv
-//
-// include/Savedata/GtsData.h spells the slot `vfunc_4(void*)` (`Pv`, not the
-// pinned `Ev`), so the class is restated here with the payload layout the header
-// keeps private.
 #include <string.h>
 
 #include <nn/types.h>
 
+#include <Savedata/GtsData.h>
+
 namespace Savedata
 {
-struct GtsDataPayload
-{
-    u8 blk000[0xe8];  // 0x000..0x0e7
-    u16 n0e8;         // 0x0e8
-    u8 blk0ea[0x3a];  // 0x0ea..0x123
-    u8 b124;          // 0x124
-    u8 b125;          // 0x125
-    u8 b126;          // 0x126
-    u8 blk127[0x101]; // 0x127..0x227
-};
-
-class GtsData
-{
-public:
-    virtual ~GtsData();
-    virtual void* vfunc_2();
-    virtual s32 vfunc_3();
-    virtual void Reset();
-
-private:
-    u32 m_unk04;                // 0x04
-    GtsDataPayload m_payload08; // 0x08
-};
-
 void GtsData::Reset()
 {
-    memset(&m_payload08, 0, sizeof(m_payload08));
-    m_payload08.n0e8 = 0;
-    m_payload08.b124 = 0;
-    m_payload08.b125 = 0;
-    m_payload08.b126 = 0;
+    memset(&payload, 0, sizeof(payload));
+    payload.m_n0e8 = 0;
+    payload.depositFlag = 0;
+    payload.returnTrayNo = 0;
+    payload.returnPosNo = 0;
 }
 } // namespace Savedata

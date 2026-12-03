@@ -4,28 +4,14 @@
 // a save block is reset before the record is filled from the cartridge.
 //
 // Image symbol: _ZN8Savedata16TurtleSalmonSave7ResetEv
-//
-// include/Savedata/TurtleSalmonSave.h spells the slot `vfunc_4(void*)`, which
-// mangles as `Pv` rather than the pinned `Ev`, so the class is restated here
-// under its image name with the payload layout the header keeps private.
 #include <string.h>
 
 #include <nn/types.h>
 
+#include <Savedata/TurtleSalmonSave.h>
+
 namespace Savedata
 {
-class TurtleSalmonSave
-{
-public:
-    virtual ~TurtleSalmonSave();
-    virtual void* vfunc_2();
-    virtual s32 vfunc_3();
-    virtual void Reset();
-
-private:
-    u8 m_payload04[0x200]; // 0x04
-};
-
 void TurtleSalmonSave::Reset()
 {
     memset(m_payload04, 0, sizeof(m_payload04));

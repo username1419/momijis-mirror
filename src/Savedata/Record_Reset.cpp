@@ -5,34 +5,20 @@
 // block is reset.
 //
 // Image symbol: _ZN8Savedata6Record7ResetEv
-//
-// include/Savedata/Record.h spells the slot `vfunc_4(void*)` (`Pv`, not the
-// pinned `Ev`), so the class is restated here under its image name.
 #include <string.h>
 
 #include <nn/types.h>
 
+#include <Savedata/Record.h>
+
 namespace Savedata
 {
-class Record
-{
-public:
-    virtual ~Record();
-    virtual void* GetPayload(); // payload pointer
-    virtual s32 GetPayloadSize();   // payload size
-    virtual void Reset();
-
-private:
-    u8 m_payload04[0x358]; // 0x04
-    u8 m_bUnk35c;          // 0x35c
-};
-
 void Record::Reset()
 {
     void* pPayload = GetPayload();
     s32 size = GetPayloadSize();
 
     memset(pPayload, 0, size);
-    m_bUnk35c = 0;
+    m_bDirty11c = 0;
 }
 } // namespace Savedata
