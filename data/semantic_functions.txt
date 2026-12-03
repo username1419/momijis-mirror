@@ -298,3 +298,4 @@ func_001055b8 _ZN2nn3fnd25InitializeLightLockAtomicEPNS_2os15CriticalSectionE li
 func_00108448 _ZN2nn3fnd16ReleaseLightLockEPNS_2os15CriticalSectionE libs/3ds_sdk/src/nn/fnd/ReleaseLightLock.cpp
 func_00108cdc _ZN2nn3fnd15UnlockLightLockEPNS_2os15CriticalSectionE libs/3ds_sdk/src/nn/fnd/UnlockLightLock.cpp
 func_00108d28 _ZN2nn3fnd16TryLockLightLockEPNS_2os15CriticalSectionE libs/3ds_sdk/src/nn/fnd/TryLockLightLock.cpp
+func_003523d8 func_003523d8

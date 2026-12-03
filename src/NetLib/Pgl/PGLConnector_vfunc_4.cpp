@@ -5,7 +5,7 @@ extern "C"
 {
 __asm void _ZN6NetLib3Pgl12PGLConnectorD0Ev()
 {
-    IMPORT func_0035fd50
+    IMPORT _ZN4gfl24base17SingletonAccessorIN6System18SystemEventManagerEE11GetInstanceEv
     IMPORT func_003f803c
     IMPORT func_003eb8c4
     IMPORT func_003eb908
@@ -16,7 +16,7 @@ __asm void _ZN6NetLib3Pgl12PGLConnectorD0Ev()
     ldr     r0, [pc, #104]
     add     r1, r0, #0x20
     strd    r0, [r4]
-    bl      func_0035fd50
+    bl      _ZN4gfl24base17SingletonAccessorIN6System18SystemEventManagerEE11GetInstanceEv
     add     r1, r4, #4
     bl      func_003f803c
     ldrb    r0, [r4, #0xb50]

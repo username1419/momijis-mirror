@@ -16,7 +16,7 @@ namespace Main
         CommonApplication() : gameManager(NULL) {}
 
         virtual int Initialize();                  // +0x00 0x00328064 (returns 1)
-        virtual bool updateApp();                // +0x04 0x00328130
+        virtual bool Update();                   // +0x04 0x00328130
         virtual int Stop();                      // +0x08 0x003280d4
         virtual void vfunc_3();                  // +0x0c 0x00328188 empty
         virtual void vfunc_4();                  // +0x10 0x00328184 deleting destructor (operator_delete)

@@ -26,6 +26,6 @@ extern "C" void nnMain()
     }
     do
     {
-        application->updateApp();
+        application->Update();
     } while (true);
 }
