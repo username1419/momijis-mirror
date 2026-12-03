@@ -27,7 +27,7 @@ extern "C"
 __asm void _ZN11ExtSavedata21RegulationExtSaveDataD0Ev()
 {
     IMPORT _ZdlPv
-    IMPORT func_0035fd50
+    IMPORT _ZN4gfl24base17SingletonAccessorIN6System18SystemEventManagerEE11GetInstanceEv
     IMPORT _ZdaPv
     IMPORT func_003f803c
     push {r4, lr}
@@ -42,7 +42,7 @@ __asm void _ZN11ExtSavedata21RegulationExtSaveDataD0Ev()
     str r0, [r4, #28]
 L_0015cc98
     nop
-    bl func_0035fd50
+    bl _ZN4gfl24base17SingletonAccessorIN6System18SystemEventManagerEE11GetInstanceEv
     mov r1, r4
     nop
     bl func_003f803c

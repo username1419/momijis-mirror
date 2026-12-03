@@ -18,7 +18,7 @@ extern "C"
 __asm void _ZN6NetLib10Validation17PokemonValidationD1Ev()
 {
     IMPORT func_00280734
-    IMPORT func_0035fd50
+    IMPORT _ZN4gfl24base17SingletonAccessorIN6System18SystemEventManagerEE11GetInstanceEv
     IMPORT func_003e2d38
     IMPORT func_003f803c
     push {r4, lr}
@@ -26,7 +26,7 @@ __asm void _ZN6NetLib10Validation17PokemonValidationD1Ev()
     ldr r0, [pc, #68]
     add r1, r0, #32
     strd r0, [r4]
-    bl func_0035fd50
+    bl _ZN4gfl24base17SingletonAccessorIN6System18SystemEventManagerEE11GetInstanceEv
     add r1, r4, #4
     bl func_003f803c
     mov r0, r4
