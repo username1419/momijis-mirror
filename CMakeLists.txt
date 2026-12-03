@@ -268,6 +268,20 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../image_dump/romfs_dir/static.crs)
     if(TARGET regen)
         add_dependencies(check-symbols regen)
     endif()
+    # A port whose src/ definition was respelled keeps its old mangled name in
+    # data/decompiled_functions.txt until someone re-records it. This target does
+    # that: the stale record is dropped and replace_stub.py re-pins the live
+    # spelling, then regen refreshes the stub files, scatter and keep list. It
+    # writes the tree, so it is never a prerequisite of a build - run it by hand
+    # (or from 'regen'-driven tooling) and the next build picks up the new name.
+    add_custom_target(fix-symbols
+        COMMAND ${PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/build_tools/check_symbols.py --repin
+        COMMAND ${PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/build_tools/check_symbols.py
+        COMMENT "Re-recording ports whose mangled name drifted from src/..."
+        VERBATIM)
+    if(TARGET regen)
+        add_dependencies(fix-symbols regen)
+    endif()
 else()
     set(MOMIJIS_SYMBOL_INDEX_ON 0)
     message(STATUS "retail name index not found - skipping 'check-symbols'")
