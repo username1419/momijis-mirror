@@ -22,7 +22,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import plan_symbol_renames as ps  # noqa: E402
 
-BACKUP = '/home/dm/projects/rev_eng/pkmn_us/.work/restore'
+PROJECT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BACKUP = os.path.join(PROJECT, '.work', 'restore')
 IMAGE = re.compile(r'^// Image symbol: (\S+)', re.M)
 SLOT = re.compile(r'(?<=\d)vfunc(\d*)_(\d+)E')
 

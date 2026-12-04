@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Validate every recorded port (the lane files) against retail bytes.
 
 Compiles each translation unit under src/ once, maps every defined image symbol
@@ -185,7 +185,7 @@ def main():
             f.write('# lib3ds_sdk.a (an unreferenced archive member is never extracted).\n')
             f.write('set(3ds_sdk_ported_sources\n')
             for p in sorted(ported):
-                f.write('    %s\n' % p)
+                f.write('    %s\n' % os.path.relpath(p, os.path.join(REPO, 'libs', '3ds_sdk')))
             f.write(')\n')
         print('wrote %d ported sources to %s' % (len(ported), out))
     if failed:

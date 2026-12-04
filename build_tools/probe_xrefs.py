@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Read-only lookup of the vtable-word xrefs of `code.bin` (MCP over stdio)."""
 import asyncio
 import sys
@@ -6,8 +6,9 @@ import sys
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-SERVER = ['uv', 'run', '--project', '/home/dm/projects/rev_eng/pkmn_us/.common/GhidraMCP',
-          'ghidra-mcp', '--project', '/home/dm/projects/rev_eng/pkmn_us']
+PROJECT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SERVER = ['uv', 'run', '--project', os.path.join(PROJECT, '.common', 'GhidraMCP'),
+          'ghidra-mcp', '--project', PROJECT]
 
 
 async def main():

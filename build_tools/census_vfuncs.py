@@ -9,8 +9,8 @@ import glob
 import os
 import re
 
-ROOT = '/home/dm/projects/rev_eng/pkmn_us/source_repo'
-BAK = '/home/dm/projects/rev_eng/pkmn_us/.work/restore'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BAK = os.path.join(os.path.dirname(ROOT), '.work', 'restore')
 SYM = re.compile(r'_ZN\w+')
 DECL = re.compile(r'^\s*virtual\b[^;]*?\b(vfunc_\d+)\s*\(', re.M)
 
