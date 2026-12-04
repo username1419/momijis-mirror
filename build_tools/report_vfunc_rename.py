@@ -11,7 +11,7 @@ import glob
 import os
 import re
 
-ROOT = '/home/dm/projects/rev_eng/pkmn_us/source_repo'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUMP = os.path.join(os.path.dirname(ROOT), '.work', 'gq', 'slotnames.tsv')
 IMAGE = re.compile(r'^// Image symbol: (\S+)', re.M)
 BAD = re.compile(r'^(?:vfunc|NoOp|ReturnTrue|ReturnFalse|ReturnZero|GetUnk|SetUnk|thunk_)\w*$')

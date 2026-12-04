@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Index every live TU by the identifiers it carries so the port aggregator can
 resolve a port's TU. Emits tab-separated rows:
     <tu_path>\\t<addr>\\t<symbol>\\t<funcid>\\t<filestem>
@@ -6,7 +6,7 @@ one row per identifier found in the file (symbol and/or func id and/or addr).
 Every path is a file that exists right now."""
 import os, re
 
-REPO = '/home/dm/projects/rev_eng/pkmn_us/source_repo'
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, 'build_tools', 'temp', 'tu_direct_index.tsv')
 
 IMGSYM = re.compile(r'Image symbol:\s*(_Z[0-9A-Za-z_]+)')

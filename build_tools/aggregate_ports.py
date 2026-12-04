@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Aggregate port definitions into three lane files: exact, asm and semantic.
 
 Output: notes/ports_exact.txt, notes/ports_asm.txt and notes/ports_semantic.txt,
@@ -10,11 +10,11 @@ TU paths resolved from build_tools/temp/tu_direct_index.tsv (live TUs only).
 """
 import os, sys, re, subprocess
 
-REPO = '/home/dm/projects/rev_eng/pkmn_us/source_repo'
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(REPO, 'data')
 MANIFEST = os.path.join(REPO, 'build_tools', 'temp', 'tu_manifest.tsv')
 DIRECT = os.path.join(REPO, 'build_tools', 'temp', 'tu_direct_index.tsv')
-OUT_DIR = '/home/dm/projects/rev_eng/pkmn_us/notes'
+OUT_DIR = os.path.join(os.path.dirname(REPO), 'notes')
 
 # Live TU index (kind -> value -> [tu_paths]); built only from files that exist.
 # The cached tu_manifest.tsv is stale (references deleted TUs) and is not used.

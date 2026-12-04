@@ -1,6 +1,6 @@
 Diagnostics:
   Suppress: pointer-to-int-cast
 CompileFlags:
-  Add: [--target=arm-none-eabi, -mcpu=cortex-a9, -std=gnu++03, -fdeclspec, -D__ARMCC_VERSION=400821, -D__CC_ARM, -D__softfp=, -D__weak=, -D__pure=, -D__irq=, -D__svc=, -D__value_in_regs=, -D__global_reg=, -D__packed=, -D__align=, -D__forceinline=, '-D__int64=long long', -D__int32=int, -D__int16=short, -D__int8='signed char', -I/home/dm/projects/rev_eng/pkmn_us/source_repo/build_tools/standard-win_32-pentium-rel/include/windows]
+  Add: [--target=arm-none-eabi, -mcpu=cortex-a9, -std=gnu++03, -fdeclspec, -D__ARMCC_VERSION=400821, -D__CC_ARM, -D__softfp=, -D__weak=, -D__pure=, -D__irq=, -D__svc=, -D__value_in_regs=, -D__global_reg=, -D__packed=, -D__align=, -D__forceinline=, '-D__int64=long long', -D__int32=int, -D__int16=short, -D__int8='signed char', -Ibuild_tools/standard-win_32-pentium-rel/include/windows]
 
 

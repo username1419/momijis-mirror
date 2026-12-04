@@ -3,8 +3,9 @@ import os
 import re
 import sys
 
-BACKUP = '/home/dm/projects/rev_eng/pkmn_us/.work/restore'
-REPO = '/home/dm/projects/rev_eng/pkmn_us/source_repo'
+PROJECT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BACKUP = os.path.join(PROJECT, '.work', 'restore')
+REPO = os.path.join(PROJECT, 'source_repo')
 IMAGE = re.compile(r'^// Image symbol: (\S+)', re.M)
 SLOT = re.compile(r'vfunc(\d*)_(\d+)E')
 

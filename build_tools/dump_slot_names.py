@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Write `namespace,name,address` for every vtable slot address in
 virtual_functions.csv, using the Ghidra program's own slot names.
 
@@ -20,8 +20,9 @@ from mcp.client.stdio import stdio_client
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(os.path.dirname(REPO), 'virtual_functions.csv')
-SERVER = ['uv', 'run', '--project', '/home/dm/projects/rev_eng/pkmn_us/.common/GhidraMCP',
-          'ghidra-mcp', '--project', '/home/dm/projects/rev_eng/pkmn_us']
+PROJECT = os.path.dirname(REPO)
+SERVER = ['uv', 'run', '--project', os.path.join(PROJECT, '.common', 'GhidraMCP'),
+          'ghidra-mcp', '--project', PROJECT]
 
 
 def addresses():

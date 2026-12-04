@@ -11,8 +11,9 @@ import os
 import re
 import sys
 
-BACKUP = '/home/dm/projects/rev_eng/pkmn_us/.work/restore'
-REPO = '/home/dm/projects/rev_eng/pkmn_us/source_repo'
+PROJECT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BACKUP = os.path.join(PROJECT, '.work', 'restore')
+REPO = os.path.join(PROJECT, 'source_repo')
 IMAGE_RE = re.compile(r'^// Image symbol: (\S+)', re.M)
 SYM = re.compile(r'_ZN\w+')
 SLOT = re.compile(r'vfunc(\d*)_(\d+)E')
@@ -21,7 +22,7 @@ SLOT = re.compile(r'vfunc(\d*)_(\d+)E')
 def main():
     apply = '--apply' in sys.argv
     plan = {}
-    for line in open('/home/dm/projects/rev_eng/pkmn_us/.work/gq/symplan.tsv'):
+    for line in open(os.path.join(PROJECT, '.work', 'gq', 'symplan.tsv')):
         p = line.rstrip('\n').split('\t')
         if len(p) >= 4:
             plan[p[0]] = (p[1], p[3])
