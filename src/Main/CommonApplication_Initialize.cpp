@@ -13,7 +13,7 @@
 // Lane: asm. Initialize is the first non-inline virtual declared in
 // CommonApplication, so it is the class's key function: a C++ definition would
 // emit `_ZTVN4Main17CommonApplicationE`, and retail keeps that table in the raw
-// data tail (0x006473d0). The header's `gameManager` field is the same +0x04 slot
+// data tail (0x006473d0). The header's `pAppInit` field is the same +0x04 slot
 // retail's decompilation calls appInitStructPtr; it holds the 0xb4-byte aggregate.
 #include <Main/CommonApplication.h>
 
@@ -30,11 +30,11 @@
 //       {
 //           pAggregate = func_004019e8(pAggregate, pHeap);  // GameSys::AppInit_Unkown ctor
 //       }
-//       gameManager = pAggregate;
+//       pAppInit = pAggregate;
 //       func_00400c90(pAggregate);                        // GameSys::AppInit_Initialize
 //       var_0066ed30->screenCaptureEnabled = 0;           // CTRGL +0x328
 //       nngxSetDisplayMode(0x700);
-//       func_00327a8c(gameManager);                       // Main::FireStartEvent
+//       func_00327a8c(pAppInit);                          // Main::FireStartEvent
 //       return 1;
 //   }
 extern "C"
