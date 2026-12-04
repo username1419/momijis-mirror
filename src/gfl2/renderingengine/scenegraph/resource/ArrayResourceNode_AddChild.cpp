@@ -42,7 +42,7 @@ extern "C"
 {
 __asm void _ZN4gfl215renderingengine10scenegraph8resource17ArrayResourceNode8AddChildEPNS_7DagNodeE()
 {
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     IMPORT _ZN4gfl215renderingengine10scenegraph7DagNode8AddChildEPS2_
     push {r4, r5, r6, lr}
     mov r5, r0
@@ -55,7 +55,7 @@ __asm void _ZN4gfl215renderingengine10scenegraph8resource17ArrayResourceNode8Add
     mov r2, r3
     mov r1, r3
     mov r0, r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 L_00336c84
     ldr r0, [pc, #152]
     ldr r4, [r0]

@@ -16,7 +16,7 @@ namespace gfl2
         // GFLassert. The boot handler is the release-build one at 0x003fbfd8.
         typedef void (*AssertStopCallback)(const void* pInfo, u32 param);
         void SetAssertStopCallback(AssertStopCallback pCallback);  // 0x00364678
-        char* GFLassert(char* param_1, u32 param_2, s32 param_3, char* param_4);
+        char* GFLassert(const char* param_1, u32 param_2, s32 param_3, const char* param_4);
     }
 }
 

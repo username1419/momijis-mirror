@@ -24,7 +24,7 @@ loop
     DCD 0x00000000
 }
 
-char* GFLassert(char* param_1, unsigned int param_2, int param_3, char* param_4)
+char* GFLassert(const char* param_1, unsigned int param_2, int param_3, const char* param_4)
 {
     (void)param_2;
     (void)param_3;

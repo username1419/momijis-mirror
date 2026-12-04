@@ -90,7 +90,7 @@ __asm void LoadArchive(gfl2::fs::AsyncFileManager* pAsyncFileManager, CtrHeapBas
     IMPORT _ZN4gfl22fs16AsyncFileManager21AddArcFileLoadDataReqEP18ArcFileLoadDataReq
     IMPORT _ZNK4gfl22fs16AsyncFileManager25IsArcFileLoadDataFinishedEPPv
     IMPORT _ZN4gfl26thread12ThreadStatic12CurrentSleepEi
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     push {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x44
     ldr r3, =0x006a4bb4
@@ -135,7 +135,7 @@ L_fail
     mov r2, r3
     mov r1, r3
     mov r0, r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 L_state0
     stmia sp, {r5, r6}
     strb r5, [sp, #0x18]

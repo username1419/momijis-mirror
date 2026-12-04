@@ -19,7 +19,7 @@ extern "C"
 {
 __asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth13SetExpressionEh()
 {
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     push {r4, r5, r6, lr}
     mov r4, r0
     ldr r0, [r0]
@@ -34,7 +34,7 @@ __asm void _ZN5Field9MoveModel21FieldFacialAnimeMouth13SetExpressionEh()
     mov r2, r3
     mov r1, r3
     mov r0, r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 L_003b14e0
     ldr r0, [r4]
     mov r1, #0

@@ -22,7 +22,7 @@ __asm void _ZN4gfl215renderingengine10scenegraph17SceneGraphManager6CreateEPNS_3
 {
     IMPORT _ZN4gfl215renderingengine10scenegraph17SceneGraphManager10InitializeEv
     IMPORT _ZN4gfl215renderingengine10scenegraph17SceneGraphManager15InitializeNodesEPKNS2_12CreateConfigE
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     stmdb sp!,{r4,r5,r6,r7,r8,r9,r10,r11,r12,lr}
     mov r4,r0
     mov r11,r1
@@ -146,7 +146,7 @@ L_0032b2e0
     mov r2,r3
     mov r1,r3
     mov r0,r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 L_0032b310
     ldmia sp!,{r4,r5,r6,r7,r8,r9,r10,r11,r12,pc}
 litInstanceAllocatorCount DCD 0x0066ed40

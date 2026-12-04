@@ -8,7 +8,7 @@ extern "C"
 {
 __asm void _ZN8PokeTool11PokemonSort11FilterRangeEjjj()
 {
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     IMPORT func_004b3838
     IMPORT _ZNK4gfl22fs17BinLinkerAccessor7GetDataEh
     push {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
@@ -42,7 +42,7 @@ __asm void _ZN8PokeTool11PokemonSort11FilterRangeEjjj()
     mov r2, r3
     mov r1, r3
     mov r0, r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 |L0043f800|
     add fp, r5, #4096
     mov r0, #0

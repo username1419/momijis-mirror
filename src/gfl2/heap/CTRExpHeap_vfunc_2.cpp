@@ -33,7 +33,7 @@ __asm void _ZN4gfl24heap10CTRExpHeap7vfunc_2EPvi()
     IMPORT func_001766c8
     IMPORT _ZN2nn2os15CriticalSection5EnterEv
     IMPORT _ZN2nn2os15CriticalSection5LeaveEv
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     push {r4, r5, r6, r7, r8, lr}
     mov r4, r0
     mov r6, r2
@@ -63,7 +63,7 @@ __asm void _ZN4gfl24heap10CTRExpHeap7vfunc_2EPvi()
     mov r2, r3
     mov r1, r3
     mov r0, r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 L_00360008
     pop {r4, r5, r6, r7, r8, pc}
 }

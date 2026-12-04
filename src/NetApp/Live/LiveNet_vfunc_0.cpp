@@ -19,7 +19,7 @@ extern "C"
 {
 __asm void _ZN6NetApp4Live7LiveNet7vfunc_0EPN6NetLib3P2P17P2pPacketTransferE()
 {
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     IMPORT __aeabi_memclr4
     IMPORT __aeabi_memcpy4
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib3P2P20P2pConnectionManagerEE11GetInstanceEv
@@ -98,7 +98,7 @@ L_003e17c4
     mov r2, r3
     mov r1, r3
     mov r0, r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 L_003e17e0
     add r0, r5, #19456
     add r0, r0, #84

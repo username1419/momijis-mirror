@@ -20,7 +20,7 @@ extern "C"
 __asm void _ZN5Field5Event27EventPokeFinderForPlacement5StartEPv()
 {
     IMPORT func_0010f93c
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     push	{r4, lr}
     mov	r4, r0
     ldr	r0, [r1, #44]
@@ -38,7 +38,7 @@ __asm void _ZN5Field5Event27EventPokeFinderForPlacement5StartEPv()
     mov	r2, r3
     mov	r1, r3
     mov	r0, r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 L_003a3954
     pop	{r4, pc}
 }

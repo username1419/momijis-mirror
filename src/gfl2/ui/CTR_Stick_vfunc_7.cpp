@@ -14,7 +14,7 @@ extern "C"
 {
 __asm void _ZN4gfl22ui9CTR_Stick7SetModeEi()
 {
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     cmp r1, #0
     mov r2, r0
     moveq r0, #0
@@ -31,7 +31,7 @@ __asm void _ZN4gfl22ui9CTR_Stick7SetModeEi()
     mov r2, r3
     mov r1, r3
     mov r0, r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 L_0034faa0
     ldr r1, [r2, #4]
     add r4, r1, #12

@@ -8,7 +8,7 @@
 // Image symbol: _ZN5Field9MoveModel19FieldFacialAnimeEye16SetAutoBlinkModeEb
 //
 // Embedded asm: the assert failure is a bare register clear plus a `b
-// _ZN4gfl25debug9GFLassertEPcjiS1_` tail branch, and the two barrier nops are `DCD` words
+// _ZN4gfl25debug9GFLassertEPKcjiS2_` tail branch, and the two barrier nops are `DCD` words
 // in the instruction stream.
 
 #include <Field/MoveModel/FieldFacialAnimeEye.h>
@@ -19,7 +19,7 @@ extern "C"
 // func_00420790(this->m_pCharaModel, mode) and store the mode at +0x04.
 __asm void _ZN5Field9MoveModel19FieldFacialAnimeEye16SetAutoBlinkModeEb()
 {
-    IMPORT _ZN4gfl25debug9GFLassertEPcjiS1_
+    IMPORT _ZN4gfl25debug9GFLassertEPKcjiS2_
     IMPORT func_00420790
     push {r4, r5, r6, lr}
     mov r4, r0
@@ -35,7 +35,7 @@ __asm void _ZN5Field9MoveModel19FieldFacialAnimeEye16SetAutoBlinkModeEb()
     mov r2, r3
     mov r1, r3
     mov r0, r3
-    b _ZN4gfl25debug9GFLassertEPcjiS1_
+    b _ZN4gfl25debug9GFLassertEPKcjiS2_
 L_003ae0cc
     ldr r0, [r4, #276]
     ldrb r0, [r0, #222]
