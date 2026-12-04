@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Reconstruction progress for the functionality-matching objective.
 
 Counts the retail function inventory against the three port lists:
@@ -9,10 +9,14 @@ Counts the retail function inventory against the three port lists:
                                   differ (allowed only if the section fits)
 
 Everything else is still a raw-byte stub. Ported functions are also split into
-asm (embedded `__asm` transcription) and non-asm (compiled from C/C++), from the
-section armlink placed each symbol in: `.emb_text` is asm, `i.<symbol>` is a
-compiled split section. That needs the armlink map, so the split is reported as
-n/a until `momijis.axf` has been linked once (`--map` overrides the path).
+asm (embedded `__asm` transcription) and non-asm (compiled from C/C++). That
+split is by the translation unit's body, not the armlink section: armcc puts an
+`__asm` function and any of its siblings in `.emb_text`, and the lane lists are
+split by byte-exactness rather than by authoring style, so an `__asm` port can
+be byte-exact (exact lane) just as a compiled function can be on the asm lane.
+The armlink map supplies the `.o` each symbol came from, which names the TU to
+read. The split is reported as n/a until `momijis.axf` has been linked once
+(`--map` overrides the path).
 
 `--manifest` writes a per-function CSV (data/functions_manifest.csv by default)
 with the lane, the asm/source kind and the owning source file, which is the row
@@ -155,9 +159,11 @@ TakedaTest UIUnitTest
 # Image symbol table rows: "<name> 0x<addr> ARM Code <size> <obj>(<section>)".
 # Embedded-__asm ports are placed in .emb_text, which armlink types as "Data".
 # Local "Section" rows name the section instead of the symbol and are skipped.
+# The object group carries the .o file the symbol was compiled from, which names
+# the translation unit its source check needs (see `source_is_asm`).
 MAP_SYMBOL = re.compile(
     r'^\s+(\S+)\s+0x[0-9a-fA-F]{8}\s+(?:ARM Code|Thumb Code|Data)\s+'
-    r'\d+\s+\S+\(([^)]*)\)')
+    r'\d+\s+(\S+?)\(([^)]*)\)')
 
 
 def load_cro_modules():
@@ -201,8 +207,9 @@ def cro_kinds(modules):
             continue
         sections = load_code_sections(path)
         for symbol in module['ports'].values():
-            section = sections.get(symbol)
-            if section is not None:
+            entry = sections.get(symbol)
+            if entry is not None:
+                section, _obj = entry
                 out[(module['name'], symbol)] = (
                     'asm' if section == '.emb_text' else 'cpp')
     return out
@@ -313,29 +320,80 @@ def display_path(path):
 
 
 def load_code_sections(path):
-    """{symbol: section} for every code symbol in an armlink map."""
+    """{symbol: (section, obj)} for every code symbol in an armlink map.
+
+    `section` is the armlink section the symbol landed in (`.emb_text` for an
+    `__asm` TU, `i.<symbol>` for a compiled function) and `obj` is the `.o` it
+    was compiled from, used to resolve the translation unit (`source_is_asm`).
+    """
     out = {}
     with open(path, errors='replace') as f:
         for line in f:
             m = MAP_SYMBOL.match(line)
             if m:
-                out[m.group(1)] = m.group(2)
+                out[m.group(1)] = (m.group(3), m.group(2))
     return out
 
 
-def classify_ports(ports, sections):
+def build_tu_index(cache):
+    """{object stem: is_asm} for every .cpp under the three source roots.
+
+    Built once by walking the trees rather than globbing per symbol, since a
+    full run asks about several thousand objects and a glob each is too slow.
+    """
+    if 'index' in cache:
+        return cache['index']
+    import glob
+    asm = {}
+    for root in (os.path.join(REPO, 'src'),
+                 os.path.join(REPO, 'libs', '3ds_sdk', 'src'),
+                 os.path.join(REPO, 'romfs')):
+        if not os.path.isdir(root):
+            continue
+        for path in glob.glob(os.path.join(root, '**', '*.cpp'), recursive=True):
+            stem = os.path.splitext(os.path.basename(path))[0]
+            if stem in asm:
+                continue
+            try:
+                with open(path, errors='replace') as f:
+                    asm[stem] = '__asm' in f.read()
+            except OSError:
+                asm[stem] = False
+    cache['index'] = asm
+    return asm
+
+
+def source_is_asm(obj, cache):
+    """True if the .cpp whose object is `obj` has an `__asm` body.
+
+    `.emb_text` alone does not say a function is embedded assembly: armcc also
+    places a compiled function there when an `__asm` sibling in the same TU owns
+    the section (one `__asm` function per TU), and the lane lists are split by
+    byte-exactness, not by authoring style, so an `__asm` port can sit in the
+    exact list just as well as in the asm list. The TU body is the ground truth.
+    """
+    if obj is None:
+        return False
+    stem = obj[:-2] if obj.endswith('.o') else obj
+    return build_tu_index(cache).get(stem, False)
+
+
+def classify_ports(ports, sections, asm_cache):
     """{symbol: 'asm'|'cpp'} for the ports the map has a code symbol for.
 
-    armcc puts every `__asm` function of a TU in that TU's single .emb_text
-    section; normal functions get their own `i.<symbol>` split section, so the
-    section an armlink map places a symbol in says which of the two it is.
+    A port is 'asm' when its translation unit holds an `__asm` body, judged from
+    the TU source rather than the armlink section: a compiled function that
+    shares a TU with an `__asm` sibling also lands in `.emb_text`, and an
+    `__asm` port can be listed in any lane. `sections` is the
+    `load_code_sections` result, `asm_cache` the per-object memo.
     """
     out = {}
     for _stub, sym, _offset in ports:
-        section = sections.get(sym)
-        if section is None:
+        entry = sections.get(sym)
+        if entry is None:
             continue
-        out[sym] = 'asm' if section == '.emb_text' else 'cpp'
+        _section, obj = entry
+        out[sym] = 'asm' if source_is_asm(obj, asm_cache) else 'cpp'
     return out
 
 
@@ -501,10 +559,11 @@ def find_holes(addrs, inventory):
 def bank_progress(inventory, exact, asm, semantic, kinds):
     """One dict per 1 MB address bank: totals and per-lane C++ function counts.
 
-    Only ports the armlink map places in a compiled split section count as C++;
-    embedded-assembly transcriptions (`__asm`, the asm lane) stay in the "left"
-    remainder. The inventory's final `typeinfo` row is a marker for the non-code
-    tail, not a function, so it is not charted.
+    Only ports whose translation unit has a compiled body count as C++ (`kinds`
+    is source-based, not section-based); embedded-assembly transcriptions
+    (`__asm`) stay in the "left" remainder whichever lane list they sit in. The
+    inventory's final `typeinfo` row is a marker for the non-code tail, not a
+    function, so it is not charted.
     """
     def cpp_addrs(ports):
         return {stub_addr(stub) for stub, sym, _off in ports
@@ -572,7 +631,7 @@ def write_svg(path, stats, banks):
     done = exact_n + semantic_n
     stub_n = total - done
     byte_pct = stats['cpp_byte_percent']
-    asm_n = stats['asm']
+    asm_n = stats['asm_source']
     bank_pcts = [pct(b['exact'] + b['semantic'], b['count']) for b in banks]
 
     bar_x, bar_w = 36, 788
@@ -889,7 +948,8 @@ def main():
         rows.extend(cro['rows'])
 
     sections = load_code_sections(args.map) if os.path.exists(args.map) else {}
-    kinds = classify_ports(exact + asm + semantic, sections)
+    asm_cache = {}
+    kinds = classify_ports(exact + asm + semantic, sections, asm_cache)
     ports = list(exact) + list(asm) + list(semantic)
     unclassified = [p for p in ports if p[1] not in kinds]
     if not sections:
@@ -907,19 +967,27 @@ def main():
                              not args.no_source, kinds)
     total = len(entries)
     # the lane is the port list the record lives in (build_manifest reports it);
-    # the armlink section only says which source TU was written as assembler
-    lane = {e['stub']: e['kind'] for e in entries}
+    # the armlink section only says which source TU was written as assembler.
+    # Key by address, not stub name: 475 names repeat across rows, so a name-keyed
+    # map silently drops ports into 'stub' and undercounts the lane totals.
+    lane = {e['address']: e['kind'] for e in entries}
     exact_n = sum(kind == 'exact' for kind in lane.values())
     asm_n = sum(kind == 'asm' for kind in lane.values())
     semantic_n = sum(kind == 'semantic' for kind in lane.values())
     stub_n = total - exact_n - asm_n - semantic_n
-    cpp_n = exact_n + semantic_n
+    # non-asm is a source-authoring split, not a lane split: an `__asm` body can
+    # sit in the exact lane (byte-exact, so it belongs there) and a compiled
+    # function can sit in the asm lane, so count by each entry's source kind
+    # rather than assuming every exact/semantic port is compiled C++.
+    cpp_n = sum(1 for e in entries if e['source_kind'] == 'cpp')
+    asm_src_n = sum(1 for e in entries if e['source_kind'] == 'asm')
     total_bytes = sum(e['retail_size'] for e in entries)
     exact_bytes = sum(e['retail_size'] for e in entries
-                      if lane[e['stub']] == 'exact')
+                      if lane[e['address']] == 'exact')
     semantic_bytes = sum(e['retail_size'] for e in entries
-                         if lane[e['stub']] == 'semantic')
-    cpp_bytes = exact_bytes + semantic_bytes
+                         if lane[e['address']] == 'semantic')
+    cpp_bytes = sum(e['retail_size'] for e in entries
+                    if e['source_kind'] == 'cpp')
 
     cro_entries = []
     if cro:
@@ -962,6 +1030,7 @@ def main():
         'all_functions': total + cro_functions,
         'exact': exact_n,
         'asm': asm_n,
+        'asm_source': asm_src_n,
         'semantic': semantic_n,
         'stub': stub_n,
         'source_backed': exact_n + asm_n + semantic_n,
@@ -973,7 +1042,7 @@ def main():
         'non_asm_percent': round(pct(cpp_n, total), 2),
         'byte_percent': round(pct(exact_bytes + semantic_bytes, total_bytes), 2),
         'asm_bytes': sum(e['retail_size'] for e in entries
-                         if lane[e['stub']] == 'asm'),
+                         if e['source_kind'] == 'asm'),
         'total_bytes': total_bytes,
         'exact_bytes': exact_bytes,
         'semantic_bytes': semantic_bytes,
@@ -1061,13 +1130,17 @@ def main():
         if sections:
             print(f'  non-asm        {cpp_n:>6}  '
                   f'({pct(cpp_n, total):.2f}% of the {total} discovered)')
-            print(f'  asm            {asm_n:>6}  '
-                  f'({pct(asm_n, total):.2f}% of the {total} discovered)')
+            print(f'  asm            {asm_src_n:>6}  '
+                  f'({pct(asm_src_n, total):.2f}% of the {total} discovered)')
+            # the lane lists split by byte-exactness; the source kind splits by
+            # authoring style. A TU written as `__asm` can be byte-exact (exact
+            # lane) and a compiled TU can be on the asm lane, so report a record
+            # whose lane disagrees with its source kind rather than the section.
             misplaced = [p for p in asm if p[1] in kinds
                          and kinds[p[1]] != 'asm']
             if misplaced:
-                print(f'  wrong lane     {len(misplaced):>6}  '
-                      '(asm-lane record whose symbol is not in .emb_text; '
+                print(f'  asm lane/cpp   {len(misplaced):>6}  '
+                      '(asm-lane record whose TU has a compiled body; '
                       f'first: {misplaced[0][0]} {misplaced[0][1]})')
             if unclassified:
                 print(f'  not in map     {len(unclassified):>6}  '
