@@ -146,6 +146,10 @@ namespace gfx
             void AddTransferLinearColorBufferCommand(void* param_1, s32 param_2);                      // 0x00354248
             void EndScene_(void);                                                                      // 0x00354554
             static CTRGL* CreateInstance(CTRGL* pStorage);                                             // 0x00354600
+            // Whether either of the two render-target command lists is the one
+            // nngx is currently interpreting; reaches the device through
+            // var_0066ed30.
+            static bool IsRenderTargetCmdlistActive();                                                 // 0x003523d8
 
         public:
             // +0x00 is the CommonGL base (vptr, allocator, m_unk8, m_unkC).

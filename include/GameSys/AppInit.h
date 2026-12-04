@@ -6,8 +6,8 @@
 // GameSys::AppInit_Unkown (Ghidra struct /auto_structs/AppInit_Unkown), the
 // 0xb4-byte application aggregate. Main::CommonApplication::Initialize builds it
 // with GameSys::AppInit_ctor (0x004019e8) on heap 3 and publishes it to the
-// pointer slot 0x006a3984, not to the static GameManager at 0x006a5518; the
-// project calls that slot `gameManager` on CommonApplication.
+// pointer slot 0x006a3984 and stores it in Main::CommonApplication's +0x04
+// member, not in the static GameManager at 0x006a5518.
 //
 // Layout comes from the ctor 0x004019e8 (it writes +0x00, +0x08, +0x09, +0x0c,
 // +0x10, +0x18, +0x44, +0x45, +0x4c, +0x50, the three 0x18-byte records at

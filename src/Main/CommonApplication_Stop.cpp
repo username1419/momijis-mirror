@@ -16,9 +16,9 @@
 // C++ equivalent:
 //   int Main::CommonApplication::Stop()
 //   {
-//       func_003bd13c(gameManager->GetAsyncFileManager());
-//       func_00401568(gameManager);
-//       if (gameManager != NULL) operator delete(func_00401b50());
+//       func_003bd13c(pAppInit->GetAsyncFileManager());
+//       func_00401568(pAppInit);
+//       if (pAppInit != NULL) operator delete(func_00401b50());
 //       func_003fcc74();
 //       func_003fcc2c();
 //       func_003fc5a8();

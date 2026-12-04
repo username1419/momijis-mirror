@@ -2,28 +2,35 @@
 #define MOMIJIS_COMMONAPPLICATION_H
 
 #include <nn/types.h>
-#include <GameSys/GameManager.h>
+
+namespace GameSys
+{
+class AppInit_Unkown;
+}
 
 // Main::CommonApplication (typeinfo 0x006251b4), 0x8 bytes.
-// vtable: _ZTVN4Main17CommonApplicationE @ 0x006473d0, vptr published at +0x8.
+// Layout from Ghidra struct /Main/CommonApplication and vtable
+// /Main/CommonApplication_vtblinner (20 bytes, 5 slots). vtable:
+// _ZTVN4Main17CommonApplicationE @ 0x006473d0, the object's vtable pointer
+// published at +0x8. The class has no non-inline virtuals in the image, so
+// these are pure declarations and the TU emits no _ZTV.
 namespace Main
 {
     class CommonApplication
     {
-        // { vptr; GameSys::GameManager* gameManager; }
-
     public:
-        CommonApplication() : gameManager(NULL) {}
+        CommonApplication() : pAppInit(NULL) {}
 
-        virtual int Initialize();                  // +0x00 0x00328064 (returns 1)
-        virtual bool Update();                   // +0x04 0x00328130
-        virtual int Stop();                      // +0x08 0x003280d4
-        virtual void vfunc_3();                  // +0x0c 0x00328188 empty
-        virtual void vfunc_4();                  // +0x10 0x00328184 deleting destructor (operator_delete)
+        virtual int Initialize();              // +0x00 0x00328064
+        virtual bool Update();                 // +0x04 0x00328130
+        virtual int Stop();                    // +0x08 0x003280d4
+        virtual void vfunc_3();                // +0x0c 0x00328188 empty
+        virtual void operator_delete();        // +0x10 0x00328184 deleting destructor
 
         static CommonApplication* GetSetCurrentApplication(); // 0x001047dc
 
-        GameSys::GameManager* gameManager; // +0x04
+        GameSys::AppInit_Unkown* pAppInit; // +0x04 the 0xb4-byte AppInit block
+        // the vptr is implicit at +0x00
     };
 
     typedef char __size_check_CommonApplication[(sizeof(CommonApplication) == 0x8) ? 1 : -1];
