@@ -5,6 +5,14 @@
 
 // Field::EventGameStart namespace (the intro/"new game"/"continue" events).
 //
+// Exception: the two GameEvent descendants here (EventFirstBase and
+// EventContinueBase; EventFirst adds no base of its own) do not spell
+// GameSys::GameEvent as their base. Both add two virtuals past GameEvent's
+// (+0x1c, +0x20), so basing them on GameEvent would declare the wrong slot
+// layout and, with the +0x20 slot pure in EventFirstBase, make it abstract and
+// reject its C++-defined destructor. The class bodies stay as armcc slot tables
+// and the hierarchy is recorded here, not in the type system.
+//
 // Field::EventGameStart::EventFirstBase (typeinfo 0x006267ac, vtable 0x00649d28) :
 // GameSys::GameEvent. Shared implementation of the two opening events.
 //   +0x00 ~EventFirstBase (complete)  0x00396548  vptr 0x00649d30 -> GameEvent dtor
@@ -37,54 +45,54 @@
 //   +0x20 __cxa_pure_virtual                       0x0039656c
 namespace Field
 {
-    namespace EventGameStart
+namespace EventGameStart
+{
+    class EventFirstBase
     {
-        class EventFirstBase
-        {
-        public:
-            virtual ~EventFirstBase();                  // +0x0 complete, +0x4 deleting
-            virtual bool IsReady(void* pArg);           // +0x8
-            virtual void Start(void* pArg);           // +0xc
-            virtual bool Update(void* pGameEvent);     // +0x10 state machine
-            virtual void Finish();                     // +0x14
-            virtual void OnNextEvent();                     // +0x1c
-            virtual void vfunc_8(void* pArg) = 0;       // +0x20
+    public:
+        virtual ~EventFirstBase();             // +0x0 complete, +0x4 deleting
+        virtual bool IsReady(void* pArg);      // +0x8
+        virtual void Start(void* pArg);        // +0xc
+        virtual bool Update(void* pGameEvent); // +0x10 state machine
+        virtual void Finish();                 // +0x14
+        virtual void OnNextEvent();            // +0x1c
+        virtual void vfunc_8(void* pArg) = 0;  // +0x20
 
-        private:
-            u8 m_unk4[0x14];        // 0x4
-            void* m_pWork18;        // 0x18
-        };
+    private:
+        u8 m_unk4[0x14]; // 0x4
+        void* m_pWork18; // 0x18
+    };
 
-        class EventFirst : public EventFirstBase
-        {
-        public:
-            virtual ~EventFirst();
+    class EventFirst : public EventFirstBase
+    {
+    public:
+        virtual ~EventFirst();
 
-            void OnNextEvent();
-            void __cxa_pure_virtual(void* pArg);
+        void OnNextEvent();
+        void __cxa_pure_virtual(void* pArg);
 
-        private:
-            u8 m_unk4[0x3c];        // 0x4
-            u8 m_sub40[0x28];       // 0x40
-            u8 m_unk68[0x4];        // 0x68
-        };
+    private:
+        u8 m_unk4[0x3c];  // 0x4
+        u8 m_sub40[0x28]; // 0x40
+        u8 m_unk68[0x4];  // 0x68
+    };
 
-        class EventContinueBase
-        {
-        public:
-            virtual ~EventContinueBase();
-            virtual bool IsReady();
-            virtual void Start(void* pArg, int a3);
-            virtual bool Update(void* pGameEvent);
-            virtual void Finish();
-            virtual void OnNextEvent();
-            virtual void vfunc_8(void* pArg, int a3);
+    class EventContinueBase
+    {
+    public:
+        virtual ~EventContinueBase();
+        virtual bool IsReady();
+        virtual void Start(void* pArg, int a3);
+        virtual bool Update(void* pGameEvent);
+        virtual void Finish();
+        virtual void OnNextEvent();
+        virtual void vfunc_8(void* pArg, int a3);
 
-        private:
-            u8 m_unk4[0x3c];        // 0x4
-            u8 m_state40;           // 0x40
-        };
-    }
-}
+    private:
+        u8 m_unk4[0x3c]; // 0x4
+        u8 m_state40;    // 0x40
+    };
+} // namespace EventGameStart
+} // namespace Field
 
 #endif // MOMIJIS_FIELD_EVENTGAMESTART_H

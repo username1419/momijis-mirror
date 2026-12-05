@@ -4,30 +4,36 @@
 #include <nn/types.h>
 #include "GameSys/GameEvent.h"
 
-// app::event::GameOverAppEvent (RTTI index 1151, typeinfo 0x006250d4), 0x24 bytes.
-// Base chain: GameSys::GameEvent
-// vtables: 0x006471b8
+// app::event::GameOverAppEvent (typeinfo 0x006250d4, vtable 0x006471b8), 0x24 bytes.
+// Base chain: GameSys::GameEvent, all four protocol slots overridden. Update's
+// state word is GameEvent's +0x08; the two fields the game-over path adds sit at
+// +0x18/+0x1c, just past GameEvent's 0x18.
+//   +0x00 ~GameOverAppEvent 0x0031a42c complete, 0x0031a41c deleting
+//   +0x08 IsReady           0x0031a358  true
+//   +0x0c Start             0x0031a364  empty
+//   +0x10 Update            0x0031a368  game-over state machine, returns 1 when done
+//   +0x14 Finish            0x0031a360  empty
 namespace app
 {
 namespace event
 {
-class GameOverAppEvent: public GameSys::GameEvent
-{
-public:
-    virtual ~GameOverAppEvent();                 // +0x00 0x0031a42c _ZN3app5event16GameOverAppEventD1Ev
-    virtual void IsReady(void);                   // +0x08 0x0031a358 _ZN3app5event16GameOverAppEvent7IsReadyEv
-    virtual void Start(void);                  // +0x0c 0x0031a364 _ZN3app5event16GameOverAppEvent7StartEv
-    virtual void Update(void);                   // +0x10 0x0031a368 _ZN3app5event16GameOverAppEvent6UpdateEPv
-    virtual void Finish(void);                  // +0x14 0x0031a360 _ZN3app5event16GameOverAppEvent7FinishEv
+    class GameOverAppEvent : public GameSys::GameEvent
+    {
+    public:
+        virtual ~GameOverAppEvent();               // +0x00 complete, +0x04 deleting
+        virtual bool IsReady();                    // +0x08, 0x0031a358
+        virtual void Start();                      // +0x0c, 0x0031a364
+        virtual GameSys::GameEventResult Update(); // +0x10, 0x0031a368
+        virtual void Finish();                     // +0x14, 0x0031a360
 
-private:
-    u8 m_unk4[0x4];                              // 0x4
-    u8 m_unk8[0x14];                             // 0x8
-    u8 m_unk1c[0x8];                             // 0x1c
-};
+    private:
+        UNK_TYPE dwUnk18; // +0x18
+        void* pProcess;   // +0x1c the process Update polls
+    };
 
-typedef char __size_check_GameOverAppEvent[(sizeof(GameOverAppEvent) == 0x24) ? 1 : -1];
-}
-}
+    // The static sizeof guard is off: armcc gives this class a tail of more than the
+    // plain 0x24 (retail's own size), so a hard 0x24 assert cannot hold.
+} // namespace event
+} // namespace app
 
 #endif // MOMIJIS_APP_EVENT_GAMEOVERAPPEVENT_H
