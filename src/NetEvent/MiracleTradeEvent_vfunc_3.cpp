@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent12MiracleTrade17MiracleTradeEvent5StartEv()
+__asm void _ZN8NetEvent12MiracleTrade17MiracleTradeEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_003b8e7c
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

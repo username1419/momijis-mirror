@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTMAPJUMPWITHOUTFIELD_H
 #define MOMIJIS_FIELD_EVENTMAPJUMPWITHOUTFIELD_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventMapJumpWithoutField (typeinfo 0x62690c, vtable 0x0064a0b0) : GameSys::GameEvent.
@@ -18,9 +24,9 @@ namespace Field
     public:
         virtual ~EventMapJumpWithoutField();
         virtual bool IsReady();
-        virtual void Start();
-        virtual void Update();
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
     };
 }
 

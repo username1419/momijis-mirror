@@ -5,7 +5,7 @@
 // array at +0x18, copies that array's six summary words into +0x88..+0x9c with the
 // +0x34 selector answer at +0xa0, then starts the next phase through 0x0010f0f4.
 //
-// Image symbol: _ZN8NetEvent19JoinFestaPokeStatus24JoinFestaPokeStatusEvent5StartEv
+// Image symbol: _ZN8NetEvent19JoinFestaPokeStatus24JoinFestaPokeStatusEvent5StartEPN7GameSys14AppInit_UnkownE
 //
 // Embedded asm: the heap is created with the five-argument
 // `_ZN4gfl24heap7Manager10CreateHeapEPNS0_11CtrHeapBaseEiiibPKc` form and the party
@@ -16,7 +16,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent19JoinFestaPokeStatus24JoinFestaPokeStatusEvent5StartEv()
+__asm void _ZN8NetEvent19JoinFestaPokeStatus24JoinFestaPokeStatusEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi

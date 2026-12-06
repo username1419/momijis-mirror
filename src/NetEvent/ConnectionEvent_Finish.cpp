@@ -10,6 +10,11 @@
 // and emits no _ZTV.
 #include <nn/types.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace NetEvent
 {
 namespace Connection
@@ -19,9 +24,9 @@ namespace Connection
     public:
         virtual ~ConnectionEvent(); // +0x00
         virtual bool IsReady();     // +0x08
-        virtual void Finish();      // +0x14
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);      // +0x14
     };
 
-    void ConnectionEvent::Finish() {}
+    void ConnectionEvent::Finish(GameSys::AppInit_Unkown* pAppInit) {}
 } // namespace Connection
 } // namespace NetEvent

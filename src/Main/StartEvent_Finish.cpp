@@ -4,6 +4,11 @@
 
 #include <Main/StartEvent.h>
 
-void Main::StartEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Main::StartEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

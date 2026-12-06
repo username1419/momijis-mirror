@@ -1,0 +1,4 @@
+# Ported slots for EventGimmickEncount (AppInit_Unkown ABI), verified EXACT.
+func_003a0888 _ZN5Field19EventGimmickEncount6FinishEPN7GameSys14AppInit_UnkownE
+func_003a088c _ZN5Field19EventGimmickEncount5StartEPN7GameSys14AppInit_UnkownE
+func_003a0a8c _ZN5Field19EventGimmickEncount6UpdateEPN7GameSys14AppInit_UnkownE

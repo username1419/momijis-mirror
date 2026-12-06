@@ -1,0 +1,4 @@
+# Ported slots for StaffrollEvent (AppInit_Unkown ABI), verified EXACT.
+func_002dbce8 _ZN3App5Event14StaffrollEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002dbcec _ZN3App5Event14StaffrollEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002dbd4c _ZN3App5Event14StaffrollEvent6UpdateEPN7GameSys14AppInit_UnkownE

@@ -9,6 +9,11 @@
 // No header for this class is part of the tree, so the slot is restated here
 // with an earlier virtual that keeps the definition off the key-function slot.
 #include <nn/types.h>
+
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
 #include <gfl2/base/Singleton.h>
 
 namespace NetAppLib
@@ -25,7 +30,7 @@ class JoinFestaEventLinkEvent
 {
 public:
     virtual void vfunc_0(); // +0x00
-    virtual void Finish(); // +0x14
+    virtual void Finish(GameSys::AppInit_Unkown* pAppInit); // +0x14
 
 private:
     u8 m_unk04[0x18]; // 0x04
@@ -36,7 +41,7 @@ private:
 extern "C" void func_00481af8(NetAppLib::JoinFesta::JoinFestaPacketManager* pManager);
 extern "C" void func_00484fe4(NetAppLib::JoinFesta::JoinFestaPacketManager* pManager, u32 arg);
 
-void JoinFestaEventLinkEvent::Finish()
+void JoinFestaEventLinkEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     if (m_bUnk1c == 1)
     {

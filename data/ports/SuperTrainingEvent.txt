@@ -1,0 +1,3 @@
+# Ported slots for SuperTrainingEvent (AppInit_Unkown ABI), verified EXACT.
+func_002ddab4 _ZN3App5Event18SuperTrainingEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002ddac0 _ZN3App5Event18SuperTrainingEvent5StartEPN7GameSys14AppInit_UnkownE

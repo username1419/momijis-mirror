@@ -1,0 +1,3 @@
+# Ported slots for JoinFestaSelectWordEvent (AppInit_Unkown ABI), verified EXACT.
+func_00438928 _ZN8NetEvent19JoinFestaSelectWord24JoinFestaSelectWordEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0043892c _ZN8NetEvent19JoinFestaSelectWord24JoinFestaSelectWordEvent5StartEPN7GameSys14AppInit_UnkownE

@@ -17,7 +17,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent25JoinFestaGlobalAttraction30JoinFestaGlobalAttractionEvent6UpdateEPv()
+__asm void _ZN8NetEvent25JoinFestaGlobalAttraction30JoinFestaGlobalAttractionEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_004b78e4
     push {r4, lr}

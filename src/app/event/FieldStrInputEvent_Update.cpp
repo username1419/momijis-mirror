@@ -7,7 +7,7 @@
 // and for the game manager to lose its base process; states 2 and 3 move to the
 // finished state, which returns true to retire the event.
 //
-// Image symbol: _ZN3app5event18FieldStrInputEvent6UpdateEPv
+// Image symbol: _ZN3app5event18FieldStrInputEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The body reads the game manager from r1 (state 1 and state 2 pass
 // it to func_004bf518), so the slot is Update(void* pGameManager). The
@@ -54,7 +54,7 @@
 
 extern "C"
 {
-__asm void _ZN3app5event18FieldStrInputEvent6UpdateEPv()
+__asm void _ZN3app5event18FieldStrInputEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_00402c64
     IMPORT func_0010f0dc        // OnUnresolved

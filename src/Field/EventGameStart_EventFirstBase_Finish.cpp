@@ -2,6 +2,6 @@
 
 #include <Field/EventGameStart.h>
 
-void Field::EventGameStart::EventFirstBase::Finish()
+void Field::EventGameStart::EventFirstBase::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

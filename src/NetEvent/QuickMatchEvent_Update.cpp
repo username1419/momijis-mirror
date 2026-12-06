@@ -11,7 +11,7 @@
 // terminates the network and clears the error manager. Every step that runs a
 // helper forces the state to 3 before returning.
 //
-// Image symbol: _ZN8NetEvent10QuickMatch15QuickMatchEvent6UpdateEPv
+// Image symbol: _ZN8NetEvent10QuickMatch15QuickMatchEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The retained shape has a `nop` slot after each inlined
 // NijiNetworkErrorManager singleton access and after most calls, two `mov r0,
@@ -61,7 +61,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10QuickMatch15QuickMatchEvent6UpdateEPv()
+__asm void _ZN8NetEvent10QuickMatch15QuickMatchEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib3P2P20P2pConnectionManagerEE11GetInstanceEv
     IMPORT _ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv

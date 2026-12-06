@@ -4,7 +4,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent13NetworkBattle18NetworkBattleEvent6UpdateEPv()
+__asm void _ZN8NetEvent13NetworkBattle18NetworkBattleEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_00435b4c
     IMPORT func_00435fb0

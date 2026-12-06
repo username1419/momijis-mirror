@@ -1,0 +1,4 @@
+# Ported slots for EventAddPokemon (AppInit_Unkown ABI), verified EXACT.
+func_00397f3c _ZN5Field15EventAddPokemon6FinishEPN7GameSys14AppInit_UnkownE
+func_00397f68 _ZN5Field15EventAddPokemon5StartEPN7GameSys14AppInit_UnkownE
+func_00397f80 _ZN5Field15EventAddPokemon6UpdateEPN7GameSys14AppInit_UnkownE

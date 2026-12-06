@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTPROCESSCALL_H
 #define MOMIJIS_FIELD_EVENTPROCESSCALL_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventProcessCall (typeinfo 0x00626828, vtable 0x00649ea4) : GameSys::GameEvent.
@@ -19,9 +25,9 @@ namespace Field
     public:
         virtual ~EventProcessCall();
         virtual bool IsReady();
-        virtual void Start();
-        virtual bool Update(void* pGameManager);
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
     };
 }
 

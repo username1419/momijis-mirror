@@ -6,7 +6,7 @@
 // joined list back) before the outer state at +0x24 advances. Returns 1 when the
 // event is finished.
 //
-// Image symbol: _ZN8NetEvent12PokeListJoin17PokeListJoinEvent6UpdateEPv
+// Image symbol: _ZN8NetEvent12PokeListJoin17PokeListJoinEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pin has no parameters, but retail reads r1 as the event manager
 // (`mov r6, r1`, then `ldr r7, [r6, #0x14]`, and the manager itself passed to
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent12PokeListJoin17PokeListJoinEvent6UpdateEPv()
+__asm void _ZN8NetEvent12PokeListJoin17PokeListJoinEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_0041a7b4

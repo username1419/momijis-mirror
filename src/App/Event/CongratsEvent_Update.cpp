@@ -12,7 +12,7 @@
 // at +0x14; both completed states delete their object and fall through to the
 // next state.
 //
-// Image symbol: _ZN3App5Event13CongratsEvent6UpdateEPv
+// Image symbol: _ZN3App5Event13CongratsEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Embedded asm: the dispatch is an inline `ldrcc pc, [pc, r1, lsl #2]` with the
 // five target words placed in the body, and the span keeps six ARM nops and the
@@ -67,7 +67,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event13CongratsEvent6UpdateEPv()
+__asm void _ZN3App5Event13CongratsEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

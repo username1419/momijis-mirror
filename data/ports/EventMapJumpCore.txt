@@ -1,0 +1,4 @@
+# Ported slots for EventMapJumpCore (AppInit_Unkown ABI), verified EXACT.
+func_0039a884 _ZN5Field16EventMapJumpCore6FinishEPN7GameSys14AppInit_UnkownE
+func_0039a888 _ZN5Field16EventMapJumpCore5StartEPN7GameSys14AppInit_UnkownE
+func_0039a8c0 _ZN5Field16EventMapJumpCore6UpdateEPN7GameSys14AppInit_UnkownE

@@ -7,6 +7,11 @@
 
 #include <nn/types.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // The class has no project header; only this slot is defined here, and the
 // destructor stays declared so it is not this TU's key function.
 namespace NetEvent
@@ -17,7 +22,7 @@ namespace MysteryGift
     {
     public:
         virtual ~MysteryGiftEvent();
-        virtual void Start();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
         virtual void vfunc_3();
         virtual bool vfunc_4();
         virtual void vfunc_5();
@@ -29,7 +34,7 @@ namespace MysteryGift
 extern "C" void func_003f8bc4(u32 dwCondition);
 extern "C" void func_003b8e7c(u32 dwBgm, u32 dwUnk);
 
-void NetEvent::MysteryGift::MysteryGiftEvent::Start()
+void NetEvent::MysteryGift::MysteryGiftEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
     func_003f8bc4(0x20);
     func_003b8e7c(0x00010095, 0);

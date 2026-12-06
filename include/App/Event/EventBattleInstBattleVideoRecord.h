@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_APP_EVENT_EVENTBATTLEINSTBATTLEVIDEORECORD_H
 #define MOMIJIS_APP_EVENT_EVENTBATTLEINSTBATTLEVIDEORECORD_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 // App::Event::EventBattleInstBattleVideoRecord (typeinfo 0x00624c04,
 // vtable 0x00645edc).
 //
@@ -17,9 +23,9 @@ namespace App
         public:
             virtual ~EventBattleInstBattleVideoRecord();// +0x0, +0x4 deleting
             virtual bool IsReady();                       // +0x8
-            virtual void Start(void* pGameManager);     // +0xc
-            virtual bool Update(void* pArg);             // +0x10
-            virtual void Finish();                       // +0x14
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);     // +0xc
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);             // +0x10
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                       // +0x14
         };
     }
 }

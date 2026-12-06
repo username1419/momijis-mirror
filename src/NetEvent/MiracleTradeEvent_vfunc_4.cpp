@@ -4,7 +4,7 @@
 // starts the trade demo, state 2 waits for the demo to finish and leaves, state 3 ends
 // the event; the return value asks the driver to keep polling while state is 1.
 //
-// Image symbol: _ZN8NetEvent12MiracleTrade17MiracleTradeEvent6UpdateEPv
+// Image symbol: _ZN8NetEvent12MiracleTrade17MiracleTradeEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: assembly, arity. The pinned symbol declares no parameters, but the body keeps
 // the manager in r6 (`mov r6,r1`) and reads its process field with `ldr r0,[r6,#20]`.
@@ -14,7 +14,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent12MiracleTrade17MiracleTradeEvent6UpdateEPv()
+__asm void _ZN8NetEvent12MiracleTrade17MiracleTradeEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_004b78e4
     IMPORT func_004bf090

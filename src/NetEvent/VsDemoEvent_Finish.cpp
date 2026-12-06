@@ -6,4 +6,9 @@
 // Image symbol: _ZN8NetEvent11VsDemoEvent7FinishEv
 #include <NetEvent/VsDemoEvent.h>
 
-void NetEvent::VsDemoEvent::Finish() {}
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void NetEvent::VsDemoEvent::Finish(GameSys::AppInit_Unkown* pAppInit) {}

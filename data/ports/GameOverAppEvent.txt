@@ -1,0 +1,4 @@
+# Ported slots for GameOverAppEvent (AppInit_Unkown ABI), verified EXACT.
+func_0031a360 _ZN3app5event16GameOverAppEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0031a364 _ZN3app5event16GameOverAppEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0031a368 _ZN3app5event16GameOverAppEvent6UpdateEPN7GameSys14AppInit_UnkownE

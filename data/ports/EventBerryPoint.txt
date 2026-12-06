@@ -1,0 +1,4 @@
+# Ported slots for EventBerryPoint (AppInit_Unkown ABI), verified EXACT.
+func_003999c8 _ZN5Field15EventBerryPoint6FinishEPN7GameSys14AppInit_UnkownE
+func_003999cc _ZN5Field15EventBerryPoint5StartEPN7GameSys14AppInit_UnkownE
+func_003999d0 _ZN5Field15EventBerryPoint6UpdateEPN7GameSys14AppInit_UnkownE

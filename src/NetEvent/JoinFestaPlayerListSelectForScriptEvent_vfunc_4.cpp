@@ -7,7 +7,7 @@
 // Retail span 0x0043a6b8 (564 bytes).
 extern "C"
 {
-__asm void _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent6UpdateEPv()
+__asm void _ZN8NetEvent34JoinFestaPlayerListSelectForScript39JoinFestaPlayerListSelectForScriptEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_0035fe70
     IMPORT func_004b78e4

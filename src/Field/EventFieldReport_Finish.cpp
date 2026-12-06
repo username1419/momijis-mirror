@@ -2,6 +2,11 @@
 
 #include <Field/EventFieldReport.h>
 
-void Field::EventFieldReport::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventFieldReport::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

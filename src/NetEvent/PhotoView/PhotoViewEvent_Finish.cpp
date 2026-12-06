@@ -3,6 +3,11 @@
 // Retail span 0x0043db10 (4 bytes).
 #include <NetEvent/PhotoView/PhotoViewEvent.h>
 
-void NetEvent::PhotoView::PhotoViewEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void NetEvent::PhotoView::PhotoViewEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

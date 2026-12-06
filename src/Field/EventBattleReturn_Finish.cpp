@@ -4,7 +4,7 @@
 // +0x4, destroys and frees the kawaigari manager at +0x68, then walks the
 // party at [r1,#0x24]+0xc and heals every member.
 //
-// Image symbol: _ZN5Field17EventBattleReturn6FinishEPv
+// Image symbol: _ZN5Field17EventBattleReturn6FinishEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. Arity: the party comes from the second argument (the game manager
 // at [r1,#0x24]), while the pin spells the slot `Ev`; the loop is also peeled
@@ -24,7 +24,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field17EventBattleReturn6FinishEPv()
+__asm void _ZN5Field17EventBattleReturn6FinishEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_004446c0
     IMPORT func_004448ec

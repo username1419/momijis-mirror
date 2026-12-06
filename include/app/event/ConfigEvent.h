@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_APP_EVENT_CONFIGEVENT_H
 #define MOMIJIS_APP_EVENT_CONFIGEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // app::event::ConfigEvent (vtable slots 0x00/0x04 at 0x00319cdc and 0x00319cec,

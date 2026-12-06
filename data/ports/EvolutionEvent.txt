@@ -1,0 +1,4 @@
+# Ported slots for EvolutionEvent (AppInit_Unkown ABI), verified EXACT.
+func_0043d61c _ZN8NetEvent9Evolution14EvolutionEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0043d664 _ZN8NetEvent9Evolution14EvolutionEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0043d744 _ZN8NetEvent9Evolution14EvolutionEvent6UpdateEPN7GameSys14AppInit_UnkownE

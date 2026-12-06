@@ -9,7 +9,7 @@
 // sub-object to the new process at +0x18 and plays BGM 0x000100b5 unless the
 // +0x27e flag suppresses it.
 //
-// Image symbol: _ZN3app5event24FinderStudioCaptureEvent5StartEPv
+// Image symbol: _ZN3app5event24FinderStudioCaptureEvent5StartEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The body reads the event argument from r1 (`ldr r5,[r1,#36]`), so
 // the slot is Start(void* pArg). The BGM branch is a tail call as well: it tears
@@ -39,7 +39,7 @@
 
 extern "C"
 {
-__asm void _ZN3app5event24FinderStudioCaptureEvent5StartEPv()
+__asm void _ZN3app5event24FinderStudioCaptureEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_003270e0        // GetMemberPointer
     IMPORT func_00441aec        // GetSimpleParam

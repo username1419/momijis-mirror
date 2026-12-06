@@ -1,0 +1,4 @@
+# Ported slots for ConfigEvent (AppInit_Unkown ABI), verified EXACT.
+func_00319c6c _ZN3app5event11ConfigEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_00319c70 _ZN3app5event11ConfigEvent5StartEPN7GameSys14AppInit_UnkownE
+func_00319c74 _ZN3app5event11ConfigEvent6UpdateEPN7GameSys14AppInit_UnkownE

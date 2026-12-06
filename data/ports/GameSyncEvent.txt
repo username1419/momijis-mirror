@@ -1,0 +1,4 @@
+# Ported slots for GameSyncEvent (AppInit_Unkown ABI), verified EXACT.
+func_0043cbb8 _ZN8NetEvent8GameSync13GameSyncEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0043cbbc _ZN8NetEvent8GameSync13GameSyncEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0043cbc8 _ZN8NetEvent8GameSync13GameSyncEvent6UpdateEPN7GameSys14AppInit_UnkownE

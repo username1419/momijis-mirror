@@ -13,7 +13,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent30JoinFestaPlayerListPortalEvent5StartEv()
+__asm void _ZN8NetEvent30JoinFestaPlayerListPortalEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     bx lr
 }

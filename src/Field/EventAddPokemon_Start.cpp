@@ -8,11 +8,16 @@
 // Lane: exact. One heap-id lookup stored into the member; the id is retail's
 // literal 11.
 #include <gfl2/heap/HeapId.h>
+
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
 #include <gfl2/heap/Manager.h>
 
 #include <Field/EventAddPokemon.h>
 
-void Field::EventAddPokemon::Start()
+void Field::EventAddPokemon::Start(GameSys::AppInit_Unkown* pAppInit)
 {
     m_pWork68 = gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_EVENT);
 }

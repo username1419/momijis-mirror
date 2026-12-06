@@ -12,10 +12,15 @@
 
 #include <NetEvent/MiracleTrade/MiracleTradeEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // Frees one of the event's child heaps; identity apart from that is unknown.
 extern "C" void func_003608b8(void* pHeap);
 
-void NetEvent::MiracleTrade::MiracleTradeEvent::Finish()
+void NetEvent::MiracleTrade::MiracleTradeEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     if (m_pSession30 != NULL)
     {

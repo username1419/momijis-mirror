@@ -1,0 +1,2 @@
+# Ported slots for JoinFestaAttractionResultEvent (AppInit_Unkown ABI), verified EXACT.
+func_00439c80 _ZN8NetEvent25JoinFestaAttractionResult30JoinFestaAttractionResultEvent5StartEPN7GameSys14AppInit_UnkownE

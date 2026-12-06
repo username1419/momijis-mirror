@@ -10,6 +10,11 @@
 // and emits no _ZTV.
 #include <nn/types.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace NetEvent
 {
 namespace JoinFestaOpenList
@@ -18,9 +23,9 @@ namespace JoinFestaOpenList
     {
     public:
         virtual ~JoinFestaOpenListEvent(); // +0x00
-        virtual void Finish();            // +0x14
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);            // +0x14
     };
 
-    void JoinFestaOpenListEvent::Finish() {}
+    void JoinFestaOpenListEvent::Finish(GameSys::AppInit_Unkown* pAppInit) {}
 } // namespace JoinFestaOpenList
 } // namespace NetEvent

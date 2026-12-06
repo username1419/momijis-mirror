@@ -3,6 +3,11 @@
 // Retail span 0x002dd594..0x002dd598 (4 bytes).
 #include <App/Event/MantainSurfEvent.h>
 
-void App::Event::MantainSurfEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void App::Event::MantainSurfEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

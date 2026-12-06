@@ -6,7 +6,7 @@
 // manager has no base process, and state 3 starts the closing BGM and reports
 // the event finished.
 //
-// Image symbol: _ZN3App5Event16MantainSurfEvent6UpdateEPv
+// Image symbol: _ZN3App5Event16MantainSurfEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm, register allocation. Retail inlines the zeroed-argument
 // GFL_ASSERT pair before the state-0 BGM push as `mov r3,#0; mov r2,r3;
@@ -31,7 +31,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event16MantainSurfEvent6UpdateEPv()
+__asm void _ZN3App5Event16MantainSurfEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_003b9ce4
     IMPORT func_003be15c

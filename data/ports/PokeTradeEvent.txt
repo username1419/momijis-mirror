@@ -1,0 +1,4 @@
+# Ported slots for PokeTradeEvent (AppInit_Unkown ABI), verified EXACT.
+func_002dba2c _ZN3App5Event14PokeTradeEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002dba30 _ZN3App5Event14PokeTradeEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002dba34 _ZN3App5Event14PokeTradeEvent6UpdateEPN7GameSys14AppInit_UnkownE

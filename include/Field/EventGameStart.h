@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTGAMESTART_H
 #define MOMIJIS_FIELD_EVENTGAMESTART_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventGameStart namespace (the intro/"new game"/"continue" events).
@@ -52,9 +58,9 @@ namespace EventGameStart
     public:
         virtual ~EventFirstBase();             // +0x0 complete, +0x4 deleting
         virtual bool IsReady(void* pArg);      // +0x8
-        virtual void Start(void* pArg);        // +0xc
-        virtual bool Update(void* pGameEvent); // +0x10 state machine
-        virtual void Finish();                 // +0x14
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);        // +0xc
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit); // +0x10 state machine
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                 // +0x14
         virtual void OnNextEvent();            // +0x1c
         virtual void vfunc_8(void* pArg) = 0;  // +0x20
 
@@ -84,7 +90,7 @@ namespace EventGameStart
         virtual bool IsReady();
         virtual void Start(void* pArg, int a3);
         virtual bool Update(void* pGameEvent);
-        virtual void Finish();
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
         virtual void OnNextEvent();
         virtual void vfunc_8(void* pArg, int a3);
 

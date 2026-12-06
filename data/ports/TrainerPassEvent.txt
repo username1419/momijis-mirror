@@ -1,0 +1,4 @@
+# Ported slots for TrainerPassEvent (AppInit_Unkown ABI), verified EXACT.
+func_002dd728 _ZN3App5Event16TrainerPassEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002dd72c _ZN3App5Event16TrainerPassEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002dd730 _ZN3App5Event16TrainerPassEvent6UpdateEPN7GameSys14AppInit_UnkownE

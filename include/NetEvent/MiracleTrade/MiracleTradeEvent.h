@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_MIRACLETRADE_MIRACLETRADEEVENT_H
 #define MOMIJIS_NETEVENT_MIRACLETRADE_MIRACLETRADEEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // NetEvent::MiracleTrade::MiracleTradeEvent, base chain GameSys::GameEvent <-
@@ -26,7 +32,7 @@ namespace NetEvent
         class MiracleTradeEvent
         {
         public:
-            void Finish();  // vtable +0x14, releases the trade sub-objects
+            void Finish(GameSys::AppInit_Unkown* pAppInit);  // vtable +0x14, releases the trade sub-objects
 
         public:
             bool IsReady(); // vtable +0x08, always true

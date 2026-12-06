@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTGIMMICKENCOUNT_H
 #define MOMIJIS_FIELD_EVENTGIMMICKENCOUNT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventGimmickEncount (typeinfo 0x006268e8, vtable 0x0064a044) : GameSys::GameEvent.
@@ -24,9 +30,9 @@ namespace Field
 
         virtual ~EventGimmickEncount();
         virtual bool IsReady();
-        virtual void Start();
-        virtual void Update();
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
     };
 
     // Field::EventGimmickEncount::EventGimmickEncountNormalUpdate

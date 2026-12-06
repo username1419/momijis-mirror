@@ -1,0 +1,4 @@
+# Ported slots for NBREvent (AppInit_Unkown ABI), verified EXACT.
+func_0043b8ec _ZN8NetEvent3NBR8NBREvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0043b8f4 _ZN8NetEvent3NBR8NBREvent5StartEPN7GameSys14AppInit_UnkownE
+func_0043b964 _ZN8NetEvent3NBR8NBREvent6UpdateEPN7GameSys14AppInit_UnkownE

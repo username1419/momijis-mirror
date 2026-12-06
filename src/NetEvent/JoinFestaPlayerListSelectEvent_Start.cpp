@@ -8,6 +8,11 @@
 
 #include <NetEvent/JoinFestaPlayerListSelect/JoinFestaPlayerListSelectEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace
 {
 // The process the event drives; +0x24 is the request word copied from the event.
@@ -21,7 +26,7 @@ struct SelectProcessView
 // Builds a process from the caller's state block. Identity unknown.
 extern "C" SelectProcessView* func_00404dac(void* pParam);
 
-void NetEvent::JoinFestaPlayerListSelect::JoinFestaPlayerListSelectEvent::Start()
+void NetEvent::JoinFestaPlayerListSelect::JoinFestaPlayerListSelectEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
     SelectProcessView* pProcess = func_00404dac(&m_pParam20);
 

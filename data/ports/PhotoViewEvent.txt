@@ -1,0 +1,4 @@
+# Ported slots for PhotoViewEvent (AppInit_Unkown ABI), verified EXACT.
+func_0043db10 _ZN8NetEvent9PhotoView14PhotoViewEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0043db14 _ZN8NetEvent9PhotoView14PhotoViewEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0043db34 _ZN8NetEvent9PhotoView14PhotoViewEvent6UpdateEPN7GameSys14AppInit_UnkownE

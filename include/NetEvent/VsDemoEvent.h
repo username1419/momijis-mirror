@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_VSDEMOEVENT_H
 #define MOMIJIS_NETEVENT_VSDEMOEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 // NetEvent::VsDemoEvent (vtable 0x0064c794, vptr 0x0064c79c).
 //
 // Single base: GameSys::GameEvent (not named as a base here: its IsReady..5 are
@@ -22,9 +28,9 @@ namespace NetEvent
     public:
         virtual ~VsDemoEvent();  // +0x00 complete, +0x04 deleting
         virtual bool IsReady();  // +0x08 true
-        virtual void Start();  // +0x0c empty
-        virtual bool Update();  // +0x10 state machine
-        virtual void Finish();  // +0x14 empty
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);  // +0x0c empty
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit);  // +0x10 state machine
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);  // +0x14 empty
     };
 }
 

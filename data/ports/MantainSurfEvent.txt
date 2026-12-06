@@ -1,0 +1,4 @@
+# Ported slots for MantainSurfEvent (AppInit_Unkown ABI), verified EXACT.
+func_002dd594 _ZN3App5Event16MantainSurfEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002dd598 _ZN3App5Event16MantainSurfEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002dd59c _ZN3App5Event16MantainSurfEvent6UpdateEPN7GameSys14AppInit_UnkownE

@@ -6,11 +6,16 @@
 // Image symbol: _ZN3app5event18FieldPokeListEvent7FinishEv
 #include <app/event/FieldPokeListEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace app
 {
     namespace event
     {
-        void FieldPokeListEvent::Finish()
+        void FieldPokeListEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
         {
         }
     } // event

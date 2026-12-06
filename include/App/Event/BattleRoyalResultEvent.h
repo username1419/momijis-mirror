@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_APP_EVENT_BATTLEROYALRESULTEVENT_H
 #define MOMIJIS_APP_EVENT_BATTLEROYALRESULTEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // App::Event::BattleRoyalResultEvent (typeinfo 0x00624bf8,
@@ -19,9 +25,9 @@ namespace App
         public:
             virtual ~BattleRoyalResultEvent();// +0x0 complete, +0x4 deleting
             virtual bool IsReady();                        // +0x8
-            virtual void Start(void* pGameManager);      // +0xc
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);      // +0xc
             virtual bool Update(void* pArg);              // +0x10
-            virtual void Finish();                        // +0x14
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                        // +0x14
             virtual bool VFunc6();                        // +0x18 inherited
             virtual void VFunc7();                        // +0x1c inherited
 

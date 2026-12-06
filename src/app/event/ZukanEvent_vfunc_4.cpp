@@ -6,7 +6,7 @@
 // finished. Every later state returns 1; the context pointer arrives in r1 and is used for the
 // state 1 and state 2 polls.
 //
-// Image symbol: _ZN3app5event10ZukanEvent6UpdateEPv
+// Image symbol: _ZN3app5event10ZukanEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Embedded asm: the state word is stored in the shared exit block and the incoming r1 is kept
 // in r0 for the whole walk, so the two later states reuse it without reloading; the C++
@@ -15,7 +15,7 @@
 extern "C"
 {
 // C++ shape: four states selected from +0x8; only the exit from state 2 reports unfinished.
-__asm void _ZN3app5event10ZukanEvent6UpdateEPv()
+__asm void _ZN3app5event10ZukanEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_00401d2c
     IMPORT func_004bf518

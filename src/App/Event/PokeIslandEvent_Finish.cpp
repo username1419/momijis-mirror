@@ -4,7 +4,7 @@
 // loads 30 into r0. The span ends on that load, so control runs on into the following body with 30 as
 // its argument.
 //
-// Image symbol: _ZN3App5Event15PokeIslandEvent6FinishEv
+// Image symbol: _ZN3App5Event15PokeIslandEvent6FinishEPN7GameSys14AppInit_UnkownE
 //
 // Embedded asm: the last word of the span is a register move into r0 with no return instruction, so
 // the release path hands over to the neighbouring function instead of returning.
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event15PokeIslandEvent6FinishEv()
+__asm void _ZN3App5Event15PokeIslandEvent6FinishEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_00327534
     IMPORT _ZdlPv

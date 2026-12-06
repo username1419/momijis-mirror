@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTFISHINGACTION_H
 #define MOMIJIS_FIELD_EVENTFISHINGACTION_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventFishingAction (typeinfo 0x62689c, vtable 0x00649fe8) : GameSys::GameEvent.
@@ -18,9 +24,9 @@ namespace Field
     public:
         virtual ~EventFishingAction();
         virtual bool IsReady();
-        virtual void Start();
-        virtual void Update();
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
     };
 }
 

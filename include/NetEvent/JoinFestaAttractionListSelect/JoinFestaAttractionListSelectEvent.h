@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_JOINFESTAATTRACTIONLISTSELECT_JOINFESTAATTRACTIONLISTSELECTEVENT_H
 #define MOMIJIS_NETEVENT_JOINFESTAATTRACTIONLISTSELECT_JOINFESTAATTRACTIONLISTSELECTEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 #include <non_matchings.h>
 
@@ -24,9 +30,9 @@ namespace NetEvent
         public:
             virtual ~JoinFestaAttractionListSelectEvent();  // +0x00 complete, +0x04 deleting
             virtual bool IsReady();                         // +0x08
-            virtual UNK_RETURN Start();                   // +0x0c
-            virtual bool Update(void* pManager);           // +0x10
-            virtual void Finish();                         // +0x14
+            virtual UNK_RETURN Start(GameSys::AppInit_Unkown* pAppInit);                   // +0x0c
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);           // +0x10
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                         // +0x14
         };
     }
 }

@@ -7,11 +7,16 @@
 
 #include <NetEvent/JoinFestaPlayerListSelectMulti/JoinFestaPlayerListSelectMultiEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // Builds the event's game process from the parameter block at +0x20 and returns
 // it; the identity of the callee is still unresolved.
 extern "C" void* func_00404eb0(void* pParam);
 
-void NetEvent::JoinFestaPlayerListSelectMulti::JoinFestaPlayerListSelectMultiEvent::Start()
+void NetEvent::JoinFestaPlayerListSelectMulti::JoinFestaPlayerListSelectMultiEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
     m_pProcess28 = func_00404eb0(&m_pParam20);
     *(u32*)((u8*)m_pProcess28 + 0x24) = m_dwParam24;

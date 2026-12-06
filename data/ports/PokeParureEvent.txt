@@ -1,0 +1,4 @@
+# Ported slots for PokeParureEvent (AppInit_Unkown ABI), verified EXACT.
+func_002dcb2c _ZN3App5Event15PokeParureEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002dcb30 _ZN3App5Event15PokeParureEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002dcb34 _ZN3App5Event15PokeParureEvent6UpdateEPN7GameSys14AppInit_UnkownE

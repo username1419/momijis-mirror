@@ -7,7 +7,7 @@
 // up once before the first guard and reused for all four clears, which no source
 // form asks for.
 //
-// Image symbol: _ZN3App5Event8BoxEvent6FinishEv
+// Image symbol: _ZN3App5Event8BoxEvent6FinishEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. BoxEvent.h models no data members at all, so the four slots and the
 // pointee type whose slot 2 is dispatched are both unnamed; a C++ body would need
@@ -42,7 +42,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event8BoxEvent6FinishEv()
+__asm void _ZN3App5Event8BoxEvent6FinishEPN7GameSys14AppInit_UnkownE()
 {
     push {r4, r5, r6, lr}
     mov r4, r0

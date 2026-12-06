@@ -1,3 +1,8 @@
+
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
 // NetEvent::JoinFestaSelectWord::JoinFestaSelectWordEvent::Finish @ 0x00438928
 // (4-byte retail span, 0x00438928..0x0043892c).
 // Finish slot: the word-selection event owns no resource, so ending it does
@@ -18,9 +23,9 @@ namespace JoinFestaSelectWord
         virtual bool vfunc_2();
         virtual void vfunc_3();
         virtual bool vfunc_4(void* pManager);
-        virtual void Finish();
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
     };
 } // namespace JoinFestaSelectWord
 } // namespace NetEvent
 
-void NetEvent::JoinFestaSelectWord::JoinFestaSelectWordEvent::Finish() {}
+void NetEvent::JoinFestaSelectWord::JoinFestaSelectWordEvent::Finish(GameSys::AppInit_Unkown* pAppInit) {}

@@ -8,11 +8,16 @@
 
 #include <NetEvent/BattleVideoCall/Event.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // Stops the sound engine's streams; -1 means all of them. Identity not recovered, so
 // the stub keeps its address.
 extern "C" void func_003bc170(s32 stream);
 
-void NetEvent::BattleVideoCall::Event::Finish()
+void NetEvent::BattleVideoCall::Event::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     func_003bc170(-1);
 }

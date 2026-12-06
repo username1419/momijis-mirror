@@ -9,7 +9,7 @@
 // incrementing one record id chosen from the update's kind byte and its +0x30
 // field.
 //
-// Image symbol: _ZN5Field19EventGimmickEncount5StartEPv
+// Image symbol: _ZN5Field19EventGimmickEncount5StartEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The 24-byte branch stores the fixed vptr literal 0x0064a014 into the
 // new object's first word (the value is the pool word at 0x003a0a88, and it is
@@ -38,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field19EventGimmickEncount5StartEPv()
+__asm void _ZN5Field19EventGimmickEncount5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT func_0039e318

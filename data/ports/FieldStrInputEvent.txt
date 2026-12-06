@@ -1,0 +1,4 @@
+# Ported slots for FieldStrInputEvent (AppInit_Unkown ABI), verified EXACT.
+func_0031a824 _ZN3app5event18FieldStrInputEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0031a828 _ZN3app5event18FieldStrInputEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0031a82c _ZN3app5event18FieldStrInputEvent6UpdateEPN7GameSys14AppInit_UnkownE

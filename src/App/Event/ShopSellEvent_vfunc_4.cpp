@@ -5,7 +5,7 @@
 // second waits for the base process to end; the third reports the event done.
 // The step counter lives at +0x8.
 //
-// Image symbol: _ZN3App5Event13ShopSellEvent6UpdateEPv
+// Image symbol: _ZN3App5Event13ShopSellEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm, codegen shape. The three phases and the shared `nNextState` store
 // were reproduced in C++ (state 0 zeroes the 0x88-byte message block, stamps its
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event13ShopSellEvent6UpdateEPv()
+__asm void _ZN3App5Event13ShopSellEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT __aeabi_memclr4
     IMPORT func_00402408

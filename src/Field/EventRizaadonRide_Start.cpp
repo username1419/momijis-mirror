@@ -6,11 +6,16 @@
 // Image symbol: _ZN5Field17EventRizaadonRide7StartEPv
 
 #include <Field/EventRizaadonRide.h>
+
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
 #include <gfl2/heap/CtrHeapBase.h>
 #include <gfl2/heap/HeapId.h>
 #include <gfl2/heap/Manager.h>
 
-void Field::EventRizaadonRide::Start(void* pManager)
+void Field::EventRizaadonRide::Start(GameSys::AppInit_Unkown* pManager)
 {
     gfl2::heap::CtrHeapBase* pHeap = gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_EVENT);
     *(gfl2::heap::CtrHeapBase**)((u8*)this + 0x58) = pHeap;

@@ -7,6 +7,11 @@
 // Image symbol: _ZN5Field24EventBattleFesBattleCall7FinishEv
 #include <Field/EventBattleFesBattleCall.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace Field
 {
 namespace detail
@@ -25,7 +30,7 @@ extern "C" Field::detail::ReleasedHelper* func_0015e72c(void* pHelper);
 
 namespace Field
 {
-void EventBattleFesBattleCall::Finish()
+void EventBattleFesBattleCall::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     detail::ReleasedHelper* pHelper = *(detail::ReleasedHelper**)((u8*)this + 0x4c);
     if (pHelper != NULL)

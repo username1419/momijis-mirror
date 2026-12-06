@@ -3,6 +3,11 @@
 // Retail span 0x002db324..0x002db328 (4 bytes).
 #include <App/Event/RideDemoEvent.h>
 
-void App::Event::RideDemoEvent::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void App::Event::RideDemoEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

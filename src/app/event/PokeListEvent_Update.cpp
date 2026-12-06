@@ -7,7 +7,7 @@
 // (func_004bf518) and moves to state 2 when it has finished, 2 calls
 // func_00319d50, 3 finishes the event. Returns 1 only from the finishing step.
 //
-// Image symbol: _ZN3app5event13PokeListEvent6UpdateEPv
+// Image symbol: _ZN3app5event13PokeListEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The body reads the context from r1 (`mov r6, r1` on entry, then
 // `[r6,#36]` and `[r6,#12]` for the context and `mov r1, r6` into func_002ec390),
@@ -28,7 +28,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN3app5event13PokeListEvent6UpdateEPv()
+__asm void _ZN3app5event13PokeListEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_0043d4f4
     IMPORT func_002ec390

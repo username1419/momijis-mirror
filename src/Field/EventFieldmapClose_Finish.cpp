@@ -3,7 +3,7 @@
 // Finishes the map transition: passes the event owner's +0x24 field to the
 // field item manager (func_00445298).
 //
-// Image symbol: _ZN5Field18EventFieldmapClose6FinishEPv
+// Image symbol: _ZN5Field18EventFieldmapClose6FinishEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. Arity: the owner record is read from the second register
 // ([r1,#0x24]) and the slot is a tail call, while the pin spells it `Ev`;
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field18EventFieldmapClose6FinishEPv()
+__asm void _ZN5Field18EventFieldmapClose6FinishEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_00445298
     ldr	r0, [r1, #36]

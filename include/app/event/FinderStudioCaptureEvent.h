@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_APP_EVENT_FINDERSTUDIOCAPTUREEVENT_H
 #define MOMIJIS_APP_EVENT_FINDERSTUDIOCAPTUREEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 // app::event::FinderStudioCaptureEvent (typeinfo 0x00625110,
 // vtable 0x0064726c).
 //
@@ -19,9 +25,9 @@ namespace app
         public:
             virtual ~FinderStudioCaptureEvent();       // +0x0 complete, +0x4 deleting
             virtual bool IsReady();                    // +0x8  always true
-            virtual void Start(void* pArg);          // +0xc  start the capture
-            virtual bool Update(void* pArg);          // +0x10 state machine
-            virtual void Finish();                    // +0x14 end the BGM
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);          // +0xc  start the capture
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);          // +0x10 state machine
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                    // +0x14 end the BGM
         };
     }
 }

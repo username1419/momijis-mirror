@@ -6,6 +6,11 @@
 //
 // Image symbol: _ZN3App5Event15PokeIslandEvent7StartEv
 #include <App/Event/PokeIslandEvent.h>
+
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
 #include <gfl2/heap/CtrHeapBase.h>
 #include <gfl2/heap/HeapId.h>
 #include <gfl2/heap/Manager.h>
@@ -21,7 +26,7 @@ namespace App
 {
     namespace Event
     {
-        void PokeIslandEvent::Start()
+        void PokeIslandEvent::Start(GameSys::AppInit_Unkown* pAppInit)
         {
             gfl2::heap::CtrHeapBase* pHeap = gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_EVENT);
 

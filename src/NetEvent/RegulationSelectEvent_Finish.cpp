@@ -9,6 +9,11 @@
 
 #include <NetEvent/RegulationSelect/RegulationSelectEvent.h>
 
-void NetEvent::RegulationSelect::RegulationSelectEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void NetEvent::RegulationSelect::RegulationSelectEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

@@ -7,6 +7,11 @@
 
 #include <NetEvent/GameSync/GameSyncEvent.h>
 
-void NetEvent::GameSync::GameSyncEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void NetEvent::GameSync::GameSyncEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

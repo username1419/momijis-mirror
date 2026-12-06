@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_JOINFESTABEACONEVENT_H
 #define MOMIJIS_NETEVENT_JOINFESTABEACONEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 // NetEvent::JoinFestaBeacon::JoinFestaBeaconEvent, an event in the
 // GameSys::GameEvent hierarchy. Only the vtable prefix is modelled: the record's
 // table lives in the raw data tail and no TU that includes this header

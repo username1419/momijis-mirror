@@ -1,0 +1,3 @@
+# Ported slots for KisekaeEvent (AppInit_Unkown ABI), verified EXACT.
+func_002d9b18 _ZN3App5Event12KisekaeEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002d9b1c _ZN3App5Event12KisekaeEvent5StartEPN7GameSys14AppInit_UnkownE

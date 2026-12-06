@@ -8,10 +8,15 @@
 
 #include <NetEvent/JoinFestaPlayerDetail/JoinFestaPlayerDetailEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // Identity not recovered; takes the player-record array and returns the work object.
 extern "C" void* func_00404a2c(void* pPlayerData);
 
-void NetEvent::JoinFestaPlayerDetail::JoinFestaPlayerDetailEvent::Start()
+void NetEvent::JoinFestaPlayerDetail::JoinFestaPlayerDetailEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
     m_pProcess2f0 = func_00404a2c(m_aPlayerData20);
 }

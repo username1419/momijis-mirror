@@ -2,6 +2,11 @@
 
 #include <Field/EventMapJumpCore.h>
 
-void Field::EventMapJumpCore::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventMapJumpCore::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

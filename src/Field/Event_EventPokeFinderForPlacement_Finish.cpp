@@ -2,6 +2,6 @@
 
 #include <Field/EventPokeFinderForPlacement.h>
 
-void Field::Event::EventPokeFinderForPlacement::Finish()
+void Field::Event::EventPokeFinderForPlacement::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

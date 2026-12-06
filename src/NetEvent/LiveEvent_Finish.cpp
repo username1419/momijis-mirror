@@ -9,6 +9,11 @@
 
 #include <NetEvent/Live/LiveEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace NetEvent
 {
     namespace Live
@@ -45,7 +50,7 @@ extern "C" void func_003e36b4(void* pSession);
 // The live session's own close-down step; it reads nothing from the event here.
 extern "C" void func_003e4454(void* pThis);
 
-void NetEvent::Live::LiveEvent::Finish()
+void NetEvent::Live::LiveEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     func_003e4454(this);
     func_003e36b4(m_pSession28);

@@ -7,6 +7,11 @@
 // Image symbol: _ZN8NetEvent9Evolution14EvolutionEvent7FinishEv
 #include <NetEvent/Evolution/EvolutionEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // 0x00327534 pml::PokeParty::~PokeParty. include/pml/PokeParty.h declares no
 // destructor, so the image symbol is called directly; it is declared as
 // returning `this` because retail's operator delete reuses r0 instead of
@@ -18,7 +23,7 @@ extern "C" void func_003be474(s32);
 // 0x00479264: restart of the field helper whose state starts at +0x18.
 extern "C" void func_00479264(void*);
 
-void NetEvent::Evolution::EvolutionEvent::Finish()
+void NetEvent::Evolution::EvolutionEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     if (m_pPokeParty190 != NULL)
     {

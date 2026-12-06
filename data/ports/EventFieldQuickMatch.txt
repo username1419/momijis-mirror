@@ -1,0 +1,4 @@
+# Ported slots for EventFieldQuickMatch (AppInit_Unkown ABI), verified EXACT.
+func_003a122c _ZN5Field20EventFieldQuickMatch6FinishEPN7GameSys14AppInit_UnkownE
+func_003a123c _ZN5Field20EventFieldQuickMatch5StartEPN7GameSys14AppInit_UnkownE
+func_003a1250 _ZN5Field20EventFieldQuickMatch6UpdateEPN7GameSys14AppInit_UnkownE

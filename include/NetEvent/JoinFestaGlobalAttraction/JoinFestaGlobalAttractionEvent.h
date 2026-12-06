@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_JOINFESTAGLOBALATTRACTION_JOINFESTAGLOBALATTRACTIONEVENT_H
 #define MOMIJIS_NETEVENT_JOINFESTAGLOBALATTRACTION_JOINFESTAGLOBALATTRACTIONEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // NetEvent::JoinFestaGlobalAttraction::JoinFestaGlobalAttractionEvent, 0x28 bytes.
@@ -23,8 +29,8 @@ namespace NetEvent
             virtual ~JoinFestaGlobalAttractionEvent();      // +0x00 complete, +0x04 deleting
             virtual bool IsReady();                         // +0x08
             virtual void Start();                         // +0x0c
-            virtual bool Update(void* pManager);           // +0x10
-            virtual void Finish();                         // +0x14
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);           // +0x10
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                         // +0x14
 
         private:
             u8 m_unk4[0x1c];     // 0x4

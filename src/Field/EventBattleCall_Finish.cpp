@@ -2,6 +2,11 @@
 
 #include <Field/EventBattleCall.h>
 
-void Field::EventBattleCall::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventBattleCall::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

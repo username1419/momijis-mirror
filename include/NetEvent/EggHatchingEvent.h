@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_EGGHATCHINGEVENT_H
 #define MOMIJIS_NETEVENT_EGGHATCHINGEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 // NetEvent::EggHatching::EggHatchingEvent, an event in the GameSys::GameEvent
 // hierarchy. Only the vtable prefix is modelled: the record's table lives in the
 // raw data tail and no TU that includes this header instantiates the class, so

@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTFIELDREPORT_H
 #define MOMIJIS_FIELD_EVENTFIELDREPORT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventFieldReport (typeinfo 0x00626810, vtable 0x00649e54) : GameSys::GameEvent.
@@ -20,8 +26,8 @@ namespace Field
         virtual ~EventFieldReport();
         virtual bool IsReady();
         virtual void Start();
-        virtual bool Update();
-        virtual void Finish();
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
 
     private:
         u8 m_unk4[0x10];        // 0x4

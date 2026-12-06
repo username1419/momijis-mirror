@@ -2,6 +2,11 @@
 
 #include <Field/EventNormalLose.h>
 
-void Field::EventNormalLose::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventNormalLose::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

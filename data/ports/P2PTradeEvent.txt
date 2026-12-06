@@ -1,0 +1,4 @@
+# Ported slots for P2PTradeEvent (AppInit_Unkown ABI), verified EXACT.
+func_0043cefc _ZN8NetEvent8P2PTrade13P2PTradeEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0043cf60 _ZN8NetEvent8P2PTrade13P2PTradeEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0043cfd8 _ZN8NetEvent8P2PTrade13P2PTradeEvent6UpdateEPN7GameSys14AppInit_UnkownE

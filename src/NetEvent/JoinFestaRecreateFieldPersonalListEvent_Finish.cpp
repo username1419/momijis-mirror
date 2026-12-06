@@ -7,6 +7,11 @@
 
 #include <NetEvent/JoinFestaRecreateFieldPersonalListEvent.h>
 
-void NetEvent::JoinFestaRecreateFieldPersonalListEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void NetEvent::JoinFestaRecreateFieldPersonalListEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_ENCOUNT_EVENTSYMBOLENCOUNT_H
 #define MOMIJIS_FIELD_ENCOUNT_EVENTSYMBOLENCOUNT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::Encount::EventSymbolEncount (typeinfo 0x006267c0, vtable 0x0064a158,
@@ -23,9 +29,9 @@ namespace Field
         public:
             virtual ~EventSymbolEncount();
             virtual bool IsReady();
-            virtual void Start(/* GameManager* */ void* pManager);
-            virtual bool Update(void* pArg);
-            virtual void Finish();
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
 
         private:
             u8  m_unk04[0x14];      // 0x04

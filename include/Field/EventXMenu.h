@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTXMENU_H
 #define MOMIJIS_FIELD_EVENTXMENU_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventXMenu (typeinfo 0x00626704, vtables 0x00649b68 and 0x00649b98) :

@@ -3,6 +3,11 @@
 // Retail span 0x00395a28..0x00395a2c (4 bytes).
 #include <Field/EventBattleDll.h>
 
-void Field::EventBattleDll::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventBattleDll::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

@@ -2,6 +2,11 @@
 
 #include <Field/EventGimmickEncount.h>
 
-void Field::EventGimmickEncount::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventGimmickEncount::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

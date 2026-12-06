@@ -5,7 +5,7 @@
 // +0x60..+0x6c, allocates the 0x98-byte box list at +0xb0, hands it the heap, the
 // party at +0x24 and the caller's argument, and finally plays sound 0x90006.
 //
-// Image symbol: _ZN3App5Event8BoxEvent5StartEPv
+// Image symbol: _ZN3App5Event8BoxEvent5StartEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The class has no source layout to write the stores against: retail's
 // BoxEvent derives from NetEvent::NetEventBase (its destructor is the base's, see
@@ -21,7 +21,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event8BoxEvent5StartEPv()
+__asm void _ZN3App5Event8BoxEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

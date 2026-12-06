@@ -7,6 +7,11 @@
 
 #include <NetEvent/JoinFestaAttractionListSelect/JoinFestaAttractionListSelectEvent.h>
 
-void NetEvent::JoinFestaAttractionListSelect::JoinFestaAttractionListSelectEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void NetEvent::JoinFestaAttractionListSelect::JoinFestaAttractionListSelectEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

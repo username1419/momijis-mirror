@@ -1,0 +1,4 @@
+# Ported slots for RideDemoEvent (AppInit_Unkown ABI), verified EXACT.
+func_002db320 _ZN3App5Event13RideDemoEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002db324 _ZN3App5Event13RideDemoEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002db328 _ZN3App5Event13RideDemoEvent6UpdateEPN7GameSys14AppInit_UnkownE

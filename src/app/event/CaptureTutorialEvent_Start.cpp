@@ -12,7 +12,7 @@
 
 extern "C"
 {
-__asm void _ZN3app5event20CaptureTutorialEvent5StartEv()
+__asm void _ZN3app5event20CaptureTutorialEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_003bcd94
     ldr r0, [pc, #8]

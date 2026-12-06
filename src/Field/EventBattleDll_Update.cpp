@@ -6,7 +6,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field14EventBattleDll6UpdateEPv()
+__asm void _ZN5Field14EventBattleDll6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_00367b24

@@ -1,0 +1,4 @@
+# Ported slots for EventFieldmapOpen (AppInit_Unkown ABI), verified EXACT.
+func_0039c358 _ZN5Field17EventFieldmapOpen6FinishEPN7GameSys14AppInit_UnkownE
+func_0039c364 _ZN5Field17EventFieldmapOpen6UpdateEPN7GameSys14AppInit_UnkownE
+func_00445274 _ZN5Field17EventFieldmapOpen5StartEPN7GameSys14AppInit_UnkownE

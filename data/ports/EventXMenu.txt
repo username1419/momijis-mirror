@@ -1,0 +1,4 @@
+# Ported slots for EventXMenu (AppInit_Unkown ABI), verified EXACT.
+func_0037c79c _ZN5Field10EventXMenu5StartEPN7GameSys14AppInit_UnkownE
+func_0037c808 _ZN5Field10EventXMenu6UpdateEPN7GameSys14AppInit_UnkownE
+func_003b79c0 _ZN5Field10EventXMenu6FinishEPN7GameSys14AppInit_UnkownE

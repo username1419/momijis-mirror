@@ -9,9 +9,14 @@
 // Lane: cpp. An empty body is a bare return, which is exactly retail's `bx lr`.
 #include <NetEvent/JoinFestaAttractionRetireEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace NetEvent
 {
-    void JoinFestaAttractionRetireEvent::Finish()
+    void JoinFestaAttractionRetireEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
     {
     }
 } // namespace NetEvent

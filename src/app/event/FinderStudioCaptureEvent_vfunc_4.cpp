@@ -6,7 +6,7 @@
 // the event's own card block (+0x252) before starting the next process. It runs
 // once per frame and reports whether the event is still running.
 //
-// Image symbol: _ZN3app5event24FinderStudioCaptureEvent6UpdateEPv
+// Image symbol: _ZN3app5event24FinderStudioCaptureEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm, register allocation. The C++ body was written out and compiled: it
 // reproduces retail's instruction sequence - the three-way dispatch, the two
@@ -25,7 +25,7 @@
 
 extern "C"
 {
-__asm void _ZN3app5event24FinderStudioCaptureEvent6UpdateEPv()
+__asm void _ZN3app5event24FinderStudioCaptureEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_004b78e4
     IMPORT func_004328b0

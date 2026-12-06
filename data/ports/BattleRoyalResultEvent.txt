@@ -1,0 +1,3 @@
+# Ported slots for BattleRoyalResultEvent (AppInit_Unkown ABI), verified EXACT.
+func_002ddd9c _ZN3App5Event22BattleRoyalResultEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002ddda8 _ZN3App5Event22BattleRoyalResultEvent5StartEPN7GameSys14AppInit_UnkownE

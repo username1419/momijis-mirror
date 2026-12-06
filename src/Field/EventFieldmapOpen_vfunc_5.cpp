@@ -3,7 +3,7 @@
 // Vtable slot 0x14. Clears the busy byte at +0x46 of the object handed in r1 and returns; `this` is not read, so
 // the event releases its owner's busy flag without touching its own state.
 //
-// Image symbol: _ZN5Field17EventFieldmapOpen6FinishEPv
+// Image symbol: _ZN5Field17EventFieldmapOpen6FinishEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pinned symbol is `...vfunc_5Ev`, no parameters, while the body writes through r1: a header
 // declaration that takes the owner pointer would rename the symbol, and the tree's own EventFieldmapOpen.h
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field17EventFieldmapOpen6FinishEPv()
+__asm void _ZN5Field17EventFieldmapOpen6FinishEPN7GameSys14AppInit_UnkownE()
 {
     mov	r0, #0
     strb	r0, [r1, #70]

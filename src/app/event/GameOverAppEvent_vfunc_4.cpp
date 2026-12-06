@@ -1,7 +1,7 @@
 // app::event::GameOverAppEvent vtable slot 4 — Update(): the game-over state machine.
 extern "C"
 {
-__asm void _ZN3app5event16GameOverAppEvent6UpdateEPv()
+__asm void _ZN3app5event16GameOverAppEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_004c5960
     IMPORT func_004028dc

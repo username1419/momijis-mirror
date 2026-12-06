@@ -1,0 +1,4 @@
+# Ported slots for CaptureTutorialEvent (AppInit_Unkown ABI), verified EXACT.
+func_0031ae90 _ZN3app5event20CaptureTutorialEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0031aea4 _ZN3app5event20CaptureTutorialEvent6UpdateEPN7GameSys14AppInit_UnkownE
+func_003bc168 _ZN3app5event20CaptureTutorialEvent6FinishEPN7GameSys14AppInit_UnkownE

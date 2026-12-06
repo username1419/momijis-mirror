@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTFIELDROTOPON_H
 #define MOMIJIS_FIELD_EVENTFIELDROTOPON_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventFieldRotopon (typeinfo 0x626850, vtable 0x00649f0c) : GameSys::GameEvent.
@@ -19,8 +25,8 @@ namespace Field
         virtual ~EventFieldRotopon();
         virtual bool IsReady();
         virtual void Start();
-        virtual void Update();
-        virtual void Finish();
+        virtual void Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
     };
 }
 

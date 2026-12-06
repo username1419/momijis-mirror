@@ -2,6 +2,11 @@
 
 #include <Field/EventMapJumpWithoutField.h>
 
-void Field::EventMapJumpWithoutField::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventMapJumpWithoutField::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

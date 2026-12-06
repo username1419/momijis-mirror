@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_REGULATIONSELECT_REGULATIONSELECTEVENT_H
 #define MOMIJIS_NETEVENT_REGULATIONSELECT_REGULATIONSELECTEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // NetEvent::RegulationSelect::RegulationSelectEvent, base chain
@@ -16,8 +22,8 @@ namespace NetEvent
         {
         public:
             bool IsReady(); // vtable +0x08, always true
-            void Start();   // vtable +0x0c
-            void Finish();  // vtable +0x14, nothing to release
+            void Start(GameSys::AppInit_Unkown* pAppInit);   // vtable +0x0c
+            void Finish(GameSys::AppInit_Unkown* pAppInit);  // vtable +0x14, nothing to release
         };
     }
 }

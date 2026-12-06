@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_PHOTOVIEW_PHOTOVIEWEVENT_H
 #define MOMIJIS_NETEVENT_PHOTOVIEW_PHOTOVIEWEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 // NetEvent::PhotoView::PhotoViewEvent (typeinfo 0x00627a40, vtable 0x0064ce2c).
 //
 // Single base: GameSys::GameEvent (no secondary vtable). The event only starts
@@ -21,9 +27,9 @@ namespace NetEvent
         public:
             virtual ~PhotoViewEvent();             // +0x00 complete, +0x04 deleting
             virtual bool IsReady();                // +0x08
-            virtual void Start();                // +0x0c
-            virtual bool Update(void* pArg);      // +0x10
-            virtual void Finish();                // +0x14
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);                // +0x0c
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);      // +0x10
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                // +0x14
             virtual bool VFunc6();                // +0x18 (GameSys::GameEvent)
         };
     }

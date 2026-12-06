@@ -107,7 +107,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event8BoxEvent6UpdateEPv()
+__asm void _ZN3App5Event8BoxEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT func_004bf090

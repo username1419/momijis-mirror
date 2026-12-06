@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_APP_EVENT_GAMEOVERAPPEVENT_H
 #define MOMIJIS_APP_EVENT_GAMEOVERAPPEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 #include "GameSys/GameEvent.h"
 
@@ -22,9 +28,9 @@ namespace event
     public:
         virtual ~GameOverAppEvent();               // +0x00 complete, +0x04 deleting
         virtual bool IsReady();                    // +0x08, 0x0031a358
-        virtual void Start();                      // +0x0c, 0x0031a364
-        virtual GameSys::GameEventResult Update(); // +0x10, 0x0031a368
-        virtual void Finish();                     // +0x14, 0x0031a360
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);                      // +0x0c, 0x0031a364
+        virtual GameSys::GameEventResult Update(GameSys::AppInit_Unkown* pAppInit); // +0x10, 0x0031a368
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                     // +0x14, 0x0031a360
 
     private:
         UNK_TYPE dwUnk18; // +0x18

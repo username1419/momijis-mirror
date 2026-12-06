@@ -5,7 +5,7 @@
 // archive asynchronously, and queues the next event through
 // GameSys::GameEventManager before reporting completion.
 //
-// Image symbol: _ZN5Field14EventGameStart17EventContinueBase6UpdateEPv
+// Image symbol: _ZN5Field14EventGameStart17EventContinueBase6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pinned symbol declares no parameter while the body forwards r1
 // (the GameEvent* the caller passes) into every step, so the C++ declaration that
@@ -27,7 +27,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field14EventGameStart17EventContinueBase6UpdateEPv()
+__asm void _ZN5Field14EventGameStart17EventContinueBase6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     push	{r4, r5, r6, lr}
     mov	r4, r0

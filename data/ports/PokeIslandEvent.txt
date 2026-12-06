@@ -1,0 +1,4 @@
+# Ported slots for PokeIslandEvent (AppInit_Unkown ABI), verified EXACT.
+func_002dc068 _ZN3App5Event15PokeIslandEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002dc0a8 _ZN3App5Event15PokeIslandEvent6UpdateEPN7GameSys14AppInit_UnkownE
+func_003be444 _ZN3App5Event15PokeIslandEvent6FinishEPN7GameSys14AppInit_UnkownE

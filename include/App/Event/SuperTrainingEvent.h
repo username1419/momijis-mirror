@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_APP_EVENT_SUPERTRAININGEVENT_H
 #define MOMIJIS_APP_EVENT_SUPERTRAININGEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // App::Event::SuperTrainingEvent (typeinfo 0x00624be4, vtable 0x00645e84).
@@ -18,9 +24,9 @@ namespace App
         public:
             virtual ~SuperTrainingEvent();// +0x0 complete, +0x4 deleting
             virtual bool IsReady();                      // +0x8
-            virtual void Start(void* pGameManager);    // +0xc
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);    // +0xc
             virtual bool Update(void* pArg);            // +0x10
-            virtual void Finish();                      // +0x14
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                      // +0x14
 
         private:
             u8 m_unk04[0x14];   // 0x04 (GameEvent base)

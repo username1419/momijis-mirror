@@ -3,6 +3,11 @@
 // Retail span 0x002dcb30..0x002dcb34 (4 bytes).
 #include <App/Event/PokeParureEvent.h>
 
-void App::Event::PokeParureEvent::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void App::Event::PokeParureEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

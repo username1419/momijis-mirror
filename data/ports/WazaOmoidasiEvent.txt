@@ -1,0 +1,4 @@
+# Ported slots for WazaOmoidasiEvent (AppInit_Unkown ABI), verified EXACT.
+func_002dd8a8 _ZN3App5Event17WazaOmoidasiEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002dd8ac _ZN3App5Event17WazaOmoidasiEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002dd8b0 _ZN3App5Event17WazaOmoidasiEvent6UpdateEPN7GameSys14AppInit_UnkownE

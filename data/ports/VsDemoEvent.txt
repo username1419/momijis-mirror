@@ -1,0 +1,4 @@
+# Ported slots for VsDemoEvent (AppInit_Unkown ABI), verified EXACT.
+func_00433f90 _ZN8NetEvent11VsDemoEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_00433f94 _ZN8NetEvent11VsDemoEvent5StartEPN7GameSys14AppInit_UnkownE
+func_00433f98 _ZN8NetEvent11VsDemoEvent6UpdateEPN7GameSys14AppInit_UnkownE

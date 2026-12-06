@@ -1,0 +1,4 @@
+# Ported slots for GTSEvent (AppInit_Unkown ABI), verified EXACT.
+func_0043b444 _ZN8NetEvent3GTS8GTSEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0043b4f4 _ZN8NetEvent3GTS8GTSEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0043b590 _ZN8NetEvent3GTS8GTSEvent6UpdateEPN7GameSys14AppInit_UnkownE

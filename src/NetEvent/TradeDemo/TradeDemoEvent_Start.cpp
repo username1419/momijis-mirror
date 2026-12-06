@@ -11,13 +11,18 @@
 
 #include <NetEvent/TradeDemo/TradeDemoEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // Identity unknown: starts the trade-demo helper and returns the timer handle.
 extern "C" void* func_00403d48(void* pHelper);
 
 // Identity unknown: starts the alternate helper and returns the timer handle.
 extern "C" void* func_004049c4(void* pHelper);
 
-void NetEvent::TradeDemo::TradeDemoEvent::Start()
+void NetEvent::TradeDemo::TradeDemoEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
     if (m_pHelper24 != NULL)
     {

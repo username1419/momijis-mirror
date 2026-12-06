@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_JOINFESTAPLAYERLISTPORTALEVENT_H
 #define MOMIJIS_NETEVENT_JOINFESTAPLAYERLISTPORTALEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // NetEvent::JoinFestaPlayerListPortalEvent.

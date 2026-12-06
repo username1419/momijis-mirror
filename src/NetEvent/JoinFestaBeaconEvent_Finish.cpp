@@ -3,7 +3,7 @@
 // Empty override: the slot is part of the event interface and has no work for a beacon
 // event.
 //
-// Image symbol: _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent6FinishEv
+// Image symbol: _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent6FinishEPN7GameSys14AppInit_UnkownE
 //
 // Embedded asm: the whole body is `bx lr`, a bare return with no code of its own for a
 // C++ source form to produce.
@@ -12,7 +12,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent6FinishEv()
+__asm void _ZN8NetEvent15JoinFestaBeacon20JoinFestaBeaconEvent6FinishEPN7GameSys14AppInit_UnkownE()
 {
     bx lr
 }

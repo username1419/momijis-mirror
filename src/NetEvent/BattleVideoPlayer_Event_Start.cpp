@@ -10,7 +10,7 @@
 // is tested by predication, and the heap pointer is left in r0 when
 // CreateHeap returns.
 //
-// Image symbol: _ZN8NetEvent17BattleVideoPlayer5Event5StartEv
+// Image symbol: _ZN8NetEvent17BattleVideoPlayer5Event5StartEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The class has no header, so the +0x50/+0x68/+0x3c/+0x64 slots have
 // no names to write against; on top of that the heap base argument arrives as
@@ -30,7 +30,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent17BattleVideoPlayer5Event5StartEv()
+__asm void _ZN8NetEvent17BattleVideoPlayer5Event5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZN4gfl24heap7Manager10CreateHeapEPNS0_11CtrHeapBaseEiiibPKc

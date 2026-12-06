@@ -1,0 +1,4 @@
+# Ported slots for EventRizaadonRide (AppInit_Unkown ABI), verified EXACT.
+func_0039c618 _ZN5Field17EventRizaadonRide6FinishEPN7GameSys14AppInit_UnkownE
+func_0039c61c _ZN5Field17EventRizaadonRide5StartEPN7GameSys14AppInit_UnkownE
+func_0039c650 _ZN5Field17EventRizaadonRide6UpdateEPN7GameSys14AppInit_UnkownE

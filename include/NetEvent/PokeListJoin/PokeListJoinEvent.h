@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_POKELISTJOIN_POKELISTJOINEVENT_H
 #define MOMIJIS_NETEVENT_POKELISTJOIN_POKELISTJOINEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // NetEvent::PokeListJoin::PokeListJoinEvent.

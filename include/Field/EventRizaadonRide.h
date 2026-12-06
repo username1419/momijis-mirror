@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTRIZAADONRIDE_H
 #define MOMIJIS_FIELD_EVENTRIZAADONRIDE_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventRizaadonRide (typeinfo 0x626868, vtable 0x00649f68) : GameSys::GameEvent, App::Event::TownMapEventListener (two vtables).
@@ -20,9 +26,9 @@ namespace Field
     public:
         virtual ~EventRizaadonRide();
         virtual bool IsReady();
-        virtual void Start(void* pManager);
-        virtual void Update();
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
         virtual void VFunc6();
         virtual void vfunc_0_1();
     };

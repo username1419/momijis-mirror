@@ -2,6 +2,11 @@
 
 #include <Field/EventGameClear.h>
 
-void Field::EventGameClear::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventGameClear::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

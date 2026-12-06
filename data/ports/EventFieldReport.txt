@@ -1,0 +1,3 @@
+# Ported slots for EventFieldReport (AppInit_Unkown ABI), verified EXACT.
+func_0039a31c _ZN5Field16EventFieldReport6FinishEPN7GameSys14AppInit_UnkownE
+func_0039a340 _ZN5Field16EventFieldReport6UpdateEPN7GameSys14AppInit_UnkownE

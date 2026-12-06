@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_MYSTERYGIFT_MYSTERYGIFTEVENT_H
 #define MOMIJIS_NETEVENT_MYSTERYGIFT_MYSTERYGIFTEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // NetEvent::MysteryGift::MysteryGiftEvent, base chain GameSys::GameEvent <-
@@ -16,7 +22,7 @@ namespace NetEvent
         {
         public:
             bool IsReady();  // vtable +0x08, always true
-            void Start();    // vtable +0x0c
+            void Start(GameSys::AppInit_Unkown* pAppInit);    // vtable +0x0c
         };
     }
 }

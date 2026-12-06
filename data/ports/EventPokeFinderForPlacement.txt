@@ -1,0 +1,3 @@
+# Ported slots for EventPokeFinderForPlacement (AppInit_Unkown ABI), verified EXACT.
+func_003a390c _ZN5Field5Event27EventPokeFinderForPlacement5StartEPN7GameSys14AppInit_UnkownE
+func_003a3958 _ZN5Field5Event27EventPokeFinderForPlacement6UpdateEPN7GameSys14AppInit_UnkownE

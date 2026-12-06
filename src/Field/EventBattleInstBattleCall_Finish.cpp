@@ -7,6 +7,11 @@
 
 #include <Field/EventBattleInstBattleCall.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace Field
 {
     namespace detail
@@ -24,7 +29,7 @@ namespace Field
 // deletes that returned pointer.
 extern "C" Field::detail::ReleasedHelper* func_0015e72c(void* pHelper);
 
-void Field::EventBattleInstBattleCall::Finish()
+void Field::EventBattleInstBattleCall::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     if (*(u8*)(*(u8**)((u8*)this + 0x20) + 1) != 2)
     {

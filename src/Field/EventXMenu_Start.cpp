@@ -9,7 +9,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field10EventXMenu5StartEPv()
+__asm void _ZN5Field10EventXMenu5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_0010f1ec
     IMPORT func_0010f1f4

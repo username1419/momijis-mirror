@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_APP_EVENT_BOXEVENT_H
 #define MOMIJIS_APP_EVENT_BOXEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 // App::Event::BoxEvent (typeinfo 0x00624c1c, vtable 0x00645f24,
 // secondary vtable 0x00645f50 at +0x18).
 //
@@ -17,9 +23,9 @@ namespace App
         public:
             virtual ~BoxEvent();// +0x0 complete, +0x4 deleting
             virtual bool IsReady();                       // +0x8
-            virtual void Start(void* pGameManager);     // +0xc
-            virtual bool Update(void* pArg);             // +0x10
-            virtual void Finish();                       // +0x14
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);     // +0xc
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);             // +0x10
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                       // +0x14
             virtual bool VFunc6();                       // +0x18 inherited
             virtual void VFunc7();                       // +0x1c inherited
         };

@@ -9,7 +9,7 @@
 // finished state and answers 1 without touching anything. Any other state
 // answers 0 and leaves the word alone.
 //
-// Image symbol: _ZN3App5Event13RideDemoEvent6UpdateEPv
+// Image symbol: _ZN3App5Event13RideDemoEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pinned symbol takes no argument (7UpdateEv) while
 // RideDemoEvent.h declares Update(void* pArg), and the state-1 path hands the
@@ -38,7 +38,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event13RideDemoEvent6UpdateEPv()
+__asm void _ZN3App5Event13RideDemoEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_00402f80
     IMPORT func_004bf518

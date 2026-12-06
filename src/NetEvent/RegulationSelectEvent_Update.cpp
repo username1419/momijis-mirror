@@ -5,7 +5,7 @@
 // is done and the ready flag at +0x38 was never set it reports the abort through
 // 0x004328b0 with a zeroed status byte on the stack. Returns 0 while it waits.
 //
-// Image symbol: _ZN8NetEvent16RegulationSelect21RegulationSelectEvent6UpdateEPv
+// Image symbol: _ZN8NetEvent16RegulationSelect21RegulationSelectEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pin has no parameters, but retail reads r1 as the event manager
 // (`mov r6, r1`, then `ldr r0, [r6, #0x14]` for the completion test and r6 itself
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent16RegulationSelect21RegulationSelectEvent6UpdateEPv()
+__asm void _ZN8NetEvent16RegulationSelect21RegulationSelectEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_004b78e4
     IMPORT func_004328b0

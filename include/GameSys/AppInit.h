@@ -1,6 +1,11 @@
 #ifndef MOMIJIS_GAMESYS_APPINIT_H
 #define MOMIJIS_GAMESYS_APPINIT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 #include <nn/types.h>
 
 // GameSys::AppInit_Unkown (Ghidra struct /auto_structs/AppInit_Unkown), the

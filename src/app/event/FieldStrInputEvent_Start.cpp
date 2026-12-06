@@ -3,6 +3,11 @@
 // Retail span 0x0031a828..0x0031a82c (4 bytes).
 #include <app/event/FieldStrInputEvent.h>
 
-void app::event::FieldStrInputEvent::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void app::event::FieldStrInputEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

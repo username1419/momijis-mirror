@@ -1,0 +1,4 @@
+# Ported slots for EventFishingAction (AppInit_Unkown ABI), verified EXACT.
+func_0039d044 _ZN5Field18EventFishingAction6FinishEPN7GameSys14AppInit_UnkownE
+func_0039d048 _ZN5Field18EventFishingAction5StartEPN7GameSys14AppInit_UnkownE
+func_0039d04c _ZN5Field18EventFishingAction6UpdateEPN7GameSys14AppInit_UnkownE

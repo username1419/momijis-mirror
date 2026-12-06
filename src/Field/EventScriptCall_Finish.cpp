@@ -2,6 +2,11 @@
 
 #include <Field/EventScriptCall.h>
 
-void Field::EventScriptCall::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventScriptCall::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

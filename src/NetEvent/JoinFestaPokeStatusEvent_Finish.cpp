@@ -8,6 +8,11 @@
 
 #include <NetEvent/JoinFestaPokeStatus/JoinFestaPokeStatusEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace NetEvent
 {
     namespace JoinFestaPokeStatus
@@ -27,7 +32,7 @@ extern "C" NetEvent::JoinFestaPokeStatus::PokePartyObject* func_00327534(
 // gfl2::heap::Manager::DeleteHeap.
 extern "C" void func_003608b8(void* pHeap);
 
-void NetEvent::JoinFestaPokeStatus::JoinFestaPokeStatusEvent::Finish()
+void NetEvent::JoinFestaPokeStatus::JoinFestaPokeStatusEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     if (m_pParty24 != NULL)
     {

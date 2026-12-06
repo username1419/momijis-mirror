@@ -7,6 +7,11 @@
 // Lane: cpp. The tail branch to 0x003b9aa4 is armcc's epilogue-less call.
 #include <nn/types.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 #include <app/event/FinderStudioCaptureEvent.h>
 
 // app::Sound::EndAppBGMReq(u32 request, u32 frame)
@@ -16,7 +21,7 @@ namespace app
 {
 namespace event
 {
-void FinderStudioCaptureEvent::Finish()
+void FinderStudioCaptureEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     if (*(u8*)((u8*)this + 0x27e) != 0)
     {

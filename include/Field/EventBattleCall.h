@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTBATTLECALL_H
 #define MOMIJIS_FIELD_EVENTBATTLECALL_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventBattleCall (typeinfo 0x006267e0, vtable 0x00649dc4) : GameSys::GameEvent.
@@ -19,9 +25,9 @@ namespace Field
     public:
         virtual ~EventBattleCall();
         virtual bool IsReady();
-        virtual void Start(void* pArg, int a3);
-        virtual bool Update(void* pGameManager);
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
 
     private:
         u8 m_unk4[0x14];        // 0x4

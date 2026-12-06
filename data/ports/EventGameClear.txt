@@ -1,0 +1,4 @@
+# Ported slots for EventGameClear (AppInit_Unkown ABI), verified EXACT.
+func_00395ee8 _ZN5Field14EventGameClear6FinishEPN7GameSys14AppInit_UnkownE
+func_00395eec _ZN5Field14EventGameClear5StartEPN7GameSys14AppInit_UnkownE
+func_00395f00 _ZN5Field14EventGameClear6UpdateEPN7GameSys14AppInit_UnkownE

@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_GFL2_THREAD_THREADADAPTER3DS_H
 #define MOMIJIS_GFL2_THREAD_THREADADAPTER3DS_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <gfl2/thread/ThreadInterface.h>
 
 // gfl2::thread::ThreadAdapter3ds (RTTI 0x00626460, typeinfo chain
@@ -26,7 +32,7 @@ public:
     virtual ~ThreadAdapter3ds(); // +0x00
     virtual void vfunc_2();      // +0x08 get priority
     virtual void SetPriority();      // +0x0c set priority
-    virtual void Start();      // +0x10 start, default stack
+    virtual void Start(GameSys::AppInit_Unkown* pAppInit);      // +0x10 start, default stack
     virtual void vfunc_5(u32 stackSize); // +0x14 start with stack size
     virtual void Join();      // +0x18
     virtual void Yield();      // +0x1c

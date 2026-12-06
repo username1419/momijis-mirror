@@ -40,7 +40,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent3GTS8GTSEvent6FinishEv()
+__asm void _ZN8NetEvent3GTS8GTSEvent6FinishEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_0034d104
     IMPORT func_0035fe50

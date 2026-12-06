@@ -1,0 +1,4 @@
+# Ported slots for EventNormalLose (AppInit_Unkown ABI), verified EXACT.
+func_00399f18 _ZN5Field15EventNormalLose6FinishEPN7GameSys14AppInit_UnkownE
+func_00399f1c _ZN5Field15EventNormalLose5StartEPN7GameSys14AppInit_UnkownE
+func_00399f20 _ZN5Field15EventNormalLose6UpdateEPN7GameSys14AppInit_UnkownE

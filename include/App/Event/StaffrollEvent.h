@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_APP_EVENT_STAFFROLLEVENT_H
 #define MOMIJIS_APP_EVENT_STAFFROLLEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // App::Event::StaffrollEvent (typeinfo 0x00624b7c, vtable 0x00645d64).
@@ -34,9 +40,9 @@ namespace App
         public:
             virtual ~StaffrollEvent();// +0x0 complete, +0x4 deleting
             virtual bool IsReady();                      // +0x8
-            virtual void Start(void* pManager);        // +0xc Start
-            virtual bool Update(void* pArg);          // +0x10
-            virtual void Finish();                      // +0x14
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);        // +0xc Start
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);          // +0x10
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                      // +0x14
 
         private:
             // vptr at +0x0

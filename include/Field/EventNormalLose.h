@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTNORMALLOSE_H
 #define MOMIJIS_FIELD_EVENTNORMALLOSE_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventNormalLose (typeinfo 0x006267f8, vtable 0x00649e0c) : GameSys::GameEvent.
@@ -19,9 +25,9 @@ namespace Field
     public:
         virtual ~EventNormalLose();
         virtual bool IsReady();
-        virtual void Start();
-        virtual bool Update(void* pManager);
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
 
     private:
         u8 m_unk4[0x14];        // 0x4

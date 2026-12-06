@@ -1,0 +1,4 @@
+# Ported slots for PokeListEvent (AppInit_Unkown ABI), verified EXACT.
+func_00319f80 _ZN3app5event13PokeListEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_00319f84 _ZN3app5event13PokeListEvent5StartEPN7GameSys14AppInit_UnkownE
+func_00319f88 _ZN3app5event13PokeListEvent6UpdateEPN7GameSys14AppInit_UnkownE

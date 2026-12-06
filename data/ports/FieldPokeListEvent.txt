@@ -1,0 +1,4 @@
+# Ported slots for FieldPokeListEvent (AppInit_Unkown ABI), verified EXACT.
+func_0031a508 _ZN3app5event18FieldPokeListEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0031a50c _ZN3app5event18FieldPokeListEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0031a510 _ZN3app5event18FieldPokeListEvent6UpdateEPN7GameSys14AppInit_UnkownE

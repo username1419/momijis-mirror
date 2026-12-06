@@ -3,6 +3,11 @@
 // Retail span 0x002db010..0x002db014 (4 bytes).
 #include <App/Event/CongratsEvent.h>
 
-void App::Event::CongratsEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void App::Event::CongratsEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

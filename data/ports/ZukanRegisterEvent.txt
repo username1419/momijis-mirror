@@ -1,0 +1,4 @@
+# Ported slots for ZukanRegisterEvent (AppInit_Unkown ABI), verified EXACT.
+func_0031a9a0 _ZN3app5event18ZukanRegisterEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0031a9a4 _ZN3app5event18ZukanRegisterEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0031a9a8 _ZN3app5event18ZukanRegisterEvent6UpdateEPN7GameSys14AppInit_UnkownE

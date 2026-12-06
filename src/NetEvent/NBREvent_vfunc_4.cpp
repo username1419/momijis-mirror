@@ -6,7 +6,7 @@
 // +0x80 record is filled from the four tail records and handed to the field
 // helper. A finished event answers true.
 //
-// Image symbol: _ZN8NetEvent3NBR8NBREvent6UpdateEPv
+// Image symbol: _ZN8NetEvent3NBR8NBREvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: exact bytes only reachable from asm. The default arm of the outer switch
 // carries armcc's `mov r0, r0` interworking barrier between the stacked argument
@@ -15,7 +15,7 @@
 // retail reads r1 as the GameManager.
 extern "C"
 {
-__asm void _ZN8NetEvent3NBR8NBREvent6UpdateEPv()
+__asm void _ZN8NetEvent3NBR8NBREvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_00400c28
     IMPORT func_00432d38

@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_P2PTRADE_P2PTRADEEVENT_H
 #define MOMIJIS_NETEVENT_P2PTRADE_P2PTRADEEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 // NetEvent::P2PTrade::P2PTradeEvent (typeinfo 0x006279e0, vtable 0x0064cd7c).
 //
 // Bases: NetEvent::NetEventBase @0x00 (which itself derives GameSys::GameEvent
@@ -27,9 +33,9 @@ namespace NetEvent
         public:
             virtual ~P2PTradeEvent();              // +0x00 complete, +0x04 deleting
             virtual bool IsReady();                // +0x08
-            virtual void Start();                // +0x0c
-            virtual bool Update(void* pArg);      // +0x10
-            virtual void Finish();                // +0x14
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);                // +0x0c
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);      // +0x10
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                // +0x14
             virtual bool VFunc6();                // +0x18 (NetEventBase)
             virtual void VFunc7();                // +0x1c (NetEventBase)
             virtual void vfunc_8(int nMode, int nForm, int nFlag);  // +0x20

@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTFIELDMAPCLOSE_H
 #define MOMIJIS_FIELD_EVENTFIELDMAPCLOSE_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventFieldmapClose (typeinfo 0x626890, vtable 0x00649fac) : GameSys::GameEvent.
@@ -24,9 +30,9 @@ namespace Field
     public:
         virtual ~EventFieldmapClose();
         virtual bool IsReady();
-        virtual void Start();
-        virtual void Update();
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
         virtual void SetFadeOutCallbacks();
         virtual void SetFadeOutDisplay4();
         virtual void SetFadeOutDisplay0();

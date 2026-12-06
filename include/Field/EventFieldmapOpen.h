@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTFIELDMAPOPEN_H
 #define MOMIJIS_FIELD_EVENTFIELDMAPOPEN_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventFieldmapOpen (typeinfo 0x62685c, vtable 0x00649f30) : GameSys::GameEvent.
@@ -23,9 +29,9 @@ namespace Field
     public:
         virtual ~EventFieldmapOpen();
         virtual bool IsReady();
-        virtual void Start();
-        virtual void Update();
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
         virtual void SetFadeOutCallbacks(void* pfnRequestFadeOut, void* pfnIsFadeOutDone, void* pFadeOutParam);
         virtual void SetFadeInDisplay4();
         virtual void SetFadeOutDisplay0();

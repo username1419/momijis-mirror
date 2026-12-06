@@ -1,0 +1,4 @@
+# Ported slots for StartEvent (AppInit_Unkown ABI), verified EXACT.
+func_00327c14 _ZN4Main10StartEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_00327c18 _ZN4Main10StartEvent5StartEPN7GameSys14AppInit_UnkownE
+func_00327c44 _ZN4Main10StartEvent6UpdateEPN7GameSys14AppInit_UnkownE

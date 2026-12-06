@@ -2,6 +2,11 @@
 
 #include <Field/EventFieldRotopon.h>
 
-void Field::EventFieldRotopon::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventFieldRotopon::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

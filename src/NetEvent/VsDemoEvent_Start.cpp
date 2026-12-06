@@ -7,6 +7,11 @@
 
 #include <NetEvent/VsDemoEvent.h>
 
-void NetEvent::VsDemoEvent::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void NetEvent::VsDemoEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

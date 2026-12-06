@@ -3,6 +3,11 @@
 // Retail span 0x002dd8a8..0x002dd8ac (4 bytes).
 #include <App/Event/WazaOmoidasiEvent.h>
 
-void App::Event::WazaOmoidasiEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void App::Event::WazaOmoidasiEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

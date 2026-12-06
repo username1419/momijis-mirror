@@ -1,0 +1,4 @@
+# Ported slots for LunaSolDiveEvent (AppInit_Unkown ABI), verified EXACT.
+func_002dd040 _ZN3App5Event16LunaSolDiveEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002dd044 _ZN3App5Event16LunaSolDiveEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002dd048 _ZN3App5Event16LunaSolDiveEvent6UpdateEPN7GameSys14AppInit_UnkownE

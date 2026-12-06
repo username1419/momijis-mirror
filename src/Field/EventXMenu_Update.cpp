@@ -7,7 +7,7 @@
 // through GameSys::GameEventManager::CallEvent. It returns true while an event is
 // pending, which the caller sees through GameManager::+0x24/+0x44.
 //
-// Image symbol: _ZN5Field10EventXMenu6UpdateEPv
+// Image symbol: _ZN5Field10EventXMenu6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pinned symbol declares no parameter while the body reads r1 as
 // the GameEvent* it forwards to every call, so a matching C++ declaration cannot
@@ -28,7 +28,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field10EventXMenu6UpdateEPv()
+__asm void _ZN5Field10EventXMenu6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_0037e644
     IMPORT func_0010f1fc

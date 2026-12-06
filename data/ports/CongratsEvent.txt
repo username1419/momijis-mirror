@@ -1,0 +1,4 @@
+# Ported slots for CongratsEvent (AppInit_Unkown ABI), verified EXACT.
+func_002db010 _ZN3App5Event13CongratsEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002db014 _ZN3App5Event13CongratsEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002db018 _ZN3App5Event13CongratsEvent6UpdateEPN7GameSys14AppInit_UnkownE

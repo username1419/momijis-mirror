@@ -4,7 +4,7 @@
 // +0x14 word and reports the inverted answer, so the slot is true once the
 // selection is over.
 //
-// Image symbol: _ZN8NetEvent29JoinFestaAttractionListSelect34JoinFestaAttractionListSelectEvent6UpdateEPv
+// Image symbol: _ZN8NetEvent29JoinFestaAttractionListSelect34JoinFestaAttractionListSelectEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pin spells no parameters while the body reads r1 (the manager),
 // and the boolean is built from a `moveq` on a register primed to zero after both
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent29JoinFestaAttractionListSelect34JoinFestaAttractionListSelectEvent6UpdateEPv()
+__asm void _ZN8NetEvent29JoinFestaAttractionListSelect34JoinFestaAttractionListSelectEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_004b78e4
     push {r4, lr}

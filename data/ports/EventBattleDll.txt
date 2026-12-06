@@ -1,0 +1,4 @@
+# Ported slots for EventBattleDll (AppInit_Unkown ABI), verified EXACT.
+func_00395a24 _ZN5Field14EventBattleDll6FinishEPN7GameSys14AppInit_UnkownE
+func_00395a28 _ZN5Field14EventBattleDll5StartEPN7GameSys14AppInit_UnkownE
+func_00395a2c _ZN5Field14EventBattleDll6UpdateEPN7GameSys14AppInit_UnkownE

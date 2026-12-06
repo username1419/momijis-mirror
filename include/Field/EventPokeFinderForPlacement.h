@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTPOKEFINDERFORPLACEMENT_H
 #define MOMIJIS_FIELD_EVENTPOKEFINDERFORPLACEMENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::Event::EventPokeFinderForPlacement (typeinfo 0x626930, vtable 0x0064a124) : GameSys::GameEvent.
@@ -20,9 +26,9 @@ namespace Field
         public:
             virtual ~EventPokeFinderForPlacement();
             virtual bool IsReady();
-            virtual void Start();
-            virtual void Update();
-            virtual void Finish();
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+            virtual void Update(GameSys::AppInit_Unkown* pAppInit);
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
         };
     }
 }

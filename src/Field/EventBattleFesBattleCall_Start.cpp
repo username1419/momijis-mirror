@@ -2,6 +2,11 @@
 
 #include <Field/EventBattleFesBattleCall.h>
 
-void Field::EventBattleFesBattleCall::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventBattleFesBattleCall::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

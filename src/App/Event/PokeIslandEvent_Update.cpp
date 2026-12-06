@@ -14,7 +14,7 @@
 // writes the diary entry for key 0x224 with the 16-bit field at +0x50 and moves
 // the state to 0x12.
 //
-// Image symbol: _ZN3App5Event15PokeIslandEvent6UpdateEPv
+// Image symbol: _ZN3App5Event15PokeIslandEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. PokeIslandEvent.h models no data members at all, while the body reads
 // and writes two dozen slots of `this` (+0x1c through +0x264) and of the game
@@ -58,7 +58,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event15PokeIslandEvent6UpdateEPv()
+__asm void _ZN3App5Event15PokeIslandEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_002debe0 // GetStaticInstance
     IMPORT func_002ded54

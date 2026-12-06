@@ -1,0 +1,4 @@
+# Ported slots for TradeDemoEvent (AppInit_Unkown ABI), verified EXACT.
+func_0043dd44 _ZN8NetEvent9TradeDemo14TradeDemoEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_0043dd48 _ZN8NetEvent9TradeDemo14TradeDemoEvent5StartEPN7GameSys14AppInit_UnkownE
+func_0043dd8c _ZN8NetEvent9TradeDemo14TradeDemoEvent6UpdateEPN7GameSys14AppInit_UnkownE

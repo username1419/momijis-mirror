@@ -2,6 +2,11 @@
 
 #include <Field/EventFieldQuickMatch.h>
 
-void Field::EventFieldQuickMatch::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventFieldQuickMatch::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

@@ -1,0 +1,4 @@
+# Ported slots for EventScriptCall (AppInit_Unkown ABI), verified EXACT.
+func_0039a13c _ZN5Field15EventScriptCall6FinishEPN7GameSys14AppInit_UnkownE
+func_0039a140 _ZN5Field15EventScriptCall5StartEPN7GameSys14AppInit_UnkownE
+func_0039a144 _ZN5Field15EventScriptCall6UpdateEPN7GameSys14AppInit_UnkownE

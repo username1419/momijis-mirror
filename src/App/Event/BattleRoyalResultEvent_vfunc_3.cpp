@@ -5,7 +5,7 @@
 // archive handle at +0x10 and posts the process to the process manager, then keeps the process
 // pointer at +0x24.
 //
-// Image symbol: _ZN3App5Event22BattleRoyalResultEvent5StartEPv
+// Image symbol: _ZN3App5Event22BattleRoyalResultEvent5StartEPN7GameSys14AppInit_UnkownE
 //
 // Embedded asm: the CRO name is passed as a PC-relative pointer into the literal pool this body
 // embeds, so the string cannot live anywhere else.
@@ -17,7 +17,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event22BattleRoyalResultEvent5StartEPv()
+__asm void _ZN3App5Event22BattleRoyalResultEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZNK7GameSys11GameManager19GetAsyncFileManagerEv

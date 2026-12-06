@@ -6,6 +6,11 @@
 //
 // Image symbol: _ZN3App5Event13BoxEventNoNet7FinishEv
 #include <App/Event/BoxEventNoNet.h>
+
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
 #include <gfl2/str/StrBuf.h>
 #include <pml/PokeParty.h>
 
@@ -18,7 +23,7 @@ namespace App
 {
     namespace Event
     {
-        void BoxEventNoNet::Finish()
+        void BoxEventNoNet::Finish(GameSys::AppInit_Unkown* pAppInit)
         {
             if (m_pStrBuf != NULL)
             {

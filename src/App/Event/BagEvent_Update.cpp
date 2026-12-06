@@ -97,7 +97,7 @@
 
 extern "C"
 {
-__asm void _ZN3App5Event8BagEvent6UpdateEPv()
+__asm void _ZN3App5Event8BagEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_004bf518
     IMPORT func_0040349c

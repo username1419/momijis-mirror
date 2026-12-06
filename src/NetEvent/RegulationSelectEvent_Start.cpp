@@ -8,6 +8,11 @@
 // Image symbol: _ZN8NetEvent16RegulationSelect21RegulationSelectEvent7StartEv
 #include <nn/types.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace NetEvent
 {
 namespace RegulationSelect
@@ -32,7 +37,7 @@ namespace RegulationSelect
     public:
         virtual ~RegulationSelectEvent();     // +0x00 complete, +0x04 deleting
         virtual void vfunc_2();               // +0x08
-        virtual void Start();                 // +0x0c
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);                 // +0x0c
         virtual bool vfunc_4(void* pManager); // +0x10
         virtual void vfunc_5();               // +0x14 empty
 
@@ -50,7 +55,7 @@ namespace RegulationSelect
 // "RegulationSelect.cro" and stores the owner) and returns it.
 extern "C" NetEvent::RegulationSelect::RegulationSelectWorker* func_00404670(void* pOwner);
 
-void NetEvent::RegulationSelect::RegulationSelectEvent::Start()
+void NetEvent::RegulationSelect::RegulationSelectEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
     m_bUnk38 = 0;
     m_pWorker = func_00404670(m_unk20);

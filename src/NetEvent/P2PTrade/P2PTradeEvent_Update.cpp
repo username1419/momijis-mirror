@@ -5,7 +5,7 @@
 // opens the trade, 3 waits for the peer's choice byte at +0x4c, 4 is the finished
 // state. Returns 1 only when the event is done. Jump table at 0x0043d014.
 //
-// Image symbol: _ZN8NetEvent8P2PTrade13P2PTradeEvent6UpdateEPv
+// Image symbol: _ZN8NetEvent8P2PTrade13P2PTradeEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pin has no parameters, but retail reads r1 as the event manager
 // (`mov r5, r1`, then `ldr r0, [r5, #0x14]` and the manager passed to
@@ -17,7 +17,7 @@
 //   { switch (m_nState08) { ... } }
 extern "C"
 {
-__asm void _ZN8NetEvent8P2PTrade13P2PTradeEvent6UpdateEPv()
+__asm void _ZN8NetEvent8P2PTrade13P2PTradeEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_0010fdb4
     IMPORT func_002de6c8

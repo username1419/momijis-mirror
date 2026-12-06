@@ -6,7 +6,7 @@
 // (`pManager->pUnk24->dwUnk04` + 0xee8, halfword at +0x80, bits 6..8). Tail
 // branches to 0x00403908 with the status block once the event is already running.
 //
-// Image symbol: _ZN8NetEvent10QuickMatch15QuickMatchEvent5StartEPv
+// Image symbol: _ZN8NetEvent10QuickMatch15QuickMatchEvent5StartEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pin has no parameters, but retail reads r1 as the event manager
 // (`mov r5, r1`, then `ldr r0, [r5, #0x24]` for the settings block). Naming the
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent10QuickMatch15QuickMatchEvent5StartEPv()
+__asm void _ZN8NetEvent10QuickMatch15QuickMatchEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE

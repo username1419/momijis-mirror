@@ -7,4 +7,9 @@
 
 #include <NetEvent/JoinFestaPlayerListSelectMulti/JoinFestaPlayerListSelectMultiEvent.h>
 
-void NetEvent::JoinFestaPlayerListSelectMulti::JoinFestaPlayerListSelectMultiEvent::Finish() {}
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void NetEvent::JoinFestaPlayerListSelectMulti::JoinFestaPlayerListSelectMultiEvent::Finish(GameSys::AppInit_Unkown* pAppInit) {}

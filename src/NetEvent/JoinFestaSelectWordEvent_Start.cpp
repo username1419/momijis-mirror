@@ -18,7 +18,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent19JoinFestaSelectWord24JoinFestaSelectWordEvent5StartEv()
+__asm void _ZN8NetEvent19JoinFestaSelectWord24JoinFestaSelectWordEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_0040494c
     push {r4, lr}

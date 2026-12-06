@@ -1,0 +1,4 @@
+# Ported slots for EventBattleCall (AppInit_Unkown ABI), verified EXACT.
+func_00398e78 _ZN5Field15EventBattleCall6FinishEPN7GameSys14AppInit_UnkownE
+func_00398ec4 _ZN5Field15EventBattleCall5StartEPN7GameSys14AppInit_UnkownE
+func_00398fd0 _ZN5Field15EventBattleCall6UpdateEPN7GameSys14AppInit_UnkownE

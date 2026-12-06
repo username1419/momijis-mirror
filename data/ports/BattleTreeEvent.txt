@@ -1,0 +1,4 @@
+# Ported slots for BattleTreeEvent (AppInit_Unkown ABI), verified EXACT.
+func_002dbfb4 _ZN3App5Event15BattleTreeEvent6FinishEPN7GameSys14AppInit_UnkownE
+func_002dbfb8 _ZN3App5Event15BattleTreeEvent5StartEPN7GameSys14AppInit_UnkownE
+func_002dc028 _ZN3App5Event15BattleTreeEvent6UpdateEPN7GameSys14AppInit_UnkownE

@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTADDPOKEMON_H
 #define MOMIJIS_FIELD_EVENTADDPOKEMON_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventAddPokemon (typeinfo 0x006267d4, vtable 0x00649da0) : GameSys::GameEvent.
@@ -19,9 +25,9 @@ namespace Field
     public:
         virtual ~EventAddPokemon();
         virtual bool IsReady();
-        virtual void Start();
-        virtual bool Update(void* pArg);
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
 
     private:
         u8 m_unk4[0x14];        // 0x4

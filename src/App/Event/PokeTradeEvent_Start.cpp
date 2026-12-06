@@ -3,6 +3,11 @@
 // Retail span 0x002dba30..0x002dba34 (4 bytes).
 #include <App/Event/PokeTradeEvent.h>
 
-void App::Event::PokeTradeEvent::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void App::Event::PokeTradeEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

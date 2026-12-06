@@ -7,6 +7,11 @@
 
 #include <NetEvent/JoinFestaGlobalAttraction/JoinFestaGlobalAttractionEvent.h>
 
-void NetEvent::JoinFestaGlobalAttraction::JoinFestaGlobalAttractionEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void NetEvent::JoinFestaGlobalAttraction::JoinFestaGlobalAttractionEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

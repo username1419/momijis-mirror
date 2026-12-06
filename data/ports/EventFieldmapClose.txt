@@ -1,0 +1,4 @@
+# Ported slots for EventFieldmapClose (AppInit_Unkown ABI), verified EXACT.
+func_0039cca4 _ZN5Field18EventFieldmapClose6FinishEPN7GameSys14AppInit_UnkownE
+func_0039ccb8 _ZN5Field18EventFieldmapClose5StartEPN7GameSys14AppInit_UnkownE
+func_0039ccbc _ZN5Field18EventFieldmapClose6UpdateEPN7GameSys14AppInit_UnkownE

@@ -3,6 +3,11 @@
 // Retail span 0x0039d048..0x0039d04c (4 bytes).
 #include <Field/EventFishingAction.h>
 
-void Field::EventFishingAction::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventFishingAction::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

@@ -7,10 +7,15 @@
 // Image symbol: _ZN3app5event16GameOverAppEvent7StartEv
 #include <app/event/GameOverAppEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace app
 {
 namespace event
 {
-    void GameOverAppEvent::Start(void) {}
+    void GameOverAppEvent::Start(GameSys::AppInit_Unkown* pAppInit) {}
 } // namespace event
 } // namespace app

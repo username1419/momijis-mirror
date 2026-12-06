@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_JOINFESTARECREATEFIELDPERSONALLISTEVENT_H
 #define MOMIJIS_NETEVENT_JOINFESTARECREATEFIELDPERSONALLISTEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // NetEvent::JoinFestaRecreateFieldPersonalListEvent, 0x18 bytes.
@@ -20,9 +26,9 @@ namespace NetEvent
     public:
         virtual ~JoinFestaRecreateFieldPersonalListEvent();      // +0x00 complete, +0x04 deleting
         virtual bool IsReady();                                  // +0x08
-        virtual void Start();                                  // +0x0c
-        virtual bool Update(void* pManager);                    // +0x10
-        virtual void Finish();                                  // +0x14
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);                                  // +0x0c
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit);                    // +0x10
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                                  // +0x14
 
     private:
         u8 m_unk4[4];       // 0x4

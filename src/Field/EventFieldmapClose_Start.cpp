@@ -2,6 +2,11 @@
 
 #include <Field/EventFieldmapClose.h>
 
-void Field::EventFieldmapClose::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void Field::EventFieldmapClose::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

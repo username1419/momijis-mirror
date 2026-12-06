@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_NBREVENT_H
 #define MOMIJIS_NETEVENT_NBREVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // NetEvent::NBR::NBREvent (typeinfo 0x00627a94, vtable 0x0064ccc0).
@@ -35,9 +41,9 @@ namespace NetEvent
         public:
             virtual ~NBREvent();     // +0x00 complete, +0x04 deleting
             virtual bool IsReady();  // +0x08 true
-            virtual void Start();  // +0x0c Start
-            virtual bool Update();  // +0x10 Update
-            virtual void Finish();  // +0x14
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);  // +0x0c Start
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);  // +0x10 Update
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);  // +0x14
 
             u8 m_unk04[0x1c];              // +0x04
             NBREventRequest* m_pParam20;   // +0x20

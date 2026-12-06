@@ -7,7 +7,7 @@
 // reset helper, and phases 5/6 report the event finished (6 also asks for a soft
 // reset). Every other phase falls into the compiled-out assert.
 //
-// Image symbol: _ZN5Field14EventGameClear6UpdateEPv
+// Image symbol: _ZN5Field14EventGameClear6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: the default arm of the dispatch inlines a GFL_ASSERT whose four argument
 // registers are zeroed with no call and which ends in the `mov r0, r0`
@@ -20,7 +20,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field14EventGameClear6UpdateEPv()
+__asm void _ZN5Field14EventGameClear6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_001049c8
     IMPORT func_00104a40

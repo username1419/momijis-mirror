@@ -9,7 +9,7 @@
 // State 1 advances to state 2 and returns true, and every state past 1 returns
 // true without a store.
 //
-// Image symbol: _ZN8NetEvent11EggHatching16EggHatchingEvent6UpdateEPv
+// Image symbol: _ZN8NetEvent11EggHatching16EggHatchingEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The class has no header, so the +0x8/+0xbc/+0xc0/+0xd4 slots have
 // no names, and retail holds the state constant 2 in r7, a callee-saved
@@ -44,7 +44,7 @@
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent11EggHatching16EggHatchingEvent6UpdateEPv()
+__asm void _ZN8NetEvent11EggHatching16EggHatchingEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_004b78e4
     IMPORT func_0031a944

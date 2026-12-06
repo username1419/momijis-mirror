@@ -3,6 +3,11 @@
 // Retail span 0x002d9da4..0x002d9da8 (4 bytes).
 #include <App/Event/MyAlbumEvent.h>
 
-void App::Event::MyAlbumEvent::Finish()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void App::Event::MyAlbumEvent::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
 }

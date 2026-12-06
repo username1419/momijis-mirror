@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTSCRIPTCALL_H
 #define MOMIJIS_FIELD_EVENTSCRIPTCALL_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventScriptCall (typeinfo 0x00626804, vtable 0x00649e30) : GameSys::GameEvent.
@@ -19,9 +25,9 @@ namespace Field
     public:
         virtual ~EventScriptCall();
         virtual bool IsReady();
-        virtual void Start();
-        virtual bool Update(void* pGameManager);
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
 
     private:
         u8 m_unk4[0x14];        // 0x4

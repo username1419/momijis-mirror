@@ -5,7 +5,7 @@
 // non-zero, 0 otherwise) and hands the manager at +0x24 of the argument to
 // func_00445298.
 //
-// Image symbol: _ZN5Field17EventFieldmapOpen5StartEPv
+// Image symbol: _ZN5Field17EventFieldmapOpen5StartEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The pin spells `Ev` while retail reads the event argument from r1,
 // and the span's last word is a folded branch: func_00445298 starts at
@@ -18,7 +18,7 @@
 
 extern "C"
 {
-__asm void _ZN5Field17EventFieldmapOpen5StartEPv()
+__asm void _ZN5Field17EventFieldmapOpen5StartEPN7GameSys14AppInit_UnkownE()
 {
     mov	r2, #1
     strb	r2, [r1, #70]

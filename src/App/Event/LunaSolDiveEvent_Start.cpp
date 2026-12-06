@@ -3,6 +3,11 @@
 // Retail span 0x002dd044..0x002dd048 (4 bytes).
 #include <App/Event/LunaSolDiveEvent.h>
 
-void App::Event::LunaSolDiveEvent::Start()
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+void App::Event::LunaSolDiveEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
 }

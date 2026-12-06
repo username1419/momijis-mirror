@@ -3,7 +3,7 @@
 // Asks the Festival Plaza attraction manager to retire the running attraction by
 // setting its retire-request byte; the manager notices it on its next update.
 //
-// Image symbol: _ZN8NetEvent30JoinFestaAttractionRetireEvent5StartEv
+// Image symbol: _ZN8NetEvent30JoinFestaAttractionRetireEvent5StartEPN7GameSys14AppInit_UnkownE
 //
 // Lane: assembly. armcc moves the frame teardown ahead of the body. The C++ form
 // (`GetInstance()->bUnk31 = 1;`) compiles to 20 bytes: push, call, the store, then
@@ -15,7 +15,7 @@
 
 extern "C"
 {
-__asm void _ZN8NetEvent30JoinFestaAttractionRetireEvent5StartEv()
+__asm void _ZN8NetEvent30JoinFestaAttractionRetireEvent5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN9NetAppLib9JoinFesta26JoinFestaAttractionManagerEE11GetInstanceEv
     push {r4, lr}

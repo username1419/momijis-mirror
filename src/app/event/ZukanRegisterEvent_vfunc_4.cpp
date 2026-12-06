@@ -7,7 +7,7 @@
 // completion tears the helpers down again before finishing. It runs once per
 // frame and reports whether the event is done.
 //
-// Image symbol: _ZN3app5event18ZukanRegisterEvent6UpdateEPv
+// Image symbol: _ZN3app5event18ZukanRegisterEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. Three things keep it off the C++ lane, judged from the listing:
 // the six-way dispatch is retail's in-span jump table of absolute addresses; the
@@ -23,7 +23,7 @@
 
 extern "C"
 {
-__asm void _ZN3app5event18ZukanRegisterEvent6UpdateEPv()
+__asm void _ZN3app5event18ZukanRegisterEvent6UpdateEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT func_00401d2c
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv

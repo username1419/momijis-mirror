@@ -3,6 +3,11 @@
 
 #include <nn/types.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // NetEvent::BattleVideoCall::Event, 0x20 bytes.
 // Base chain: GameSys::GameEvent <- NetEvent::NetEventBase <- this event.
 // The table lives in the raw data tail, so the base class is not spelled here;
@@ -22,9 +27,9 @@ namespace NetEvent
         public:
             virtual ~Event();                   // +0x00 complete, +0x04 deleting
             virtual bool IsReady();             // +0x08
-            virtual void Start();             // +0x0c
-            virtual bool Update(void* pManager); // +0x10
-            virtual void Finish();             // +0x14
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);             // +0x0c
+            virtual bool Update(GameSys::AppInit_Unkown* pManager); // +0x10
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);             // +0x14
 
         private:
             u8 m_unk4[4];        // 0x4

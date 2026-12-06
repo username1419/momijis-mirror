@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_NETEVENT_JOINFESTASELECTWORD_JOINFESTASELECTWORDEVENT_H
 #define MOMIJIS_NETEVENT_JOINFESTASELECTWORD_JOINFESTASELECTWORDEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // NetEvent::JoinFestaSelectWord::JoinFestaSelectWordEvent.
@@ -21,7 +27,7 @@ namespace NetEvent
             virtual ~JoinFestaSelectWordEvent();  // +0x00 complete, +0x04 deleting
             virtual bool vfunc_2();               // +0x08
             virtual bool IsReady();
-            virtual void Finish();
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
         };
     }
 }

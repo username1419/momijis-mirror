@@ -1,0 +1,4 @@
+# Ported slots for EventSymbolEncount (AppInit_Unkown ABI), verified EXACT.
+func_003a6618 _ZN5Field7Encount18EventSymbolEncount5StartEPN7GameSys14AppInit_UnkownE
+func_003a6964 _ZN5Field7Encount18EventSymbolEncount6FinishEPN7GameSys14AppInit_UnkownE
+func_003a6990 _ZN5Field7Encount18EventSymbolEncount6UpdateEPN7GameSys14AppInit_UnkownE

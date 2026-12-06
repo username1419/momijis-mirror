@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTMAPJUMPCORE_H
 #define MOMIJIS_FIELD_EVENTMAPJUMPCORE_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <GameSys/GameEvent.h>
 
 namespace Field
@@ -31,9 +37,9 @@ class EventMapJumpCore
 public:
     virtual ~EventMapJumpCore();
     virtual bool IsReady();
-    virtual void Start(void* pArg, int a3);
-    virtual bool Update(void* pArg);
-    virtual void Finish();
+    virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+    virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
+    virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
     virtual void vfunc_7();
     virtual void vfunc_8();
 

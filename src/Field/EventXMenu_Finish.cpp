@@ -4,7 +4,7 @@
 // through the end of the span into the tail at 0x003b79d8 with r1 cleared, so the value this slot
 // returns is that tail's.
 //
-// Image symbol: _ZN5Field10EventXMenu6FinishEv
+// Image symbol: _ZN5Field10EventXMenu6FinishEPN7GameSys14AppInit_UnkownE
 //
 // Embedded asm: the span ends mid-idiom: `mov r1, #0` and the `mov r0, r0` barrier are the argument
 // setup of the tail at 0x003b79d8, and the body has no epilogue of its own.
@@ -15,7 +15,7 @@ extern "C"
 {
 // C++ shape: GameManager* pGameManager = GameManager::GetInstance();
 //            return Tail(pGameManager->p5c, 0);   // the block at 0x003b79d8
-__asm void _ZN5Field10EventXMenu6FinishEv()
+__asm void _ZN5Field10EventXMenu6FinishEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24base17SingletonAccessorIN7GameSys11GameManagerEE11GetInstanceEv
     push {r4, lr}

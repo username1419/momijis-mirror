@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_FIELD_EVENTBERRYPOINT_H
 #define MOMIJIS_FIELD_EVENTBERRYPOINT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // Field::EventBerryPoint (typeinfo 0x006267ec, vtable 0x00649de8) : GameSys::GameEvent.
@@ -19,9 +25,9 @@ namespace Field
     public:
         virtual ~EventBerryPoint();
         virtual bool IsReady();
-        virtual void Start();
-        virtual bool Update(void* pGameManager);
-        virtual void Finish();
+        virtual void Start(GameSys::AppInit_Unkown* pAppInit);
+        virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
+        virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
 
     private:
         u8 m_unk4[4];           // 0x4

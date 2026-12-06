@@ -1,0 +1,4 @@
+# Ported slots for EventBattleReturn (AppInit_Unkown ABI), verified EXACT.
+func_0039b7ac _ZN5Field17EventBattleReturn6FinishEPN7GameSys14AppInit_UnkownE
+func_0039b85c _ZN5Field17EventBattleReturn5StartEPN7GameSys14AppInit_UnkownE
+func_0039b8a0 _ZN5Field17EventBattleReturn6UpdateEPN7GameSys14AppInit_UnkownE

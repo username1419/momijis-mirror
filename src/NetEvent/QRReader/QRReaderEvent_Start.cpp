@@ -13,13 +13,18 @@
 
 #include <NetEvent/QRReader/QRReaderEvent.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // Identity unknown: restarts the polled helper and returns its handle.
 extern "C" u32 func_00402a94(void* pHelper);
 
 // Identity unknown: restarts the process at the given block with a zeroed clock.
 extern "C" void func_004792a4(void* pProcess, f32 x, f32 y, f32 z, f32 w);
 
-void NetEvent::QRReader::QRReaderEvent::Start()
+void NetEvent::QRReader::QRReaderEvent::Start(GameSys::AppInit_Unkown* pAppInit)
 {
     switch (m_pStateAc->bMode0)
     {

@@ -6,6 +6,11 @@
 
 #include <Field/Encount/EventSymbolEncount.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 namespace Field
 {
     namespace Encount
@@ -26,7 +31,7 @@ namespace Field
     }
 }
 
-void Field::Encount::EventSymbolEncount::Finish()
+void Field::Encount::EventSymbolEncount::Finish(GameSys::AppInit_Unkown* pAppInit)
 {
     // +0x30 holds the object; the header types the member as void* because the
     // class is not declared anywhere in the tree.

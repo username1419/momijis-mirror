@@ -1,6 +1,12 @@
 #ifndef MOMIJIS_APP_EVENT_SHOPSELLEVENT_H
 #define MOMIJIS_APP_EVENT_SHOPSELLEVENT_H
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
+
 #include <nn/types.h>
 
 // App::Event::ShopSellEvent (typeinfo 0x00624b58, vtable 0x00645cf8).
@@ -28,9 +34,9 @@ namespace App
 
             virtual ~ShopSellEvent();// +0x0 complete, +0x4 deleting
             virtual bool IsReady();                      // +0x8
-            virtual void Start();                      // +0xc
-            virtual bool Update(void* pManager);        // +0x10 Update
-            virtual void Finish();                      // +0x14
+            virtual void Start(GameSys::AppInit_Unkown* pAppInit);                      // +0xc
+            virtual bool Update(GameSys::AppInit_Unkown* pAppInit);        // +0x10 Update
+            virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                      // +0x14
 
         private:
             // vptr at +0x0
