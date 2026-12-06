@@ -3,14 +3,13 @@
 // vtable slot 0x14: restarts the fade by dispatching to slot 0xc with mode 1, the
 // caller's speed word in both colour arguments and two zero stack arguments.
 //
-// Image symbol: _ZN6AppLib4Fade10LayoutFade7ForceOutEv
+// Image symbol: _ZN6AppLib4Fade10LayoutFade7ForceOutEi. The recorded pin spelled
+// the slot's arity as none (the auto-generated `Ev` default); the header already
+// declares ForceOut(s32 a2).
 //
-// The pin spells `Ev` while retail reads the speed from r1, and
-// include/AppLib/Fade/LayoutFade.h declares slot 0xc with three parameters while
-// retail passes five, so the dispatch below goes through a TU-local view of the
-// vtable head that declares the real five. Re-pinning the slot and widening the
-// header declaration (build_tools/replace_stub.py + gen_stubs.py,
-// notes/asm_to_cpp.md) is the proper fix.
+// The header declares slot 0xc with three parameters while retail passes five, so
+// the dispatch below goes through a TU-local view of the vtable head that declares
+// the real five.
 #include <AppLib/Fade/LayoutFade.h>
 
 // The four slots in front of 0xc. None of them is defined in this TU, so the
@@ -25,9 +24,9 @@ public:
     virtual void vfunc_3(s32 mode, u32 speed, u32 arg4, u32 arg5, u32 arg6); // 0x0c
 };
 
-extern "C" void _ZN6AppLib4Fade10LayoutFade7ForceOutEv(void* pThis, s32 speed)
+void AppLib::Fade::LayoutFade::ForceOut(s32 a2)
 {
-    LayoutFadeSlotView* pFade = (LayoutFadeSlotView*)pThis;
+    LayoutFadeSlotView* pFade = (LayoutFadeSlotView*)this;
 
-    pFade->vfunc_3(1, speed, speed, 0, 0);
+    pFade->vfunc_3(1, a2, a2, 0, 0);
 }

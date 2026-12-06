@@ -3,22 +3,30 @@
 // Vtable slot 0x3c, the SetVisible override: it keeps the visibility flag in
 // ListMenu's own byte at +0xac instead of app::ui::UIResponder's field at +0x6c.
 //
-// Image symbol: _ZN3App4Tool8ListMenu8SetVisibleEv
-//
-// Lane: exact. No header declares app::tool::ListMenu, so the pinned symbol is
-// defined with C linkage and the single field is reached through a TU-local view.
+// Image symbol: _ZN3App4Tool8ListMenu10SetVisibleEb. The recorded pin spelled
+// the slot's arity as none (an auto-generated `Ev` default); Ghidra's signature
+// is SetVisible(ListMenu*, bool). No header declares app::tool::ListMenu, so the
+// class is declared here with a non-virtual member (a virtual would emit _ZTV,
+// which retail keeps in the raw data tail).
 #include <nn/types.h>
 
-namespace
+namespace App
 {
-struct ListMenuView
-{
-    u8 m_unk00[0xac]; // 0x00..0xab
-    u8 m_bUnkAC;      // 0xac, this class's own visibility flag
-};
-} // namespace
+    namespace Tool
+    {
+        class ListMenu
+        {
+        public:
+            void SetVisible(bool bVisible); // slot +0x3c
 
-extern "C" void _ZN3App4Tool8ListMenu8SetVisibleEv(ListMenuView* pMenu, u8 bVisible)
+        private:
+            u8 m_unk00[0xac]; // 0x00..0xab
+            u8 m_bUnkAC;      // 0xac, this class's own visibility flag
+        };
+    }
+}
+
+void App::Tool::ListMenu::SetVisible(bool bVisible)
 {
-    pMenu->m_bUnkAC = bVisible;
+    m_bUnkAC = bVisible;
 }

@@ -4,21 +4,16 @@
 // (BaseModel::SetAnimationFrame) with mode 2 and the caller's second word, when
 // that child is already created.
 //
-// Image symbol: _ZN7poke_3d5model12DressUpModel8SetMaterialAnimationFrameEv
-//
-// The pin spells the slot `Ev` while retail reads r1 (the frame) and r2 (the
-// mode word), so the definition carries the pinned name with C linkage and
-// takes retail's real arguments. Re-pinning the slot with its real parameter
-// list (build_tools/replace_stub.py plus gen_stubs.py, notes/asm_to_cpp.md) is
-// the proper fix.
+// Image symbol: _ZN7poke_3d5model12DressUpModel25SetMaterialAnimationFrameEij.
+// The recorded pin spelled the slot's arity as none (the auto-generated `Ev`
+// default); the header declares SetMaterialAnimationFrame(s32 frame, u32 animIndex).
 //
 // Lane: cpp. The int-to-float conversion and the tail call to slot +0x44 are
 // what armcc emits for the last statement of the void body.
 #include <poke_3d/model/DressUpModel.h>
 
 // Only the slots the dispatch needs; none is defined in this TU, so the class
-// has no key function and emits no vtable. BaseModel.h declares the slots
-// without parameters, which is the arity the pin carries.
+// has no key function and emits no vtable.
 class BaseModelSlotView
 {
 public:
@@ -44,21 +39,11 @@ public:
 
 extern "C" bool func_004c239c(void* pThis); // poke_3d::model::BaseModel::IsCreated() const
 
-namespace
+void poke_3d::model::DressUpModel::SetMaterialAnimationFrame(s32 frame, u32 animIndex)
 {
-    // DressUpModel's child array, which the header keeps private.
-    enum
-    {
-        CHILD_OFFSET = 0x114
-    };
-} // namespace
-
-extern "C" void _ZN7poke_3d5model12DressUpModel8SetMaterialAnimationFrameEv(poke_3d::model::DressUpModel* pThis, s32 frame,
-                                                           u32 modeArg)
-{
-    BaseModelSlotView* pChild = (BaseModelSlotView*)((u8*)pThis + CHILD_OFFSET);
+    BaseModelSlotView* pChild = (BaseModelSlotView*)&m_aChildren[0];
     if (func_004c239c(pChild) != 0)
     {
-        pChild->vfunc_17(modeArg, 2, (f32)frame);
+        pChild->vfunc_17(animIndex, 2, (f32)frame);
     }
 }

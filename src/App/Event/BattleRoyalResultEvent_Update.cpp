@@ -5,28 +5,18 @@
 // finished; otherwise it closes the event through func_004bf090 and reports it
 // finished.
 //
-// Image symbol: _ZN3App5Event22BattleRoyalResultEvent7UpdateEv
-//
-// Lane: exact. The pin spells the slot's arity as none (`Ev`), but retail reads
-// the argument object from r1, so the C-linkage definition below declares it in
-// front of the pinned name. Re-pinning the slot to `...vfunc_4EPv`
-// (replace_stub.py + gen_stubs.py, notes/asm_to_cpp.md) is the proper fix.
+// Image symbol: _ZN3App5Event22BattleRoyalResultEvent6UpdateEPv. The recorded
+// pin spelled the slot's arity as none (the auto-generated `Ev` default);
+// Ghidra's signature is Update(BattleRoyalResultEvent*, void*).
 #include <App/Event/BattleRoyalResultEvent.h>
 
 namespace
 {
-// The event object; +0x24 holds the process slot 4 polls.
-struct BattleRoyalResultEventView
-{
-    u8 m_unk00[0x24]; // 0x00
-    u32 dwUnk24;      // 0x24
-};
-
 // The argument the game manager passes to slot 4; +0x14 is the value compared
 // against the event's process word.
 struct EventArgView
 {
-    u8 m_unk00[0x14]; // 0x00
+    u8 m_unk00[0x14]; // 0x00..0x13
     u32 dwUnk14;      // 0x14
 };
 } // namespace
@@ -37,11 +27,11 @@ extern "C" u32 func_004b78e4(u32 dwUnk14, u32 dwUnk24);
 // Identity unknown: closes the event and returns a status word.
 extern "C" u32 func_004bf090(void* pEvent);
 
-extern "C" bool _ZN3App5Event22BattleRoyalResultEvent7UpdateEv(BattleRoyalResultEventView* pEvent, EventArgView* pArg)
+bool App::Event::BattleRoyalResultEvent::Update(void* pArg)
 {
-    if (func_004b78e4(pArg->dwUnk14, pEvent->dwUnk24) == 0)
+    if (func_004b78e4(((EventArgView*)pArg)->dwUnk14, m_process24) == 0)
     {
-        func_004bf090(pEvent);
+        func_004bf090(this);
         return true;
     }
     return false;

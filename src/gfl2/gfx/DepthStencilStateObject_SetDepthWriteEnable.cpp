@@ -3,13 +3,12 @@
 // Caches the depth-write flag at +0x10; the CTR back end's Apply rebuilds the
 // register word from it.
 //
-// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject7SetDepthWriteEnableEv
-//
-// include/gfl2/gfx/DepthStencilStateObject.h names the slot SetDepthWriteEnable,
-// so the definition keeps C linkage and the image's pinned vfunc_6 spelling.
+// Image symbol: _ZN4gfl23gfx23DepthStencilStateObject21SetDepthWriteEnableEj.
+// The recorded pin spelled the slot's arity as none (the auto-generated `Ev`
+// default); the header already declares SetDepthWriteEnable(u32 enable).
 #include <gfl2/gfx/DepthStencilStateObject.h>
 
-extern "C" void _ZN4gfl23gfx23DepthStencilStateObject7SetDepthWriteEnableEv(gfl2::gfx::DepthStencilStateObject* pThis, u32 enable)
+void gfl2::gfx::DepthStencilStateObject::SetDepthWriteEnable(u32 enable)
 {
-    pThis->dwDepthWriteEnable = enable;
+    dwDepthWriteEnable = enable;
 }

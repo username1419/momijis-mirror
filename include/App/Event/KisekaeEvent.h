@@ -7,6 +7,9 @@ namespace GameSys
 }
 
 
+#include <nn/types.h>
+
+
 // App::Event::KisekaeEvent (typeinfo 0x00624b04, vtable 0x00645bfc).
 //
 // Base class is GameSys::GameEvent (typeinfo 0x0062735c, vtable
@@ -25,6 +28,10 @@ namespace App
             virtual void Start(GameSys::AppInit_Unkown* pAppInit);            // +0xc
             virtual bool Update(void* pArg);          // +0x10
             virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                      // +0x14
+
+        private:
+            u8 m_unk04[0x14];   // 0x04 (GameEvent base)
+            u32 m_process18;    // 0x18, the process slot 4 polls
         };
     }
 }

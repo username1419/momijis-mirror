@@ -29,8 +29,9 @@ namespace App
             virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                      // +0x14
 
         private:
-            u8 m_unk04[0x14];   // 0x04 (GameEvent base)
-            u32 m_state18;      // 0x18
+            u8 m_unk04[0x14];   // 0x04..0x17 (GameEvent base)
+            u32 m_state18;      // 0x18, cleared by Finish
+            u32 m_process1c;    // 0x1c, the process slot 4 polls
         };
     }
 }

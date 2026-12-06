@@ -54,6 +54,8 @@ namespace model
         };
 
         virtual ~DressUpModel();                                                       // +0x00 complete, +0x04 deleting
+        virtual void SetVisible(s32 visible);                                          // +0x14 forward to every child
+        virtual void SetMaterialAnimationFrame(s32 frame, u32 animIndex);               // +0x74 head child
         virtual void ChangeAnimationById(u32 animId, u32 blendFrame, u32 animIndex, u32 bits);     // +0x34
         virtual void UpdateInterest();                                                       // +0x64
 

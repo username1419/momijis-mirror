@@ -32,8 +32,9 @@ namespace App
             virtual void VFunc7();                        // +0x1c inherited
 
         private:
-            u8 m_unk04[0x1c];   // 0x04 (NetEvent base, secondary vtable at +0x18)
-            u32 m_state20;      // 0x20
+            u8 m_unk04[0x1c];   // 0x04..0x1f (NetEvent base, secondary vtable at +0x18)
+            u32 m_state20;      // 0x20, cleared by Finish
+            u32 m_process24;    // 0x24, the process slot 4 polls
         };
     }
 }
