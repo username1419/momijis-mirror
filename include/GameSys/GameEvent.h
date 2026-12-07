@@ -22,6 +22,7 @@ namespace ro
 namespace GameSys
 {
 class GameEventManager;
+class AppInit_Unkown;
 
 // What the step slot (vtable +0x10) returns: a step that keeps running, or one
 // that ends the event. The manager then runs the queued next event at once on
@@ -51,26 +52,29 @@ enum GameEventResult
 //   +0x18 VFunc6               0x00407024  returns true
 //
 // Layout (0x18 bytes): +0x04 is the chain the manager walks, +0x0c the heap and
-// +0x14 the module it disposes of. +0x08 and +0x10 are only ever stored by the
-// step and the end-of-event path, never read through a typed accessor, so they
-// stay opaque. The four slot signatures are those the image uses
-// (code.bin:GameOverAppEvent_IsReady, EventMapJumpCore_Update): no slot takes
-// the manager (this-call only, return in r0), and IsReady returns bool.
+// +0x14 the module it disposes of. +0x08 and +0x10 are the state word the step
+// drives; +0x10 holds the dispatch phase (0 not started, 1 running, 2 finished).
+// The slot signatures are those the subclasses pin in the image
+// (_ZN3app5event16GameOverAppEvent6FinishEPN7GameSys14AppInit_UnkownE): IsReady
+// takes nothing and returns bool, Start/Update/Finish take the AppInit pointer
+// the manager hands them (the body usually ignores it).
 class GameEvent
 {
 public:
     GameEvent(gfl2::heap::CtrHeapBase* pHeap); // initializer stores vptr, +0x0c and zeroes the rest
     virtual ~GameEvent();                      // 0x0040705c complete, 0x00407054 deleting
-    virtual bool IsReady() = 0;                // +0x08
-    virtual void Start() = 0;                  // +0x0c
-    virtual GameEventResult Update() = 0;      // +0x10
-    virtual void Finish() = 0;                 // +0x14
-    virtual bool VFunc6();                     // +0x18, 0x00407024
+    virtual bool IsReady(AppInit_Unkown* pAppInit) = 0;              // +0x08
+    virtual void Start(AppInit_Unkown* pAppInit) = 0;                 // +0x0c
+    virtual GameEventResult Update(AppInit_Unkown* pAppInit) = 0;     // +0x10
+    virtual void Finish(AppInit_Unkown* pAppInit) = 0;                // +0x14
+    virtual bool VFunc6();                                            // +0x18, 0x00407024
+
+    GameEventResult DispatchState(AppInit_Unkown* pAppInit); // 0x00406f68 the manager's per-frame step for this event
 
     GameEvent* pNext;               // +0x04 the event queued behind this one
     UNK_TYPE dwUnk08;               // +0x08
     gfl2::heap::CtrHeapBase* pHeap; // +0x0c the heap the constructor is given
-    UNK_TYPE dwUnk10;               // +0x10
+    s32 dwState;                    // +0x10 dispatch phase: 0 not started, 1 running, 2 finished
     nn::ro::Module* pModule;        // +0x14 the manager disposes of after the event ends
 };
 
