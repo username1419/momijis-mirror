@@ -2,7 +2,7 @@
 
 #include <Field/EventGameClear.h>
 
-bool Field::EventGameClear::IsReady()
+bool Field::EventGameClear::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

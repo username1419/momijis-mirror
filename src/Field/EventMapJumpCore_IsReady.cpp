@@ -2,7 +2,7 @@
 
 #include <Field/EventMapJumpCore.h>
 
-bool Field::EventMapJumpCore::IsReady()
+bool Field::EventMapJumpCore::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

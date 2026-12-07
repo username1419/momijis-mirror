@@ -3,7 +3,7 @@
 // Retail span 0x00395a1c..0x00395a24 (8 bytes).
 #include <Field/EventBattleDll.h>
 
-bool Field::EventBattleDll::IsReady()
+bool Field::EventBattleDll::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

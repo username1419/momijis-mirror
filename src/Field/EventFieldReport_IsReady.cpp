@@ -2,7 +2,7 @@
 
 #include <Field/EventFieldReport.h>
 
-bool Field::EventFieldReport::IsReady()
+bool Field::EventFieldReport::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

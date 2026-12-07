@@ -2,7 +2,7 @@
 
 #include <Field/EventProcessCall.h>
 
-bool Field::EventProcessCall::IsReady()
+bool Field::EventProcessCall::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

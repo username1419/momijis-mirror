@@ -27,7 +27,7 @@ namespace NetEvent
         {
         public:
             virtual ~JoinFestaPlayerDetailEvent();      // +0x00 complete, +0x04 deleting
-            virtual bool IsReady();                     // +0x08
+            virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);                     // +0x08
             virtual void Start(GameSys::AppInit_Unkown* pAppInit);                     // +0x0c
             virtual bool Update(GameSys::AppInit_Unkown* pAppInit);       // +0x10
             virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                     // +0x14

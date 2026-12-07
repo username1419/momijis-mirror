@@ -2,7 +2,7 @@
 
 #include <Field/EventNormalLose.h>
 
-bool Field::EventNormalLose::IsReady()
+bool Field::EventNormalLose::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

@@ -2,7 +2,7 @@
 // so it always reports "finished".
 #include <Field/Encount/EventSymbolEncount.h>
 
-bool Field::Encount::EventSymbolEncount::IsReady()
+bool Field::Encount::EventSymbolEncount::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

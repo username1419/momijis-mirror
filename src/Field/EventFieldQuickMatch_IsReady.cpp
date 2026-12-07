@@ -2,7 +2,7 @@
 
 #include <Field/EventFieldQuickMatch.h>
 
-bool Field::EventFieldQuickMatch::IsReady()
+bool Field::EventFieldQuickMatch::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

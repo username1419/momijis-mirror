@@ -23,7 +23,7 @@ namespace Field
     {
     public:
         virtual ~EventFieldRotopon();
-        virtual bool IsReady();
+        virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);
         virtual void Start();
         virtual void Update(GameSys::AppInit_Unkown* pAppInit);
         virtual void Finish(GameSys::AppInit_Unkown* pAppInit);

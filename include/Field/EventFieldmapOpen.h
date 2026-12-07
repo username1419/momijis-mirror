@@ -28,7 +28,7 @@ namespace Field
     {
     public:
         virtual ~EventFieldmapOpen();
-        virtual bool IsReady();
+        virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);
         virtual void Start(GameSys::AppInit_Unkown* pAppInit);
         virtual void Update(GameSys::AppInit_Unkown* pAppInit);
         virtual void Finish(GameSys::AppInit_Unkown* pAppInit);

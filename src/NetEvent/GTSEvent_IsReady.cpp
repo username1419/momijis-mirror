@@ -4,7 +4,7 @@
 // vtable slot +0x8: constant true. No state is read, no call is made and the
 // argument registers are left alone.
 //
-// Image symbol: _ZN8NetEvent3GTS8GTSEvent7IsReadyEv
+// Image symbol: _ZN8NetEvent3GTS8GTSEvent7IsReadyEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. The bytes are the plain leaf (`mov r0, #1` / `bx lr`) that
 // `return true;` gives, so what blocks a conversion is only that
@@ -12,13 +12,13 @@
 // for the override to be defined against.
 //
 // C++ equivalent:
-//   bool GTSEvent::IsReady()   // +0x08
+//   bool GTSEvent::IsReady(GameSys::AppInit_Unkown* pAppInit)   // +0x08
 //   {
 //       return true;
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent3GTS8GTSEvent7IsReadyEv()
+__asm void _ZN8NetEvent3GTS8GTSEvent7IsReadyEPN7GameSys14AppInit_UnkownE()
 {
     mov r0, #1
     bx lr

@@ -3,6 +3,11 @@
 
 #include <nn/types.h>
 
+namespace GameSys
+{
+    class AppInit_Unkown;
+}
+
 // NetEvent::BattleVideoPlayer::Event.
 //
 // The event that replays a saved battle video. Its state word at +0x8 drives the
@@ -19,7 +24,7 @@ namespace NetEvent
         {
         public:
             virtual ~Event();        // +0x00 complete, +0x04 deleting
-            virtual bool IsReady();  // +0x08
+            virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);  // +0x08
         };
     }
 }

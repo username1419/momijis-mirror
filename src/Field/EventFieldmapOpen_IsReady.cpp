@@ -2,7 +2,7 @@
 
 #include <Field/EventFieldmapOpen.h>
 
-bool Field::EventFieldmapOpen::IsReady()
+bool Field::EventFieldmapOpen::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

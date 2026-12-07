@@ -3,10 +3,10 @@
 // The live event reports itself as always active, so the event queue keeps
 // running its update slot while the live session is open.
 //
-// Image symbol: _ZN8NetEvent4Live9LiveEvent7IsReadyEv
+// Image symbol: _ZN8NetEvent4Live9LiveEvent7IsReadyEPN7GameSys14AppInit_UnkownE
 #include <NetEvent/Live/LiveEvent.h>
 
-bool NetEvent::Live::LiveEvent::IsReady()
+bool NetEvent::Live::LiveEvent::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

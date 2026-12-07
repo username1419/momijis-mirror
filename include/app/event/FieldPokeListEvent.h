@@ -21,7 +21,7 @@ namespace app
         {
         public:
             virtual ~FieldPokeListEvent();   // +0x0 complete 0x0031a73c, +0x4 deleting 0x0031a718
-            virtual bool IsReady();          // +0x8 0x0031a500
+            virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);          // +0x8 0x0031a500
             virtual void Start(GameSys::AppInit_Unkown* pAppInit);          // +0xc 0x0031a50c
             virtual bool Update(GameSys::AppInit_Unkown* pAppInit);  // +0x10 0x0031a510
             virtual void Finish(GameSys::AppInit_Unkown* pAppInit);          // +0x14 0x0031a508 empty

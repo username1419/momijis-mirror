@@ -2,7 +2,7 @@
 
 #include <Field/EventGameStart.h>
 
-bool Field::EventGameStart::EventContinueBase::IsReady()
+bool Field::EventGameStart::EventContinueBase::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

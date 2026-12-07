@@ -2,7 +2,7 @@
 
 #include <Field/EventPokeFinderForPlacement.h>
 
-bool Field::Event::EventPokeFinderForPlacement::IsReady()
+bool Field::Event::EventPokeFinderForPlacement::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

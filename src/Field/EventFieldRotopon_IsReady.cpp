@@ -2,7 +2,7 @@
 
 #include <Field/EventFieldRotopon.h>
 
-bool Field::EventFieldRotopon::IsReady()
+bool Field::EventFieldRotopon::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

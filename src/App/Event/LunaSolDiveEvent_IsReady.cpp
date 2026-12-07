@@ -3,7 +3,7 @@
 // Retail span 0x002dd038..0x002dd040 (8 bytes).
 #include <App/Event/LunaSolDiveEvent.h>
 
-bool App::Event::LunaSolDiveEvent::IsReady()
+bool App::Event::LunaSolDiveEvent::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

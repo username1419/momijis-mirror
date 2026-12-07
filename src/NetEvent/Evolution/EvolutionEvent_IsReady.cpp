@@ -3,7 +3,7 @@
 // Retail span 0x0043d614 (8 bytes).
 #include <NetEvent/Evolution/EvolutionEvent.h>
 
-bool NetEvent::Evolution::EvolutionEvent::IsReady()
+bool NetEvent::Evolution::EvolutionEvent::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

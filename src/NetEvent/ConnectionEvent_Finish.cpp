@@ -23,7 +23,7 @@ namespace Connection
     {
     public:
         virtual ~ConnectionEvent(); // +0x00
-        virtual bool IsReady();     // +0x08
+        virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);     // +0x08
         virtual void Finish(GameSys::AppInit_Unkown* pAppInit);      // +0x14
     };
 

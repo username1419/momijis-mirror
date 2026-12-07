@@ -23,7 +23,7 @@ namespace NetEvent
     {
     public:
         virtual ~JoinFestaPlayerListPortalEvent();  // +0x00 complete, +0x04 deleting
-        virtual bool IsReady();                     // +0x08
+        virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);                     // +0x08
     };
 }
 

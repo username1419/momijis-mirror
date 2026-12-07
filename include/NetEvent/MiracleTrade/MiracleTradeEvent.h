@@ -35,7 +35,7 @@ namespace NetEvent
             void Finish(GameSys::AppInit_Unkown* pAppInit);  // vtable +0x14, releases the trade sub-objects
 
         public:
-            bool IsReady(); // vtable +0x08, always true
+            bool IsReady(GameSys::AppInit_Unkown* pAppInit); // vtable +0x08, always true
 
         private:
             u8 m_unk00[0x24];                // 0x00

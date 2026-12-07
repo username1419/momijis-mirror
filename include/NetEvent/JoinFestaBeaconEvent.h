@@ -21,7 +21,7 @@ namespace NetEvent
         {
         public:
             virtual ~JoinFestaBeaconEvent();    // +0x00 complete, +0x04 deleting
-            virtual bool IsReady();             // +0x08
+            virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);             // +0x08
         };
     } // namespace JoinFestaBeacon
 } // namespace NetEvent

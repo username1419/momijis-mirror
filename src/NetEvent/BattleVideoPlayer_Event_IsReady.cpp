@@ -4,11 +4,11 @@
 // decides on its own when the recording is over, so the event queue never waits
 // on this slot.
 //
-// Image symbol: _ZN8NetEvent17BattleVideoPlayer5Event7IsReadyEv
+// Image symbol: _ZN8NetEvent17BattleVideoPlayer5Event7IsReadyEPN7GameSys14AppInit_UnkownE
 
 #include <NetEvent/BattleVideoPlayer/Event.h>
 
-bool NetEvent::BattleVideoPlayer::Event::IsReady()
+bool NetEvent::BattleVideoPlayer::Event::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

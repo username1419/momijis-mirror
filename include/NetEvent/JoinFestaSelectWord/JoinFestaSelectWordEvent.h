@@ -26,7 +26,7 @@ namespace NetEvent
         public:
             virtual ~JoinFestaSelectWordEvent();  // +0x00 complete, +0x04 deleting
             virtual bool vfunc_2();               // +0x08
-            virtual bool IsReady();
+            virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);
             virtual void Finish(GameSys::AppInit_Unkown* pAppInit);
         };
     }

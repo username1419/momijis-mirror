@@ -37,7 +37,7 @@ namespace Field
     {
     public:
         virtual ~EventXMenu();
-        virtual bool IsReady();         // 0x8  returns 1
+        virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);         // 0x8  returns 1
         virtual void MarkEventFinished();         // 0x1c sets the flag byte at +0x30
         virtual void SetEventCommand();         // 0x20 stores the byte argument at +0x31
         virtual void OnEventFinished();       // listener slot 0x0: flag byte at +0x18

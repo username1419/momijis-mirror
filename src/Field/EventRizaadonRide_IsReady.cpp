@@ -2,7 +2,7 @@
 
 #include <Field/EventRizaadonRide.h>
 
-bool Field::EventRizaadonRide::IsReady()
+bool Field::EventRizaadonRide::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

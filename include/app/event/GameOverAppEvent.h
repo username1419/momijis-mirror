@@ -27,7 +27,7 @@ namespace event
     {
     public:
         virtual ~GameOverAppEvent();               // +0x00 complete, +0x04 deleting
-        virtual bool IsReady();                    // +0x08, 0x0031a358
+        virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);                    // +0x08, 0x0031a358
         virtual void Start(GameSys::AppInit_Unkown* pAppInit);                      // +0x0c, 0x0031a364
         virtual GameSys::GameEventResult Update(GameSys::AppInit_Unkown* pAppInit); // +0x10, 0x0031a368
         virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                     // +0x14, 0x0031a360

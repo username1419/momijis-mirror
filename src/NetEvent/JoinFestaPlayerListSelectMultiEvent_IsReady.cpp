@@ -3,13 +3,13 @@
 // The multi-player list selection event is always ready; it starts its process in
 // vfunc_3 and reports completion from vfunc_4.
 //
-// Image symbol: _ZN8NetEvent30JoinFestaPlayerListSelectMulti35JoinFestaPlayerListSelectMultiEvent7IsReadyEv
+// Image symbol: _ZN8NetEvent30JoinFestaPlayerListSelectMulti35JoinFestaPlayerListSelectMultiEvent7IsReadyEPN7GameSys14AppInit_UnkownE
 //
 // Lane: cpp. A plain `return true` is `mov r0, #1; bx lr`.
 
 #include <NetEvent/JoinFestaPlayerListSelectMulti/JoinFestaPlayerListSelectMultiEvent.h>
 
-bool NetEvent::JoinFestaPlayerListSelectMulti::JoinFestaPlayerListSelectMultiEvent::IsReady()
+bool NetEvent::JoinFestaPlayerListSelectMulti::JoinFestaPlayerListSelectMultiEvent::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

@@ -3,7 +3,7 @@
 // Retail span 0x0043dd3c (8 bytes).
 #include <NetEvent/TradeDemo/TradeDemoEvent.h>
 
-bool NetEvent::TradeDemo::TradeDemoEvent::IsReady()
+bool NetEvent::TradeDemo::TradeDemoEvent::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

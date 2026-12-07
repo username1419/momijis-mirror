@@ -2,7 +2,7 @@
 
 #include <Field/EventBattleCall.h>
 
-bool Field::EventBattleCall::IsReady()
+bool Field::EventBattleCall::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

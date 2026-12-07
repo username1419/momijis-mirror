@@ -40,7 +40,7 @@ namespace NetEvent
         {
         public:
             virtual ~NBREvent();     // +0x00 complete, +0x04 deleting
-            virtual bool IsReady();  // +0x08 true
+            virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);  // +0x08 true
             virtual void Start(GameSys::AppInit_Unkown* pAppInit);  // +0x0c Start
             virtual bool Update(GameSys::AppInit_Unkown* pAppInit);  // +0x10 Update
             virtual void Finish(GameSys::AppInit_Unkown* pAppInit);  // +0x14

@@ -87,7 +87,7 @@ namespace EventGameStart
     {
     public:
         virtual ~EventContinueBase();
-        virtual bool IsReady();
+        virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);
         virtual void Start(void* pArg, int a3);
         virtual bool Update(void* pGameEvent);
         virtual void Finish(GameSys::AppInit_Unkown* pAppInit);

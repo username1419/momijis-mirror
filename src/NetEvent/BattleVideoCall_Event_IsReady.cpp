@@ -5,7 +5,7 @@
 // subclass has to supply. This one answers with a constant true and reads no
 // state.
 //
-// Image symbol: _ZN8NetEvent15BattleVideoCall5Event7IsReadyEv
+// Image symbol: _ZN8NetEvent15BattleVideoCall5Event7IsReadyEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. `mov r0, #1` / `bx lr` is exactly the leaf a `return true;`
 // produces, so the bytes are not the blocker: the class has no header (no
@@ -14,13 +14,13 @@
 // `void IsReady()`, while retail leaves 1 in r0.
 //
 // C++ equivalent:
-//   bool Event::IsReady()   // +0x08
+//   bool Event::IsReady(GameSys::AppInit_Unkown* pAppInit)   // +0x08
 //   {
 //       return true;
 //   }
 extern "C"
 {
-__asm void _ZN8NetEvent15BattleVideoCall5Event7IsReadyEv()
+__asm void _ZN8NetEvent15BattleVideoCall5Event7IsReadyEPN7GameSys14AppInit_UnkownE()
 {
     mov r0, #1
     bx lr

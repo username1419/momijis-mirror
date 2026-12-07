@@ -24,7 +24,7 @@ namespace Field
     {
     public:
         virtual ~EventFieldReport();
-        virtual bool IsReady();
+        virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);
         virtual void Start();
         virtual bool Update(GameSys::AppInit_Unkown* pAppInit);
         virtual void Finish(GameSys::AppInit_Unkown* pAppInit);

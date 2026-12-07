@@ -21,7 +21,7 @@ namespace app
         {
         public:
             virtual ~ZukanEvent();    // +0x0 complete 0x00319c00, +0x4 deleting 0x00319bf0
-            virtual bool IsReady();   // +0x8 0x00319b64
+            virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);   // +0x8 0x00319b64
             virtual void Start(GameSys::AppInit_Unkown* pAppInit);   // +0xc 0x00319b70 empty
             virtual void Update(GameSys::AppInit_Unkown* pAppInit);   // +0x10 0x00319b74, context arrives in r1
             virtual void Finish(GameSys::AppInit_Unkown* pAppInit);   // +0x14 0x00319b6c empty

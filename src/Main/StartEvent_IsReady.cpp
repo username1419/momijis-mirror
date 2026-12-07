@@ -4,7 +4,7 @@
 
 #include <Main/StartEvent.h>
 
-bool Main::StartEvent::IsReady()
+bool Main::StartEvent::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

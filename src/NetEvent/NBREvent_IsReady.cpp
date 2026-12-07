@@ -13,7 +13,7 @@
 // }
 extern "C"
 {
-__asm void _ZN8NetEvent3NBR8NBREvent7IsReadyEv()
+__asm void _ZN8NetEvent3NBR8NBREvent7IsReadyEPN7GameSys14AppInit_UnkownE()
 {
     mov r0, #1
     bx lr

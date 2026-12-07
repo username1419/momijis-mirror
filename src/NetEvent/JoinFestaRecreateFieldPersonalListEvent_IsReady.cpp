@@ -3,11 +3,11 @@
 // Reports the event as ready straight away; the recreation itself is driven from
 // vfunc_4.
 //
-// Image symbol: _ZN8NetEvent39JoinFestaRecreateFieldPersonalListEvent7IsReadyEv
+// Image symbol: _ZN8NetEvent39JoinFestaRecreateFieldPersonalListEvent7IsReadyEPN7GameSys14AppInit_UnkownE
 
 #include <NetEvent/JoinFestaRecreateFieldPersonalListEvent.h>
 
-bool NetEvent::JoinFestaRecreateFieldPersonalListEvent::IsReady()
+bool NetEvent::JoinFestaRecreateFieldPersonalListEvent::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

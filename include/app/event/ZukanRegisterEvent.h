@@ -23,7 +23,7 @@ namespace app
         {
         public:
             virtual ~ZukanRegisterEvent();            // +0x0 complete, +0x4 deleting
-            virtual bool IsReady();                   // +0x8  always true
+            virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);                   // +0x8  always true
             virtual void Start(GameSys::AppInit_Unkown* pAppInit);                   // +0xc  empty
             virtual bool Update(GameSys::AppInit_Unkown* pAppInit);         // +0x10 state machine
             virtual void Finish(GameSys::AppInit_Unkown* pAppInit);                   // +0x14 empty

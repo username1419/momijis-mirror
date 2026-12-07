@@ -2,7 +2,7 @@
 
 #include <Field/EventScriptCall.h>
 
-bool Field::EventScriptCall::IsReady()
+bool Field::EventScriptCall::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

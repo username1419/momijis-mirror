@@ -27,7 +27,7 @@ namespace NetEvent
     {
     public:
         virtual ~VsDemoEvent();  // +0x00 complete, +0x04 deleting
-        virtual bool IsReady();  // +0x08 true
+        virtual bool IsReady(GameSys::AppInit_Unkown* pAppInit);  // +0x08 true
         virtual void Start(GameSys::AppInit_Unkown* pAppInit);  // +0x0c empty
         virtual bool Update(GameSys::AppInit_Unkown* pAppInit);  // +0x10 state machine
         virtual void Finish(GameSys::AppInit_Unkown* pAppInit);  // +0x14 empty

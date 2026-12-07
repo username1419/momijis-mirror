@@ -2,7 +2,7 @@
 
 #include <Field/EventGimmickEncount.h>
 
-bool Field::EventGimmickEncount::IsReady()
+bool Field::EventGimmickEncount::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

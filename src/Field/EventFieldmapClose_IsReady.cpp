@@ -2,7 +2,7 @@
 
 #include <Field/EventFieldmapClose.h>
 
-bool Field::EventFieldmapClose::IsReady()
+bool Field::EventFieldmapClose::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

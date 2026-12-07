@@ -3,10 +3,10 @@
 // Reports the battle-video recording event as ready as soon as the event driver
 // asks; the capture itself happens in the later slots, so nothing is polled here.
 //
-// Image symbol: _ZN8NetEvent20BattleVideoRecording5Event7IsReadyEv
+// Image symbol: _ZN8NetEvent20BattleVideoRecording5Event7IsReadyEPN7GameSys14AppInit_UnkownE
 //
 // The class has no header yet, so the pinned slot is defined with C linkage.
-extern "C" bool _ZN8NetEvent20BattleVideoRecording5Event7IsReadyEv()
+extern "C" bool _ZN8NetEvent20BattleVideoRecording5Event7IsReadyEPN7GameSys14AppInit_UnkownE()
 {
     return true;
 }

@@ -2,7 +2,7 @@
 
 #include <Field/EventXMenu.h>
 
-bool Field::EventXMenu::IsReady()
+bool Field::EventXMenu::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

@@ -4,7 +4,7 @@
 // reports the pipeline as ready. The class has no header in this tree, so the
 // body reads the one word this slot touches through a local view.
 //
-// Image symbol: _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7IsReadyEv
+// Image symbol: _ZN3app4util30app_rendering_manager_internal27RaderChartRenderingPipeLine7IsReadyEPN7GameSys14AppInit_UnkownE
 #include <nn/types.h>
 
 namespace

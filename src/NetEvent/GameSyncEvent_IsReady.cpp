@@ -3,11 +3,11 @@
 // Reports the game-sync event as ready immediately: the event does all of its work
 // in vfunc_4 and never parks the event driver here.
 //
-// Image symbol: _ZN8NetEvent8GameSync13GameSyncEvent7IsReadyEv
+// Image symbol: _ZN8NetEvent8GameSync13GameSyncEvent7IsReadyEPN7GameSys14AppInit_UnkownE
 
 #include <NetEvent/GameSync/GameSyncEvent.h>
 
-bool NetEvent::GameSync::GameSyncEvent::IsReady()
+bool NetEvent::GameSync::GameSyncEvent::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

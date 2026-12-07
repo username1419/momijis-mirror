@@ -3,10 +3,10 @@
 // Reports the attraction result event as ready immediately; the result dialog is
 // started in vfunc_3 and polled through vfunc_4.
 //
-// Image symbol: _ZN8NetEvent25JoinFestaAttractionResult30JoinFestaAttractionResultEvent7IsReadyEv
+// Image symbol: _ZN8NetEvent25JoinFestaAttractionResult30JoinFestaAttractionResultEvent7IsReadyEPN7GameSys14AppInit_UnkownE
 //
 // The class has no header yet, so the pinned slot is defined with C linkage.
-extern "C" bool _ZN8NetEvent25JoinFestaAttractionResult30JoinFestaAttractionResultEvent7IsReadyEv()
+extern "C" bool _ZN8NetEvent25JoinFestaAttractionResult30JoinFestaAttractionResultEvent7IsReadyEPN7GameSys14AppInit_UnkownE()
 {
     return true;
 }

@@ -3,7 +3,7 @@
 // Retail span 0x003999c0..0x003999c8 (8 bytes).
 #include <Field/EventBerryPoint.h>
 
-bool Field::EventBerryPoint::IsReady()
+bool Field::EventBerryPoint::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

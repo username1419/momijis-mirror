@@ -2,7 +2,7 @@
 
 #include <Field/EventMapJumpWithoutField.h>
 
-bool Field::EventMapJumpWithoutField::IsReady()
+bool Field::EventMapJumpWithoutField::IsReady(GameSys::AppInit_Unkown* pAppInit)
 {
     return true;
 }

@@ -21,7 +21,7 @@ namespace NetEvent
         class RegulationSelectEvent
         {
         public:
-            bool IsReady(); // vtable +0x08, always true
+            bool IsReady(GameSys::AppInit_Unkown* pAppInit); // vtable +0x08, always true
             void Start(GameSys::AppInit_Unkown* pAppInit);   // vtable +0x0c
             void Finish(GameSys::AppInit_Unkown* pAppInit);  // vtable +0x14, nothing to release
         };
