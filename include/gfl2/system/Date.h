@@ -13,9 +13,28 @@ namespace system
     // copies the 8 words out with vldmia/vstmia (see
     // src/Savedata/JoinFestaDataSave_vfunc_4.cpp). The image carries no C++ symbol
     // for that function, so callers reach it through its label 0x004b7d50.
+    //
+    // Layout taken from the disassembly of GetParameters (0x004b7d50): its callee
+    // 0x00494440 reads the Date's 64-bit stamp, splits it into a year word (sp+0)
+    // and two byte-packed words (date at sp+4, time at sp+8), and GetParameters
+    // scatters those bytes one field per word into the return block:
+    //   year(ldr at sp+0) | month(sp+4) | day(sp+5) | weekday(sp+6) | year-2000(sp+7)
+    //   | minute(sp+8) | second(sp+9) | millisecond(ldrsh sp+0xa).
+    // Callers read the words individually: FUN_00484cb0 packs year/month/day/… into
+    // the save record and copies the raw block verbatim in FUN_00454e48 /
+    // FUN_0045463c. Note FUN_00484cb0 reads the year-2000 word (+0x10) and skips
+    // weekday (+0x0c); the field order here is what the bytes hold, not what the
+    // save slot names suggest.
     struct DateParameters
     {
-        u32 value[8];
+        s32 year;      // 0x00 full year (e.g. 2024)
+        s32 month;     // 0x04 1..12
+        s32 day;       // 0x08 1..31
+        s32 weekday;   // 0x0c 0..6
+        s32 year2000;  // 0x10 year - 2000
+        s32 minute;    // 0x14 0..59
+        s32 second;    // 0x18 0..59
+        s32 milliSecond; // 0x1c 0..999
     };
 
     class Date
@@ -53,16 +72,23 @@ namespace system
         // clock stamp GetNow/GetNowRaw publish. Inlined; retail reads it as one
         // word pair (ConvertSystemTickToMicroseconds).
         u64 GetRawTime(void) const { return ((u64)high << 32) | (u64)low; }
+        void SetRawTime(u64 time) volatile
+        {
+            low = (u32)time;
+            high = (u32)(time >> 32);
+        }
 
     private:
-        u32 low;     // 0x0
-        u32 high;    // 0x4
-        s32 m_unk8;  // 0x8
-        u32 m_unkc;  // 0xc
-        s32 m_unk10; // 0x10
-        s32 m_unk14; // 0x14
-        s32 m_unk18; // 0x18
-        s32 m_unk1c; // 0x1c
+        u32 low;   // 0x0
+        u32 high;  // 0x4
+
+        // Never read or written by any Date method: the disassembly of every
+        // accessor (GetHour/GetDay/GetYear/..., SetDateTimeToSecond, GetNow) and
+        // of GetParameters' callee 0x00494440 (ldrd r0,r1,[this,#0]) touches only
+        // the 8-byte stamp at +0x00. The words pad Date to 0x20 so the embedded
+        // Date in GameSys::DeviceDate lands the class at its RTTI size of 0x28;
+        // they are undefined space there, not fields.
+        u32 m_padding[6]; // 0x08..0x1f
     };
 
     typedef char __size_check_Date[(sizeof(Date) == 0x20) ? 1 : -1];
