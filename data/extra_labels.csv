@@ -83,7 +83,7 @@ address,symbol
 0x0066ed4c,var_0066ed4c
 0x0066f008,var_0066f008
 0x0066f020,var_0066f020
-0x0066f028,var_0066f028
+0x0066f028,g_DeviceDate
 0x0066fa10,var_0066fa10
 0x0066fae4,g_pSoundContext
 0x0066fae8,g_soundChannelsDirty
@@ -115,7 +115,7 @@ address,symbol
 0x0069c67c,var_0069c67c
 0x0069c680,var_0069c680
 0x0069c684,g_nngxCmdlistStorage
-0x0069ca00,var_0069ca00
+0x0069ca00,g_Date_RawTimeBase
 0x0069ca28,var_0069ca28
 0x0069ca3c,var_0069ca3c
 0x0069cac0,g_cfgInitialized
@@ -571,3 +571,5 @@ address,symbol
 0x00491134,_ZN2nn2fs16FileOutputStream10TryGetSizeEPx
 0x00491158,_ZN2nn2fs16FileOutputStream7GetSizeEv
 0x001687e4,_ZN2nn2fs16FileOutputStream8TryWriteEPvjj
+0x003e3444,func_003e3444
+0x003e33e4,func_003e33e4
