@@ -58,7 +58,7 @@ namespace System
 {
 SystemEventManager::SystemEventManager()
 {
-    m_field04 = 0;
+    memset(m_eventPending, 0, sizeof(m_eventPending));
     memset(m_listeners, 0, sizeof(m_listeners));
     m_criticalSection.mLock = 0;
     m_criticalSection.mThreadLocalInfo = 0;

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Move every embedded-__asm port from the exact/semantic lists to the asm lane.
 
 armcc emits a function into its own `i.<symbol>` split section, except the

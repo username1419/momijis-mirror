@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Second wave: pick up the slots the first plan could not resolve.
 
 Some classes declare their virtuals in a header that is not named after the

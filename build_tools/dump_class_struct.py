@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Dump one recovered class from Ghidra into a port report.
 
 The report carries everything needed to write the class header in source:

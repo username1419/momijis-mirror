@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """List virtual functions in RTTI (typeinfo section) order.
 
 The typeinfo stream at 0x00621714 is the authoritative class order in code.bin;

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Fill level: give every remaining `vfunc_N` virtual its Ghidra name.
 
 `virtual_functions.csv` and the slot-name dump give the vtable class and the

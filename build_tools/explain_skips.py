@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Explain why a TU was skipped by rename_vfuncs.py."""
 import os
 import sys

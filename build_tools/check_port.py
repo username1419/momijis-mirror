@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Pre-build self-check for a ported CTR service function.
 
 Compiles a single translation unit with the project's armcc wrapper and reports

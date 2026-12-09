@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """
 disassemble_cci.py - extract a 3DS .cci cartridge image and disassemble every
 ARM code file it contains.

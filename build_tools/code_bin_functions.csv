@@ -16119,7 +16119,8 @@ addr,name,thumb,size
 003f0bf0,SetResult,0,204
 003f0cbc,NijiNetworkError,0,40
 003f0ce4,func_003f0ce4,0,4
-003f0ce8,~NijiNetworkError,0,652
+003f0ce8,~NijiNetworkError,0,248
+003f0de0,func_003f0de0,0,404
 003f0f74,FUN_003f0f74,0,292
 003f1098,FUN_003f1098,0,8
 003f10a0,func_003f10a0,0,172

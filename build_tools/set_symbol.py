@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Give a retail address a readable symbol name, in one place.
 
 Names the retail image carries (RTTI, static.crs, CRO exports/imports) are

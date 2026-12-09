@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Regenerate every derived file the stub build consumes.
 
 This is the single entry point the build calls before compiling:

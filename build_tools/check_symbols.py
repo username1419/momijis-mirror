@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Keep recorded port symbols at the exact spelling the retail image carries.
 
 Every symbol in data/decompiled_functions.txt, data/asm_functions.txt and

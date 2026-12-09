@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Check the rename: every ported symbol must still exist, the headers must be
 free of duplicate virtuals, and no file may define an implausible member name.
 

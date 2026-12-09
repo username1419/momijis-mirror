@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Write a CRO0 container from a linked module ELF image.
 
 The manifest produced by `cro_layout.py` pins every offset in the retail

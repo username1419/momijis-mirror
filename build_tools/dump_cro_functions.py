@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Dump every CRO module's function inventory to `data/cro/<Name>/functions.csv`.
 
 One row per Ghidra function of the `/cro/<Name>` program:

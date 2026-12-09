@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Classify the image ranges not covered by any function row.
 
 `code_bin_functions.csv` describes each function as `[addr, addr+size)`. Bytes

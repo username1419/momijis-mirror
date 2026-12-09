@@ -22,7 +22,7 @@ set(DISASM_CCI ${TOOLS_DIR}/disassemble_cci.py)
 set(N3DSDISASM ${TOOLS_DIR}/n3dsdisasm/build/n3dsdisasm)
 
 # Python tooling: prefer the source_repo/.venv (with the asm-differ deps), then
-# the pkmn_us workspace venv, then python3. MOMIJIS_PYTHON (formerly set by the
+# the pkmn_us workspace venv, then uv. MOMIJIS_PYTHON (formerly set by the
 # Docker build image) still overrides if provided.
 if(DEFINED ENV{MOMIJIS_PYTHON} AND EXISTS $ENV{MOMIJIS_PYTHON})
     set(PYTHON $ENV{MOMIJIS_PYTHON})
@@ -31,7 +31,8 @@ elseif(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../.venv/bin/python)
 elseif(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../.scripts/.venv/bin/python)
     set(PYTHON ${CMAKE_CURRENT_SOURCE_DIR}/../../.scripts/.venv/bin/python)
 else()
-    find_program(PYTHON python3 REQUIRED)
+    find_program(PYTHON uv REQUIRED)
+    set(PYTHON ${PYTHON} run)
 endif()
 
 if(NOT EXISTS ${BASEROM})

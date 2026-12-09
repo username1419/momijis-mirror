@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Byte-verify one ported function against retail code.bin.
 
 Compiles a single translation unit with the project's armcc wrapper, locates the

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Dump everything needed to analyse one class: vtable slots, decompilation,
 retail disassembly and the current Ghidra struct layout.
 

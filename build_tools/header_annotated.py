@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Header slots resolved from their own `// +0xNN 0xADDR` annotation.
 
 Several class headers carry the image address of every slot in the comment

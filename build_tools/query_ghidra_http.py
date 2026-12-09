@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Batched queries against GhidraMCP's HTTP backend.
 
 Usage:

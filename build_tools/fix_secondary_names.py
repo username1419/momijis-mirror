@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Remove and restore `vfunc_N_<Name>` secondary-slot renames that the first
 wave produced. `vfunc2_8_NotifyError` is not a legal armcc spelling of
 `Class::NotifyError` (`_Z...8vfunc2_8_NotifyError` cannot be demangled), so a

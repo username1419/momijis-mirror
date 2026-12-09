@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Apply a validated rename plan.
 
 Each line is `<file>\t<old mangled symbol>\t<address>\t<new name>`.

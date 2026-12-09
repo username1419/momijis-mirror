@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Rename ported virtual functions from their `vfunc_N` placeholder to the name
 Ghidra gave the same slot.
 

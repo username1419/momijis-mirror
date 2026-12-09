@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Move recorded ports up the lane ladder, the reverse of split_asm_lane.py.
 
     asm      -> exact     data/asm_functions.txt       -> data/decompiled_functions.txt
@@ -117,8 +117,8 @@ def parse_record(line):
     """(stub, symbol, offset, tu) for one record, or None for a comment/blank.
 
     Three fields are an offset label only when the middle field is not a TU
-    path - the rule gen_stubs.py, check_functional.py, progress.py,
-    aggregate_ports.py and check_symbols.py all apply.
+    path - the rule gen_stubs.py, check_functional.py, progress.py and
+    check_symbols.py all apply.
     """
     s = line.strip()
     if not s or s.startswith('#'):

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Rewrite the class header declarations of every renamed slot.
 
 `plan_symbol_renames.py` output rows are looked up one by one: the header that

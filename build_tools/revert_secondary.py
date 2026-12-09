@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Undo the `vfunc<group>_<index>_<Name>` secondary-slot renames of the first wave.
 
 A secondary-table slot keeps its `vfunc<group>_<index>` spelling (armcc cannot

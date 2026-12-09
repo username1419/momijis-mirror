@@ -4,6 +4,7 @@
 #include <nn/os/os.h>
 #include <nn/types.h>
 #include <gfl2/base/Singleton.h>
+#include <System/SystemEventListener.h>
 
 // System::SystemEventManager (RTTI index 1839, typeinfo 0x00627308, vtable
 // 0x0064b978, vptr 0x0064b980), 0x94 bytes, root class over
@@ -13,12 +14,13 @@
 //   +0x00 ~SystemEventManager (complete) 0x003f81b8
 //   +0x04 ~SystemEventManager (deleting) 0x003f8164
 //
-// Layout from the constructor 0x003f80f4: +0x04 a word it clears, +0x08 the
-// 0x20-entry listener table (RegistSystemEventListener 0x003f7fc4 scans it),
-// +0x88 the critical section that guards it.
+// Layout from the constructor 0x003f80f4 and the dispatcher 0x003f7d6c: +0x04
+// four pending-event flags (DispatchPendingEvents 0x003f7d6c walks them byte by
+// byte and clears each after notifying the listeners), +0x08 the 0x20-entry
+// listener table (RegistSystemEventListener 0x003f7fc4 scans it), +0x88 the
+// critical section that guards it.
 namespace System
 {
-class SystemEventListener;
 class SystemEventManager;
 } // namespace System
 
@@ -52,9 +54,10 @@ public:
 
     void RegistSystemEventListener(SystemEventListener* pListener); // 0x003f7fc4
     void RemoveSystemEventListener(SystemEventListener* pListener); // 0x003f803c
+    void DispatchPendingEvents();                                   // 0x003f7d6c
 
 private:
-    u32 m_field04;                             // 0x04
+    u8 m_eventPending[0x04];                   // 0x04  one pending flag per event kind
     SystemEventListener* m_listeners[0x20];    // 0x08
     nn::os::CriticalSection m_criticalSection; // 0x88
 };

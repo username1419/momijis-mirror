@@ -25,10 +25,16 @@
 
 extern "C" int func_00401438(GameSys::AppInit_Unkown* pAppInit); // GameSys::AppInit_Update
 extern "C" void func_00401710(GameSys::AppInit_Unkown* pAppInit);
-extern "C" void func_003fc288(void);
-extern "C" void func_003f7d6c(void* pInstance);
 extern "C" void func_003f9354(void);
 extern "C" void func_00400ef4(GameSys::AppInit_Unkown* pAppInit);
+
+namespace NetLib
+{
+namespace Error
+{
+    void PresentNijiNetworkError(); // 0x003fc288
+} // namespace Error
+} // namespace NetLib
 
 bool Main::CommonApplication::Update()
 {
@@ -42,8 +48,8 @@ bool Main::CommonApplication::Update()
     func_00401710(pAppInit);
     if (!gfl2::gfx::ctr::CTRGL::IsRenderTargetCmdlistActive())
     {
-        func_003fc288();
-        func_003f7d6c(gfl2::base::SingletonAccessor<System::SystemEventManager>::GetInstance());
+        NetLib::Error::PresentNijiNetworkError();
+        gfl2::base::SingletonAccessor<System::SystemEventManager>::GetInstance()->DispatchPendingEvents();
         func_003f9354();
     }
 

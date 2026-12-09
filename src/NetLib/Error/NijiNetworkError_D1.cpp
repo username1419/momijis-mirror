@@ -1,11 +1,12 @@
-// NetLib::Error::NijiNetworkError::~NijiNetworkError @ 0x003f0ce8 (652-byte retail span,
-// 0x003f0ce8..0x003f0f74).
+// NetLib::Error::NijiNetworkError::~NijiNetworkError @ 0x003f0ce8 (248-byte retail span,
+// 0x003f0ce8..0x003f0de0).
 //
 // Complete-object destructor with no members to release, so retail's body is a single return
 // and the slot keeps no vptr store. The rest of the span is the first half of the un-split
 // NetLib::Error::NijiNetworkErrorManager::SetNetworkError (Ghidra body
-// 0x003f0cec..0x003f1428, which the csv only splits at 0x003f0f74); those 648 bytes are
-// carried verbatim so the region stays contiguous.
+// 0x003f0cec..0x003f1428); the 244 bytes up to 0x003f0de0 are carried verbatim so the region
+// stays contiguous. The presenter body that follows from 0x003f0de0 is now its own
+// code_bin_functions.csv row (func_003f0de0).
 //
 // Image symbol: _ZN6NetLib5Error16NijiNetworkErrorD1Ev
 //
@@ -36,31 +37,6 @@ __asm void _ZN6NetLib5Error16NijiNetworkErrorD1Ev()
     DCD 0xe5950014, 0xe2800001, 0xe5850014, 0xe8bd87f0
     DCD 0xe2801001, 0xe1510002, 0xe5851010, 0x23a01000
     DCD 0xe0800100, 0xe5851010, 0xe0934100, 0x1affffe9
-    DCD 0xeaffffe3, 0xe5900000, 0xe1a00000, 0xe92d40f0
-    DCD 0xe1a04000, 0xe24dd014, 0xe5900014, 0xe3500000
-    DCD 0x0a000059, 0xe5940004, 0xe5900004, 0xe2805008
-    DCD 0xe3a00028, 0xebf45957, 0xe59f7154, 0xe1a06000
-    DCD 0xe5d70000, 0xe3500000, 0x0a000001, 0xebf9af24
-    DCD 0xea000004, 0xe320f000, 0xebfb289e, 0xe2800f71
-    DCD 0xe320f000, 0xebf45a18, 0xe320f000, 0xebfdbbd8
-    DCD 0xe3500000, 0xe320f000, 0x0a000003, 0xebfdbbd4
-    DCD 0xe1a01006, 0xe320f000, 0xeb006537, 0xe320f000
-    DCD 0xeb0002a1, 0xe5d50002, 0xe3500001, 0x0a000012
-    DCD 0xe5950004, 0xe3a01000, 0xeb00028d, 0xe320f000
-    DCD 0xebfdbbc7, 0xe3500000, 0xe320f000, 0x0a000003
-    DCD 0xebfdbbc3, 0xe320f000, 0xe320f000, 0xeb00647f
-    DCD 0xe5d70000, 0xe3500000, 0x0a000017, 0xebf9b156
-    DCD 0xe320f000, 0xe320f000, 0xea000018, 0xe5955004
-    DCD 0xe3a00029, 0xebf45927, 0xe1a02000, 0xe3a01c02
-    DCD 0xe1a0000d, 0xebfdaf7b, 0xe5940018, 0xe1a0200d
-    DCD 0xe1a01005, 0xebfdb5c7, 0xe1a0000d, 0xe320f000
-    DCD 0xeb000260, 0xe1a0000d, 0xe320f000, 0xebfdafa7
-    DCD 0xe320f000, 0xe320f000, 0xeaffffdb, 0xe320f000
-    DCD 0xebfb2864, 0xe2800f71, 0xe320f000, 0xebf45a00
-    DCD 0xe5941004, 0xe5910004, 0xe1500001, 0x0a00000a
-    DCD 0xe8900006, 0xe5812004, 0xe1c020d0, 0xe3a01000
-    DCD 0xe5832000, 0xe5c01010, 0xe5801000, 0xe5801004
-    DCD 0xe5940014, 0xe2400001, 0xe5840014, 0xe28dd014
-    DCD 0xe8bd80f0, 0x0069cd1c
+    DCD 0xeaffffe3
 }
 }

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Export the read-only data region of the retail code.bin as C++ globals.
 
 Slices [START, END) out of the retail code.bin and emits one global per 4-byte

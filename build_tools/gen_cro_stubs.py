@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Generate the retail-byte stub assembler sources and scatter file for a module.
 
 Without a function table the whole `.text` segment is one raw `INCBIN` AREA,

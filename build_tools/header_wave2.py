@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Second header wave: map a slot address to the header declaration that owns it.
 
 The first wave matched a header by the class name, which misses the headers

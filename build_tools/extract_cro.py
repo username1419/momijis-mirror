@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """
 extract_cro.py - extract every section of a 3DS .cro (CRO0) dynamic module.
 

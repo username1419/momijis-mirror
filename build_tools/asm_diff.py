@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Launch the vendored asm-differ for Momiji-S.
 
 Runs asm-differ from the source_repo root so its diff_settings.py is picked up

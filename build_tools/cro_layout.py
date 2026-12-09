@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Extract the layout of a CRO0 dynamic module into a build manifest.
 
 The manifest is the build's view of one RomFS module: header fields, the

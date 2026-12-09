@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Itanium/ARMCC symbol mangler for C++ function signatures.
 
 Used by replace_stub.py to evaluate the armcc image symbol for a ported

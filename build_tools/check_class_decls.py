@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Report class/struct *definitions* declared more than once in the tree.
 
 Walks include/ and libs/3ds_sdk/include/, tracks namespace nesting, and prints

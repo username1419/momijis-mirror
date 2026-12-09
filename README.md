@@ -23,7 +23,7 @@ These instructions assume a POSIX host. The ARM Compiler 4.1 build 894 that buil
    source_repo/build_tools/toolchain/bin/arm-none-eabi-cmake -S source_repo -B build/release -G Ninja
    ```
 
-   CMake uses `source_repo/.venv` for the Python tooling and the bundled `devkitARM` objdump for asm-differ. Set `MOMIJIS_PYTHON`, `ARMCC_PATH` or `DEVKITARM` only to override those defaults.
+   CMake uses `source_repo/.venv` for the Python tooling, falling back to `uv run` when no venv exists, and the bundled `devkitARM` objdump for asm-differ. Set `MOMIJIS_PYTHON`, `ARMCC_PATH` or `DEVKITARM` only to override those defaults.
 3. Build and verify:
 
    ```bash

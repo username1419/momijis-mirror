@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Bulk-verify the rename: every port record must still name a defined symbol.
 
 `verify_ports.py` compiles the whole tree (long). This is the cheap half: for

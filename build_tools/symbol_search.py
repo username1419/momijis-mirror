@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Search every name the game's modules carry.
 
 The index is built from all three places a mangled name or symbol can live:

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Probe the GhidraMCP HTTP API: one route per line with its parameter names."""
 import json
 import sys

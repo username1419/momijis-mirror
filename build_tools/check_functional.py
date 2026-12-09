@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Verify a build against retail, lane by lane.
 
 Three port lists share one link treatment (`:gdef:` region pinned at the retail

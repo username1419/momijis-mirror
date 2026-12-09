@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Check that the tree no longer needs retail assembly (source-only build gate).
 
 The end goal of notes/roadmap_source_only.md is a build where every function is

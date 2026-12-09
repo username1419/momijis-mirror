@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Put back the placeholder for every header slot whose name was already taken.
 
 The rename rule that made the pipeline safe for TUs (a proposal whose

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Apply the symbol rename plan produced by `plan_symbol_renames.py`.
 
 Each line is `<old mangled symbol>\t<new mangled symbol>\t<address>\t<name>\t<namespace>`.

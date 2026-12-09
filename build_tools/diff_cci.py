@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """
 diff_cci.py - disassemble the built Momiji-S .cci and diff every common file
 against the retail Pokemon Ultra Sun disassembly.

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Replace a raw-byte stub function with a compiled C/C++ definition.
 
 Two cases:

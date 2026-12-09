@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Run clang-format over the hand-written decomp sources.
 
 Usage: format.py [--check] [paths...]     (default: src include libs/3ds_sdk)

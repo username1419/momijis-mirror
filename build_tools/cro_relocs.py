@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Recover a CRO0 module's relocation tables from its linked image.
 
 `armlink --emit-relocs` keeps one record per relocation it applied.  A CRO

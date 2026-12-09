@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Map every ported `vfunc_N` symbol to the class-specific Ghidra name.
 
 Input  : `.work/gq/slotnames.tsv` (`<addr>\t<namespace>\t<name>` for each vtable

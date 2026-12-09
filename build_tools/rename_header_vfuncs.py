@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Rename the declared virtuals of a class header from `vfunc_N` to the Ghidra
 names of the same slots, and turn each affected TU's filename into the new
 member name.

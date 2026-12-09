@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Post-process the rename_vfuncs.py plan: validate the new name per slot.
 
 Drops (or downgrades) a proposal when

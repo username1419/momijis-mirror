@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Compare built RomFS CRO0 modules with the retail containers.
 
 Default mode checks every `build/release/romfs/<Name>/<Name>.cro` byte for byte

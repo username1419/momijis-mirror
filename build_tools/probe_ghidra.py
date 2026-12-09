@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """One-shot probe of the GhidraMCP HTTP backend."""
 import json
 import sys

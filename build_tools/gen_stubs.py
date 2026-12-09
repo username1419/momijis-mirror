@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Generate the Momiji-S non-matching stub build from retail bytes.
 
 Instead of reassembling n3dsdisasm mnemonics (which trips over Thumb-2 ops,

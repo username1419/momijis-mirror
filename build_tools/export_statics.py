@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Export the static-variable region of the retail code.bin as C++ globals.
 
 Slices [START, END) out of the retail code.bin and emits, for every 4-byte

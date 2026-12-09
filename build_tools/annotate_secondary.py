@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Append the Ghidra names of the ports that must keep a `vfunc_N` spelling.
 
 Secondary-table slots (`vfunc2_4`) and adjustor thunks (`_ZThn4_`) cannot take a

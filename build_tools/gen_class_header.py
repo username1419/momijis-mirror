@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Emit a class header skeleton from a dump_class_struct.py report.
 
 The skeleton is layout-faithful: every recovered field of the Ghidra structure

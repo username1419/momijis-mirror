@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 """Compile-check class headers with the project toolchain.
 
 Each header is included from a throwaway TU and compiled with the project's
