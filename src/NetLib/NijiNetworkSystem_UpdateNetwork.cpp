@@ -21,13 +21,9 @@
 #include <NetLib/NijiNetworkSystem.h>
 #include <static_variables.h>
 
-extern "C" void func_003e3444(System::Network* pNetwork); // NijiNetworkSystem::Update
-
 void NetLib::NijiNetworkSystem::UpdateNetwork()
 {
-    GameSys::GameManager* pGameManager = &var_006a5518;
-
-    pGameManager->uiDeviceManager->Update();
+    var_006a5518.uiDeviceManager->Update();
     GameSys::DeviceDate::Update(false);
-    func_003e3444(pGameManager->pNetwork);
+    NetLib::NijiNetworkSystem::Update(var_006a5518.pNetwork);
 }

@@ -7,8 +7,11 @@
 #include <gfl2/gfx/IGLAllocator.h>
 #include <gfl2/heap/Manager.h>
 #include <gfl2/renderingengine/scenegraph/resource/ResourceManager.h>
+#include <gfl2/system/Date.h>
+#include <GameSys/DeviceDate.h>
 #include <GameSys/GameManager.h>
 #include <Main/CommonApplication.h>
+#include <NetLib/NijiNetworkSystem.h>
 #include <nn/Handle.h>
 #include <nn/fs/FSDebug.h>
 #include <nn/types.h>
@@ -23911,7 +23914,8 @@ extern UNK_TYPE var_0066f018;
 extern UNK_TYPE var_0066f01c;
 extern UNK_TYPE var_0066f020;
 extern UNK_TYPE var_0066f024;
-extern UNK_TYPE var_0066f028;
+// GameSys::DeviceDate static instance (GameSys::DeviceDate::Initialize/Update).
+extern GameSys::DeviceDate g_DeviceDate;
 extern UNK_TYPE var_0066f02c;
 // Cached current time, milliseconds since 2000-01-01.
 extern u64 var_0066f030;
@@ -24479,7 +24483,8 @@ extern UNK_TYPE var_0066f8f4;
 extern UNK_TYPE var_0066f8f8;
 extern UNK_TYPE var_0066f8fc;
 extern UNK_TYPE var_0066f900;
-extern UNK_TYPE var_0066f904;
+// The one static NetLib::NijiNetworkSystem instance (0x0066f904..0x0066f928).
+extern NetLib::NijiNetworkSystem g_NijiNetworkSystem;
 extern UNK_TYPE var_0066f908;
 extern UNK_TYPE var_0066f90c;
 extern UNK_TYPE var_0066f910;
@@ -70631,8 +70636,11 @@ extern UNK_TYPE var_0069c9f0;
 extern UNK_TYPE var_0069c9f4;
 extern UNK_TYPE var_0069c9f8;
 extern UNK_TYPE var_0069c9fc;
-extern UNK_TYPE var_0069ca00;
-extern UNK_TYPE var_0069ca04;
+// Boot-time raw date-time base gfl2::system::Date::GetNowRaw adds the tick delta to
+// and Date::ConvertTickToRawTime subtracts from 2000-01-01.
+extern gfl2::system::Date g_Date_RawTimeBase;
+// The base's high word, which retail reads as its own 32-bit load.
+extern u32 var_0069ca04;
 extern UNK_TYPE var_0069ca08;
 extern UNK_TYPE var_0069ca0c;
 extern UNK_TYPE var_0069ca10;

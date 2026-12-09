@@ -571,5 +571,4 @@ address,symbol
 0x00491134,_ZN2nn2fs16FileOutputStream10TryGetSizeEPx
 0x00491158,_ZN2nn2fs16FileOutputStream7GetSizeEv
 0x001687e4,_ZN2nn2fs16FileOutputStream8TryWriteEPvjj
-0x003e3444,func_003e3444
-0x003e33e4,func_003e33e4
+0x003e4720,func_003e4720

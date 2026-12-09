@@ -23877,7 +23877,7 @@ var_0066f018 0x0066f018 image
 var_0066f01c 0x0066f01c image
 var_0066f020 0x0066f020 image
 var_0066f024 0x0066f024 image
-var_0066f028 0x0066f028 image
+g_DeviceDate 0x0066f028 image
 var_0066f02c 0x0066f02c image
 var_0066f030 0x0066f030 image
 var_0066f034 0x0066f034 image
@@ -24444,7 +24444,7 @@ var_0066f8f4 0x0066f8f4 image
 var_0066f8f8 0x0066f8f8 image
 var_0066f8fc 0x0066f8fc image
 var_0066f900 0x0066f900 image
-var_0066f904 0x0066f904 image
+g_NijiNetworkSystem 0x0066f904 image
 var_0066f908 0x0066f908 image
 var_0066f90c 0x0066f90c image
 var_0066f910 0x0066f910 image
@@ -70587,7 +70587,7 @@ var_0069c9f0 0x0069c9f0 image
 var_0069c9f4 0x0069c9f4 image
 var_0069c9f8 0x0069c9f8 image
 var_0069c9fc 0x0069c9fc image
-var_0069ca00 0x0069ca00 image
+g_Date_RawTimeBase 0x0069ca00 image
 var_0069ca04 0x0069ca04 image
 var_0069ca08 0x0069ca08 image
 var_0069ca0c 0x0069ca0c image

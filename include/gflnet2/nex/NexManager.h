@@ -18,7 +18,7 @@ namespace nex
         void BindDataStoreClient(void);         // 0x0040a398
         void UnbindDataStoreClient(void);       // 0x0040a614
         void CreateProtocolCallContext(u8, u8); // 0x0040a844
-        void Dispatch(u8, u8);                  // 0x0040ae9c
+        void Dispatch(u32, bool);               // 0x0040ae9c
         void GetAuthenticationToken(void);      // 0x004bf7c0
 
     private:

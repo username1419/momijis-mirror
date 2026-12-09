@@ -21,13 +21,10 @@
 #include <static_variables.h>
 
 extern "C" void func_0034e618(gfl2::ui::DeviceManager* pDeviceManager); // DeviceManager::ResetFrameCount
-extern "C" void func_003e33e4(System::Network* pNetwork);               // NijiNetworkSystem::Poll
 
 void NetLib::NijiNetworkSystem::UpdateDevice()
 {
-    GameSys::GameManager* pGameManager = &var_006a5518;
-
-    func_0034e618(pGameManager->uiDeviceManager);
-    pGameManager->uiDeviceManager->Update();
-    func_003e33e4(pGameManager->pNetwork);
+    func_0034e618(var_006a5518.uiDeviceManager);
+    var_006a5518.uiDeviceManager->Update();
+    NetLib::NijiNetworkSystem::Poll(var_006a5518.pNetwork);
 }
