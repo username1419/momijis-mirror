@@ -6,7 +6,7 @@
 // (NijiNetworkSystem::UpdateDevice and func_00401710 on the AppInit block), and
 // while the render-target command list is idle also refreshes the
 // System::SystemEventManager listeners before handing the block to the final
-// per-frame hook (func_00400ef4). The return value is the loop's "keep running"
+// per-frame hook (GameSys::AppInit_BeginFrame). The return value is the loop's "keep running"
 // flag.
 //
 // Image symbol: _ZN4Main17CommonApplication6UpdateEv
@@ -23,10 +23,8 @@
 #include <NetLib/NijiNetworkSystem.h>
 #include <System/SystemEventManager.h>
 
-extern "C" int func_00401438(GameSys::AppInit_Unkown* pAppInit); // GameSys::AppInit_Update
 extern "C" void func_00401710(GameSys::AppInit_Unkown* pAppInit);
 extern "C" void func_003f9354(void);
-extern "C" void func_00400ef4(GameSys::AppInit_Unkown* pAppInit);
 
 namespace NetLib
 {
@@ -39,7 +37,7 @@ namespace Error
 bool Main::CommonApplication::Update()
 {
     NetLib::NijiNetworkSystem::UpdateNetwork();
-    if (func_00401438(pAppInit) == 0)
+    if (GameSys::AppInit_Update(pAppInit) == 0)
     {
         return false;
     }
@@ -53,6 +51,6 @@ bool Main::CommonApplication::Update()
         func_003f9354();
     }
 
-    func_00400ef4(pAppInit);
+    GameSys::AppInit_BeginFrame(pAppInit);
     return true;
 }
