@@ -25,9 +25,10 @@
 #include <GameSys/AppInit.h>
 #include <static_variables.h>
 
-// Still on its raw stub label; identity read off its body (it reads the GPU
-// command-list counter word). The image exports no name for it.
-extern "C" s32 func_00545e04(s32 nCounter); // nngx::nngxGetCmdlistWordCount
+namespace nngx
+{
+s32 nngxGetCmdlistWordCount(s32 nCounter);
+} // namespace nngx
 
 // Still on its raw stub label; resets the CTRGL per-frame state and re-begins
 // the frame (nngx::SetDefault + SetupMatrix). Called also from
@@ -56,7 +57,7 @@ void AppInit_BeginFrame(AppInit_Unkown* pAppInit)
         if (pAppInit->field_0x45 == 0)
         {
             pAppInit->field44_0x50 = pAppInit->field44_0x50 + 1;
-            pAppInit->m_unk0c = (u32)func_00545e04(APPINIT_CMDLIST_WORD_BASE);
+            pAppInit->m_unk0c = nngx::nngxGetCmdlistWordCount(APPINIT_CMDLIST_WORD_BASE);
             return;
         }
         pAppInit->field44_0x50 = 0;
@@ -73,7 +74,7 @@ void AppInit_BeginFrame(AppInit_Unkown* pAppInit)
     }
 
     func_00353cc0(var_0066ed30);
-    pAppInit->m_unk0c = (u32)func_00545e04(APPINIT_CMDLIST_WORD_BASE);
+    pAppInit->m_unk0c = nngx::nngxGetCmdlistWordCount(APPINIT_CMDLIST_WORD_BASE);
     pAppInit->field_0x45 = 0;
 }
 } // namespace GameSys

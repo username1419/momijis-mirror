@@ -75,7 +75,7 @@ public:
     u8 field2_0x8;                        // 0x08 != 0 while the frame is being built
     u8 field3_0x9;                        // 0x09 previous state
     u8 m_unk0a[0x2];                      // 0x0a
-    u32 m_unk0c;                          // 0x0c frame index
+    s32 m_unk0c;                          // 0x0c frame index (signed: FUN_00401710 compares it blt)
     u32 m_unk10;                          // 0x10
     GameProcManager* pGameProcessManager; // 0x14
     u8 m_unk18[0x4];                      // 0x18
