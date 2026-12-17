@@ -2,6 +2,7 @@
 #define MOMIJIS_GAMESYS_DEVICEDATE_H
 
 #include <nn/types.h>
+#include <gfl2/system/Date.h>
 
 // GameSys::DeviceDate (RTTI index 1840, typeinfo 0x00627320, vtable 0x0064bb2c),
 // 0x28 bytes. RTTI base chain: GameSys::INijiDate, which has no recovered
@@ -17,12 +18,10 @@
 //   +0x1c GetDate                 0x004bf4f0  returns &m_date
 //
 // Members: +0x04 the once-per-frame counter Update bumps, +0x08 the
-// embedded gfl2::system::Date (0x20).
-//
-// The static instance at 0x0066f028 is never constructed, and Initialize
-// (0x003670f0) stores its "initialized" flag byte at +0x00 and Update
-// tests it there: on that one object the flag aliases the (never published)
-// vptr. Heap instances are used through the virtuals and carry the vptr.
+// embedded gfl2::system::Date (0x20), volatile so Update's re-seed keeps
+// retail's store order. On g_DeviceDate (0x0066f028) the object is never
+// constructed and the counter doubles as the "initialized" flag Initialize
+// (0x003670f0) sets and Update tests.
 namespace GameSys
 {
     class DeviceDate  // : public INijiDate
@@ -43,9 +42,12 @@ namespace GameSys
         // re-seeds the clock on the tenth frame or when bForceNow is set.
         static void Update(bool bForceNow);  // 0x00367218
 
+        // 0x04 in g_DeviceDate: the "initialized" flag Initialize sets and Update
+        // tests.
+        u32 m_nUpdateCounter;
+
     private:
-        u32 m_nUpdateCounter;   // 0x04 reset to 0 once per frame by Update
-        u8 m_date[0x20];        // 0x08 embedded gfl2::system::Date
+        volatile gfl2::system::Date m_date; // 0x08, 0x20
     };
 
     typedef char __size_check_DeviceDate[(sizeof(DeviceDate) == 0x28) ? 1 : -1];

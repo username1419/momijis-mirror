@@ -19,7 +19,7 @@ extern "C" void nnMain()
     gfl2::ui::Button* debugButton = deviceManager->GetButton(0);
     deviceManager->Update();
     deviceManager->Update();
-    bool buttonHold = debugButton->IsHold(kDebugPacingKeyMask, ::INPUT_STATE_ID_CURRENT);
+    bool buttonHold = debugButton->IsHold(kDebugPacingKeyMask, gfl2::ui::Button::INPUT_STATE_ID_CURRENT);
     if (buttonHold)
     {
         nn::dbg::detail::SetupDebugPacing();

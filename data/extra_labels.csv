@@ -207,9 +207,6 @@ address,symbol
 0x006a39c4,_ZN4gfl24base9SingletonIN4gfl22ro9RoManagerEE10s_pInstanceE
 
 # --- mangled names of still-stubbed functions called by ported bodies -------
-0x001049c8,_ZN4gfl22ui13DeviceManager9GetButtonEh
-0x001049f8,_ZN4gfl22ui6Button6IsHoldEj12InputStateID
-0x00104a40,_ZN7GameSys11GameManager18GetUiDeviceManagerEv
 
 # --- .bss globals (past the image end, 0x6a4000..0x6d41bc) ------------------
 # nngx::State instance read by the ported nngx code.

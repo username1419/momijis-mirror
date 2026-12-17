@@ -29,7 +29,7 @@ public:
     virtual void vfunc_4();                      // +0x10 0x00103e62 stub
     virtual void vfunc_5();                      // +0x14 0x00103e62 stub
     virtual void vfunc_6();                      // +0x18 0x00103e62 stub
-    Button * GetButton(u8);                      // 0x001049c8
+    Button * GetButton(u8) const;                // 0x001049c8
     VectorDevice * GetCrossKey(u8);              // 0x004b49bc
     Gyroscope * GetGyroscope(u8);                // 0x004b49ec
     TouchPanel * GetTouchPanel(u8);              // 0x004b4a18

@@ -22,16 +22,16 @@ extern "C"
 {
 __asm void _ZN5Field14EventGameClear6UpdateEPN7GameSys14AppInit_UnkownE()
 {
-    IMPORT func_001049c8
-    IMPORT func_00104a40
+    IMPORT _ZNK4gfl22ui13DeviceManager9GetButtonEh
+    IMPORT _ZNK7GameSys11GameManager18GetUiDeviceManagerEv
     IMPORT func_004b4c14
     push	{r3, r4, r5, r6, r7, lr}
     mov	r4, r0
     mov	r5, r1
     mov	r0, r1
-    bl func_00104a40
+    bl _ZNK7GameSys11GameManager18GetUiDeviceManagerEv
     mov	r1, #0
-    bl func_001049c8
+    bl _ZNK4gfl22ui13DeviceManager9GetButtonEh
     mov	r1, #0
     bl func_004b4c14
     add	r1, r4, #24

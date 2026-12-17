@@ -18,6 +18,6 @@ namespace GameSys
 {
     u16 DeviceDate::GetMinute() const
     {
-        return func_004949d0(m_date);
+        return func_004949d0((const void*)&m_date);
     }
 } // GameSys

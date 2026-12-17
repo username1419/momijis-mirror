@@ -16,7 +16,7 @@ extern "C"
 __asm void _ZN5Field14EventGameStart17EventContinueBaseD1Ev()
 {
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
-    IMPORT func_00104a40
+    IMPORT _ZNK7GameSys11GameManager18GetUiDeviceManagerEv
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT func_00395014
     IMPORT func_003a8394

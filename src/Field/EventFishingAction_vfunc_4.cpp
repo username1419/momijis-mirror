@@ -62,8 +62,8 @@ __asm void _ZN5Field18EventFishingAction6UpdateEPN7GameSys14AppInit_UnkownE()
     IMPORT func_0042a438
     IMPORT func_0010f7f4
     IMPORT func_003bc11c
-    IMPORT func_00104a40
-    IMPORT func_001049c8
+    IMPORT _ZNK7GameSys11GameManager18GetUiDeviceManagerEv
+    IMPORT _ZNK4gfl22ui13DeviceManager9GetButtonEh
     IMPORT func_004b5064
     IMPORT func_004afe4c
     IMPORT func_004aff40
@@ -655,10 +655,10 @@ L_0039d860
     nop
     b L_0039db18
     mov	r0, r7
-    bl func_00104a40
+    bl _ZNK7GameSys11GameManager18GetUiDeviceManagerEv
     mov	r1, #0
     nop
-    bl func_001049c8
+    bl _ZNK4gfl22ui13DeviceManager9GetButtonEh
     mov	r2, #0
     mov	r1, #16
     bl func_004b5064
@@ -785,10 +785,10 @@ L_0039daac
     nop
     b L_0039da98
     mov	r0, r7
-    bl func_00104a40
+    bl _ZNK7GameSys11GameManager18GetUiDeviceManagerEv
     mov	r1, #0
     nop
-    bl func_001049c8
+    bl _ZNK4gfl22ui13DeviceManager9GetButtonEh
     mov	r2, #0
     mov	r1, #16
     bl func_004b5064
@@ -835,10 +835,10 @@ L_0039db70
     b L_0039def0
 L_0039db84
     mov	r0, r7
-    bl func_00104a40
+    bl _ZNK7GameSys11GameManager18GetUiDeviceManagerEv
     mov	r1, #0
     nop
-    bl func_001049c8
+    bl _ZNK4gfl22ui13DeviceManager9GetButtonEh
     mov	r2, #0
     mov	r1, #16
     bl func_004b5064

@@ -3,12 +3,12 @@
 // function itself runs on to 0x0025aa68, 668 bytes of code plus the 32-byte
 // literal pool at 0x0025aa48).
 //
-// Produces the raw date-time the rest of the game keeps: the boot-time base at
-// 0x0069ca00 is scaled to the epoch of 2000-01-01, the kernel's tick reference
-// supplies the elapsed time since it was captured, and the whole result is
-// normalised against the length of a century. The tick reference is a
-// double-buffered record on the shared page at 0x1ff81000 whose index word
-// selects one of two 0x20-byte slots at 0x1ff81020; a data-synchronisation
+// Produces the raw date-time the rest of the game keeps: the boot-time base
+// g_Date_RawTimeBase (0x0069ca00) is scaled to the epoch of 2000-01-01, the
+// kernel's tick reference supplies the elapsed time since it was captured, and
+// the whole result is normalised against the length of a century. The tick
+// reference is a double-buffered record on the shared page at 0x1ff81000 whose
+// index word selects one of two 0x20-byte slots at 0x1ff81020; a data-synchronisation
 // barrier separates reading that record from using the tick.
 //
 // Image symbol: _ZN4gfl26system4Date20ConvertTickToRawTimeEv
@@ -26,7 +26,7 @@
 //   {
 //       u64 epoch2000;
 //       GetTimeFromDate(&epoch2000, 2000, 1, 1, 0, 0, 0, 0);
-//       s64 sinceBase = (s64)(epoch2000 - *(u64*)&var_0069ca00) * 1000000;
+//       s64 sinceBase = (s64)(epoch2000 - g_Date_RawTimeBase.GetRawTime()) * 1000000;
 //       s64 epoch = DivideInt64ByReciprocal(&sinceBase, 0, 0xd7b634db, 0x431bde82, 18);
 //       u64 epoch2100;
 //       GetTimeFromDate(&epoch2100, 2100, 1, 1, 0, 0, 0, 0);
@@ -76,7 +76,7 @@ s64 Date::ConvertTickToRawTime(void)
     {
         u64 time2000;
         GetTimeFromDate(&time2000, 2000, 1, 1, 0, 0, 0, 0);
-        s64 sinceBase = (s64)(time2000 - *(u64*)&var_0069ca00) * 1000000;
+        s64 sinceBase = (s64)(time2000 - g_Date_RawTimeBase.GetRawTime()) * 1000000;
         epoch = DivideInt64ByReciprocal(&sinceBase, 0, kReciprocalLo, kReciprocalHi, 18);
     }
 

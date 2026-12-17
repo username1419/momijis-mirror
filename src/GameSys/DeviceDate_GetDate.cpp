@@ -6,5 +6,5 @@
 
 void* GameSys::DeviceDate::GetDate()
 {
-    return m_date;
+    return (void*)&m_date;
 }

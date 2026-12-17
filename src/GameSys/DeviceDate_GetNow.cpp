@@ -6,11 +6,10 @@
 //
 // Image symbol: _ZNK7GameSys10DeviceDate6GetNowEv
 //
-// Lane: asm. DeviceDate.h models the date as a raw `u8 m_date[0x20]` inside a
-// const member, while the callee `_ZN4gfl26system4Date6GetNowEPS1_` takes a
-// non-const Date*, so the forwarding call needs a cast the house style does not
-// allow; with the cast in place the 8-byte body would also have to come out as
-// the adjustment plus a single `b`.
+// Lane: asm. The embedded date is a volatile gfl2::system::Date, while the
+// callee `_ZN4gfl26system4Date6GetNowEPS1_` takes a non-volatile Date*, and
+// gfl2::system::Date::GetNow has no image symbol of its own, so the adjusted
+// `this` and the tail branch stay one asm leaf.
 //
 // C++ equivalent:
 //   u64 GameSys::DeviceDate::GetNow() const

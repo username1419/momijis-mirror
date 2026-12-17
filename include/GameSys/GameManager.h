@@ -51,7 +51,7 @@ namespace GameSys
 class GameManager
 {
 public:
-    gfl2::ui::DeviceManager* GetUiDeviceManager(); // 0x00104a40
+    gfl2::ui::DeviceManager* GetUiDeviceManager() const; // 0x00104a40
 
     gfl2::ui::CTR_DeviceManager* uiDeviceManager;      // 0x00
     gfl2::math::SFMTRandom* randomGenerator;           // 0x04

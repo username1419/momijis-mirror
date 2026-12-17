@@ -19,7 +19,7 @@
 //   6. run Device::Update on every registered device (0x0034e330).
 //
 // Retail span 0x0034ec64..0x0034eef4 (656 bytes).
-// Image symbol: _ZN4gfl22ui17CTR_DeviceManager7vfunc_2Ev
+// Image symbol: _ZN4gfl22ui17CTR_DeviceManager6UpdateEv
 #include <gfl2/ui/CTR_DeviceManager.h>
 
 extern "C"
