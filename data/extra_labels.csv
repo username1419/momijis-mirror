@@ -213,7 +213,6 @@ address,symbol
 0x006af110,g_pNngxState
 0x005f954c,s_lytQuadTable
 0x001008de,mbsinit
-0x0010ef90,_ZN2nn3svc13GetSystemTickEv
 0x0035ac2c,_ZN5print30SystemFont_SetLytSystemNumFontEv
 0x0035fd20,_ZN4gfl24base17SingletonAccessorIN6NetLib4Wifi19SubscriptionManagerEE11GetInstanceEv
 0x0035fd30,_ZN4gfl24base17SingletonAccessorIN6NetLib5Error23NijiNetworkErrorManagerEE11GetInstanceEv
@@ -370,7 +369,6 @@ address,symbol
 # Shared pane-lookup body at +0xc0 of the unported GetPartsPane/GetPicturePane/
 # GetTextBoxPane stubs: the 8-byte forwarders at 0x004b56b0/0x004b56f0/0x004b5730
 # tail-branch here (ldr r0,[r0,#4]; b <target>).
-0x00104748,_ZN2nn3dbg6detail16SetupDebugPacingEv
 0x00104db8,_ZN2nn3cfg3CTR10InitializeEv
 0x001052ac,_ZN3ctr4aptu30SetScreenCapturePostPermissionENS0_27ScreenCapturePostPermissionE
 0x00105b38,_ZN2nn3err3CTR16ThrowFatalErrAllENS_6ResultEj

@@ -18,7 +18,9 @@
 // include/GameSys/InitializeGlobalModulesHelpers.h leave the asserts out, so
 // the compiled section is short and zero-padded to fit the span.
 #include <new>
+#include <string.h>
 #include <nn/types.h>
+#include <nn/svc/svc.h>
 #include <ctr/cfgu.h>
 #include <GameSys/GameSys.h>
 #include <GameSys/DeviceDate.h>
@@ -82,12 +84,6 @@ namespace
 // --- callees that are still raw stubs in this tree --------------------------
 // release-build assert-stop handler (`nop; b .`)
 extern "C" void func_003fbfd8(const void* pInfo, unsigned int param);
-
-// nn::svc::GetSystemTick (SDK wrapper at 0x0010ef90). Retail inlines the
-// supervisor call into this body, so the call is spelled as the intrinsic.
-extern "C" s64 __svc(0x28) svcGetSystemTick(void);
-
-extern "C" void __aeabi_memcpy(void* pDst, const void* pSrc, u32 size);
 
 namespace System
 {
@@ -167,7 +163,7 @@ void InitializeGlobalModules(void)
     gfl2::system::Date::GetNow(&date);
 
     s64 hashInput[2];
-    hashInput[0] = svcGetSystemTick();
+    hashInput[0] = nn::svc::GetSystemTick();
     hashInput[1] = gfl2::system::ConvertSystemTickToMicroseconds(&date);
 
     // +0x14 is CalculateSha256. The object is constructed by an unpinned
@@ -176,7 +172,7 @@ void InitializeGlobalModules(void)
     gfl2::crypto::TemporaryBuffer* pDigest = pCalculator->CalculateSha256(hashInput, sizeof(hashInput));
 
     u32 digestSize = pDigest->dwUsedSize;
-    __aeabi_memcpy(seed.bytes, pDigest->pBuffer, digestSize < seedLimit ? digestSize : seedLimit);
+    memcpy(seed.bytes, pDigest->pBuffer, digestSize < seedLimit ? digestSize : seedLimit);
 
     if (pCalculator != 0)
     {

@@ -40,6 +40,7 @@
 //       now += (s64)(pRef->offset * (u64)(remain > 0 ? remain / 3600000 : 0));
 //       return epoch + (now - epoch) / century;
 //   }
+#include <nn/svc/svc.h>
 #include <gfl2/system/Date.h>
 #include <static_variables.h>
 
@@ -63,8 +64,6 @@ namespace
     const u32 kTickIndex = 0x1ff81000;
     const u32 kTickRecords = 0x1ff81020;
 } // namespace
-
-extern "C" s64 __svc(0x28) svcGetSystemTick(void);
 
 namespace gfl2
 {
@@ -90,7 +89,7 @@ s64 Date::ConvertTickToRawTime(void)
         century = DivideInt64ByReciprocal(&span, 0, kReciprocalLo, kReciprocalHi, 18);
     }
 
-    u64 tick = (u64)svcGetSystemTick();
+    u64 tick = nn::svc::GetSystemTick();
 
     const TickReference* pRef = (const TickReference*)(kTickRecords + (*(u32*)kTickIndex & 1) * 0x20);
     u64 captured = pRef->captured;
