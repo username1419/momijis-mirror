@@ -8,8 +8,10 @@
 // Image symbol: _ZN3app4util23AppUtilFileControlState8FileOpenEv
 //
 // Lane: asm. The failure path carries the zeroed argument setup and `mov r0,r0`
-// barrier of an assertion armcc compiled out, plus the `cmn ip,#1` spelling of
-// the -1 test, and no source form reproduces that sequence.
+// barrier of a `bl gfl2::debug::GFLassert` the armlink --inline link folded over
+// the call word (notes/gfl_assert_inline.md; the folded shape is reproducible
+// from C++), plus the `cmn ip,#1` spelling of the -1 test, and no source form
+// reproduces that register spelling.
 //
 // C++ equivalent:
 //   u32 AppUtilFileControlState::FileOpen()

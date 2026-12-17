@@ -8,12 +8,13 @@
 //
 // Image symbol: _ZN8NetEvent17BattleVideoPlayer5Event6UpdateEPN7GameSys14AppInit_UnkownE
 //
-// Lane: assembly. The body contains two copies of armcc's four-zero-argument assert
-// stub (`mov r3,#0; mov r2,r3; mov r1,r3; mov r0,r3`) each followed by the `mov r0, r0`
-// interworking barrier - the shape a compiled-out GFL_ASSERT leaves behind, which no
-// source form reproduces (notes/asm_to_cpp.md, "What blocks the rest"). It also reads a
-// literal pool in the middle of the stream (`ldr r7,[pc,#1288]`) and the retired
-// registers r8/fp across the whole state machine.
+// Lane: assembly. The body contains two copies of armcc's four-zero-argument
+// assert stub (`mov r3,#0; mov r2,r3; mov r1,r3; mov r0,r3`) each followed by the
+// `mov r0, r0` interworking barrier - a real `bl gfl2::debug::GFLassert` that the
+// armlink --inline link folded over the call word (notes/gfl_assert_inline.md;
+// the shape itself is reproducible from C++). What keeps this port asm is the
+// literal pool read in the middle of the stream (`ldr r7,[pc,#1288]`) and the
+// retired registers r8/fp across the whole state machine.
 
 extern "C"
 {

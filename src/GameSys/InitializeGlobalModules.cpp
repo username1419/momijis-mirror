@@ -10,11 +10,13 @@
 // The object-creation helpers it inlines live in
 // include/GameSys/InitializeGlobalModulesHelpers.h (GameSys::detail).
 //
-// Lane: semantic. Retail inlines the two GFL_ASSERT calls of the gfl2::gfx
-// "instance allocator" acquire/release pairs as bare `mov r0..r3,#0` argument
-// setup with no call, followed by a `mov r0,r0` barrier - a shape no source form
-// reproduces (see src/gfl2/gfx/GLMemory_InstanceAllocator_IncrementReferenceCount.cpp),
-// and this function contains five of those pairs.
+// Lane: semantic. Retail inlines five gfl2::gfx "instance allocator"
+// acquire/release pairs, each carrying a GFL_ASSERT ghost (`mov r0..r3,#0`
+// setup plus the `mov r0,r0` barrier) that is the armlink --inline fold of a
+// real `bl GFLassert` and is reproducible from C++
+// (notes/gfl_assert_inline.md). The helpers in
+// include/GameSys/InitializeGlobalModulesHelpers.h leave the asserts out, so
+// the compiled section is short and zero-padded to fit the span.
 #include <new>
 #include <nn/types.h>
 #include <ctr/cfgu.h>

@@ -10,12 +10,13 @@
 // Image symbol: _ZN3app5event18FieldPokeListEvent6UpdateEPN7GameSys14AppInit_UnkownE
 //
 // Lane: asm. Two exits end in the zeroed-argument GFL_ASSERT setup followed by a
-// `mov r0, r0` interworking barrier (r3, r2, r1, r0 all zero, then the barrier),
-// which C++ cannot emit and notes/asm_to_cpp.md lists as a blocker. The state
-// dispatch is retail's in-span jump table of absolute addresses as well, whose
-// words the disassembler still shows as the `eorseq` lines after the dispatch
-// compare, and the intermediate-data constructor call is pinned as a raw address
-// in `blne 0x2ec69c` with no symbol of its own.
+// `mov r0, r0` interworking barrier (r3, r2, r1, r0 all zero, then the barrier):
+// a `bl gfl2::debug::GFLassert` the armlink --inline link folded over the call
+// word (notes/gfl_assert_inline.md; that shape alone is reproducible from C++).
+// What keeps this port asm is the state dispatch: retail's in-span jump table of
+// absolute addresses - whose words the disassembler still shows as the `eorseq`
+// lines after the dispatch compare - and the intermediate-data constructor call
+// pinned as a raw address in `blne 0x2ec69c` with no symbol of its own.
 extern "C"
 {
 __asm void _ZN3app5event18FieldPokeListEvent6UpdateEPN7GameSys14AppInit_UnkownE()

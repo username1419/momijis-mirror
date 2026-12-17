@@ -6,12 +6,13 @@
 //
 // Image symbol: _ZN5Field26EventMapJumpOtherWorldTime11OnJumpStartEPv
 //
-// Lane: the body carries two `mov r0, r0` interworking barriers in place of the
-// inlined GFL_ASSERT's four zero-argument setup (notes/source_style.md §2 cites
-// the same shape in GameSys::InitializeGlobalModules), and after restoring its
-// frame it ends in `mov r0, r0` with no return, falling through into the helper
-// at 0x00406ce4 that Ghidra never split out of the span. C++ can emit neither
-// the barrier nor a function with no epilogue.
+// Lane: the body carries two folded GFL_ASSERT ghosts (four zero-argument words
+// plus the `mov r0, r0` barrier where the armlink --inline link patched the
+// `bl gfl2::debug::GFLassert`; notes/gfl_assert_inline.md - the same shape
+// source_style.md §2 cites in GameSys::InitializeGlobalModules), and after
+// restoring its frame it ends in `mov r0, r0` with no return, falling through
+// into the helper at 0x00406ce4 that Ghidra never split out of the span. C++
+// can emit the ghosts but not a function with no epilogue.
 
 #include <Field/EventMapJumpOtherWorldTime.h>
 

@@ -11,8 +11,9 @@
 //
 // Lane: asm. The body reads the game manager from r1 (state 1 and state 2 pass
 // it to func_004bf518), so the slot is Update(void* pGameManager). The
-// body also inlines two compiled-out GFL_ASSERT argument setups, `mov r0..r3,#0`
-// followed by the `mov r0,r0` barrier, at 0x0031a86c and 0x0031a89c.
+// body also carries two folded GFL_ASSERT ghosts (`mov r0..r3,#0` then the
+// `mov r0,r0` barrier, each a `bl gfl2::debug::GFLassert` the armlink --inline
+// link patched in place) at 0x0031a86c and 0x0031a89c.
 //
 // C++ equivalent:
 //   bool app::event::FieldStrInputEvent::Update(void* pGameManager)

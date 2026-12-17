@@ -9,12 +9,13 @@
 // Image symbol: _ZN8NetEvent20BattleVideoRecording5Event5StartEPN7GameSys14AppInit_UnkownE
 //
 // Lane: assembly. The body ends with a four-zero-argument assert stub (`mov r3,#0; mov
-// r2,r3; mov r1,r3; mov r0,r3`) followed by the `mov r0, r0` interworking barrier - the
-// shape a compiled-out GFL_ASSERT leaves behind, which no source form reproduces
-// (notes/asm_to_cpp.md, "What blocks the rest"). The retail span also carries the
-// "BattleVideoRecording.cro" string and its padding word as `DCB`/`DCD` after the
-// epilogue, because the `add r1, pc, #104` argument reaches back into the same section;
-// a C++ TU would put that literal in a separate read-only section.
+// r2,r3; mov r1,r3; mov r0,r3`) followed by the `mov r0, r0` interworking barrier - a
+// real `bl gfl2::debug::GFLassert` that the armlink --inline link folded over the call
+// word (notes/gfl_assert_inline.md; the shape itself is reproducible from C++). The
+// retail span also carries the "BattleVideoRecording.cro" string and its padding word
+// as `DCB`/`DCD` after the epilogue, because the `add r1, pc, #104` argument reaches
+// back into the same section; a C++ TU would put that literal in a separate read-only
+// section, and that is what keeps this port asm.
 
 extern "C"
 {

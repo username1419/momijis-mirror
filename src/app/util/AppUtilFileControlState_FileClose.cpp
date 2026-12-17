@@ -6,10 +6,11 @@
 //
 // Image symbol: _ZN3app4util23AppUtilFileControlState9FileCloseEv
 //
-// Lane: asm-regalloc. The invalid-id arm carries the compiled-out GFL_ASSERT
-// argument setup as five moves (`mov r3,#0` / `mov r2,r3` / `mov r1,r3` /
-// `mov r0,r3` / `mov r0,r0`) with no call, and the prologue keeps an unused r4; a
-// C++ GFL_ASSERT is a real call to gfl2::debug::GFLassert, so the shape differs.
+// Lane: asm-regalloc. The invalid-id arm carries the folded GFL_ASSERT shape
+// (`mov r3,#0` / `mov r2,r3` / `mov r1,r3` / `mov r0,r3` / `mov r0,r0`) - a
+// `bl gfl2::debug::GFLassert` the armlink --inline link patched in place
+// (notes/gfl_assert_inline.md), so the shape itself is reproducible from C++.
+// What differs is allocation: the prologue keeps an unused r4.
 //
 // C++ equivalent:
 //   if (fileId != -1) { FileAccessor::FileClose(fileId, pHeap); return 1; }

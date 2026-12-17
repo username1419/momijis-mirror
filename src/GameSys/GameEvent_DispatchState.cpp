@@ -13,16 +13,14 @@
 // The image names no DispatchState symbol, so the mangled spelling is free; the
 // body forwards the AppInit pointer to the step slots, as retail does.
 //
-// Lane: semantic. Every reachable path behaves as retail does. The only word
-// that cannot be reproduced from C++ is retail's 24-byte dead default block
-// (0x00406f94..0x00406fac): the outgoing-argument setup of a 4-argument
-// gfl2::debug::GFLassert(NULL, 0, 0, NULL) (`mov r3..r0,#0`) whose call armcc
-// folded to an empty body, leaving a `mov r0,r0` interworking placeholder before
-// the shared `mov r0,#0; pop`. The extern GFL_ASSERT form regenerates the setup
-// and a `bl`, i.e. everything but that one placeholder word at +0x3c; every
-// source form that lets armcc drop the call also drops the setup with it. See
-// notes/asm_to_cpp.md - the general rule for this shape is to keep the plain body
-// on the semantic lane rather than an `__asm` copy.
+// Lane: semantic. Every reachable path behaves as retail does. The dead default
+// block (0x00406f94..0x00406fac) - the outgoing-argument setup of a 4-argument
+// gfl2::debug::GFLassert(NULL, 0, 0, NULL) whose `bl` the armlink --inline link
+// folds into the `mov r0,r0` interworking nop - reproduces byte for byte
+// (notes/gfl_assert_inline.md). What still differs is one branch word at +0x5c:
+// retail's `beq` after Update shares the `mov r0,#0` epilogue with that block
+// (it targets 0x00406fa8), while armcc's peephole knows r0 is zero on that path
+// and targets the `pop` at 0x00406fac directly.
 //
 // Every slot takes the AppInit pointer (IsReady included: retail keeps r1 live
 // across the IsReady call, loading the slot into r2, which only an argument-taking

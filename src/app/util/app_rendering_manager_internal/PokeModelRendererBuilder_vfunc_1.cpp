@@ -13,8 +13,10 @@
 // Embedded asm: destructor slot with two shapes C++ cannot reproduce. Retail
 // stores a fixed vptr pool literal (no `_ZTV` region exists), and the
 // model-validity check at +0x0c keeps the four `mov r0..r3,#0` argument words of
-// a GFL_ASSERT call that was compiled out, closed by a `mov r0,r0` interworking
-// pad - an interworking pad has no source form.
+// a `bl gfl2::debug::GFLassert` that the armlink --inline link folded into the
+// `mov r0,r0` interworking pad (notes/gfl_assert_inline.md; the folded shape
+// itself is reproducible from C++). The fixed vptr literal is what pins this
+// slot to embedded asm.
 extern "C"
 {
 // C++ shape: store the vptr 0x006470dc, free the model and the work block at

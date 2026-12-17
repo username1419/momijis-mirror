@@ -7,7 +7,7 @@
 // Image symbol: _ZN5Field19EventGimmickEncount39EventGimmickEncountJumpMoveEffectUpdate5StartEv
 //
 // Lane: the span cannot be reproduced from source. It is dispatched by a jump
-// table written into the section, keeps the inlined GFL_ASSERT shape (four zero
+// table written into the section, keeps the folded GFL_ASSERT shape (four zero
 // arguments plus the `mov r0, r0` barrier) at six points, pads several arms with
 // literal `nop` pairs, and carries its floating-point literals and a
 // hand-assembled branch word (0xebf5beea) inside the span. armcc emits the

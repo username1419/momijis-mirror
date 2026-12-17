@@ -219,12 +219,17 @@ def same_callee_branch(want, got, off):
 def mismatch(sym, addr, size, mine):
     """Reason an exact candidate is not byte-exact, or None.
 
-    Bytes are compared in full; a differing word is tolerated only when both
-    sides are the same b/bl, i.e. a linker-resolved branch.
+    The full retail span is compared in bytes. A function's literal pool
+    shares its section but not the map's symbol size (armcc reports code
+    bytes only), so a section may be shorter than the span and still fill
+    it; the span is also what check_functional.py's global word scan gates
+    after the move, so no separate size==span test is needed. A differing
+    word is tolerated only when both sides are the same b/bl, i.e. a
+    linker-resolved branch.
     """
     span = span_of(addr)
-    if size != span:
-        return f'section is {size} bytes, retail span is {span} (an exact port must fill it)'
+    if size > span:
+        return f'section is {size} bytes for a {span}-byte retail span - does not fit'
     want = retail_bytes(addr, span)
     diffs = [i for i in range(span) if mine[i] != want[i]]
     bad = [i for i in diffs if not same_callee_branch(want, mine, i)]
@@ -259,7 +264,7 @@ def gate(sym, addr, dst, src, syms, built, verify):
     if src == 'semantic' and section == '.emb_text':
         print(f'  note: {sym} is in .emb_text (an __asm TU); it may stay in '
               'asm_functions.txt instead', file=sys.stderr)
-    return mismatch(sym, addr, size, built[addr - BASE:addr - BASE + size])
+    return mismatch(sym, addr, size, built[addr - BASE:addr - BASE + span_of(addr)])
 
 
 # --- main -------------------------------------------------------------------------

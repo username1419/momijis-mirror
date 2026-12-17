@@ -46,8 +46,9 @@ namespace detail
     }
 
     // gfl2::gfx "instance allocator" reference counting (0x0066ed3c/0x0066ed40).
-    // The GFL_ASSERT calls of the retail source are compiled out there, so they are
-    // left out here too.
+    // Retail keeps each pair's GFL_ASSERT ghost (the armlink --inline fold of a
+    // real `bl GFLassert`, notes/gfl_assert_inline.md); the helpers leave the
+    // asserts out, which is the known ghost delta of InitializeGlobalModules.
     inline void InstanceAllocatorAcquire(gfl2::gfx::IGLAllocator** ppInstanceAllocator, u32* pCount,
                                          gfl2::gfx::IGLAllocator* pAllocator)
     {

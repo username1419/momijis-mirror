@@ -8,11 +8,14 @@
 //
 // Image symbol: _ZN4gfl23gfx8GLMemory41InstanceAllocator_IncrementReferenceCountEv
 //
-// Lane: semantic. The allocator arrives in r0 although the retail symbol spells
-// no parameters; GLMemory.h declares the member with an explicit argument and
-// pins the retail spelling. Retail's asserts are compiled-out calls whose
-// argument setup armcc leaves behind as a four-zeroed-argument + `mov r0,r0`
-// barrier block; the C++ form calls GFLassert for real.
+// Lane: exact (promoted from semantic). The allocator arrives in r0 although
+// the retail symbol spells no parameters, so GLMemory.h pins the retail name on
+// the declaration through armcc's __asm("...") label extension. The two
+// GFL_ASSERT sites reproduce byte for byte: armcc emits a real
+// `bl gfl2::debug::GFLassert(NULL, 0, 0, NULL)`, and the armlink --inline link
+// folds the 4-byte GFLassert leaf (`bx lr`) over the call word in place, leaving
+// the four-NULL argument setup plus the `mov r0,r0` interworking nop
+// (notes/gfl_assert_inline.md).
 #include <nn/types.h>
 
 #include <gfl2/debug/Debug.h>
