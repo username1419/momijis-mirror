@@ -24,11 +24,11 @@ class DeviceManager
 {
 public:
     virtual ~DeviceManager();                    // +0x00 0x0034e8e0 D1 / 0x0034e8bc D0
-    virtual void Update();                       // +0x08 0x00103e62 stub
-    virtual void vfunc_3();                      // +0x0c 0x00103e62 stub
-    virtual void vfunc_4();                      // +0x10 0x00103e62 stub
-    virtual void vfunc_5();                      // +0x14 0x00103e62 stub
-    virtual void vfunc_6();                      // +0x18 0x00103e62 stub
+    virtual void Update() = 0;                   // +0x08 0x00103e62 __cxa_pure_virtual
+    virtual void CreateAccelerometer(void * pHeap, s32 index) = 0;  // +0x0c 0x00103e62 __cxa_pure_virtual
+    virtual void ReleaseAccelerometer() = 0;     // +0x10 0x00103e62 __cxa_pure_virtual
+    virtual void CreateGyroscope(void * pHeap, s32 index) = 0;      // +0x14 0x00103e62 __cxa_pure_virtual
+    virtual void ReleaseGyroscope() = 0;         // +0x18 0x00103e62 __cxa_pure_virtual
     Button * GetButton(u8) const;                // 0x001049c8
     VectorDevice * GetCrossKey(u8);              // 0x004b49bc
     Gyroscope * GetGyroscope(u8);                // 0x004b49ec

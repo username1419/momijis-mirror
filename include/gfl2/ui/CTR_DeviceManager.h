@@ -75,6 +75,10 @@ public:
     CTR_DeviceManager(heap::CtrHeapBase * pHeap);  // +0x00 0x0034eef4
     virtual ~CTR_DeviceManager();    // +0x00
     virtual void Update();          // +0x08 0x0034ec64
+    virtual void CreateAccelerometer(void * pHeap, s32 index);  // +0x0c 0x0034eb58
+    virtual void ReleaseAccelerometer();                        // +0x10 0x0034ec18
+    virtual void CreateGyroscope(void * pHeap, s32 index);      // +0x14 0x0034ea08
+    virtual void ReleaseGyroscope();                            // +0x18 0x0034eb0c
 
 private:
     u8 m_unk3c[0x4];                 // 0x3c
