@@ -4,5 +4,6 @@
 
 namespace GameSys
 {
-void InitializeGameHeaps(); // 0x003fc010
+void InitializeGlobalModules(); // 0x003fb58c
+void InitializeGameHeaps();     // 0x003fc010
 }

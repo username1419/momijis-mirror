@@ -19,6 +19,21 @@
 // GameSys::InitializeGlobalModules repatches the vptr of the singleton to
 // 0x00648fc0, the gfl2::gfx::GFGLBase<CTRGL> table (its only slots are CTRGL's
 // destructors); the port keeps the CTRGL table.
+namespace gfl2
+{
+namespace gfx
+{
+    namespace ctr
+    {
+        class CTRGL;
+    }
+} // namespace gfx
+} // namespace gfl2
+
+// The device singleton pointer, defined in static_variables.h; declared here so
+// CTRGL::ClearScreenCapture can reach it without the circular include.
+extern gfl2::gfx::ctr::CTRGL* var_0066ed30;
+
 class Color;
 class CommandBufferJumpHelper;
 class ConstantBufferElement;
@@ -52,7 +67,7 @@ namespace gfx
         // render-target table it draws through sits at +0x08.
         struct CTRCommandList
         {
-            u8 m_unk00[0x8];                     // +0x00
+            u8 m_unk00[0x8];                      // +0x00
             gfl2::gfx::RenderTarget renderTarget; // +0x08
         };
 
@@ -87,24 +102,24 @@ namespace gfx
                 void* pBuffer0;     // +0x28 the main display's pixel buffer
                 u32 bufferAddress0; // the same word as CreateRenderTarget's u32 argument
             };
-            u8 format0;         // +0x2c remapped format of the main buffer
-            u8 bUnk2d;          // +0x2d
-            u8 pad2e[2];        // +0x2e
-            u32 width0;         // +0x30
-            u32 height0;        // +0x34
-            u8 m_unk38[0x14];   // +0x38
+            u8 format0;       // +0x2c remapped format of the main buffer
+            u8 bUnk2d;        // +0x2d
+            u8 pad2e[2];      // +0x2e
+            u32 width0;       // +0x30
+            u32 height0;      // +0x34
+            u8 m_unk38[0x14]; // +0x38
             union
             {
                 void* pBuffer1;     // +0x4c the second display's pixel buffer
                 u32 bufferAddress1; // the same word as CreateRenderTarget's u32 argument
             };
-            u8 format1;         // +0x50 remapped format of the second buffer
-            u8 pad51[3];        // +0x51
-            u32 width1;         // +0x54
-            u32 height1;        // +0x58
-            u8 m_unk5c[0x14];   // +0x5c
-            u32 dwUnk70;        // +0x70 set once the target is complete
-            u32 dwUnk74;        // +0x74
+            u8 format1;       // +0x50 remapped format of the second buffer
+            u8 pad51[3];      // +0x51
+            u32 width1;       // +0x54
+            u32 height1;      // +0x58
+            u8 m_unk5c[0x14]; // +0x5c
+            u32 dwUnk70;      // +0x70 set once the target is complete
+            u32 dwUnk74;      // +0x74
         };
 
         typedef char __size_check_CTRSurfaceObject[(sizeof(CTRSurfaceObject) == 0x78) ? 1 : -1];
@@ -113,15 +128,21 @@ namespace gfx
         {
         public:
             virtual ~CTRGL(); // slot 0 +0x00 0x00354798 _ZN4gfl23gfx3ctr5CTRGLD1Ev; slot 1 +0x04 0x0035472c _ZN4gfl23gfx3ctr5CTRGLD0Ev
-            void Initialize(CTRGLConfig* pConfig);                                      // 0x003542d8
-            void SetupMatrix(u32** ppCursor);                                           // 0x003530ec
+            void Initialize(CTRGLConfig* pConfig); // 0x003542d8
+            // Zeroes the +0x328 screen-capture word through the device pointer;
+            // Initialize 0x00354524 and Main::CommonApplication::Initialize
+            // 0x00328084 both write it. Static and taking an ignored pointer so
+            // the null argument lands in r0 ahead of the device-pointer load,
+            // which is retail's schedule; armcc inlines the body away.
+            static void ClearScreenCapture(CTRGL* pUnused) { ::var_0066ed30->screenCaptureEnabled = 0; }
+            void SetupMatrix(u32** ppCursor); // 0x003530ec
             static CTRSurfaceObject* CreateRenderTarget(gfl2::gfx::Surface* pSurface,
                                                         const gfl2::gfx::SurfaceDesc* pDesc,
-                                                        u32 bufferSize);                // 0x0034fdf0
-            void BeginScene_(void);                                                     // 0x003522dc
-            void SetScissor_(u32 param_1, u32 param_2, u32 param_3, u32 param_4);       // 0x0035237c
-            void SetTexture_(u32 param_1, Texture* param_2);                            // 0x003523a8
-            void SetViewport_(u32 param_1, u32 param_2, u32 param_3, u32 param_4);      // 0x00352434
+                                                        u32 bufferSize);           // 0x0034fdf0
+            void BeginScene_(void);                                                // 0x003522dc
+            void SetScissor_(u32 param_1, u32 param_2, u32 param_3, u32 param_4);  // 0x0035237c
+            void SetTexture_(u32 param_1, Texture* param_2);                       // 0x003523a8
+            void SetViewport_(u32 param_1, u32 param_2, u32 param_3, u32 param_4); // 0x00352434
             void CreateTexture_(u32 param_1, u32 param_2, u32 param_3, u32 param_4, Format param_5,
                                 Pool param_6);  // 0x00352794
             void GetBackBuffer_(void* param_1); // 0x00352848
@@ -149,7 +170,7 @@ namespace gfx
             // Whether either of the two render-target command lists is the one
             // nngx is currently interpreting; reaches the device through
             // var_0066ed30.
-            static bool IsRenderTargetCmdlistActive();                                                 // 0x003523d8
+            static bool IsRenderTargetCmdlistActive(); // 0x003523d8
 
         public:
             // +0x00 is the CommonGL base (vptr, allocator, m_unk8, m_unkC).
@@ -213,9 +234,9 @@ namespace gfx
             u32 defaultState4; // 0x2bc Initialize 0x00354420, read by the clear tail 0x00353064
             u32 m_unk2c0; // 0x2c0 dirty-state bits: set by SetScissor_/SetViewport_/SetTexture_, cleared by FlushAllDirtyCommand_
             gfl2::system::Config configData; // 0x2c4 gfl2::system::InitializeConfig block, Initialize 0x00354514
-            u32 screenCaptureEnabled; // 0x328 Initialize 0x00354524, CreateInstance 0x003546e0
-            u32 m_unk32c;             // 0x32c CreateInstance 0x003546e4
-            u32 m_unk330;             // 0x330 GameSys::InitializeGlobalModules 0x003fb8ec
+            u32 screenCaptureEnabled;        // 0x328 Initialize 0x00354524, CreateInstance 0x003546e0
+            u32 m_unk32c;                    // 0x32c CreateInstance 0x003546e4
+            u32 m_unk330;                    // 0x330 GameSys::InitializeGlobalModules 0x003fb8ec
         };
 
         typedef char __size_check_CTRGL[(sizeof(CTRGL) == 0x334) ? 1 : -1];
@@ -224,9 +245,9 @@ namespace gfx
         // singleton in r0 although their retail symbols spell no such parameter
         // where noted.
         void* CreateVertexBuffer(gfl2::gfx::IGLAllocator* pAllocator, s32 param1, s32 param2, u32 usage, u8 param4,
-                                 const void* pData);                                    // 0x00352fe8
+                                 const void* pData);                                            // 0x00352fe8
         void* CreateIndexBuffer(u32 size, u32 usage, u32 param2, u8 param3, const void* pData); // 0x00352f70
-        void* CreatePixelShader(void* pCtrGl, const void* pCommands, u32 size);             // 0x00353dc8
+        void* CreatePixelShader(void* pCtrGl, const void* pCommands, u32 size);                 // 0x00353dc8
         // 0x003535bc: the retail symbol has no parameter list, yet the call site
         // passes the CTRGL singleton in r0.
         void* CreateBlendStateObject();

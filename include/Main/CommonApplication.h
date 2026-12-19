@@ -12,8 +12,9 @@ class AppInit_Unkown;
 // Layout from Ghidra struct /Main/CommonApplication and vtable
 // /Main/CommonApplication_vtblinner (20 bytes, 5 slots). vtable:
 // _ZTVN4Main17CommonApplicationE @ 0x006473d0, the object's vtable pointer
-// published at +0x8. The class has no non-inline virtuals in the image, so
-// these are pure declarations and the TU emits no _ZTV.
+// published at +0x8. Initialize is non-inline and is the class's key function,
+// so the TU that defines it uses a private layout view instead of this header
+// and emits no _ZTV (the table is the raw one at 0x006473d0).
 namespace Main
 {
     class CommonApplication
@@ -21,7 +22,7 @@ namespace Main
     public:
         CommonApplication() : pAppInit(NULL) {}
 
-        virtual int Initialize();              // +0x00 0x00328064
+        virtual s32 Initialize();              // +0x00 0x00328064
         virtual bool Update();                 // +0x04 0x00328130
         virtual int Stop();                    // +0x08 0x003280d4
         virtual void vfunc_3();                // +0x0c 0x00328188 empty

@@ -9,75 +9,69 @@
 // start event for the aggregate. notes/init_calltrees.md owns the details.
 //
 // Image symbol: _ZN4Main17CommonApplication10InitializeEv
-//
-// Lane: asm. Initialize is the first non-inline virtual declared in
-// CommonApplication, so it is the class's key function: a C++ definition would
-// emit `_ZTVN4Main17CommonApplicationE`, and retail keeps that table in the raw
-// data tail (0x006473d0). The header's `pAppInit` field is the same +0x04 slot
-// retail's decompilation calls appInitStructPtr; it holds the 0xb4-byte aggregate.
-#include <Main/CommonApplication.h>
+#include <nn/types.h>
 
-// C++ equivalent:
-//   int Main::CommonApplication::Initialize()
-//   {
-//       func_003f8b3c();                                  // System::HomeSleepAndPowerSystem::Initialize
-//       GameSys::InitializeGlobalModules();
-//       gfl2::heap::CtrHeapBase* pHeap = gfl2::heap::Manager::GetHeapByHeapId(3);
-//       func_003fcbf4(pHeap);                             // System::PmlUse::CreateHeap
-//       func_003fc910();                                  // System::PmlUse::Initialize
-//       void* pAggregate = operator new(0xb4, pHeap);
-//       if (pAggregate != NULL)
-//       {
-//           pAggregate = func_004019e8(pAggregate, pHeap);  // GameSys::AppInit_Unkown ctor
-//       }
-//       pAppInit = pAggregate;
-//       func_00400c90(pAggregate);                        // GameSys::AppInit_Initialize
-//       var_0066ed30->screenCaptureEnabled = 0;           // CTRGL +0x328
-//       nngxSetDisplayMode(0x700);
-//       func_00327a8c(pAppInit);                          // Main::FireStartEvent
-//       return 1;
-//   }
-extern "C"
+#include <gfl2/gfx/ctr/CTRGL.h>
+#include <gfl2/heap/CtrHeapBase.h>
+#include <gfl2/heap/HeapId.h>
+#include <gfl2/heap/Manager.h>
+#include <nngx/nngx.h>
+
+#include <GameSys/AppInit.h>
+#include <GameSys/GameSys.h>
+
+#include <operators.h>
+
+// --- callees that are still raw stubs in this tree --------------------------
+extern "C" void func_003f8b3c();                               // System::HomeSleepAndPowerSystem::Initialize
+extern "C" void func_003fcbf4(gfl2::heap::CtrHeapBase* pHeap); // System::PmlUse::CreateHeap
+extern "C" void func_003fc910();                               // System::PmlUse::Initialize
+extern "C" GameSys::AppInit_Unkown* func_004019e8(GameSys::AppInit_Unkown* pAppInit,
+                                                  gfl2::heap::CtrHeapBase* pHeap); // GameSys::AppInit_ctor
+extern "C" void func_00400c90(GameSys::AppInit_Unkown* pAppInit);                  // GameSys::AppInit_Initialize
+extern "C" void func_00327a8c(GameSys::AppInit_Unkown* pAppInit);                  // Main::FireStartEvent
+
+// Initialize is the first non-inline virtual declared in CommonApplication, so
+// it is the class's key function: including the real header and defining it
+// would make armcc emit `_ZTVN4Main17CommonApplicationE` and its .constdata
+// copy, which collide with the raw table at 0x006473d0. This TU instead
+// declares the class privately; the anchor virtual stands in for the implicit
+// vptr (keeping pAppInit at +0x04) and is never defined, so no `_ZTV` is
+// emitted. `Initialize`'s mangled name does not depend on the `virtual`
+// keyword (notes/asm_to_cpp.md).
+namespace Main
 {
-__asm void _ZN4Main17CommonApplication10InitializeEv()
+class CommonApplication
 {
-    IMPORT func_003f8b3c
-    IMPORT _ZN7GameSys23InitializeGlobalModulesEv
-    IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
-    IMPORT func_003fcbf4
-    IMPORT func_003fc910
-    IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
-    IMPORT func_004019e8
-    IMPORT func_00400c90
-    IMPORT nngxSetDisplayMode
-    IMPORT func_00327a8c
-    push {r4, r5, r6, lr}
-    mov r4, r0
-    bl func_003f8b3c
-    bl _ZN7GameSys23InitializeGlobalModulesEv
-    mov r0, #3
-    bl _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
-    mov r5, r0
-    bl func_003fcbf4
-    bl func_003fc910
-    mov r1, r5
-    mov r0, #180
-    bl _ZnwjPN4gfl24heap11CtrHeapBaseE
-    cmp r0, #0
-    movne r1, r5
-    blne func_004019e8
-    str r0, [r4, #4]
-    bl func_00400c90
-    ldr r1, [pc, #32]
-    mov r0, #0
-    ldr r1, [r1]
-    str r0, [r1, #808]
-    mov r0, #1792
-    bl nngxSetDisplayMode
-    ldr r0, [r4, #4]
-    bl func_00327a8c
-    mov r0, #1
-    pop {r4, r5, r6, pc}
-    DCD 0x0066ed30
+public:
+    virtual void vptrAnchor();
+    s32 Initialize();
+    GameSys::AppInit_Unkown* pAppInit; // +0x04 the 0xb4-byte AppInit block
+};
+
+typedef char __size_check_CommonApplication[(sizeof(CommonApplication) == 0x8) ? 1 : -1];
+
+s32 CommonApplication::Initialize()
+{
+    func_003f8b3c();
+    GameSys::InitializeGlobalModules();
+    gfl2::heap::CtrHeapBase* pHeap = gfl2::heap::Manager::GetHeapByHeapId(gfl2::heap::HEAP_ID_GAME);
+    func_003fcbf4(pHeap);
+    func_003fc910();
+    // operator new returns the raw block; the AppInit_ctor call returns it typed.
+    //
+    // this will be replaced with the actual pattern in `new AppInit_Unkown(pHeap)` when
+    // some conflicts about its identity gets resolved
+    GameSys::AppInit_Unkown* pAppInit = (GameSys::AppInit_Unkown*)operator new(sizeof(GameSys::AppInit_Unkown), pHeap);
+    if (pAppInit != NULL)
+    {
+        pAppInit = func_004019e8(pAppInit, pHeap);
+    }
+    this->pAppInit = pAppInit;
+    func_00400c90(pAppInit);
+    gfl2::gfx::ctr::CTRGL::ClearScreenCapture(NULL);
+    nngxSetDisplayMode(nngx::DISPLAY_MODE_400_LINES);
+    func_00327a8c(this->pAppInit);
+    return 1;
 }
-}
+} // namespace Main
