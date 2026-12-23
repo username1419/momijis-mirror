@@ -1,3 +1,6 @@
+app::tool::StatusRaderChart::SetParameter _ZN3app4tool16StatusRaderChart12SetParameterEjjf
+app::tool::StatusRaderChart::SetMaterialColors _ZN3app4tool16StatusRaderChart17SetMaterialColorsERKN4gfl24math7Vector4ES6_
+app::tool::StatusRaderChart::SetScale _ZN3app4tool16StatusRaderChart8SetScaleEff
 app::tool::RaderChart::SetMaterialColors _ZN3app4tool10RaderChart17SetMaterialColorsERKN4gfl24math7Vector4ES6_
 app::tool::RaderChart::SetScale _ZN3app4tool10RaderChart8SetScaleEff
 app::tool::RaderChart::SetParameter _ZN3app4tool10RaderChart12SetParameterEjjf

@@ -1,5 +1,5 @@
 code_offset,name,thumb,size,kind
-0x0,app::tool::vfunc_4,0,20,body
+0x0,app::tool::StatusRaderChart::SetParameter,0,20,body
 0x14,gfl2::debug::GFLassert,0,8,veneer
 0x1c,app::util::FileAccessor::FileOpen,0,8,veneer
 0x24,app::util::FileAccessor::FileLoad,0,8,veneer
@@ -38,8 +38,8 @@ code_offset,name,thumb,size,kind
 0x498,FUN_00000618,0,296,body
 0x5c8,FUN_00000748,0,132,body
 0x64c,FUN_000007cc,0,8,body
-0x654,app::tool::vfunc_3,0,20,body
-0x668,app::tool::vfunc_2,0,20,body
+0x654,app::tool::StatusRaderChart::SetMaterialColors,0,20,body
+0x668,app::tool::StatusRaderChart::SetScale,0,20,body
 0x67c,app::tool::vfunc_1,0,16,body
 0x68c,FUN_0000080c,0,248,body
 0x784,FUN_00000904,0,8,body
