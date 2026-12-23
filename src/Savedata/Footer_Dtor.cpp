@@ -5,6 +5,7 @@ namespace Savedata
 class Footer
 {
 public:
+    virtual void vfunc_0();
     virtual ~Footer();
 };
 }
