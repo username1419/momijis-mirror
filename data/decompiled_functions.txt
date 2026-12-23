@@ -4991,3 +4991,4 @@ func_00328064 _ZN4Main17CommonApplication10InitializeEv
 func_002c935c _ZN3App11TrainerPass8PlayDataC1Ev
 func_0039b42c _ZN5Field16FieldItemManagerC1Ev
 func_00431294 func_00431294
+func_002ef044 _ZN3app3bag8PlayDataC1Ev

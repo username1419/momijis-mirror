@@ -3,6 +3,7 @@
 namespace app { namespace bag { class PlayData
 {
 public:
+    virtual void vfunc_0();
     virtual ~PlayData();
 }; } }
 

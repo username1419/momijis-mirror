@@ -569,6 +569,7 @@ address,symbol
 0x003e4720,func_003e4720
 0x00645714,_ZTVN3App11TrainerPass8PlayDataE
 0x00646664,_ZTVN3App9FieldMenu8PlayDataE
+0x006466fc,_ZTVN3app3bag8PlayDataE
 0x00649d80,_ZTVN5Field14ZoneDataLoaderE
 0x00649ec8,_ZTVN5Field16FieldItemManagerE
 0x0064a318,_ZTVN5Field9MoveModel17FieldMoveCodeBaseE
