@@ -5,6 +5,7 @@ namespace Savedata
 class Misc
 {
 public:
+    virtual void vfunc_0();
     virtual ~Misc();
 };
 }

@@ -44,6 +44,7 @@ namespace Savedata
             u8 m_unk136[0xc6];    // object +0x13a to the payload end
         };
 
+        Misc();  // 0x00457960
         virtual ~Misc();  // +0x00 complete, +0x04 deleting
         virtual void* GetPayload();  // +0x08
         virtual s32 GetPayloadSize();  // +0x0c
