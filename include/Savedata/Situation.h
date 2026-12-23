@@ -34,6 +34,7 @@ namespace Savedata
     public:
         enum { kPayloadSize = 0x7c };
 
+        Situation();             // 0x0045c094
         virtual ~Situation();    // +0x00 complete, +0x04 deleting
         virtual void* GetPayload(); // +0x08
         virtual s32 GetPayloadSize();   // +0x0c

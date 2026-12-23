@@ -5,6 +5,7 @@ namespace Savedata
 class Situation
 {
 public:
+    virtual void vfunc_0();
     virtual ~Situation();
 };
 }
