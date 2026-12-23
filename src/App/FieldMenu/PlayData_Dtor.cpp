@@ -3,6 +3,7 @@
 namespace App { namespace FieldMenu { class PlayData
 {
 public:
+    virtual void vfunc_0();
     virtual ~PlayData();
 }; } }
 

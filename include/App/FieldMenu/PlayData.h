@@ -16,6 +16,7 @@ namespace FieldMenu
     class PlayData
     {
     public:
+        PlayData();                                // 0x002ed548
         virtual ~PlayData(); // +0x00 complete, +0x04 deleting
 
         u16 GetCursorPos();                       // 0x002ed308
@@ -39,7 +40,7 @@ namespace FieldMenu
         u16 m_cursorPos;                   // 0x04, Get/SetCursorPos
         u8 m_rideCursorPos;                // 0x06, Get/SetRideCursorPos
         u8 m_selectRideId;                 // 0x07, SetSelectRideID
-        u8 m_unk08[0x40];                  // 0x08..0x47
+        u32 aUnk08[16];                    // 0x08..0x47, eight {0x7fffffff, 0xffffffff} pairs
         s8 m_endContinueRotomMessage;      // 0x48, Is/SetEndContinueRotomMessage
         s8 m_endInputMode;                 // 0x49, Get/SetEndInputMode
         u8 m_unk4a[0xe];                   // 0x4a..0x57
@@ -47,7 +48,9 @@ namespace FieldMenu
         u8 m_unk59;                        // 0x59, InitRotomTouch
         u8 m_rotomTouchFlags;              // 0x5a, bit 0 friendship up
         u8 m_rotomTalkFlags;               // 0x5b, bits 0..6 talk diff time, bit 7 report talk enable
-        u8 m_unk5c[0xc];                   // 0x5c..0x67
+        u32 dwUnk5c;                       // 0x5c
+        u32 dwUnk60;                       // 0x60
+        u32 dwUnk64;                       // 0x64
         s8 m_rotomRequestEvolution;        // 0x68, Is/SetRotomRequestEvolution
     };
 } // namespace FieldMenu
