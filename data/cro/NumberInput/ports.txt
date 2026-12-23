@@ -1,0 +1,7 @@
+App::NumberInput::vfunc_0 _ZN3App11NumberInput16NumberInputFrameD1Ev
+App::NumberInput::vfunc_1 _ZN3App11NumberInput16NumberInputFrameD0Ev
+App::NumberInput::NumberInputFrame::DrawFunc _ZN3App11NumberInput16NumberInputFrame8DrawFuncEj
+App::NumberInput::NumberInputFrame::GetState _ZN3App11NumberInput16NumberInputFrame8GetStateEv
+App::NumberInput::NumberInputFrame::UpdateFunc _ZN3App11NumberInput16NumberInputFrame10UpdateFuncEv
+App::NumberInput::NumberInputFrame::EndFunc _ZN3App11NumberInput16NumberInputFrame7EndFuncEv
+App::NumberInput::NumberInputFrame::InitFunc _ZN3App11NumberInput16NumberInputFrame8InitFuncEv semantic

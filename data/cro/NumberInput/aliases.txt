@@ -1,0 +1,4 @@
+# Raw data labels exposed to compiled C++ for this module.
+# <segment-kind>:<offset-in-segment> <symbol>
+rodata:0x690 _ZTVN3App11NumberInput16NumberInputFrameE
+rodata:0x244 g_aStateHandlers

@@ -1,0 +1,4 @@
+# code_offset size  (segment-relative spans allowed to differ from retail)
+# App::NumberInput::NumberInputFrame::InitFunc: armcc register-allocation and
+# prologue-scheduling residual, byte-for-byte equivalent in behaviour.
+0x167c 0x158
