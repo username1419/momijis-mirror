@@ -1,3 +1,4 @@
 # Raw data labels exposed to compiled C++ for this module.
 # <segment-kind>:<offset-in-segment> <symbol>
 rodata:0x48 _ZTVN5Field12FieldGimmickE
+rodata:0x90 _ZTVN5Field16FieldGimmickLiftE

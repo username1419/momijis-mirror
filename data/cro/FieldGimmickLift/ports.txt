@@ -14,3 +14,8 @@ Field::FieldGimmick::vfunc_12 _ZN5Field12FieldGimmick8vfunc_12Ev
 Field::FieldGimmick::vfunc_13 _ZN5Field12FieldGimmick8vfunc_13Ev
 Field::FieldGimmick::vfunc_14 _ZN5Field12FieldGimmick8vfunc_14Ev
 Field::FieldGimmick::vfunc_15 _ZN5Field12FieldGimmick8vfunc_15Ev
+Field::FieldGimmickLift::vfunc_0 _ZN5Field16FieldGimmickLiftD1Ev
+Field::FieldGimmickLift::vfunc_1 _ZN5Field16FieldGimmickLiftD0Ev
+Field::FieldGimmickLift::vfunc_6 _ZN5Field16FieldGimmickLift7vfunc_6Ev
+Field::FieldGimmickLift::vfunc_10 _ZN5Field16FieldGimmickLift8vfunc_10Ev
+Field::FieldGimmickLift::ResetState _ZN5Field16FieldGimmickLift10ResetStateEv
