@@ -125,11 +125,11 @@ code_offset,name,thumb,size,kind
 0x1820,FUN_000019a0,0,84,body
 0x1874,Field::Effect::EffectFesEffectBase::Finish,0,12,body
 0x1880,Field::Effect::EffectFesEffectBase::D0,0,76,body
-0x18cc,FUN_00001a4c,0,20,body
+0x18cc,Field::Effect::EffectFesStartSplash::Stop,0,20,body
 0x18e0,FUN_00001a60,0,160,body
-0x1990,FUN_00001b10,0,4,body
-0x1994,FUN_00001b14,0,12,body
+0x1990,Field::Effect::EffectFesStartSplash::Initialize,0,4,body
+0x1994,Field::Effect::EffectFesStartSplash::UpdateImpl,0,16,body
 0x19a4,FUN_00001b24,0,32,body
-0x19c8,Field::Effect::EffectFesStartSplash::vfunc_1,0,16,body
-0x19d8,Field::Effect::EffectFesEffectBase::vfunc_0,0,4,body
+0x19c8,Field::Effect::EffectFesStartSplash::D0,0,16,body
+0x19d8,Field::Effect::EffectFesStartSplash::D1,0,4,body
 0x2dec,nnroControlObject_,0,48,body

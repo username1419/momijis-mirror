@@ -18,6 +18,11 @@ Field::Effect::EffectFesShopOpen::D0 _ZN5Field6Effect17EffectFesShopOpenD0Ev
 Field::Effect::EffectFesShopOpen::Initialize _ZN5Field6Effect17EffectFesShopOpen10InitializeEv
 Field::Effect::EffectFesShopOpen::UpdateImpl _ZN5Field6Effect17EffectFesShopOpen10UpdateImplEv
 Field::Effect::EffectFesShopOpen::Stop _ZN5Field6Effect17EffectFesShopOpen4StopEv
+Field::Effect::EffectFesStartSplash::D1 _ZN5Field6Effect20EffectFesStartSplashD1Ev
+Field::Effect::EffectFesStartSplash::D0 _ZN5Field6Effect20EffectFesStartSplashD0Ev
+Field::Effect::EffectFesStartSplash::Initialize _ZN5Field6Effect20EffectFesStartSplash10InitializeEv
+Field::Effect::EffectFesStartSplash::UpdateImpl _ZN5Field6Effect20EffectFesStartSplash10UpdateImplEv
+Field::Effect::EffectFesStartSplash::Stop _ZN5Field6Effect20EffectFesStartSplash4StopEv
 Field::Effect::EffectFesMessage::D1 _ZN5Field6Effect16EffectFesMessageD1Ev
 Field::Effect::EffectFesMessage::D0 _ZN5Field6Effect16EffectFesMessageD0Ev
 Field::Effect::EffectFesMessage::Finish _ZN5Field6Effect16EffectFesMessage6FinishEv
