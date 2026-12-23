@@ -54,6 +54,7 @@ namespace detail
 class CTRSaveLoadControl
 {
 public:
+    CTRSaveLoadControl(gfl2::heap::CtrHeapBase* pHeap, s32 capacity); // 0x00456448
     virtual ~CTRSaveLoadControl(); // +0x00 complete, +0x04 deleting
     // +0x08: declared with the arguments retail reads (r1 container, r2 name),
     // so the image symbol keeps the parameter list this TU compiles.
@@ -108,7 +109,10 @@ public:
     s32 m_entryCount08;                       // +0x08 appended entries, the add slot's index
     s32 m_capacity0c;                         // +0x0c constructor argument, sizes the array
     DirectoryEntry* m_pDirectory10;           // +0x10 entry array, freed with delete[]
-    u32 m_unk14[2];                           // +0x14..0x1b
+    u8 m_bUnk14;                              // +0x14, set to 1 by the constructor
+    u8 bRequestKind;                          // +0x15, cleared by the constructor
+    u8 m_unk16[2];                            // +0x16..0x17
+    void* m_pRequestThread18;                 // +0x18
     u8 m_bLastResult;                         // +0x1c, result byte of the polled request
     u8 m_bBeginSave;                          // +0x1d, set while a save is being started
     // +0x1e and +0x24 are unnamed; +0x20 holds the observer vfunc_8 attaches.
