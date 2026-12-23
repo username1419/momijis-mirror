@@ -26,6 +26,17 @@ FLAGS = ['--apcs=//interwork', '--cpu=MPCore', '--fpmode=fast', '--vfe',
          '-I', 'libs/3ds_sdk/include', '-c']
 
 
+def module_includes(path):
+    """A romfs CRO header needs its module's include/src dirs on the path."""
+    rel = os.path.relpath(path, REPO).replace(os.sep, '/')
+    parts = rel.split('/')
+    if len(parts) >= 3 and parts[0] == 'romfs':
+        module = os.path.join(REPO, 'romfs', parts[1])
+        return ['-I', os.path.join(module, 'include'),
+                '-I', os.path.join(module, 'src')]
+    return []
+
+
 def check(path):
     path = os.path.abspath(path)
     tmpdir = tempfile.mkdtemp(prefix='hdrchk_', dir='/tmp/opencode')
@@ -33,7 +44,7 @@ def check(path):
     obj = os.path.join(tmpdir, 'check.o')
     with open(src, 'w') as f:
         f.write('#include "%s"\n' % path)
-    cmd = [ARMCC] + FLAGS + [src, '-o', obj]
+    cmd = [ARMCC] + FLAGS + module_includes(path) + [src, '-o', obj]
     p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
     out = (p.stdout + p.stderr)
     bad = p.returncode != 0 or 'Error:' in out

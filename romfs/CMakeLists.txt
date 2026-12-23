@@ -34,7 +34,9 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
 file(GLOB CRO_DATA_INPUTS CONFIGURE_DEPENDS
      "${MOMIJIS_CRO_DATA_DIR}/*/functions.csv"
      "${MOMIJIS_CRO_DATA_DIR}/*/ports.txt"
-     "${MOMIJIS_CRO_DATA_DIR}/*/semantic.txt")
+     "${MOMIJIS_CRO_DATA_DIR}/*/semantic.txt"
+     "${MOMIJIS_CRO_DATA_DIR}/*/aliases.txt"
+     "${MOMIJIS_CRO_DATA_DIR}/*/base_sources.txt")
 
 if(MOMIJIS_CRO_MODULES)
     set(CRO_MODULE_NAMES ${MOMIJIS_CRO_MODULES})
@@ -95,6 +97,8 @@ foreach(name ${CRO_MODULE_NAMES})
     set(manifest "${MOMIJIS_CRO_DATA_DIR}/${name}/manifest.json")
     set(functions "${MOMIJIS_CRO_DATA_DIR}/${name}/functions.csv")
     set(ports "${MOMIJIS_CRO_DATA_DIR}/${name}/ports.txt")
+    set(aliases "${MOMIJIS_CRO_DATA_DIR}/${name}/aliases.txt")
+    set(base_sources "${MOMIJIS_CRO_DATA_DIR}/${name}/base_sources.txt")
     set(retail "${MOMIJIS_ROMFS_DIR}/${name}.cro")
 
     if(NOT EXISTS "${retail}")
@@ -118,6 +122,12 @@ foreach(name ${CRO_MODULE_NAMES})
     if(EXISTS "${ports}")
         set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${ports}")
     endif()
+    if(EXISTS "${aliases}")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${aliases}")
+    endif()
+    if(EXISTS "${base_sources}")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${base_sources}")
+    endif()
 
     set(scatter "${module_build}/scatter.ld")
     set(gen_args --manifest "${manifest}" --retail "${retail}"
@@ -127,6 +137,9 @@ foreach(name ${CRO_MODULE_NAMES})
     endif()
     if(EXISTS "${ports}")
         list(APPEND gen_args --ports "${ports}")
+    endif()
+    if(EXISTS "${aliases}")
+        list(APPEND gen_args --aliases "${aliases}")
     endif()
     execute_process(
         COMMAND ${PYTHON} "${CMAKE_SOURCE_DIR}/build_tools/gen_cro_stubs.py"
@@ -174,6 +187,43 @@ foreach(name ${CRO_MODULE_NAMES})
             COMMENT "Compiling ${name}/${source_rel}")
         list(APPEND module_objects "${obj}")
     endforeach()
+    # Shared implementations of static-module classes (vtables/functions that
+    # the static module owns and CROs only duplicate locally) stay in the base
+    # tree; a module lists the ones it links in data/cro/<Name>/base_sources.txt.
+    if(EXISTS "${base_sources}")
+        file(STRINGS "${base_sources}" base_source_lines)
+        foreach(base_line ${base_source_lines})
+            string(STRIP "${base_line}" base_line)
+            if(base_line STREQUAL "" OR base_line MATCHES "^#")
+                continue()
+            endif()
+            if(IS_ABSOLUTE "${base_line}")
+                set(base_source "${base_line}")
+            else()
+                set(base_source "${CMAKE_SOURCE_DIR}/${base_line}")
+            endif()
+            if(NOT EXISTS "${base_source}")
+                message(FATAL_ERROR "missing base source ${base_line} for ${name}")
+            endif()
+            string(REPLACE "/" "_" base_obj_name "${base_line}")
+            set(obj "${module_build}/obj/base_${base_obj_name}.o")
+            get_filename_component(base_ext "${base_source}" EXT)
+            if(base_ext STREQUAL ".c")
+                set(flags ${CRO_C_FLAGS_LIST})
+            else()
+                set(flags ${CRO_CXX_FLAGS_LIST})
+            endif()
+            set(include_flags ${CRO_INCLUDE_FLAGS}
+                "-I${module_src_dir}/include" "-I${module_src_dir}/src")
+            add_custom_command(
+                OUTPUT "${obj}"
+                COMMAND ${ARM_CC_CMD} ${flags} ${include_flags}
+                        -c "${base_source}" -o "${obj}"
+                DEPENDS "${base_source}"
+                COMMENT "Compiling ${name}/${base_line} (shared base source)")
+            list(APPEND module_objects "${obj}")
+        endforeach()
+    endif()
 
     set(axf "${module_build}/${name}.axf")
     set(map "${module_build}/${name}.axf.map")
