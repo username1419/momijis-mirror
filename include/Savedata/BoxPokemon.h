@@ -14,10 +14,14 @@
 //   +0x14 CopyPayload               0x0044ba24  copy 0x36600 bytes in
 namespace Savedata
 {
+    class BOX;
+
     class BoxPokemon
     {
     public:
         enum { kPayloadSize = 0x36600 };
+
+        void SetBoxData(BOX* pBox);   // 0x0044b320
 
         virtual ~BoxPokemon();     // +0x00 complete, +0x04 deleting
         virtual void* GetPayload();   // +0x08
@@ -26,6 +30,7 @@ namespace Savedata
         virtual void CopyPayload(void* pSrc);   // +0x14
 
         u8 m_payload04[kPayloadSize];  // +0x04
+        BOX* m_pBox;                   // +0x36604, the container's box block
     };
 }
 
