@@ -28,7 +28,7 @@ extern "C"
     // 0x003274ac pml::PokeParty::PokeParty(CtrHeapBase*). include/pml/PokeParty.h
     // declares no constructor, so the image symbol is called directly; it returns
     // the storage it was handed, like `this`.
-    pml::PokeParty* func_003274ac(void* pMemory, gfl2::heap::CtrHeapBase* pHeap);
+    pml::PokeParty* _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE(void* pMemory, gfl2::heap::CtrHeapBase* pHeap);
 
     // 0x00327338 pml::PokeParty::Clear.
     void func_00327338(void* pThis);
@@ -58,7 +58,7 @@ void PokePartySave::Reset(void* pHeap)
     // Retail skips the constructor when the allocation returns null, and passes
     // that same null to Clear afterwards.
     void* pMemory = operator new(sizeof(pml::PokeParty), pHeapBase);
-    pml::PokeParty* pParty = (pMemory != NULL) ? func_003274ac(pMemory, pHeapBase) : NULL;
+    pml::PokeParty* pParty = (pMemory != NULL) ? _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE(pMemory, pHeapBase) : NULL;
 
     func_00327338(pParty);
     func_004afab8(pParty, m_payload04);

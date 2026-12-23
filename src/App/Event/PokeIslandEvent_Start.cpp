@@ -20,7 +20,7 @@ namespace GameSys
 // pml::PokeParty's constructor is an image-only function - include/pml/PokeParty.h
 // declares no constructor - so the placement-new shape retail emits is spelled
 // with its image label. It returns the storage it was handed, like `this`.
-extern "C" pml::PokeParty* func_003274ac(void*, gfl2::heap::CtrHeapBase*); // pml::PokeParty::PokeParty
+extern "C" pml::PokeParty* _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE(void*, gfl2::heap::CtrHeapBase*); // pml::PokeParty::PokeParty
 
 namespace App
 {
@@ -34,7 +34,7 @@ namespace App
             pml::PokeParty* pParty = (pml::PokeParty*)operator new(sizeof(pml::PokeParty), pHeap);
             if (pParty != NULL)
             {
-                pParty = func_003274ac(pParty, pHeap);
+                pParty = _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE(pParty, pHeap);
             }
 
             m_pPokeParty = pParty;

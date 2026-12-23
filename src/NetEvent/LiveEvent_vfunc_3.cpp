@@ -19,7 +19,7 @@ __asm void _ZN8NetEvent4Live9LiveEvent5StartEPN7GameSys14AppInit_UnkownE()
     IMPORT func_00327338
     IMPORT func_0043e6d8
     IMPORT func_003e4674
-    IMPORT func_003274ac
+    IMPORT _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE
     IMPORT func_0015aec8
     IMPORT func_003e43dc
     push {r4, r5, r6, r7, r8, r9, sl, fp, lr}
@@ -148,7 +148,7 @@ L_0043c4d0
     bl _ZnwjPN4gfl24heap11CtrHeapBaseE
     cmp r0, #0
     ldrne r1, [r4, #36]
-    blne func_003274ac
+    blne _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE
     ldr r1, [r5, #120]
     str r0, [r1]
     ldr r1, [r4, #36]
@@ -168,7 +168,7 @@ L_0043c51c
     bl _ZnwjPN4gfl24heap11CtrHeapBaseE
     cmp r0, #0
     ldrne r1, [r4, #36]
-    blne func_003274ac
+    blne _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE
     ldr r1, [r5, #124]
     mov r2, #8192
     str r0, [r1]

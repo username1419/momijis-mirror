@@ -33,7 +33,7 @@ __asm void _ZN3app5event18ZukanRegisterEvent6UpdateEPN7GameSys14AppInit_UnkownE(
     IMPORT func_002ec390
     IMPORT func_00402b04
     IMPORT func_0010f0f4
-    IMPORT func_003274ac
+    IMPORT _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE
     IMPORT func_003273f4
     IMPORT func_00327534
     IMPORT func_004b78e4
@@ -152,7 +152,7 @@ L_0031ab38
     bl _ZnwjPN4gfl24heap11CtrHeapBaseE
     cmp r0, #0
     ldrne r1, [r4, #28]
-    blne func_003274ac
+    blne _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE
     str r0, [r4, #428]
     ldr r1, [r4, #24]
     ldr r1, [r1]

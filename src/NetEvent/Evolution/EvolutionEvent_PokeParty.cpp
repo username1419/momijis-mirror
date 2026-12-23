@@ -29,7 +29,7 @@ __asm void _ZN8NetEvent9Evolution14EvolutionEvent5StartEPN7GameSys14AppInit_Unko
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT func_003273f4
-    IMPORT func_003274ac
+    IMPORT _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE
     IMPORT func_003b8b28
     IMPORT func_003b8e7c
     IMPORT func_003b9ce4
@@ -46,7 +46,7 @@ __asm void _ZN8NetEvent9Evolution14EvolutionEvent5StartEPN7GameSys14AppInit_Unko
     bl _ZnwjPN4gfl24heap11CtrHeapBaseE
     cmp r0, #0
     movne r1, r5
-    blne func_003274ac
+    blne _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE
     str r0, [r4, #400]
     ldr r1, [r4, #172]
     bl func_003273f4

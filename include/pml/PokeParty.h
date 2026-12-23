@@ -8,11 +8,20 @@ class CoreParam;
 class PokemonParam;
 class SERIALIZE_DATA;
 
+namespace gfl2
+{
+namespace heap
+{
+class CtrHeapBase;
+}
+} // namespace gfl2
+
 namespace pml
 {
 class PokeParty
 {
 public:
+    PokeParty(gfl2::heap::CtrHeapBase* pHeap); // 0x003274ac
     void RemoveMember(u8);                       // 0x00326c48
     void ReplaceMember(u8, PokemonParam * param_2); // 0x00326db0
     void DeserializeCore(SERIALIZE_DATA * param_1); // 0x00326e80
@@ -33,7 +42,7 @@ public:
     void IsFull(void);                           // 0x004affa0
 
 private:
-    u8 memberArray[0x18];    // CoreParam *[6]
+    CoreParam* memberArray[6];                   // 0x0
     u8 partySize;    // 0x18
     u8 m_unk19[0x3];                             // 0x19
 };

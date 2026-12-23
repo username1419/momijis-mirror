@@ -19,7 +19,7 @@ __asm void _ZN3App5Event13BoxEventNoNet5StartEPN7GameSys14AppInit_UnkownE()
 {
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
-    IMPORT func_003274ac
+    IMPORT _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE
     IMPORT func_0035ccd4
     push {r4, r5, r6, lr}
     mov r4, r0
@@ -31,7 +31,7 @@ __asm void _ZN3App5Event13BoxEventNoNet5StartEPN7GameSys14AppInit_UnkownE()
     bl _ZnwjPN4gfl24heap11CtrHeapBaseE
     cmp r0, #0
     movne r1, r5
-    blne func_003274ac
+    blne _ZN3pml9PokePartyC1EPN4gfl24heap11CtrHeapBaseE
     str r0, [r4, #404]
     mov r1, r5
     mov r0, #16
