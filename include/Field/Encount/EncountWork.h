@@ -14,6 +14,7 @@ namespace Encount
 class EncountWork
 {
 public:
+    EncountWork();                               // 0x003a5a8c
     void GetPokeSet(void);                       // 0x003a5640
     void CheckProbReset(u8, u8, u8);             // 0x003a5648
     void CalcEncountProb(u8, u8, ENCPROB_PATTERN * param_3); // 0x003a5730
@@ -24,15 +25,19 @@ public:
 
 private:
     u32 m_unk0;                        // 0x0
-    u8 m_unk4[0x1];    // ENCPROB_PATTERN
+    u8 m_unk4[0x1];    // 0x4 ENCPROB_PATTERN
     u8 m_unk5;                                   // 0x5
     u16 m_unk6;                                  // 0x6
     u32 m_unk8;                        // 0x8
-    u8 m_unkc[0x4f8];
-    bool m_unk504;                     // 0x504
-    u8 m_unk505[0x3b];
-    s32 m_unk540;                                // 0x540
-    s32 m_unk544;                                // 0x544
+    u16 m_unkc;                                  // 0xc
+    u8 m_unk0e[0x2];                             // 0xe
+    u8 m_pokeSet10[0x4f4];                       // 0x10..0x503 Field::Encount::PokeSet
+    u8 m_unk504;                                 // 0x504
+    u8 m_unk505[0x3];                            // 0x505..0x507
+    u8 m_encountEffect508[0x34];                 // 0x508..0x53b Field::Encount::EncountEffect
+    u32 m_dwUnk53c;                              // 0x53c
+    u32 m_dwUnk540;                              // 0x540
+    void* m_pUnk544;                             // 0x544
 };
 
 typedef char __size_check_EncountWork[(sizeof(EncountWork) == 0x548) ? 1 : -1];
