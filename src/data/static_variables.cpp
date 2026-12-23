@@ -79103,7 +79103,6 @@ UNK_TYPE var_006a4f98 = 0;
 UNK_TYPE var_006a4f9c = 0;
 UNK_TYPE var_006a4fa0 = 0;
 UNK_TYPE var_006a4fa4 = 0;
-UNK_TYPE var_006a4fa8 = 0;
 UNK_TYPE var_006a4fac = 0;
 UNK_TYPE var_006a4fb0 = 0;
 UNK_TYPE var_006a4fb4 = 0;

@@ -79209,7 +79209,7 @@ extern UNK_TYPE var_006a4f98;
 extern UNK_TYPE var_006a4f9c;
 extern UNK_TYPE var_006a4fa0;
 extern UNK_TYPE var_006a4fa4;
-extern UNK_TYPE var_006a4fa8;
+extern void* var_006a4fa8[26]; // FieldMoveCodeManager's 26-entry move-code table (0x006a4fa8); entries are FieldMoveCodeBase*
 extern UNK_TYPE var_006a4fac;
 extern UNK_TYPE var_006a4fb0;
 extern UNK_TYPE var_006a4fb4;
