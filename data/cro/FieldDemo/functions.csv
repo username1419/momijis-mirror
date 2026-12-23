@@ -32,10 +32,10 @@ code_offset,name,thumb,size,kind
 0x118,gfl2::renderingengine::renderer::DefaultRenderingPipeLine::Reset,0,16,body
 0x128,gfl2::renderingengine::renderer::vfunc_1,0,36,body
 0x14c,gfl2::renderingengine::renderer::vfunc_0,0,32,body
-0x16c,FUN_000002ec,0,4,body
-0x170,FUN_000002f0,0,4,body
-0x174,gfl2::proc::BaseProcess::vfunc_1,0,52,body
-0x1ac,gfl2::proc::BaseProcess::vfunc_0,0,48,body
+0x16c,gfl2::proc::BaseProcess::PreDrawFunc,0,4,body
+0x170,gfl2::proc::BaseProcess::DrawFunc,0,4,body
+0x174,gfl2::proc::BaseProcess::vfunc_1,0,56,body
+0x1ac,gfl2::proc::BaseProcess::vfunc_0,0,52,body
 0x1e0,Field::Demo::FieldDemoProc::UpdateFunc,0,168,body
 0x288,Field::Demo::FieldDemoProc::PreDrawFunc,0,24,body
 0x2a0,Field::Demo::FieldDemoProc::NextFrameMainFunc,0,8,body

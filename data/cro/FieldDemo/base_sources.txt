@@ -1,0 +1,5 @@
+# Shared base-tree sources compiled into this module. Paths are relative to
+# source_repo/. The module only pins their symbols at the CRO spans.
+src/gfl2/proc/BaseProcess_Dtor.cpp
+src/gfl2/proc/BaseProcess_PreDrawFunc.cpp
+src/gfl2/proc/BaseProcess_DrawFunc.cpp
