@@ -85,11 +85,11 @@ code_offset,name,thumb,size,kind
 0x66c,FUN_000007ec,0,132,folded
 0x6f0,app::util::G2DUtil::SetTextBoxPaneString,0,336,body
 0x83c,FUN_000009bc,0,512,folded
-0xa40,FUN_00000bc0,0,4,body
-0xa44,FUN_00000bc4,0,160,body
+0xa40,Field::Effect::EffectFesMessage::NoOp6,0,4,body
+0xa44,Field::Effect::EffectFesMessage::Finish,0,160,body
 0xae4,FUN_00000c64,0,76,body
-0xb34,Field::Effect::vfunc_1,0,32,body
-0xb58,Field::Effect::vfunc_0,0,28,body
+0xb34,Field::Effect::EffectFesMessage::D0,0,36,body
+0xb58,Field::Effect::EffectFesMessage::D1,0,32,body
 0xb78,FUN_00000cf8,0,20,body
 0xb8c,FUN_00000d0c,0,8,body
 0xb94,FUN_00000d14,0,140,body

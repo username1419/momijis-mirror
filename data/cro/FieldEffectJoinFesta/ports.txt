@@ -8,3 +8,7 @@ Field::Effect::EffectFesEffectBase::NoOp8 _ZN5Field6Effect19EffectFesEffectBase5
 Field::Effect::EffectFesEffectBase::Initialize _ZN5Field6Effect19EffectFesEffectBase10InitializeEv
 Field::Effect::EffectFesEffectBase::UpdateImpl _ZN5Field6Effect19EffectFesEffectBase10UpdateImplEv
 Field::Effect::EffectFesEffectBase::Stop _ZN5Field6Effect19EffectFesEffectBase4StopEv
+Field::Effect::EffectFesMessage::D1 _ZN5Field6Effect16EffectFesMessageD1Ev
+Field::Effect::EffectFesMessage::D0 _ZN5Field6Effect16EffectFesMessageD0Ev
+Field::Effect::EffectFesMessage::Finish _ZN5Field6Effect16EffectFesMessage6FinishEv
+Field::Effect::EffectFesMessage::NoOp6 _ZN5Field6Effect16EffectFesMessage5NoOp6Ev
