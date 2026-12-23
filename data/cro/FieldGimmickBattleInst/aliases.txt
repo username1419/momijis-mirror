@@ -4,3 +4,4 @@ rodata:0x138 _ZTVN5Field12FieldGimmickE
 rodata:0x180 _ZTVN5Field22FieldGimmickBattleInstE
 rodata:0xf0 _ZTVN10BattleInst22BattleInstModelManagerE
 rodata:0x100 _ZTVN10BattleInst32BattleInstPlacementDataMoveModelE
+rodata:0xe0 _ZTVN10BattleInst15BattleInstModelE

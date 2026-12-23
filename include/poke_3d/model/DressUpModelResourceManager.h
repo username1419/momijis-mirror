@@ -36,6 +36,7 @@ public:
     void WaitSetupDressUpPartsAsync(IGLAllocator * param_1, DressUpParam * param_2); // 0x00428798
     void LoadDressUpDynamicAnimationSync(CtrHeapBase * param_1, DressUpParam * param_2, u8); // 0x004288f8
     void CanUnloadDressUpParts(DressUpParam * param_1); // 0x004c131c
+    ~DressUpModelResourceManager();
 
 private:
     u8 m_unk0[0x80];                             // 0x0
