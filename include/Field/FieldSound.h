@@ -7,13 +7,18 @@
 // Ghidra struct extent 0x39, alignment 4.
 class CtrHeapBase;
 class GameManager;
-class ZoneDataLoader;
+namespace GameSys
+{
+class GameData;
+}
 
 namespace Field
 {
+class ZoneDataLoader;
 class FieldSound
 {
 public:
+    FieldSound(GameSys::GameData* pGameData);   // 0x0037d770
     void GetFieldBGM(void);                      // 0x0037cd20
     void IsMEPlaying(u8);                        // 0x0037ced4
     void ResetReverb(void);                      // 0x0037cef0
@@ -41,16 +46,18 @@ public:
 
 private:
     GameManager * m_unk0;                        // 0x0
-    s32 m_unk4;                                  // 0x4
-    ZoneDataLoader * m_unk8;                     // 0x8
-    u8 m_unkc[0xc];                              // 0xc
+    GameSys::GameData * m_pGameData;             // 0x4
+    ZoneDataLoader * m_pZoneDataLoader;          // 0x8
+    u32 m_unk0c;                                 // 0xc
+    u8 m_unk10[0x4];                             // 0x10
+    s32 m_unk14;                                 // 0x14
     s32 m_unk18;                                 // 0x18
     u8 m_unk1c[0x4];                             // 0x1c
     s32 m_unk20;                                 // 0x20
     u8 m_unk24[0x8];                             // 0x24
     u8 m_unk2c[0x8];                             // 0x2c
-    u8 m_unk34[0x5];                             // 0x34
-    u8 m_unk39[0x3];                             // 0x39
+    u32 m_unk34;                                 // 0x34
+    u8 m_unk38[0x4];                             // 0x38
 };
 
 typedef char __size_check_FieldSound[(sizeof(FieldSound) == 0x3c) ? 1 : -1];
