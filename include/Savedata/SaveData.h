@@ -5,6 +5,11 @@
 
 #include <Savedata/Record.h>
 
+// CTRSaveLoadControl only needs the container's entry count, descriptor and
+// alignment slots (the first three after the destructor pair), which this view
+// declares; SaveData provides the pointer without a caller-side cast.
+#include <Savedata/SaveDataInterfaceView.h>
+
 // Savedata::SaveData (typeinfo 0x00627c80, vtable 0x0064d450), the save
 // container. The class is laid out over the whole allocated block so each slot
 // reads its own members at their block offsets; the object the slots are called
@@ -23,6 +28,14 @@
 //   +0x28 ClearDirty              0x00458ac0  clear the dirty flag
 //
 // The layout is described in notes/savedata_pipeline.md section 2.
+namespace gfl2
+{
+namespace heap
+{
+struct CtrHeapBase;
+} // namespace heap
+} // namespace gfl2
+
 namespace Savedata
 {
 class Footer;
@@ -48,6 +61,17 @@ public:
     virtual void ClearAllSectors();                            // +0x20
     virtual void SetDirty();                           // +0x24
     virtual void ClearDirty();                         // +0x28
+
+    SaveData(gfl2::heap::CtrHeapBase* pHeap);          // 0x0045a2a4
+
+    // CTRSaveLoadControl walks the container through detail::SaveDataInterfaceView
+    // (SaveDataInterfaceView.h): SaveData's first five vtable slots, its destructor
+    // pair then the entry count, descriptor and alignment, have the same order and
+    // signatures as the view's, so the view needs no pointer adjustment.
+    detail::SaveDataInterfaceView* GetInterfaceView()
+    {
+        return reinterpret_cast<detail::SaveDataInterfaceView*>(this);
+    }
 
     // SetDirty (0x0045a294) and ClearDirty (0x00458ac0) address the dirty flag as
     // `this + 0x68000` then `+ 0x11c`, two base deltas, and the flag is the record
