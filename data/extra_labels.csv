@@ -567,6 +567,7 @@ address,symbol
 0x00491158,_ZN2nn2fs16FileOutputStream7GetSizeEv
 0x001687e4,_ZN2nn2fs16FileOutputStream8TryWriteEPvjj
 0x003e4720,func_003e4720
+0x00645714,_ZTVN3App11TrainerPass8PlayDataE
 0x00646664,_ZTVN3App9FieldMenu8PlayDataE
 0x00649d80,_ZTVN5Field14ZoneDataLoaderE
 0x00649ec8,_ZTVN5Field16FieldItemManagerE

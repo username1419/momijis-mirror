@@ -11,9 +11,10 @@ namespace App
         // destructor pair, so the class has no virtuals besides ~PlayData.
         class PlayData
         {
-            void* m_pVtable; // 0x0
+            u32 m_unk04; // +0x04 cleared by the constructor
 
         public:
+            PlayData();          // 0x002c935c
             virtual ~PlayData();
         };
     }
