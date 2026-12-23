@@ -7,6 +7,7 @@ namespace MoveModel
 class FieldMoveCodeFureaiTypeA
 {
 public:
+    virtual void vfunc_0();
     virtual ~FieldMoveCodeFureaiTypeA();
 };
 }
