@@ -55,8 +55,8 @@ code_offset,name,thumb,size,kind
 0x994,BattleInst::BattleInstModelManager::vfunc_1,0,112,body
 0xa04,BattleInst::BattleInstModelManager::vfunc_0,0,108,body
 0xa70,FUN_00000bf0,0,44,body
-0xaa0,_ZdlPv,0,20,body
-0xab0,BattleInst::vfunc_0,0,4,folded
+0xaa0,BattleInst::BattleInstPlacementDataMoveModel::vfunc_1,0,16,body
+0xab0,BattleInst::BattleInstPlacementDataMoveModel::vfunc_0,0,4,body
 0xab4,Field::FieldGimmick::vfunc_8,0,4,body
 0xab8,Field::FieldGimmick::vfunc_10,0,4,body
 0xabc,Field::FieldGimmick::vfunc_9,0,4,body
@@ -89,10 +89,10 @@ code_offset,name,thumb,size,kind
 0xe98,FUN_00001018,0,44,body
 0xec8,Field::FieldGimmickBattleInst::vfunc_1,0,16,body
 0xed8,Field::FieldGimmickBattleInst::vfunc_0,0,16,body
-0xee8,FUN_00001068,0,8,body
-0xef0,FUN_00001070,0,36,body
-0xf1c,FUN_0000109c,0,36,body
-0xf48,FUN_000010c8,0,8,body
+0xee8,BattleInst::BattleInstPlacementDataMoveModel::vfunc_10,0,8,body
+0xef0,BattleInst::BattleInstPlacementDataMoveModel::vfunc_8,0,44,body
+0xf1c,BattleInst::BattleInstPlacementDataMoveModel::vfunc_7,0,44,body
+0xf48,BattleInst::BattleInstPlacementDataMoveModel::vfunc_11,0,8,body
 0x156c,FUN_000016ec,0,244,body
 0x1660,FUN_000017e0,0,80,body
 0x28cc,nnroControlObject_,0,48,body
