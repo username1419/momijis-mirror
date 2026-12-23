@@ -1,0 +1,2 @@
+gfl2::renderingengine::renderer::RenderingPipeLine::SceneRenderPath::vfunc_2 _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath7vfunc_2Ev
+gfl2::renderingengine::renderer::RenderingPipeLine::SceneRenderPath::vfunc_5 _ZN4gfl215renderingengine8renderer17RenderingPipeLine15SceneRenderPath7vfunc_5Ev

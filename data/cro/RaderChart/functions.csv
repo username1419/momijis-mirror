@@ -62,8 +62,8 @@ code_offset,name,thumb,size,kind
 0x197c,app::tool::vfunc_0,0,128,body
 0x1a04,FUN_00001b84,0,344,body
 0x1b68,app::tool::vfunc_4,0,12,body
-0x1b74,app::tool::vfunc_2,0,4,body
-0x1b78,app::tool::vfunc_5,0,8,body
+0x1b74,gfl2::renderingengine::renderer::RenderingPipeLine::SceneRenderPath::vfunc_2,0,4,body
+0x1b78,gfl2::renderingengine::renderer::RenderingPipeLine::SceneRenderPath::vfunc_5,0,8,body
 0x1b80,FUN_00001d00,0,172,body
 0x1c34,gfl2::gfx::vfunc_1,0,24,body
 0x1c4c,gfl2::gfx::vfunc_0,0,4,body
