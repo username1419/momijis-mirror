@@ -3,6 +3,8 @@
 
 #include <nn/types.h>
 
+#include <gfl2/gfx/CtrDisplayNo.h>
+
 // app::tool::AppToolTrainerIconRendering (Ghidra struct /app/tool/AppToolTrainerIconRendering), 0xe4 bytes, not polymorphic.
 // Ghidra struct extent 0xe1, alignment 4.
 class AppRenderingManager;
@@ -33,7 +35,7 @@ public:
     void OutputDefaultIconObjectData(u8, ICON_OBJECT_DATA * param_2); // 0x00306ff4
     void OutputDefaultMyStatusIconData(u8, ICON_DATA * param_2); // 0x00307194
     void ConvTrainerIdToModelWaitMotionAnimeId(u8); // 0x0030739c
-    void Draw(u8);                               // 0x003073cc
+    void Draw(gfl2::gfx::CtrDisplayNo display);    // 0x003073cc
     void Update(void);                           // 0x00307428
     void IsReady(void);                          // 0x00307a04
     void IsDelete(void);                         // 0x00307c8c

@@ -4,6 +4,7 @@
 #include <nn/types.h>
 
 #include <gfl2/str/MsgData.h>
+#include <gfl2/gfx/CtrDisplayNo.h>
 
 // The word set the 2D layer draws words from; no header in this tree defines it.
 namespace print
@@ -22,6 +23,8 @@ namespace app
 {
 namespace util
 {
+    class AppRenderingManager;
+
     class G2DUtil
     {
     public:
@@ -42,6 +45,8 @@ namespace util
         void SetLayoutDrawEnable(u32 index, bool bEnable);
         void* GetMsgWin();
         void* GetLayoutWork(u32 index) const;
+        void AddDrawableLytWkForOneFrame(AppRenderingManager* pManager, gfl2::gfx::CtrDisplayNo display,
+                                         u32 layoutWkId, u8 flag, u32 arg);
 
     private:
         void* m_pVtable;           // 0x00, the class's vtable (no virtual is declared here)

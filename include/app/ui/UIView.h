@@ -54,6 +54,7 @@ namespace app
         class UIView : public UIResponder
         {
         public:
+            virtual ~UIView();                               // +0x14 complete, +0x18 deleting (overrides UIResponder)
             virtual void OnAddChild();                       // +0x24
             virtual void OnAddedToSuperView();                      // +0x28
             virtual void OnRemoveChild();                      // +0x2c
