@@ -55,7 +55,7 @@ __asm void _ZN5Field25EventBattleInstBattleCall6UpdateEPN7GameSys14AppInit_Unkow
     IMPORT func_0045073c
     IMPORT func_002dde70
     IMPORT func_0037cf18
-    IMPORT func_003a8394
+    IMPORT _ZN5Field8LocationC1Ev
     IMPORT func_0039c54c
     push	{r4, r5, r6, r7, r8, r9, lr}
     mov	r4, r0
@@ -417,7 +417,7 @@ L_003a29b8
     str	r0, [r4, #28]
     b L_003a2b5c
     add	r0, sp, #4
-    bl func_003a8394
+    bl _ZN5Field8LocationC1Ev
     mov	r0, #1
     strb	r0, [sp]
     ldrh	r0, [r4, #36]

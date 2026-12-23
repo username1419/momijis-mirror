@@ -19,7 +19,7 @@ __asm void _ZN5Field14EventGameStart17EventContinueBaseD1Ev()
     IMPORT _ZNK7GameSys11GameManager18GetUiDeviceManagerEv
     IMPORT _ZN4gfl24heap7Manager15GetHeapByHeapIdEi
     IMPORT func_00395014
-    IMPORT func_003a8394
+    IMPORT _ZN5Field8LocationC1Ev
     IMPORT func_00402ccc
     IMPORT func_00402e30
     IMPORT func_0040702c

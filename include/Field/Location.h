@@ -9,6 +9,7 @@ namespace Field
 class Location
 {
 public:
+    Location(); // 0x003a8394
 
 private:
     u16 m_unk0;                                  // 0x0

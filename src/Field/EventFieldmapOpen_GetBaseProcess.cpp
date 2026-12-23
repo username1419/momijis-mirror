@@ -47,7 +47,7 @@ extern "C"
 {
 __asm void _ZN5Field17EventFieldmapOpen6UpdateEPN7GameSys14AppInit_UnkownE()
 {
-    IMPORT func_003a8394
+    IMPORT _ZN5Field8LocationC1Ev
     IMPORT func_00396b7c
     IMPORT _ZN4gfl24proc7Manager14GetBaseProcessEv
     IMPORT func_0010f7a4
@@ -68,7 +68,7 @@ __asm void _ZN5Field17EventFieldmapOpen6UpdateEPN7GameSys14AppInit_UnkownE()
     DCD 0x0039c498
     DCD 0x0039c500
     add	r0, sp, #4
-    bl func_003a8394
+    bl _ZN5Field8LocationC1Ev
     str	r5, [sp]
     ldrh	r0, [r4, #128]
     add	ip, sp, #20

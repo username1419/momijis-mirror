@@ -18,7 +18,7 @@ extern "C"
 // map object, then release the encounter work and report done.
 __asm void _ZN5Field24EventMapJumpWithoutField6UpdateEPN7GameSys14AppInit_UnkownE()
 {
-    IMPORT func_003a8394
+    IMPORT _ZN5Field8LocationC1Ev
     IMPORT func_00394c6c
     IMPORT func_00394cd4
     IMPORT func_003bd290
@@ -57,7 +57,7 @@ L_003a2150
     strh	r1, [r0, #120]
     add	r0, sp, #4
     nop
-    bl func_003a8394
+    bl _ZN5Field8LocationC1Ev
     str	r5, [sp]
     ldrh	r0, [r4, #40]
     add	r2, r4, #56
@@ -108,7 +108,7 @@ L_003a2230
     pop	{r4, r5, r6, r7, r8, pc}
 L_003a223c
     add	r0, sp, #4
-    bl func_003a8394
+    bl _ZN5Field8LocationC1Ev
     strb	r8, [sp]
     ldrh	r0, [r4, #40]
     add	r6, sp, #20

@@ -32,7 +32,7 @@ __asm void _ZN5Field19EventGimmickEncount6UpdateEPN7GameSys14AppInit_UnkownE()
     IMPORT func_00398c38
     IMPORT func_003a8e6c
     IMPORT func_003a8a7c
-    IMPORT func_003a8394
+    IMPORT _ZN5Field8LocationC1Ev
     IMPORT func_00402e30
     IMPORT _ZnwjPN4gfl24heap11CtrHeapBaseE
     IMPORT func_0039c54c
@@ -155,7 +155,7 @@ L_003a0c18
     nop
     b L_003a0aec
     add	r0, sp, #4
-    bl func_003a8394
+    bl _ZN5Field8LocationC1Ev
     mov	r0, #1
     strb	r0, [sp]
     ldrh	r0, [r4, #36]

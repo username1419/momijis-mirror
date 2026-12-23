@@ -13,11 +13,9 @@
 #include <Field/Location.h>
 #include <Savedata/Situation.h>
 
-// The two image helpers have no mangled symbol of their own. 0x003a8394 is
-// Field::Location's constructor; 0x004baf94 stores a Location into one situation
-// record, moving Location's u32 at +0x20 to record +0x4 and its float block to
-// record +0x8.
-extern "C" void func_003a8394(Field::Location* pLocation);
+// The image helper has no mangled symbol of its own. 0x004baf94 stores a
+// Location into one situation record, moving Location's u32 at +0x20 to
+// record +0x4 and its float block to record +0x8.
 extern "C" void func_004baf94(const Field::Location* pLocation, void* pRecord);
 
 namespace Savedata
@@ -36,7 +34,6 @@ void Situation::Reset()
     *(u16*)(pPayload + 0x74) = 0xffff;
 
     Field::Location location;
-    func_003a8394(&location);                  // Location::Location
     func_004baf94(&location, pPayload);        // record at +0x04
     func_004baf94(&location, pPayload + 0x48); // record at +0x4c
     func_004baf94(&location, pPayload + 0x24); // record at +0x28
