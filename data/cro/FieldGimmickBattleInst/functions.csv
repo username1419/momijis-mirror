@@ -52,8 +52,8 @@ code_offset,name,thumb,size,kind
 0x770,FUN_000008f0,0,84,body
 0x7c4,FUN_00000944,0,124,body
 0x840,FUN_000009c0,0,308,body
-0x994,BattleInst::vfunc_1,0,108,body
-0xa04,BattleInst::BattleInstModelManager::vfunc_0,0,104,body
+0x994,BattleInst::BattleInstModelManager::vfunc_1,0,112,body
+0xa04,BattleInst::BattleInstModelManager::vfunc_0,0,108,body
 0xa70,FUN_00000bf0,0,44,body
 0xaa0,_ZdlPv,0,20,body
 0xab0,BattleInst::vfunc_0,0,4,folded

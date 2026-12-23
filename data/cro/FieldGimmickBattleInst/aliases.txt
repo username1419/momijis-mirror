@@ -2,3 +2,4 @@
 # <segment-kind>:<offset-in-segment> <symbol>
 rodata:0x138 _ZTVN5Field12FieldGimmickE
 rodata:0x180 _ZTVN5Field22FieldGimmickBattleInstE
+rodata:0xf0 _ZTVN10BattleInst22BattleInstModelManagerE
