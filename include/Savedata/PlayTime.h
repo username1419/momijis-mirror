@@ -58,6 +58,8 @@ public:
         kPayloadSize = 0x8
     };
 
+    PlayTime();                         // 0x00459f08
+
     virtual ~PlayTime();              // +0x00 complete, +0x04 deleting
     virtual void* GetPayload();          // +0x08
     virtual s32 GetPayloadSize();            // +0x0c
