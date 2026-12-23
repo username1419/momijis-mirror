@@ -1,0 +1,3 @@
+# Raw data labels exposed to compiled C++ for this module.
+# <segment-kind>:<offset-in-segment> <symbol>
+rodata:0x2a0 _ZTVN5Field6Effect19EffectFesEffectBaseE
