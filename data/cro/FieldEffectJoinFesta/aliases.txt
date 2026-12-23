@@ -1,0 +1,10 @@
+# Raw data labels exposed to compiled C++ for this module.
+# <segment-kind>:<offset-in-segment> <symbol>
+rodata:0x1ac _ZTVN5Field6Effect13EffectFesWarpE
+rodata:0x1e4 _ZTVN5Field6Effect16EffectFesLevelUpE
+rodata:0x21c _ZTVN5Field6Effect16EffectFesMessageE
+rodata:0x248 _ZTVN5Field6Effect17EffectFesShopOpenE
+rodata:0x280 _ZTVN5Field6Effect19EffectFesEffectBase13ModelInstanceE
+rodata:0x290 _ZTVN5Field6Effect19EffectFesEffectBase19ModelMotionResourceE
+rodata:0x2a0 _ZTVN5Field6Effect19EffectFesEffectBaseE
+rodata:0x2d8 _ZTVN5Field6Effect20EffectFesStartSplashE

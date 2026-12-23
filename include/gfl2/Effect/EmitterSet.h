@@ -13,10 +13,13 @@ namespace Effect
 class EmitterSet
 {
 public:
+    u8 m_unk00[4];                               // 0x00..0x03
+    s32 m_unk04;                                 // 0x04, EffectFesWarp::UpdateImpl tests > 0
+    u32 m_unk08;                                 // 0x08
+    u32 m_unk0c;                                 // 0x0c, Handle::GetEmitterSet compares the handle id
 
 private:
-    u8 m_unk0[0xc];                              // 0x0
-    u8 m_unkc[0x194];                            // 0xc
+    u8 m_unk10[0x190];                           // 0x10..0x19f
     u8 mtx34[0x30];    // MTX34
     u8 m_unk1d0[0xc];                            // 0x1d0
     u8 m_unk1dc[0x10];                           // 0x1dc

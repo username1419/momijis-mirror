@@ -43,7 +43,7 @@ namespace model
         virtual void vfunc_2();                                                    // +0x08
         virtual void vfunc_3();                                                    // +0x0c
         virtual void SetDrawCheckListener();                                       // +0x10
-        virtual void vfunc_5();                                                    // +0x14
+        virtual void SetVisible(s32 visible);                                      // +0x14
         virtual void vfunc_6();                                                    // +0x18
         virtual void vfunc_7();                                                    // +0x1c
         virtual void ChangeAnimationSmoothById(CtrHeapBase*, u32, u32, u32, u32);  // +0x20
@@ -98,7 +98,7 @@ namespace model
         // +0x04..+0xd8. The deleting destructor at 0x0042b268 releases the objects
         // at +0x04, +0x20, +0xcc and +0xd4 (each through its own vtable slot +0x04
         // or its own release call); nothing else about the layout is proven yet.
-        ModelNode* m_pNode04;  // +0x04, the node vfunc_5 forwards to and ~BaseModel deletes
+        ModelNode* m_pNode04;  // +0x04, the node SetVisible forwards to and ~BaseModel deletes
         u8 m_unk08[0x18];      // +0x08..+0x1f
         void* m_pUnk20;        // +0x20, the animation controller HasAnimationController tests
         gfl2::animation::AnimationPackList* m_pAnimationPackList; // +0x24, SetAnimationPackList
