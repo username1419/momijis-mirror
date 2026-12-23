@@ -6,17 +6,13 @@
 // gfl2::renderingengine::renderer::RenderingPipeLine, 0x80 bytes
 // (include/app/util/app_rendering_manager_internal/EffectRenderingPipeLine.h).
 //
-// Only the nested SceneRenderPath table is declared here, because that is all the
-// converted slots need. A scene render path draws through the scene graph instead
-// of a single draw context; the empty slot 2 and the zero slot 5 are the shared
-// defaults that most of the game's paths inherit.
-//
-// Known primary slots, in retail order:
-//   +0x08 vfunc_2  0x0033e714  empty
-//   +0x10 vfunc_4  0x0033e708  (inherited)
-//   +0x14 vfunc_5  0x0033eb14  returns 0
-//
-// Slot 0 is declared first so no TU that defines a later slot emits _ZTV.
+// Base class of the static module's render pipelines. The primary vtable
+// (typeinfo 0x00625bbc) has the destructor pair followed by three pure slots:
+//   +0x08 Reset          (clear the pipeline's per-frame state)
+//   +0x0c GetRenderPath  (hand out the active render path)
+//   +0x10 Begin          (start a frame on the pipeline)
+// The nested SceneRenderPath table carries the per-path defaults; the empty
+// slot 2 and the zero slot 5 are shared defaults most of the game's paths inherit.
 namespace gfl2
 {
 namespace renderingengine
@@ -35,6 +31,11 @@ namespace renderingengine
                 virtual void vfunc_4();     // +0x10 0x0033e708 (inherited)
                 virtual u32 vfunc_5();      // +0x14 0x0033eb14 returns 0
             };
+
+            virtual ~RenderingPipeLine();                 // +0x00 0x0033f8d0 complete, +0x04 deleting
+            virtual u32 Reset() = 0;                      // +0x08 clear per-frame state
+            virtual SceneRenderPath* GetRenderPath() = 0; // +0x0c active render path
+            virtual u32 Begin() = 0;                      // +0x10 start a frame
         };
     } // namespace renderer
 } // namespace renderingengine

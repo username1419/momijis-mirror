@@ -25,11 +25,11 @@ code_offset,name,thumb,size,kind
 0xd0,__cxa_guard_acquire,0,8,veneer
 0xd8,__cxa_guard_release,0,8,veneer
 0xe0,gfl2::renderingengine::scenegraph::Inheritance::Generate,0,8,veneer
-0xe8,gfl2::renderingengine::renderer::vfunc_3,0,20,body
-0xfc,gfl2::renderingengine::renderer::vfunc_4,0,28,body
-0x118,gfl2::renderingengine::renderer::vfunc_2,0,16,body
-0x128,gfl2::renderingengine::renderer::vfunc_1,0,32,body
-0x14c,gfl2::renderingengine::renderer::vfunc_0,0,28,body
+0xe8,gfl2::renderingengine::renderer::DefaultRenderingPipeLine::GetRenderPath,0,20,body
+0xfc,gfl2::renderingengine::renderer::DefaultRenderingPipeLine::Begin,0,28,body
+0x118,gfl2::renderingengine::renderer::DefaultRenderingPipeLine::Reset,0,16,body
+0x128,gfl2::renderingengine::renderer::vfunc_1,0,36,body
+0x14c,gfl2::renderingengine::renderer::vfunc_0,0,32,body
 0x16c,FUN_000002ec,0,4,body
 0x170,FUN_000002f0,0,4,body
 0x174,gfl2::proc::BaseProcess::vfunc_1,0,52,body
