@@ -4,4 +4,5 @@
 
 void* operator new(u32 size, gfl2::heap::CtrHeapBase* heap);
 void* operator new[](u32 size, gfl2::heap::CtrHeapBase* heap);
+void operator delete(void* p) throw();
 #endif // MOMIJIS_OPERATORS_H

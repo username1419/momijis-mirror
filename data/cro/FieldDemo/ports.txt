@@ -3,3 +3,12 @@ gfl2::renderingengine::renderer::vfunc_1 _ZN4gfl215renderingengine8renderer24Def
 gfl2::renderingengine::renderer::DefaultRenderingPipeLine::Reset _ZN4gfl215renderingengine8renderer24DefaultRenderingPipeLine5ResetEv
 gfl2::renderingengine::renderer::DefaultRenderingPipeLine::GetRenderPath _ZN4gfl215renderingengine8renderer24DefaultRenderingPipeLine13GetRenderPathEv
 gfl2::renderingengine::renderer::DefaultRenderingPipeLine::Begin _ZN4gfl215renderingengine8renderer24DefaultRenderingPipeLine5BeginEv
+Field::Demo::FieldDemoProc::InitFunc _ZN5Field4Demo13FieldDemoProc8InitFuncEv
+Field::Demo::FieldDemoProc::UpdateFunc _ZN5Field4Demo13FieldDemoProc10UpdateFuncEv
+Field::Demo::FieldDemoProc::PreDrawFunc _ZN5Field4Demo13FieldDemoProc11PreDrawFuncEv
+Field::Demo::FieldDemoProc::DrawFunc _ZN5Field4Demo13FieldDemoProc8DrawFuncEjj
+Field::Demo::FieldDemoProc::EndFunc _ZN5Field4Demo13FieldDemoProc7EndFuncEv
+Field::Demo::FieldDemoProc::IsReady _ZN5Field4Demo13FieldDemoProc7IsReadyEv
+Field::Demo::FieldDemoProc::NextFrameMainFunc _ZN5Field4Demo13FieldDemoProc17NextFrameMainFuncEv
+Field::Demo::FieldDemoProc::vfunc_0 _ZN5Field4Demo13FieldDemoProcD1Ev
+Field::Demo::vfunc_1 _ZN5Field4Demo13FieldDemoProcD0Ev

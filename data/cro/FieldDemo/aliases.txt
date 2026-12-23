@@ -1,3 +1,6 @@
 # Raw data labels exposed to compiled C++ for this module.
 # <segment-kind>:<offset-in-segment> <symbol>
 rodata:0xa4 _ZTVN4gfl215renderingengine8renderer24DefaultRenderingPipeLineE
+rodata:0x0 g_FieldDemoProcName
+rodata:0xc0 _ZTVN5Field4Demo13FieldDemoProcE
+rodata:0xc0 _ZTVN5Field4Demo17FieldDemoProcBaseE

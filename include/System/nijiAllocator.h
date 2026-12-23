@@ -43,6 +43,8 @@ namespace System
         // 0x003f7194. Also used by System::nijiResidentAllocator, which derives
         // from this class and re-runs its base constructor.
         nijiAllocator(gfl2::heap::CtrHeapBase* pHeapBase, int vramControlType, u8 vramMallocMode);
+        // One-argument overload imported by CRO modules.
+        nijiAllocator(gfl2::heap::CtrHeapBase* pHeapBase);
         virtual ~nijiAllocator();  // +0x00 complete, +0x04 deleting
 
         // Retail's +0x1c reads the block from r1 (see vfunc_7.cpp); the pin is

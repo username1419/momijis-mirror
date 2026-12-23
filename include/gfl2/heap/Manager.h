@@ -51,6 +51,7 @@ namespace gfl2
 
             static void CreateHeap(CtrHeapBase* pHeapBase, HeapId heapId, s32 heapSize, HeapType heapType,
                                    bool negativeAlignment, const char* pName); // 0x0036082c
+            static void DeleteHeap(CtrHeapBase* pHeapBase); // 0x003608b8
 
             static bool IsHeapCreated(HeapId heapId); // 0x00104980
             static void InitializeHeap(CtrHeapBase* pHeap, HeapId heapId, s32 heapSize, HeapType heapType,
