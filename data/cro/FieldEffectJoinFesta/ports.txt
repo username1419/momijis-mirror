@@ -8,6 +8,11 @@ Field::Effect::EffectFesEffectBase::NoOp8 _ZN5Field6Effect19EffectFesEffectBase5
 Field::Effect::EffectFesEffectBase::Initialize _ZN5Field6Effect19EffectFesEffectBase10InitializeEv
 Field::Effect::EffectFesEffectBase::UpdateImpl _ZN5Field6Effect19EffectFesEffectBase10UpdateImplEv
 Field::Effect::EffectFesEffectBase::Stop _ZN5Field6Effect19EffectFesEffectBase4StopEv
+Field::Effect::EffectFesLevelUp::D1 _ZN5Field6Effect16EffectFesLevelUpD1Ev
+Field::Effect::EffectFesLevelUp::D0 _ZN5Field6Effect16EffectFesLevelUpD0Ev
+Field::Effect::EffectFesLevelUp::Initialize _ZN5Field6Effect16EffectFesLevelUp10InitializeEv
+Field::Effect::EffectFesLevelUp::UpdateImpl _ZN5Field6Effect16EffectFesLevelUp10UpdateImplEv
+Field::Effect::EffectFesLevelUp::Stop _ZN5Field6Effect16EffectFesLevelUp4StopEv
 Field::Effect::EffectFesMessage::D1 _ZN5Field6Effect16EffectFesMessageD1Ev
 Field::Effect::EffectFesMessage::D0 _ZN5Field6Effect16EffectFesMessageD0Ev
 Field::Effect::EffectFesMessage::Finish _ZN5Field6Effect16EffectFesMessage6FinishEv

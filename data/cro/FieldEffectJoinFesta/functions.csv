@@ -75,12 +75,12 @@ code_offset,name,thumb,size,kind
 0x458,FUN_000005d8,0,92,body
 0x4c0,Field::Effect::vfunc_1,0,76,body
 0x518,Field::Effect::vfunc_0,0,76,body
-0x570,FUN_000006f0,0,20,body
+0x570,Field::Effect::EffectFesLevelUp::Stop,0,20,body
 0x584,FUN_00000704,0,140,body
-0x61c,FUN_0000079c,0,4,body
-0x620,FUN_000007a0,0,12,body
+0x61c,Field::Effect::EffectFesLevelUp::Initialize,0,4,body
+0x620,Field::Effect::EffectFesLevelUp::UpdateImpl,0,16,body
 0x630,FUN_000007b0,0,32,body
-0x654,Field::Effect::EffectFesLevelUp::vfunc_1,0,16,body
+0x654,Field::Effect::EffectFesLevelUp::D0,0,16,body
 0x664,print::WordSet::RegisterPokeMonsNameNo,0,12,body
 0x66c,FUN_000007ec,0,132,folded
 0x6f0,app::util::G2DUtil::SetTextBoxPaneString,0,336,body
@@ -114,8 +114,9 @@ code_offset,name,thumb,size,kind
 0x112c,Field::Effect::EffectFesEffectBase::UpdateImpl,0,4,body
 0x1130,FUN_000012b0,0,72,body
 0x1178,FUN_000012f8,0,76,body
+0x11cc,FUN_0000134c,0,276,body
 0x12e0,FUN_00001460,0,696,body
-0x15a4,Field::Effect::vfunc_0,0,4,body
+0x15a4,Field::Effect::EffectFesLevelUp::D1,0,4,body
 0x15a8,Field::Effect::EffectFesEffectBase::D1,0,64,body
 0x15e8,poke_3d::model::BaseModel::Destroy,0,48,body
 0x1614,FUN_00001794,0,52,folded
