@@ -1,0 +1,6 @@
+# code_offset size  (segment-relative spans allowed to differ from retail)
+# App::TownMap::TownMapPartsDraw::OnTouch: armcc -O3 -Otime schedules the four
+# float coefficient loads into s6..s8 before the vcvts instead of retail's
+# s0..s5 interleaving; the compiled span is the same size and behaviourally
+# identical.
+0x11a4 0x16c

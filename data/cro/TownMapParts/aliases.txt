@@ -1,0 +1,4 @@
+# Raw data labels exposed to compiled C++ for this module.
+# <segment-kind>:<offset-in-segment> <symbol>
+rodata:0x8 g_aTownMapPartsPaneRows
+rodata:0x14a8 g_aTownMapPartsWorldIds
