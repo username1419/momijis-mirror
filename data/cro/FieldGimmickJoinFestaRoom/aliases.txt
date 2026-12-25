@@ -1,0 +1,10 @@
+# Raw data labels exposed to compiled C++ for this module.
+# <segment-kind>:<offset-in-segment> <symbol>
+rodata:0x10c _ZTVN5Field12FieldGimmickE
+rodata:0x154 _ZTVN5Field25FieldGimmickJoinFestaRoomE
+rodata:0x0 g_FieldGimmickJoinFestaRoomMaterialNames
+# Imported data symbols are loader-patched at their external relocation sites;
+# bind them to the same raw rodata address so the link resolves the literals.
+rodata:0x0 _ZN4gfl215renderingengine10scenegraph8resource15ResourceManager4s_GpE
+rodata:0x0 _ZN4gfl23gfx8GLMemory20s_pInstanceAllocatorE
+rodata:0x0 _ZN4gfl23gfx8GLMemory24s_InstanceAllocatorCountE

@@ -1,0 +1,9 @@
+# Functional-lane spans (code-segment-relative offsets and sizes).
+# Initialize (slot 2, 0x40c, 960 B): same size and relocation layout as retail;
+# armcc picks a different register allocation and literal-load schedule while
+# preserving the module/subsystem setup flow.
+# Update (slot 3, 0x258, 408 B): same state machine and jump-table targets;
+# armcc assigns the state constants to different registers and places the
+# inner-switch default block after the shared ready-false block.
+0x40c 0x3c0
+0x258 0x198
