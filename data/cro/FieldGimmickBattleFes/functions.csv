@@ -103,8 +103,8 @@ code_offset,name,thumb,size,kind
 0x854,FUN_000009d4,0,288,body
 0x974,FUN_00000af4,0,252,body
 0xa70,FUN_00000bf0,0,352,body
-0xbf0,BattleFes::vfunc_1,0,124,body
-0xc70,BattleFes::BattleFesModel::vfunc_0,0,120,body
+0xbf0,BattleFes::BattleFesModel::vfunc_1,0,128,body
+0xc70,BattleFes::BattleFesModel::vfunc_0,0,124,body
 0xcec,FUN_00000e6c,0,56,body
 0xd24,FUN_00000ea4,0,52,body
 0xd58,FUN_00000ed8,0,56,body
