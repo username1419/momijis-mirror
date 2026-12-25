@@ -14,3 +14,11 @@ Field::FieldGimmick::vfunc_12 _ZN5Field12FieldGimmick8vfunc_12Ev
 Field::FieldGimmick::vfunc_13 _ZN5Field12FieldGimmick8vfunc_13Ev
 Field::FieldGimmick::vfunc_14 _ZN5Field12FieldGimmick8vfunc_14Ev
 Field::FieldGimmick::vfunc_15 _ZN5Field12FieldGimmick8vfunc_15Ev
+Field::FieldGimmickUb01::vfunc_0 _ZN5Field16FieldGimmickUb01D1Ev
+Field::FieldGimmickUb01::vfunc_1 _ZN5Field16FieldGimmickUb01D0Ev
+Field::FieldGimmickUb01::ReleaseEffect _ZN5Field16FieldGimmickUb0113ReleaseEffectEv
+Field::FieldGimmickUb01::InitializeEffect _ZN5Field16FieldGimmickUb0116InitializeEffectEv
+Field::FieldGimmickUb01::IsInitialized _ZN5Field16FieldGimmickUb0113IsInitializedEv
+Field::FieldGimmickUb01::IsReady _ZN5Field16FieldGimmickUb017IsReadyEv
+Field::FieldGimmickUb01::vfunc_7 _ZN5Field16FieldGimmickUb017vfunc_7Ev
+Field::FieldGimmickUb01::vfunc_10 _ZN5Field16FieldGimmickUb018vfunc_10Ev
