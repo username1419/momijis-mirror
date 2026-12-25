@@ -1,6 +1,14 @@
 app::GameOver::GameOverImpl::D1 _ZN3app8GameOver12GameOverImplD1Ev
 app::GameOver::GameOverImpl::D0 _ZN3app8GameOver12GameOverImplD0Ev
 app::GameOver::GameOverImpl::Update _ZN3app8GameOver12GameOverImpl6UpdateEv
+app::GameOver::GameOverProc::D1 _ZN3app8GameOver12GameOverProcD1Ev
+app::GameOver::GameOverProc::D0 _ZN3app8GameOver12GameOverProcD0Ev
+app::GameOver::GameOverProc::InitFunc _ZN3app8GameOver12GameOverProc8InitFuncEv
+app::GameOver::GameOverProc::UpdateFunc _ZN3app8GameOver12GameOverProc10UpdateFuncEv
+app::GameOver::GameOverProc::PreDrawFunc _ZN3app8GameOver12GameOverProc11PreDrawFuncEv
+app::GameOver::GameOverProc::DrawFunc _ZN3app8GameOver12GameOverProc8DrawFuncEji
+app::GameOver::GameOverProc::EndFunc _ZN3app8GameOver12GameOverProc7EndFuncEv
+app::GameOver::GameOverProc::IsReady _ZN3app8GameOver12GameOverProc7IsReadyEv
 gfl2::proc::BaseProcess::D1 _ZN4gfl24proc11BaseProcessD1Ev
 gfl2::proc::BaseProcess::D0 _ZN4gfl24proc11BaseProcessD0Ev
 gfl2::proc::BaseProcess::PreDrawFunc _ZN4gfl24proc11BaseProcess11PreDrawFuncEv
