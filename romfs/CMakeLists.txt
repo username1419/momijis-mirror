@@ -75,7 +75,7 @@ set(CRO_INCLUDE_FLAGS
 # (the CRO container stores patch sites instead of resolved addresses).
 set(CRO_LINK_FLAGS
     --cpu=MPCore --entry=__ctr_start
-    --library_type=standardlib --scanlib --legacyalign --tailreorder
+    --library_type=standardlib --scanlib --legacyalign --tailreorder --inline
     --datacompressor=off --mangled --symbols --vfemode=force
     --emit-relocs --diag_suppress=6221,6238,6306 --no_remove)
 
