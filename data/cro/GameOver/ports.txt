@@ -19,6 +19,13 @@ app::GameOver::GameOverView::OnRemovedFromSuperView _ZN3app8GameOver12GameOverVi
 app::GameOver::GameOverView::Update _ZN3app8GameOver12GameOverView6UpdateEv
 app::GameOver::GameOverView::Draw _ZN3app8GameOver12GameOverView4DrawEN4gfl23gfx12CtrDisplayNoE
 app::GameOver::GameOverView::CreateNumFont _ZN3app8GameOver12GameOverView13CreateNumFontEv
+app::GameOver::GameOverFrameCell::D1 _ZN3app8GameOver17GameOverFrameCellD1Ev
+app::GameOver::GameOverFrameCell::D0 _ZN3app8GameOver17GameOverFrameCellD0Ev
+app::GameOver::GameOverFrameCell::InitFunc _ZN3app8GameOver17GameOverFrameCell8InitFuncEv
+app::GameOver::GameOverFrameCell::UpdateFunc _ZN3app8GameOver17GameOverFrameCell10UpdateFuncEv
+app::GameOver::GameOverFrameCell::DrawFunc _ZN3app8GameOver17GameOverFrameCell8DrawFuncEN4gfl23gfx12CtrDisplayNoE
+app::GameOver::GameOverFrameCell::EndFunc _ZN3app8GameOver17GameOverFrameCell7EndFuncEv
+app::GameOver::GameOverFrameCell::IsFinished _ZN3app8GameOver17GameOverFrameCell10IsFinishedEv
 app::GameOver::GameOverDataManager::D1 _ZN3app8GameOver19GameOverDataManagerD1Ev
 app::GameOver::GameOverDataManager::D0 _ZN3app8GameOver19GameOverDataManagerD0Ev
 app::GameOver::GameOverViewListener::OnTouch _ZN3app8GameOver20GameOverViewListener7OnTouchEPN4gfl22ui10TouchPanelEi
