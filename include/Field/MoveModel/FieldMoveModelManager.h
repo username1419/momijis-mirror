@@ -66,6 +66,8 @@ namespace Field
             virtual void ApplyNodeTransform(void* p);                 // +0x20
             virtual void Update(void* pArg);                        // +0x24
 
+            FieldMoveModel* GetMoveModel(u32 index) const { return m_apMoveModels[index]; }
+
         private:
             gfl2::renderingengine::scenegraph::DagNode* m_pParentNode04; // 0x04
             FieldMoveModel* m_pSceneNode08;                             // 0x08

@@ -1,0 +1,4 @@
+# Shared base-tree sources compiled into this module. Paths are relative to
+# source_repo/. The Field::FieldGimmick hook defaults are identical in every
+# FieldGimmick*.cro module.
+romfs/common/Field/FieldGimmick_Vfuncs.cpp
