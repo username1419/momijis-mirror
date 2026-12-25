@@ -107,10 +107,10 @@ code_offset,name,thumb,size,kind
 0x12f4,app::GameOver::GameOverViewListener::OnTouch,0,68,body
 0x1338,app::GameOver::GameOverViewListener::D0,0,4,body
 0x133c,app::GameOver::GameOverViewListener::D1,0,4,body
-0x1340,app::GameOver::vfunc_0,0,4,body
+0x1340,app::GameOver::GameOverFrameListener::NotifyDeleted,0,4,body
 0x1344,FUN_000014c4,0,12,body
-0x1354,app::GameOver::vfunc_2,0,4,body
-0x1358,app::GameOver::vfunc_1,0,4,body
+0x1354,app::GameOver::GameOverFrameListener::D0,0,4,body
+0x1358,app::GameOver::GameOverFrameListener::D1,0,4,body
 0x135c,gfl2::proc::BaseProcess::PreDrawFunc,0,4,body
 0x1360,gfl2::proc::BaseProcess::DrawFunc,0,4,body
 0x1364,gfl2::proc::BaseProcess::D0,0,56,body

@@ -37,6 +37,9 @@ app::GameOver::GameOverViewListener::OnButtonTouchTrigger _ZN3app8GameOver20Game
 app::GameOver::GameOverViewListener::OnButton _ZN3app8GameOver20GameOverViewListener8OnButtonEPN4gfl22ui6ButtonEPNS3_12VectorDeviceE
 app::GameOver::GameOverViewListener::D1 _ZN3app8GameOver20GameOverViewListenerD1Ev
 app::GameOver::GameOverViewListener::D0 _ZN3app8GameOver20GameOverViewListenerD0Ev
+app::GameOver::GameOverFrameListener::NotifyDeleted _ZN3app8GameOver21GameOverFrameListener13NotifyDeletedEPv
+app::GameOver::GameOverFrameListener::D1 _ZN3app8GameOver21GameOverFrameListenerD1Ev
+app::GameOver::GameOverFrameListener::D0 _ZN3app8GameOver21GameOverFrameListenerD0Ev
 gfl2::proc::BaseProcess::D1 _ZN4gfl24proc11BaseProcessD1Ev
 gfl2::proc::BaseProcess::D0 _ZN4gfl24proc11BaseProcessD0Ev
 gfl2::proc::BaseProcess::PreDrawFunc _ZN4gfl24proc11BaseProcess11PreDrawFuncEv
