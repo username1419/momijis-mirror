@@ -1,0 +1,5 @@
+# code_offset size  (segment-relative spans allowed to differ from retail)
+# app::GameOver::GameOverProc::EndFunc: retail has a dead `if (true)` test
+# before the GameOverImpl delete that plain C++ at -O3 -Otime folds away;
+# behaviour is equivalent and the trailing bytes are unreachable.
+0x7b4 0x70
