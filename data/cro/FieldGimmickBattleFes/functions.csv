@@ -111,8 +111,8 @@ code_offset,name,thumb,size,kind
 0xd90,FUN_00000f10,0,84,body
 0xde4,FUN_00000f64,0,104,body
 0xe4c,FUN_00000fcc,0,88,body
-0xea8,BattleFes::BattleFesModelManager::vfunc_1,0,80,body
-0xefc,BattleFes::BattleFesModelManager::vfunc_0,0,76,body
+0xea8,BattleFes::BattleFesModelManager::vfunc_1,0,84,body
+0xefc,BattleFes::BattleFesModelManager::vfunc_0,0,80,body
 0xf4c,FUN_000010cc,0,60,body
 0xf88,FUN_00001108,0,24,body
 0xfa0,FUN_00001120,0,112,body
