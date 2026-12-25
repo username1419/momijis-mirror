@@ -101,8 +101,8 @@ code_offset,name,thumb,size,kind
 0xecc,FUN_0000104c,0,24,body
 0xee4,FUN_00001064,0,88,body
 0x1190,FUN_00001310,0,48,body
-0x11c4,app::GameOver::GameOverDataManager::vfunc_1,0,84,body
-0x121c,app::GameOver::GameOverDataManager::vfunc_0,0,80,body
+0x11c4,app::GameOver::GameOverDataManager::D0,0,88,body
+0x121c,app::GameOver::GameOverDataManager::D1,0,84,body
 0x1270,app::GameOver::GameOverViewListener::OnButton,0,132,body
 0x12f4,app::GameOver::GameOverViewListener::OnTouch,0,68,body
 0x1338,app::GameOver::GameOverViewListener::D0,0,4,body

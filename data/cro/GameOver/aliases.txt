@@ -1,4 +1,5 @@
 # Raw data labels exposed to compiled C++ for this module.
 # <segment-kind>:<offset-in-segment> <symbol>
 rodata:0x22c _ZTVN3app8GameOver12GameOverViewE
+rodata:0x2ac _ZTVN3app8GameOver19GameOverDataManagerE
 rodata:0x2fc _ZTVN4gfl24proc11BaseProcessE
