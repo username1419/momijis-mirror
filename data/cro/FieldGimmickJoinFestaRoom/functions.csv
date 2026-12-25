@@ -89,5 +89,5 @@ code_offset,name,thumb,size,kind
 0xe24,Field::TextureResourceNodeGetter::vfunc_1,0,4,body
 0xe28,Field::TextureResourceNodeGetter::vfunc_0,0,4,body
 0x16f4,nnroControlObject_,0,48,body
-0x17a0,anon::vfunc_1,0,4,body
-0x17a4,anon::vfunc_0,0,4,body
+0x17a0,gfl2::renderingengine::scenegraph::Traverser::Visitor::vfunc_1,0,4,body
+0x17a4,gfl2::renderingengine::scenegraph::Traverser::Visitor::vfunc_0,0,4,body
