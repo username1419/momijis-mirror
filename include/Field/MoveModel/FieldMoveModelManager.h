@@ -37,6 +37,8 @@ namespace Field
             virtual void ApplyNodeTransform(void* p);                 // +0x20
             virtual void Update(void* pArg);                        // +0x24
 
+            FieldMoveModel* GetMoveModel(u32 index) const { return m_apMoveModels[index]; }
+
         private:
             u8 m_unk04[8];                                 // 0x04  parent / own scene node
             FieldMoveModel* m_apMoveModels[0x23];          // 0x0c  the 35 move-model slots

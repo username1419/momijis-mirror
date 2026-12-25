@@ -2,3 +2,4 @@
 # <segment-kind>:<offset-in-segment> <symbol>
 rodata:0x74 _ZTVN5Field12FieldGimmickE
 rodata:0xbc _ZTVN5Field16FieldGimmickUb01E
+rodata:0x104 _ZTVN5Field22FieldGimmickTriggerPosE

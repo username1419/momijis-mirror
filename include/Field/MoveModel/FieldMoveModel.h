@@ -92,6 +92,8 @@ namespace Field
             virtual void vfunc_35();
             virtual void SwitchMoveCode(u32 kind);
 
+            void* GetUnkD8() const { return m_pUnkD8; }
+
         private:
             // vfunc_9 reads the create and setup flags of every slot.
             friend class FieldMoveModelManager;
@@ -109,7 +111,9 @@ namespace Field
             u32   dwUnkC0;              // 0xc0  non-zero once the model object exists
             u8    m_unkC4[0xc];         // 0xc4
             u32   m_modelType;          // 0xd0  0/1/2
-            u8    m_unkD4[0x24];        // 0xd4
+            u8    m_unkD4[0x4];         // 0xd4
+            void* m_pUnkD8;             // 0xd8
+            u8    m_unkDC[0x1c];        // 0xdc
             void* m_pModel;             // 0xf8  poke_3d::model::BaseModel*
             u32   m_unkFC;              // 0xfc
             u8    m_unk100[0x68];       // 0x100
