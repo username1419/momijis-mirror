@@ -14,3 +14,5 @@ Field::FieldGimmick::vfunc_12 _ZN5Field12FieldGimmick8vfunc_12Ev
 Field::FieldGimmick::vfunc_13 _ZN5Field12FieldGimmick8vfunc_13Ev
 Field::FieldGimmick::vfunc_14 _ZN5Field12FieldGimmick8vfunc_14Ev
 Field::FieldGimmick::vfunc_15 _ZN5Field12FieldGimmick8vfunc_15Ev
+Field::TextureResourceNodeGetter::vfunc_0 _ZN5Field25TextureResourceNodeGetterD1Ev
+Field::TextureResourceNodeGetter::vfunc_1 _ZN5Field25TextureResourceNodeGetterD0Ev

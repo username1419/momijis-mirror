@@ -84,8 +84,8 @@ code_offset,name,thumb,size,kind
 0xaa0,FUN_00000c20,0,308,body
 0xbe0,FUN_00000d60,0,552,body
 0xe10,FUN_00000f90,0,16,body
-0xe24,Field::vfunc_1,0,4,body
-0xe28,Field::vfunc_0,0,4,body
+0xe24,Field::TextureResourceNodeGetter::vfunc_1,0,4,body
+0xe28,Field::TextureResourceNodeGetter::vfunc_0,0,4,body
 0x16f4,nnroControlObject_,0,48,body
 0x17a0,anon::vfunc_1,0,4,body
 0x17a4,anon::vfunc_0,0,4,body
