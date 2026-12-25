@@ -1,5 +1,5 @@
 code_offset,name,thumb,size,kind
-0x0,_ZdlPv,0,20,body
+0x0,BattleFes::BattleFesPlacementDataMoveModel::vfunc_1,0,16,body
 0x18,_ZnwjPN4gfl24heap11CtrHeapBaseE,0,8,veneer
 0x20,poke_3d::model::CharaModelFactory::LoadModelAsync,0,8,veneer
 0x28,poke_3d::model::CharaModelFactory::IsModelLoaded,0,8,veneer
@@ -120,11 +120,11 @@ code_offset,name,thumb,size,kind
 0x1048,BattleFes::vfunc_1,0,36,body
 0x1070,BattleFes::vfunc_0,0,32,body
 0x1094,FUN_00001214,0,44,body
-0x10c4,BattleFes::vfunc_0,0,4,body
-0x10c8,FUN_00001248,0,8,body
-0x10d0,FUN_00001250,0,36,body
-0x10fc,FUN_0000127c,0,36,body
-0x1128,FUN_000012a8,0,8,body
+0x10c4,BattleFes::BattleFesPlacementDataMoveModel::vfunc_0,0,4,body
+0x10c8,BattleFes::BattleFesPlacementDataMoveModel::GetField24,0,8,body
+0x10d0,BattleFes::BattleFesPlacementDataMoveModel::SetupPose37,0,44,body
+0x10fc,BattleFes::BattleFesPlacementDataMoveModel::SetupPose45,0,44,body
+0x1128,BattleFes::BattleFesPlacementDataMoveModel::GetField28,0,8,body
 0x174c,FUN_000018cc,0,476,body
 0x1928,FUN_00001aa8,0,80,body
 0x1ce0,FUN_00001e60,0,164,body
