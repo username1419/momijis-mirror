@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="3202" viewBox="0 0 860 3202" role="img" aria-labelledby="title desc">
   <title id="title">Momiji-S CRO module decompilation progress</title>
-  <desc id="desc">132 RomFS CRO modules hold 5.64 MB of code. Of the 28,015 functions in the 132 modules with a function table, 36 are ported to C++ byte-exact and 0 are functionally matched; 27,979 remain. 0 modules still have no function table. 32 SDK skeleton modules share the ported nnroControlObject_ dispatcher.</desc>
+  <desc id="desc">132 RomFS CRO modules hold 5.64 MB of code. Of the 28,045 functions in the 132 modules with a function table, 382 are ported to C++ byte-exact and 5 are functionally matched; 27,658 remain. 0 modules still have no function table. 32 SDK skeleton modules share the ported nnroControlObject_ dispatcher.</desc>
 
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -39,21 +39,21 @@
     <clipPath id="bar"><rect x="36" y="92" width="788" height="46" rx="6"/></clipPath>
   </defs>
   <g clip-path="url(#bar)">
-    <rect class="exact" x="36" y="92" width="1.0" height="46"/>
-    <rect class="semantic" x="37.0" y="92" width="0.0" height="46"/>
-    <rect class="remaining" x="37.0" y="92" width="787.0" height="46"/>
+    <rect class="exact" x="36" y="92" width="10.7" height="46"/>
+    <rect class="semantic" x="46.7" y="92" width="0.1" height="46"/>
+    <rect class="remaining" x="46.9" y="92" width="777.1" height="46"/>
   </g>
 
   <g transform="translate(36,168)">
     <rect class="exact" x="0" y="-10" width="12" height="12" rx="2"/>
-    <text class="legend" x="20" y="1">C++ exact <tspan class="num">36</tspan> · 0.1%</text>
+    <text class="legend" x="20" y="1">C++ exact <tspan class="num">382</tspan> · 1.4%</text>
     <rect class="semantic" x="204" y="-10" width="12" height="12" rx="2"/>
-    <text class="legend" x="224" y="1">C++ semantic <tspan class="num">0</tspan> · 0.0%</text>
+    <text class="legend" x="224" y="1">C++ semantic <tspan class="num">5</tspan> · 0.0%</text>
     <rect class="remaining" x="428" y="-10" width="12" height="12" rx="2"/>
-    <text class="legend" x="448" y="1">Not C++ <tspan class="num">27,979</tspan> · 99.9%</text>
+    <text class="legend" x="448" y="1">Not C++ <tspan class="num">27,658</tspan> · 98.6%</text>
   </g>
 
-  <text class="subtitle" x="36" y="196">0.1% of CRO functions ported to C++, 0.2% of bytes. Modules without a function table are not counted.</text>
+  <text class="subtitle" x="36" y="196">1.4% of CRO functions ported to C++, 0.7% of bytes. Modules without a function table are not counted.</text>
 
   <text class="subtitle" x="36" y="214">32 SDK skeleton modules share the ported nnroControlObject_ dispatcher (one function each).</text>
 
@@ -302,10 +302,10 @@
 
     <text class="addr" x="36" y="1041">FieldDemo</text>
     <rect class="track" x="276" y="1030" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="1030" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="1030" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="1041">0.0%</text>
-    <text class="left" x="726" y="1041">0/19</text>
+    <rect class="exact" x="276" y="1030" width="334.3" height="14" rx="3"/>
+    <rect class="semantic" x="610.3" y="1030" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="1041">85.7%</text>
+    <text class="left" x="726" y="1041">18/21</text>
 
     <text class="addr" x="36" y="1063">FieldEffectCommon</text>
     <rect class="track" x="276" y="1052" width="390" height="14" rx="3"/>
@@ -316,10 +316,10 @@
 
     <text class="addr" x="36" y="1085">FieldEffectJoinFesta</text>
     <rect class="track" x="276" y="1074" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="1074" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="1074" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="1085">0.0%</text>
-    <text class="left" x="726" y="1085">0/56</text>
+    <rect class="exact" x="276" y="1074" width="228.0" height="14" rx="3"/>
+    <rect class="semantic" x="504.0" y="1074" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="1085">58.5%</text>
+    <text class="left" x="726" y="1085">38/65</text>
 
     <text class="addr" x="36" y="1107">FieldEffectUnique</text>
     <rect class="track" x="276" y="1096" width="390" height="14" rx="3"/>
@@ -330,38 +330,38 @@
 
     <text class="addr" x="36" y="1129">FieldGimmickBattleFes</text>
     <rect class="track" x="276" y="1118" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="1118" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="1118" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="1129">0.0%</text>
-    <text class="left" x="726" y="1129">0/61</text>
+    <rect class="exact" x="276" y="1118" width="249.3" height="14" rx="3"/>
+    <rect class="semantic" x="525.3" y="1118" width="19.2" height="14" rx="3"/>
+    <text class="pct" x="676" y="1129">68.9%</text>
+    <text class="left" x="726" y="1129">42/61</text>
 
     <text class="addr" x="36" y="1151">FieldGimmickBattleInst</text>
     <rect class="track" x="276" y="1140" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="1140" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="1140" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="1151">0.0%</text>
-    <text class="left" x="726" y="1151">0/55</text>
+    <rect class="exact" x="276" y="1140" width="271.6" height="14" rx="3"/>
+    <rect class="semantic" x="547.6" y="1140" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="1151">69.6%</text>
+    <text class="left" x="726" y="1151">39/56</text>
 
     <text class="addr" x="36" y="1173">FieldGimmickJoinFesta</text>
     <rect class="track" x="276" y="1162" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="1162" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="1162" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="1173">0.0%</text>
-    <text class="left" x="726" y="1173">0/31</text>
+    <rect class="exact" x="276" y="1162" width="354.5" height="14" rx="3"/>
+    <rect class="semantic" x="630.5" y="1162" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="1173">90.9%</text>
+    <text class="left" x="726" y="1173">30/33</text>
 
     <text class="addr" x="36" y="1195">FieldGimmickJoinFestaRoom</text>
     <rect class="track" x="276" y="1184" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="1184" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="1184" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="1195">0.0%</text>
-    <text class="left" x="726" y="1195">0/36</text>
+    <rect class="exact" x="276" y="1184" width="338.7" height="14" rx="3"/>
+    <rect class="semantic" x="614.7" y="1184" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="1195">86.8%</text>
+    <text class="left" x="726" y="1195">33/38</text>
 
     <text class="addr" x="36" y="1217">FieldGimmickLift</text>
     <rect class="track" x="276" y="1206" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="1206" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="1206" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="1217">0.0%</text>
-    <text class="left" x="726" y="1217">0/30</text>
+    <rect class="exact" x="276" y="1206" width="273.0" height="14" rx="3"/>
+    <rect class="semantic" x="549.0" y="1206" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="1217">70.0%</text>
+    <text class="left" x="726" y="1217">21/30</text>
 
     <text class="addr" x="36" y="1239">FieldGimmickPokecen</text>
     <rect class="track" x="276" y="1228" width="390" height="14" rx="3"/>
@@ -379,10 +379,10 @@
 
     <text class="addr" x="36" y="1283">FieldGimmickTriggerPos</text>
     <rect class="track" x="276" y="1272" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="1272" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="1272" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="1283">0.0%</text>
-    <text class="left" x="726" y="1283">0/38</text>
+    <rect class="exact" x="276" y="1272" width="340.0" height="14" rx="3"/>
+    <rect class="semantic" x="616.0" y="1272" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="1283">87.2%</text>
+    <text class="left" x="726" y="1283">34/39</text>
 
     <text class="addr" x="36" y="1305">FieldMenu</text>
     <rect class="track" x="276" y="1294" width="390" height="14" rx="3"/>
@@ -463,10 +463,10 @@
 
     <text class="addr" x="36" y="1547">GameOver</text>
     <rect class="track" x="276" y="1536" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="1536" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="1536" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="1547">0.0%</text>
-    <text class="left" x="726" y="1547">0/59</text>
+    <rect class="exact" x="276" y="1536" width="280.3" height="14" rx="3"/>
+    <rect class="semantic" x="556.3" y="1536" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="1547">71.9%</text>
+    <text class="left" x="726" y="1547">46/64</text>
 
     <text class="addr" x="36" y="1569">GameSync</text>
     <rect class="track" x="276" y="1558" width="390" height="14" rx="3"/>
@@ -729,10 +729,10 @@
 
     <text class="addr" x="36" y="2383">NumberInput</text>
     <rect class="track" x="276" y="2372" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="2372" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="2372" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="2383">0.0%</text>
-    <text class="left" x="726" y="2383">0/41</text>
+    <rect class="exact" x="276" y="2372" width="57.1" height="14" rx="3"/>
+    <rect class="semantic" x="333.1" y="2372" width="9.5" height="14" rx="3"/>
+    <text class="pct" x="676" y="2383">17.1%</text>
+    <text class="left" x="726" y="2383">7/41</text>
 
     <text class="addr" x="36" y="2405">ObataTest</text>
     <rect class="track" x="276" y="2394" width="390" height="14" rx="3"/>
@@ -806,10 +806,10 @@
 
     <text class="addr" x="36" y="2625">RaderChart</text>
     <rect class="track" x="276" y="2614" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="2614" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="2614" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="2625">0.0%</text>
-    <text class="left" x="726" y="2625">0/52</text>
+    <rect class="exact" x="276" y="2614" width="85.1" height="14" rx="3"/>
+    <rect class="semantic" x="361.1" y="2614" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="2625">21.8%</text>
+    <text class="left" x="726" y="2625">12/55</text>
 
     <text class="addr" x="36" y="2647">RegulationSelect</text>
     <rect class="track" x="276" y="2636" width="390" height="14" rx="3"/>
@@ -883,10 +883,10 @@
 
     <text class="addr" x="36" y="2867">StatusUpper</text>
     <rect class="track" x="276" y="2856" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="2856" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="2856" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="2867">0.0%</text>
-    <text class="left" x="726" y="2867">0/27</text>
+    <rect class="exact" x="276" y="2856" width="134.5" height="14" rx="3"/>
+    <rect class="semantic" x="410.5" y="2856" width="0.0" height="14" rx="3"/>
+    <text class="pct" x="676" y="2867">34.5%</text>
+    <text class="left" x="726" y="2867">10/29</text>
 
     <text class="addr" x="36" y="2889">StrInput</text>
     <rect class="track" x="276" y="2878" width="390" height="14" rx="3"/>
@@ -939,10 +939,10 @@
 
     <text class="addr" x="36" y="3043">TownMapParts</text>
     <rect class="track" x="276" y="3032" width="390" height="14" rx="3"/>
-    <rect class="exact" x="276" y="3032" width="0.0" height="14" rx="3"/>
-    <rect class="semantic" x="276.0" y="3032" width="0.0" height="14" rx="3"/>
-    <text class="pct" x="676" y="3043">0.0%</text>
-    <text class="left" x="726" y="3043">0/64</text>
+    <rect class="exact" x="276" y="3032" width="116.4" height="14" rx="3"/>
+    <rect class="semantic" x="392.4" y="3032" width="5.8" height="14" rx="3"/>
+    <text class="pct" x="676" y="3043">31.3%</text>
+    <text class="left" x="726" y="3043">21/67</text>
 
     <text class="addr" x="36" y="3065">TrainerPass</text>
     <rect class="track" x="276" y="3054" width="390" height="14" rx="3"/>

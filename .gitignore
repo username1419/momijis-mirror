@@ -14,3 +14,5 @@ build_resources/*
 .cmake/build_tools/temp/
 
 __pycache__/
+/build_tools/standard-win_32-pentium-rel.b821/*
+/build_tools/temp/*
