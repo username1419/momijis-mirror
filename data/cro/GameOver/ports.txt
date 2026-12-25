@@ -1,3 +1,6 @@
+app::GameOver::GameOverImpl::D1 _ZN3app8GameOver12GameOverImplD1Ev
+app::GameOver::GameOverImpl::D0 _ZN3app8GameOver12GameOverImplD0Ev
+app::GameOver::GameOverImpl::Update _ZN3app8GameOver12GameOverImpl6UpdateEv
 gfl2::proc::BaseProcess::D1 _ZN4gfl24proc11BaseProcessD1Ev
 gfl2::proc::BaseProcess::D0 _ZN4gfl24proc11BaseProcessD0Ev
 gfl2::proc::BaseProcess::PreDrawFunc _ZN4gfl24proc11BaseProcess11PreDrawFuncEv

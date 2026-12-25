@@ -65,13 +65,14 @@ code_offset,name,thumb,size,kind
 0x204,FUN_00000384,0,4,body
 0x208,FUN_00000388,0,4,body
 0x20c,FUN_0000038c,0,4,body
-0x240,app::GameOver::vfunc_3,0,212,body
+0x240,app::GameOver::GameOverProc::UpdateFunc,0,8,body
+0x248,app::GameOver::GameOverImpl::Update,0,204,body
 0x32c,FUN_000004ac,0,56,body
 0x5c8,FUN_00000748,0,44,body
 0x704,app::util::AppRenderingManager::Draw,0,56,body
 0x750,FUN_000008d0,0,68,body
-0x798,app::GameOver::vfunc_1,0,4,body
-0x79c,app::GameOver::vfunc_0,0,4,body
+0x798,app::GameOver::GameOverImpl::D0,0,4,body
+0x79c,app::GameOver::GameOverImpl::D1,0,4,body
 0x7a0,app::GameOver::vfunc_4,0,48,body
 0x7b4,app::GameOver::GameOverProc::vfunc_6,0,112,folded
 0x824,app::GameOver::vfunc_5,0,24,body
