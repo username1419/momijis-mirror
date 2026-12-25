@@ -108,10 +108,10 @@ code_offset,name,thumb,size,kind
 0x1344,FUN_000014c4,0,12,body
 0x1354,app::GameOver::vfunc_2,0,4,body
 0x1358,app::GameOver::vfunc_1,0,4,body
-0x135c,FUN_000014dc,0,4,body
-0x1360,FUN_000014e0,0,4,body
-0x1364,gfl2::proc::BaseProcess::vfunc_1,0,52,body
-0x139c,gfl2::proc::BaseProcess::vfunc_0,0,48,body
+0x135c,gfl2::proc::BaseProcess::PreDrawFunc,0,4,body
+0x1360,gfl2::proc::BaseProcess::DrawFunc,0,4,body
+0x1364,gfl2::proc::BaseProcess::D0,0,56,body
+0x139c,gfl2::proc::BaseProcess::D1,0,52,body
 0x13d0,app::GameOver::vfunc_6,0,8,body
 0x13d8,FUN_00001558,0,20,body
 0x13ec,app::GameOver::vfunc_7,0,8,body

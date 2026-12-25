@@ -1,0 +1,4 @@
+gfl2::proc::BaseProcess::D1 _ZN4gfl24proc11BaseProcessD1Ev
+gfl2::proc::BaseProcess::D0 _ZN4gfl24proc11BaseProcessD0Ev
+gfl2::proc::BaseProcess::PreDrawFunc _ZN4gfl24proc11BaseProcess11PreDrawFuncEv
+gfl2::proc::BaseProcess::DrawFunc _ZN4gfl24proc11BaseProcess8DrawFuncEv
