@@ -1,7 +1,9 @@
 # Raw data labels exposed to compiled C++ for this module.
 # <segment-kind>:<offset-in-segment> <symbol>
 rodata:0x148 _ZTVN5Field12FieldGimmickE
+rodata:0x190 _ZTVN5Field21FieldGimmickBattleFesE
 rodata:0x1d8 _ZTVN9BattleFes14BattleFesModelE
 rodata:0x1e8 _ZTVN9BattleFes21BattleFesModelManagerE
 rodata:0x1f8 _ZTVN9BattleFes27BattleFesMsgResourceManagerE
 rodata:0x208 _ZTVN9BattleFes31BattleFesPlacementDataMoveModelE
+rodata:0x0 g_BattleFesMovieNodeName

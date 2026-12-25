@@ -1,0 +1,12 @@
+# code_offset size  (segment-relative spans allowed to differ from retail)
+# Field::FieldGimmickBattleFes::UpdateLoad: armcc at -O3 -Otime hoists literal
+# state constants into callee-saved registers and picks a different block
+# layout/epilogue sharing than retail (plain C++ body, behavior equivalent).
+0x2ac 0x158
+# Field::FieldGimmickBattleFes::UpdateMovieColor: retail's 64-byte node-name
+# copy uses a 3+5+8 VFP split; the C++ body reproduces the same copy from the
+# rodata alias but armcc schedules it as 1+7+8 and shrink-wraps the prologue.
+0x40c 0x14c
+# Field::FieldGimmickBattleFes::Unload: armcc predicates the substate-1 success
+# path and merges return epilogues where retail keeps separate branch blocks.
+0x6b0 0xb4
