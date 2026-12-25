@@ -117,8 +117,8 @@ code_offset,name,thumb,size,kind
 0xf88,FUN_00001108,0,24,body
 0xfa0,FUN_00001120,0,112,body
 0x1010,FUN_00001190,0,52,body
-0x1048,BattleFes::vfunc_1,0,36,body
-0x1070,BattleFes::vfunc_0,0,32,body
+0x1048,BattleFes::BattleFesMsgResourceManager::vfunc_1,0,40,body
+0x1070,BattleFes::BattleFesMsgResourceManager::vfunc_0,0,36,body
 0x1094,FUN_00001214,0,44,body
 0x10c4,BattleFes::BattleFesPlacementDataMoveModel::vfunc_0,0,4,body
 0x10c8,BattleFes::BattleFesPlacementDataMoveModel::GetField24,0,8,body
